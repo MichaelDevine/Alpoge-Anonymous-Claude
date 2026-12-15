@@ -152,7 +152,7 @@ private theorem matrix_linear_eq_lem_16 {ι : Type} [Fintype ι] : st.extend_2 �
 private theorem matrix_linear_eq_lem_3118 {ι : Type} [Fintype ι] (U V : M.Sub ι) :
     st.extend_2 ι (U ⊓ V) = st.extend_2 ι U ⊓ st.extend_2 ι V :=
   st.inj_eq_lem_460 (by rw [map_inf (st.e ι), matrix_linear_eq_lem_2764, matrix_linear_eq_lem_2764, matrix_linear_eq_lem_2764]; exact CoreArithmeticNs170.Sub.submodule_eq_lem_58
-                       (fun _ => U) fun _ => V)
+                              (fun _ => U) fun _ => V)
 
 private theorem matrix_linear_eq_lem_10300 {κ : Type} [Fintype κ] (U : κ → M.Sub Unit) :
     st.e (Unit × κ) (CoreArithmeticNs170.Sub.coreArithmeticDef_34 fun i => st.extend_2 Unit (U i)) = CoreArithmeticNs170.Sub.coreArithmeticDef_34 fun _ : n =>

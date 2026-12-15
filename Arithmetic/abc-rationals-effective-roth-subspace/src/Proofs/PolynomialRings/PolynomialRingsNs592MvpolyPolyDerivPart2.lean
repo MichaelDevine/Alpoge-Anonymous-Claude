@@ -62,7 +62,7 @@ theorem deriv_sum_eq_of_mvpoly_poly_lem_104 {σ : Type} [Fintype σ] [DecidableE
     rw [map_mul, aeval_X, Derivation.leibniz, h]
     simp only [Derivation.leibniz, pderiv_X, map_add, smul_eq_mul, map_mul, add_mul,
         Finset.sum_add_distrib]
-    simp [Pi.single_apply, Finset.mul_sum, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
 
 omit [Fintype τ] in
 theorem polynomial_rings_eq_of_mvpoly_poly_lem_232 {σ : Type} (φ : σ → MvPolynomial τ ℤ) (p : MvPolynomial σ ℤ) :

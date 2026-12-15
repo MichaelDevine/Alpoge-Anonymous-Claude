@@ -23,7 +23,7 @@ theorem deriv_sum_eq_of_mvpoly_poly_lem_108 {R B n : Type} [CommRing R] [CommRin
     ext
     · simp
     · simp [pderiv_X, Pi.single_apply, add_mul, Finset.sum_add_distrib, Finset.sum_mul, mul_comm, mul_left_comm,
-        add_comm]
+        add_comm, mul_assoc]
       simp only [apply_ite, map_zero, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero, Finset.sum_ite_eq,
         Finset.mem_univ, if_true, Finset.mul_sum]
       exact congrArg _ (Finset.sum_congr rfl fun x _ => mul_left_comm _ _ _)

@@ -107,7 +107,7 @@ theorem log_card_sum_le_lem {d : Fin n → Derivation ℤ R R} (hd : LinearRecur
     δ a = ∑ j, δ (t j) * φ (d j a) := by
   let δ' : R →+ A := .mk' (fun a => ∑ j, δ (t j) * φ (d j a)) (by simp [mul_add, Finset.sum_add_distrib])
   have l' : MatrixLinearNs380 φ δ' := fun a b => by
-    simp [δ', mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm]
+    simp [δ', mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
   simpa [δ'] using congrArg TrivSqZeroExt.snd (DFunLike.congr_fun (schemes_curves_eq_of_ideal_lem_304 h ideal_eq_lem_72.toIsHausdorff (g := det_sum_exists_lem l) (g' := det_sum_exists_lem l')
     (mvpoly_poly_eq_lem_580 fun i => by simp [δ', hd _ _, apply_ite φ]) fun a => by simp [RingHom.mem_ker]) a)
 theorem sum_mem_of_separable_lem_4 (v : Fin n → R) : ∃ d : Derivation ℤ R R, ∀ l, d (t l) = v l := by

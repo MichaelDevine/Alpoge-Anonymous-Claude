@@ -1,6 +1,9 @@
 name = "uniform_bombieri_lang_hypersurfaces"
 defaultTargets = ["Main"]
 
+[leanOptions]
+maxHeartbeats = 800000
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

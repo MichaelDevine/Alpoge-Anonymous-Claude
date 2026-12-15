@@ -136,7 +136,7 @@ theorem abs_ne_lem_70 (hf : ConvexMeasureCellNs f) (hg : ConvexMeasureCellNs g) 
     x ≠ g x} := by
   have hfg : ConvexMeasureCellNs (f - g) := (hf.map₂ hg (· - ·)).core_arithmetic_eq_lem_216 rfl
   rw [show convexMeasureDef_516 C f - convexMeasureDef_516 C g = convexMeasureDef_516 C (f - g) by rw [sub_eq_iff_eq_add, ← convex_measure_eq_lem_820 hfg hg,
-                                                             sub_add_cancel], ← convex_measure_eq_lem_6448,
+                                                                                                    sub_add_cancel], ← convex_measure_eq_lem_6448,
     abs_ne_zero_lem_332 hfg, ← ConvexMeasureNs826.convex_measure_eq_lem_1920, C.measurable_eq_fld_4 {x | (f - g) x ≠ 0} (hfg.measurable_eq_lem_2 {0}ᶜ)]
   simp [sub_eq_zero]
 section h_step_hyp_35964
@@ -205,7 +205,7 @@ private theorem convex_measure_prop_of_measurable_lem_44 {φ : TensorLiouvilleTe
     have c : Commute (convexMeasureDef_516 C ((f ⁻¹' {k}).indicator 1)) φ := ConvexMeasureLineNs.convex_measure_eq_lem_6500
         (convex_measure_eq_of_measurable_lem_150 hk)
       (by rw [measurable_supp_mem_lem hk]; exact h _ hk) (by rw [convex_measure_eq_of_measurable_lem_88 hk, measurable_supp_mem_lem hk.compl]; exact h _
-                                              hk.compl)
+                                                              hk.compl)
     rw [mul_assoc, ← c.eq, ← mul_assoc, convex_measure_eq_of_measurable_lem_110 hf hk fun _ => id, mul_assoc φ,
       convex_measure_eq_of_measurable_lem_110 hf hk fun _ => id, smul_mul_assoc, mul_smul_comm, c.eq]
   · exact abs_eq_zero_lem_230 hf ▸ Commute.zero_left φ
@@ -266,7 +266,7 @@ theorem convex_measure_eq_lem_7418 : ∃ C : ConvexMeasureNs992 ℝ (M.Sub Unit)
   let C := C₀.tensorLiouvilleDef_10 (fun p => p ()) (measurable_pi_apply ())
   have law : C.ν = n.up.schemes_curves_eq_lem_2 :=
     (FilteredRingGrading.convex_measure_eq_lem_4284 n.up fun a => by rw [← (cell () a).1]; exact (C.measurable_eq_fld_4 _
-                                       measurableSet_Ici).symm).symm
+                                                                      measurableSet_Ici).symm).symm
   have mem : MemLp (fun a : ℝ => a) 2 C.ν := by rw [law]; exact FilteredRingGrading.measurable_prod_mem_lem n.up
   refine ⟨C, law, fun a => ⟨(cell () a).1, (congrArg C₀.cell (Set.ext fun _ => le_neg.symm)).trans
       (cell () a).2⟩,
@@ -310,7 +310,7 @@ theorem convex_measure_eq_lem_7636 (f : ℝ → K) : n.mvpoly_poly_eq_lem_14.pol
       (fun a => (congrArg n.card_le_lem_4.cell (Set.neg_Ici a)).trans (n.convex_measure_eq_lem_5820 a))
       (fun a => (congrArg n.card_le_lem_4.cell (Set.neg_Iic a)).trans (n.convex_measure_eq_lem_5030 _)) hE) hf
   · rw [polynomial_rings_eq_lem_74, polynomial_rings_eq_lem_74, abs_eq_zero_lem_230 hf, abs_eq_zero_lem_230 fun h => hf (by simpa [Function.comp_def] using h.comp
-                                                               measurable_neg)]
+                                                                                                                             measurable_neg)]
 theorem convex_measure_eq_lem_898 (a : ℝ) : IsSubmoduleAbsExistsPred2 (n.polynomial_rings_eq_lem_74 ((Set.Ici a).indicator 1)) = n.up.step a := by
   exact (measurable_supp_mem_lem measurableSet_Ici).trans (n.convex_measure_eq_lem_5030 a)
 theorem convex_measure_eq_lem_1058 (a : ℝ) : IsSubmoduleAbsExistsPred2 (n.polynomial_rings_eq_lem_74 ((Set.Iic (-a)).indicator 1)) = n.deriv_norm_integral_le_lem_2.step a := by

@@ -171,7 +171,7 @@ theorem matrix_linear_eq_lem_7794 : MatrixLinearNs214 := by
     exact diff_det_eq_of_matrix_lem_6 h
   · have hq : QuotOfSize (G g) p (φ (Q l)) :=
       ⟨Q l, 1, supp_coeff_le_of_mvpoly_poly_lem_80 l, by simpa using PolynomialRingsNs54.CombinatoricsGraphNs518.mvpoly_poly_tot_deg_le_lem_60 (σ := π) (g := G g) (m := 1)
-                               (by simpa using Nat.one_le_two_pow),
+                                                           (by simpa using Nat.one_le_two_pow),
         by simp, by simp [φ]⟩
     have h1 := hQ (G g) F π p _ hq
     have hpos : 0 ≤ 1 + ∑ k, ht (p k) := by

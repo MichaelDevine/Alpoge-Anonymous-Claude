@@ -114,7 +114,7 @@ theorem combinatorics_graph_eq_lem_1862 : IsCoreArithmeticEqPred3050 := by
               (by rw [hm, ht v]; ring) u₁
             ⟨this.1, fun E hE => this.2 E ⟨hE.1, hE.2.trans (by linarith)⟩⟩⟩)
     obtain ⟨h_step_hyp_60048, h_step_hyp_3470⟩ := hC 0 (by simpa using (house (0 : A.CoreArithmeticNs16) 0).2.2.2.2.2.2.1 0 (2 * L.J)
-                                            (by linarith) (by
+                                                             (by linarith) (by
       simpa using (Real.exp_pos _).le)) fun v _ h => by
         have : (0 : ℤ) = -((v : ℤ) + 1) := by exact_mod_cast h
         omega

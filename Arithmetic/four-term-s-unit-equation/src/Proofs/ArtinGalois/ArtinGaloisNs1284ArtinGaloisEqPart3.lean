@@ -2906,13 +2906,13 @@ theorem artin_galois_le_lem_1638 (t E m X e p : Γ) (ht : t ≤ 1) (h1 : t * E ^
   have en : e ^ 6 ≤ 1 := pow_le_one₀ zero_le he
   have coreArithmeticDef_2204 : t ^ 8 * E ^ 4 ≤ (t * X) ^ 2 := by
     calc t ^ 8 * E ^ 4 = t ^ 2 * (t ^ 4 * (t * E ^ 2) ^ 2) := by
-          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
+          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm, mul_assoc]
       _ ≤ t ^ 2 * (1 * X ^ 2) :=
           mul_le_mul' le_rfl (mul_le_mul' (mkPlacedTensor 4) (pow_le_pow_left₀ zero_le h1 2))
       _ = (t * X) ^ 2 := by rw [one_mul, mul_pow]
   refine ⟨?_, ?_, coreArithmeticDef_2204, ?_⟩
   · calc t ^ 6 * E ^ 2 = t * (t ^ 4 * (t * E ^ 2)) := by
-          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
+          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm, mul_assoc]
       _ ≤ t * (1 * X) := mul_le_mul' le_rfl (mul_le_mul' (mkPlacedTensor 4) h1)
       _ = t * X := by rw [one_mul]
   · calc t ^ 4 * E * m = t * (t ^ 2 * (t * (E * m))) := by
@@ -5569,7 +5569,7 @@ theorem artin_galois_le_lem_3706 (hR : MatrixLinearNs100) {K F : Type} [Field K]
   have f1 : w (polynomial_rings_eq_lem D δ b 1) ≤ tensor_liouville_eq_lem D w b * norm_le_lem w b ^ 3 :=
     artin_galois_le_lem_912 w _ _ _ _ _ _ _ _ val_fld_4070 h2 hu (by rw [Valuation.map_neg]; exact core_arithmetic_eq_lem_15176 1) matrix_linear_eq_zero_lem_508
       h_lt_hyp_714 (hP 0 3) (by rw [← Valuation.map_neg w (-b 2 ^ 7 * polynomial_rings_eq_lem D δ b 1), c1]
-                           exact Valuation.map_add w _ _)
+                                exact Valuation.map_add w _ _)
   have linear_recurrence_eq_lem_228 : w (polynomial_rings_eq_lem D δ b 3) ≤ tensor_liouville_eq_lem D w b * norm_le_lem w b ^ 3 :=
     artin_galois_le_lem_912 w _ _ _ _ _ _ _ _ val_fld_4070 h2 hu (core_arithmetic_eq_lem_15176 3) matrix_linear_eq_zero_lem_508 h_lt_hyp_714 (hP 0 1)
       (by rw [← Valuation.map_neg w (-b 2 ^ 7 * polynomial_rings_eq_lem D δ b 3), matrix_linear_eq_lem_12938]; exact Valuation.map_sub w _ _)

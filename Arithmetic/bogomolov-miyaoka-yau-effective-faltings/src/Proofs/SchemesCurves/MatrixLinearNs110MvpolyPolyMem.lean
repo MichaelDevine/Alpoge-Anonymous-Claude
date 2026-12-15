@@ -77,7 +77,7 @@ private theorem deriv_eq_of_mvpoly_poly_lem_214 {k K ι : Type} [Field k] [Field
     rw [map_mul, aeval_X, Derivation.leibniz, hp]
     simp only [Derivation.leibniz, map_mul, map_add, aeval_X, smul_eq_mul, add_mul,
       Finset.sum_add_distrib]
-    simp [pderiv_X, Pi.single_apply, Finset.mul_sum, mul_comm, mul_left_comm]
+    simp [pderiv_X, Pi.single_apply, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
 
 theorem schemes_curves_eq_lem_3558 : PolynomialRingsNs738 := by
   intro hDL k K _ _ _ _ n M A _ z x hgen polynomial_rings_eq_of_mvpoly_poly_lem_560 hz hdx

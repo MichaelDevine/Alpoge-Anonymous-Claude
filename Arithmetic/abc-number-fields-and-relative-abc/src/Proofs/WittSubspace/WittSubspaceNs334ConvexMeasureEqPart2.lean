@@ -190,7 +190,7 @@ theorem matrix_det_ne_zero_lem_72 : WittSubspaceNs1064 := by
         ((A.mvpoly_poly_coeff_ne_zero_lem ℓ).val_fld_6074 ((padicValInt ℓ u : ℝ≥0) • z)).pt.1)
     (fun i => by rw [A.B.prop_fld_2220]; exact witt_subspace_le_lem_42 (A.mvpoly_poly_coeff_ne_zero_lem ℓ) fin.1 (padicValInt ℓ u) R i)
     (Γ := E.polynomialRingsDef_1168 e) (by rw [WittSubspaceNs1064.witt_subspace_eq_lem_1346 E hoff,
-                             WittSubspaceNs1064.witt_subspace_eq_lem_1346 E (by exact_mod_cast h₀)])
+                                             WittSubspaceNs1064.witt_subspace_eq_lem_1346 E (by exact_mod_cast h₀)])
     (WittSubspaceNs1064.witt_subspace_le_lem_320 E e _)
     (by rw [WittSubspaceNs1064.witt_subspace_eq_lem_1184]; exact (E.matrixLinearDef_1052 e).matrix_le_lem_232 det _ _)
   have h_eq_hyp_9448 := WittSubspaceNs1064.log_ne_zero_of_matrix_lem A ℓ (A.dg.summable (ev 0 e) _ (WittSubspaceNs1064.witt_subspace_le_lem_1076 E e))

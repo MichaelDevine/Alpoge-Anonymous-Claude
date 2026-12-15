@@ -3490,7 +3490,7 @@ theorem combinatorics_graph_eq_lem_636 {K F : Type} [Field K] [IsAlgClosed K] [C
   have hwP : w (∏ i, v i) = (w (v 1) * w (v 3)) ^ 2 := by
     simp only [Fin.prod_univ_four, map_mul]
     rw [hw0, core_arithmetic_exists_lem_718, mul_pow, sq, sq]
-    simp only [mul_comm, mul_left_comm]
+    simp only [mul_comm, mul_left_comm, mul_assoc]
   have h_le_hyp_10920 : pp D w v 1 3 ≤ Arithmetic2.LevelSeven.tensor_liouville_eq_lem D w v :=
     Finset.le_sup (f := fun c : Fin 4 × Fin 4 => pp D w v c.1 c.2)
       (Finset.mem_univ ((1, 3) : Fin 4 × Fin 4))

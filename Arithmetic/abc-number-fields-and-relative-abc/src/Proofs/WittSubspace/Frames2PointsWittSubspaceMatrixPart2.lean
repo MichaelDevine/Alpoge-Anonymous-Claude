@@ -151,7 +151,7 @@ theorem witt_subspace_prop_of_inj_lem (h : MatrixSumZmodStruct4 ζ ξ) (hR : IsM
   | zero =>
     intro j hj s
     refine (matrix_eq_lem_2390 h).witt_subspace_prop_of_matrix_det_lem_6 h (by rw [Matrix.det_transvection_of_ne _ _ hxy]; exact
-                                          isUnit_one) fun r l => ?_
+                                                                                    isUnit_one) fun r l => ?_
     have hdvd : (p : WittSubspaceNs46 p) ^ n ∣ (p : WittSubspaceNs46 p) ^ j * s := (pow_dvd_pow _ (by omega)).mul_right s
     simp only [Matrix.transvection, Matrix.add_apply, sub_add_cancel_left, Matrix.single_apply]
     split_ifs <;> simp [hdvd]

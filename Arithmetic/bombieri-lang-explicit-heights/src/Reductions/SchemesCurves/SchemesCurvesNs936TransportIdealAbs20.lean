@@ -524,7 +524,7 @@ theorem schemes_curves_lt_of_ideal_lem_16 (hG : SchemesCurvesNs656.{u}) {T : Sch
           refine schemes_curves_eq_of_ideal_scheme_lem_1070 (schemes_curves_prop_lem_574 s n hn')
             T.mult ?_
           rw [h_step_hyp_57022, ← log_height_le_lem_26]
-          simp only [SchemesCurvesNs590.schemes_curves_eq_of_ideal_lem_482, mul_comm, mul_left_comm]
+          simp only [SchemesCurvesNs590.schemes_curves_eq_of_ideal_lem_482, mul_comm, mul_left_comm, mul_assoc]
         have h_eq_hyp_5220 := SchemesCurvesNs932.CoreArithmeticModelNs.artinGaloisDef_40 h_step_hyp_27988 h_le_hyp_10528 s n (le_of_lt hn')
         have polynomial_rings_eq_of_mvpoly_poly_lem_560 : AlgebraicGeometry.Smooth ((s.center n).subschemeι ≫ s.schemesCurvesDef_454 n) := by
           rw [SchemesCurvesNs590.schemes_curves_eq_lem_2644]
@@ -727,7 +727,7 @@ theorem schemes_curves_prop_of_ideal_supp_lem_6 (h_step_hyp_24558 : SchemesCurve
         = idealIdealSchemeDef_24 π Z ^ (m - supp_coeff_tot_deg_le_lem_6) * idealIdealSchemeDef_24 π Z ^ supp_coeff_tot_deg_le_lem_6 * C := by
           rw [← pow_add, h_step_hyp_53646]
       _ = idealIdealSchemeDef_24 π Z ^ (m - supp_coeff_tot_deg_le_lem_6) * C * idealIdealSchemeDef_24 π Z ^ supp_coeff_tot_deg_le_lem_6 := by
-          simp only [mul_comm, mul_left_comm]
+          simp only [mul_comm, mul_left_comm, mul_assoc]
       _ = Mon.comap π * idealIdealSchemeDef_24 π Z ^ supp_coeff_tot_deg_le_lem_6 := by rw [hC]
   · refine ⟨Mon.comap π * idealIdealSchemeDef_24 π Z ^ (supp_coeff_tot_deg_le_lem_6 - m), ?_⟩
     have deriv_coeff_nat_deg_le_lem_6 : idealIdealSchemeDef_24 π Z ^ m * idealIdealSchemeDef_24 π Z ^ (supp_coeff_tot_deg_le_lem_6 - m)

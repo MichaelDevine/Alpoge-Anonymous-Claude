@@ -164,7 +164,7 @@ theorem witt_subspace_eq_lem_600 : WittSubspaceNs1042 := by
   have h_mem_hyp_2074 : ∀ i k, ArtinGaloisNs544 p K (m + 1) w (g + g * g : ℕ) (a i k) := fun i k => by
     rw [ha]
     exact witt_subspace_prop_of_witt_lem_82 hL w (by exact_mod_cast Nat.add_le_add_left
-                                 (Nat.mul_le_mul_right g ((hσ j).2 k)) g)
+                                                           (Nat.mul_le_mul_right g ((hσ j).2 k)) g)
       (witt_subspace_prop_of_witt_lem_40 hL w (hb (i, k)) (witt_subspace_prop_of_witt_lem_78 hL w hv' (P.σ j k)))
   have h_step_hyp_21166 : ∀ n : ℕ, z.v (P.shape f).real ^ n * v' ^ n = 1 := fun n => by
     rw [← mul_pow, hvv', one_pow]

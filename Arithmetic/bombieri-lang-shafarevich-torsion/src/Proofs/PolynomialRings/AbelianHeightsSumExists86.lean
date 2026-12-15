@@ -319,7 +319,7 @@ private theorem polynomial_rings_mem_of_val_lem_6 {K : Type*} [Field K]
     rw [map_div₀, eq_div_iff polynomial_rings_eq_lem_1442]
     refine mul_right_cancel₀ hui ?_
     rw [core_arithmetic_eq_lem_15176]
-    simp only [mul_comm, mul_left_comm]
+    simp only [mul_comm, mul_left_comm, mul_assoc]
   have hN : u ^ n.factorial = (u ^ (j - i)) ^ (n.factorial / (j - i)) := by
     rw [← pow_mul, Nat.mul_div_cancel' h_le_hyp_13218]
   have h_val_hyp_16 : O.valuation (u ^ n.factorial) = O.valuation ((p / q) ^ (n.factorial / (j - i))) := by

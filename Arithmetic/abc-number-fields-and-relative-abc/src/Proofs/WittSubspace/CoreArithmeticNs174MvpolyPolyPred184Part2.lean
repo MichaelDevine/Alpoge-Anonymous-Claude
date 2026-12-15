@@ -42,7 +42,7 @@ theorem witt_subspace_eq_of_inf_place_fin_place_lem_10 {F φ : Type} [Field F] [
   have key : ∀ r t : ℝ, r ≠ 0 → t ≠ 0 → Real.log (r ^ m * t ^ k) =
       m * Real.log r + k * Real.log t :=
     fun r t hr matrix_linear_exists_lem_1318 => by rw [Real.log_mul (pow_ne_zero _ hr) (pow_ne_zero _ matrix_linear_exists_lem_1318), Real.log_pow,
-                               Real.log_pow]
+                                                     Real.log_pow]
   have e1 : ∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log (v (x (a v) ^ m * y (a v) ^ k)) =
       m * ∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log (v (x (a v))) +
         k * ∑ v : InfinitePlace F, (v.mult : ℝ) * Real.log (v (y (a v))) := by

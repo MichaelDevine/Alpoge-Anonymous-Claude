@@ -12,7 +12,7 @@ theorem deriv_sum_eq_of_mvpoly_poly_lem_62 (h : MatrixLinearNs2828 t) (i : Matri
   let D : S →+ B := δ - .mk' (fun a => ∑ j, δ (ι (t j)) * θ (d j a)) (by simp [mul_add, Finset.sum_add_distrib])
   obtain ⟨d0, h0⟩ := (deriv_sum_eq_of_coeff_lem n R t h).1
   refine sub_eq_zero.1 (matrix_det_eq_lem_252 i.1 b pm D (fun z => (log_card_sum_le_lem h h0 (φ := θ.comp ι) (δ := D.comp ι.toAddMonoidHom) (fun x y => ?_) z).trans ?_) a)
-  · simp [D, l _ _, mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_sub, mul_comm, mul_left_comm]; ring
+  · simp [D, l _ _, mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_sub, mul_comm, mul_left_comm, mul_assoc]; ring
   · simp [D, show ∀ i j, d i (ι (t j)) = _ from hd, apply_ite θ]
 theorem artin_galois_eq_zero_lem_544 (c : CoreArithmeticNs782 p S) (δ : Derivation ℤ S S) {q : ℕ} {τ : S} (a : p ∣ q) (e : τ ^ q = τ) : δ τ = 0 := by
   obtain ⟨k, rfl⟩ := a

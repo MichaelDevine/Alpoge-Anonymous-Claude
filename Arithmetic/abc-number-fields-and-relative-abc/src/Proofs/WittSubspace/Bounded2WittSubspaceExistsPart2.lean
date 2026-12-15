@@ -305,7 +305,7 @@ theorem witt_subspace_exists_lem_88 : IsCoreArithmeticEqPred2992 := by
   refine ⟨q, (val_fld_2712 q hq).1, (val_fld_2712 q hq).2, coprime_prop_of_padic_val_prime_lem sne (by linarith), fun m m0 =>
       ⟨?_, fun i =>
     sum_ne_zero_of_abs_lem i q m m0 (by linarith [Finset.single_le_sum (fun i _ => (sums i).1 q)
-                           (Finset.mem_univ i)])⟩⟩
+                                          (Finset.mem_univ i)])⟩⟩
   have m1 : (1 : ℝ) ≤ m := by exact_mod_cast m0
   have cross : (A.mvpoly_poly_coeff_ne_zero_lem q).b ((m : ℝ≥0) • y') ((A.mvpoly_poly_coeff_ne_zero_lem q).nu_2 ((m : ℝ≥0) • y)) - tensorLiouvilleDef_126 ((m : ℝ≥0) • y).matrix_linear_eq_lem_3254
       ((m : ℝ≥0) • y').matrix_linear_eq_lem_3254 ≤ _ :=

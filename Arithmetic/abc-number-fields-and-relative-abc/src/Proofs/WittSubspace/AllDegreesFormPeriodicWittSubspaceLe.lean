@@ -253,7 +253,7 @@ private theorem artin_galois_eq_lem_1416 (D e : ℕ) (w : IsSubmoduleIffPred42 p
         convexMeasureDef_274 u⁻¹ * X.artinGaloisDef_1432 0 w D (wittSubspaceDef_1002 D t) * convexMeasureDef_274 u := by
   by_cases ht : wittSubspaceDef_1002 (D + e) t = 0
   · have ht' : wittSubspaceDef_1002 D t = 0 := by rw [← artin_galois_eq_lem_5544 D e, ht,
-                                          zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)]
+                                                       zero_pow (pow_ne_zero _ (Fact.out : p.Prime).ne_zero)]
     refine ⟨1, ⟨fun _ => 1, ConvexMeasureCellNs.const _, fun _ => rfl, ?_⟩, ?_⟩
     · simp only [Units.val_one]
       exact (convex_measure_eq_lem_1424 (C := (X.matrixLinearDef_216 0).card_le_lem_4)).symm

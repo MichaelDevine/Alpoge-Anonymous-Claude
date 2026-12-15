@@ -34,7 +34,7 @@ theorem deriv_sum_eq_of_mvpoly_poly_lem_74 {R : Type} [CommRing R] [Algebra k R]
     · simp
     · simp only [snd_mul, fst_add, snd_add, fst_inl, snd_inl, fst_inr, snd_inr, smul_eq_mul, op_smul_eq_mul,
         Derivation.leibniz, pderiv_X, map_add, map_mul, aeval_X, Pi.single_apply, mul_add, Finset.sum_add_distrib]
-      simp [Finset.mul_sum, Finset.sum_mul, mul_comm, mul_left_comm, add_comm]
+      simp [Finset.mul_sum, Finset.sum_mul, mul_comm, mul_left_comm, add_comm, mul_assoc]
 
 theorem convex_measure_eq_lem_6258 {P : T.ArtinGaloisNs1088 L} {x : Fin (r + 1) → L} (h : T.ConvexMeasureNs74 P x) {u : L} (hu : u ≠ 0) : T.ConvexMeasureNs74 P (u • x) := by
   obtain ⟨j, hj, hP⟩ := h

@@ -243,7 +243,7 @@ theorem coeff_abs_eq_zero_lem_4 : IsWittSubspaceEqPred678 := by
     | zero =>
       rw [WittVector.teichmuller_coeff_zero]
       have h := h_step_hyp_11622 1 1 (by simpa using hmono
-                                  (by positivity : (0 : ℝ) ≤ ((1 : ℕ) : ℝ) / (p : ℝ) ^ m) matrix_linear_le_lem_796)
+                                           (by positivity : (0 : ℝ) ≤ ((1 : ℕ) : ℝ) / (p : ℝ) ^ m) matrix_linear_le_lem_796)
       rw [pow_one, mul_one] at h
       have e : -((p : ℤ) ^ (0 : ℕ) * (-1 - 2 * ((0 : ℕ) : ℤ))) = ((1 : ℕ) : ℤ) := by simp
       rw [e]

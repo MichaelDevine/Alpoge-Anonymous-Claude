@@ -534,7 +534,7 @@ theorem finrank_le_lem_22 : WittSubspaceNs880 := by
       have h5 := Real.log_le_log hp0 h4
       rw [Real.log_pow] at h5
       have core_arithmetic_eq_lem_23628 : Real.log 4 ≤ 3 := by linarith
-                                            [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)]
+                                                                 [Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 4)]
       calc Real.log (primorial W : ℕ) ≤ W * Real.log 4 := h5
         _ ≤ W * 3 := mul_le_mul_of_nonneg_left core_arithmetic_eq_lem_23628 hW'.le
         _ = 3 * W := by ring

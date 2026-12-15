@@ -158,7 +158,7 @@ private theorem abs_le_of_finrank_lem {F : Type} [Field F] [NumberField F] {d : 
       simp [hA, hf, hx]
     · obtain ⟨D, hD0, h_coeff_ne_zero_hyp_14, h_step_hyp_25818⟩ := witt_subspace_lt_lem_88 hx
       exact ⟨D, hD0, h_coeff_ne_zero_hyp_14, by rw [NumberField.mulHeight₁_eq, ← h_step_hyp_25818, hA,
-                                   ← inf_place_prop_of_norm_prod_lem_2 σ x]⟩
+                                                  ← inf_place_prop_of_norm_prod_lem_2 σ x]⟩
   have hD1 : (1 : ℝ) ≤ D := by exact_mod_cast hD0
   have hDA : (D : ℝ) ^ d * A ≤ Height.mulHeight₁ x ^ d := by
     rw [← hAD, mul_pow, mul_comm]

@@ -42,7 +42,7 @@ private theorem mvpoly_poly_mem_lem_52 (n j : ℕ) : Bounded2 (3 * n + 2) (mvpol
 private theorem mvpoly_poly_coeff_eq_lem_86 {M : Type} [Field M] [CharZero M] (p : M[X]) (a : M) (j : ℕ) :
     MvPolynomial.aeval (fun o : Option ℕ => o.elim a p.coeff) (mvpolyPolyMvpolyDef_250 p.natDegree j) = (p.comp (X + C a)).coeff j := by
   rw [coeff_nat_deg_sum_mem_lem_28, mvpolyPolyMvpolyDef_250, map_sum]
-  simp [mul_comm, mul_left_comm]
+  simp [mul_comm, mul_left_comm, mul_assoc]
 
 private theorem artin_galois_prop_lem_1888 {E : ArtinGaloisNs758} {g g' : ℕ} {ι : Type} [Fintype ι] {w : ι → E.K} (h : g ≤ g') (hw : E.ConvexMeasureNs1988 g w) :
     E.ConvexMeasureNs1988 g' w :=

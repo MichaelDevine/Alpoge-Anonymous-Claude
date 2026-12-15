@@ -5,6 +5,9 @@ Deobfuscated source edition of the 15-project Lean 4 formalization corpus by **L
 **Deobfuscation & Repository Contact:**
 Michael Devine | mike@circumjovial.com | https://circumjovial.com
 
+> [!NOTE]
+> **Compilation Verification Status (In Progress):** A full `lake build` and `#print axioms` verification pass across all 15 deobfuscated Lean `v4.34.1` projects (`100,481` `.lean` files) is currently running. Layout, associative-`simp` confluence, and heartbeat adjustments identified during compilation have been applied, and this repository will be updated with full build and axiom-verification certificates once all 15 projects finish.
+
 ---
 
 ## Overview

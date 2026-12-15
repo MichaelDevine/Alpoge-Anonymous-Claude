@@ -17,7 +17,7 @@ private theorem deriv_sum_eq_of_mvpoly_poly_lem_16 {ι A : Type} [Fintype ι] [C
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, map_add, pderiv_X,
       add_mul, Finset.sum_add_distrib, Finset.mul_sum, Pi.single_apply]
-    simp [mul_comm, mul_left_comm]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 theorem sum_eq_lem_992 {K ι : Type} [Field K] [CharZero K] [Fintype ι]
     (y : ι → K) {a : K}

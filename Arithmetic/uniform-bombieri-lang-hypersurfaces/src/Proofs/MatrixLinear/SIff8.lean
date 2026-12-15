@@ -76,7 +76,7 @@ theorem mvpoly_poly_eq_of_matrix_det_lem [CharZero k] [DecidableEq σ] (D : σ �
     induction P using MvPolynomial.induction_on with
     | C a => simp
     | add a b u v => simp [u, v, mul_add, Finset.sum_add_distrib]
-    | mul_X a i u => simp [u, pderiv_X, Pi.single_apply, apply_ite (aeval r), mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_left_comm, mul_comm, add_comm]
+    | mul_X a i u => simp [u, pderiv_X, Pi.single_apply, apply_ite (aeval r), mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_left_comm, mul_comm, add_comm, mul_assoc]
   suffices ∀ n (P : MvPolynomial σ k), (∀ α ∈ P.support, ∑ t, α t < n) → aeval r P = 0 → P = 0 from algebraicIndependent_iff.2 fun P => this _ P fun α m =>
     Nat.lt_succ_of_le ((Finsupp.sum_fintype α (fun _ e => e) fun _ => rfl).ge.trans (le_totalDegree m))
   intro n

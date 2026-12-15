@@ -106,7 +106,7 @@ lemma core_arithmetic_prop_lem_3364 (hst : ∀ v i, CoreArithmeticNs2546 m (2 ^ 
       _ ≤ q ^ 10 := Nat.pow_le_pow_right (by omega) (by norm_num)
   have h_eq_hyp_3328 := core_arithmetic_prop_lem_1876 (q := q ^ 10) _ _ (core_arithmetic_eq_lem_4418 hst complex_analytic_eq_lem_858 hs) (core_arithmetic_eq_lem_7620 e cd hst complex_analytic_eq_lem_858 hs cl artin_galois_exists_lem_598)
     (ArtinGaloisNs2550 coreArithmeticDef_770 J M) hγ (by simp; omega) (fun j => by simpa using (Nat.mul_le_mul_left _
-      (Nat.pow_le_pow_right two_pos (Nat.sub_le M j))).trans h3)
+                              (Nat.pow_le_pow_right two_pos (Nat.sub_le M j))).trans h3)
     h4 (h5.trans h_ne_zero_hyp_1046) (by rw [Fintype.card_sum]; omega) (h7.trans h_ne_zero_hyp_1046) (h_dvd_hyp_98.trans h_ne_zero_hyp_1046) h_eq_hyp_32 h_step_hyp_48100
   let r : coreArithmeticDef_770 × (ArtinGaloisNs144 J M γ coreArithmeticDef_352 l (a + 1) ⊕ coreArithmeticDef_816 J M × U) →
       (Σ j, ArtinGaloisNs2550 coreArithmeticDef_770 J M j) × Bool × Fin (2 ^ J * γ + 1) × (MatrixLinearNs1520 coreArithmeticDef_352 l (a + 1) J ⊕ U) := fun y =>

@@ -12,7 +12,7 @@ theorem matrix_linear_eq_zero_lem_428 (ν) (u : Rˣ) (i) : H.tensorPower ν u * 
   ext a b
   by_cases e : H.L.c i a b = 0
   · simp [ArtinGaloisNs1828.tensorPower, e]
-  · simp [ArtinGaloisNs1828.tensorPower, H.matrixLinearDef_1292 _ _ _ e, _root_.zpow_add, mul_comm, mul_left_comm]
+  · simp [ArtinGaloisNs1828.tensorPower, H.matrixLinearDef_1292 _ _ _ e, _root_.zpow_add, mul_comm, mul_left_comm, mul_assoc]
 theorem matrix_linear_eq_lem_12336 (ν) (u : Rˣ) : MatrixLinearNs2814 H.L (H.tensorPower ν u) := polynomial_rings_prop_lem_102 fun i => by
   rw [matrix_linear_eq_zero_lem_428, ArtinGaloisNs1828.tensorPower, diagonal_mulVec_single, ← smul_eq_mul _ (1 : R), Pi.single_smul, matrix_linear_eq_zero_lem_1314, smul_mul_assoc]
 theorem core_arithmetic_eq_lem_826 (ν) (u v : Rˣ) : H.tensorPower ν u * H.tensorPower ν v = H.tensorPower ν (u * v) := by simp [ArtinGaloisNs1828.tensorPower, _root_.mul_zpow]

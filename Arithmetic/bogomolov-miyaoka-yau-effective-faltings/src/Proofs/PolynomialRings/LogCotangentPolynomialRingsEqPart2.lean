@@ -43,7 +43,7 @@ private theorem deriv_eq_of_mvpoly_poly_lem_214 (D : Derivation k L L) (x : Fin 
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, hp, Finset.mul_sum, pderiv_X,
       Pi.single_apply, map_add, mul_add, Finset.sum_add_distrib]
-    simp [apply_ite, mul_comm, mul_left_comm]
+    simp [apply_ite, mul_comm, mul_left_comm, mul_assoc]
 
 private theorem polynomial_rings_eq_lem_7244 {x : Fin (r + 1) → L} (hx : x ≠ 0) (h : ∀ i, aeval x (ρ i) = 0)
     (D : Derivation k L L) : Arithmetic2.AmpleCotangent.Tangent2 ρ x (fun l => D (x l)) :=

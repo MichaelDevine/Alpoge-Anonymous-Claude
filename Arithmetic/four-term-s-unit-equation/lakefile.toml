@@ -1,6 +1,9 @@
 name = "four_term_s_unit_equation"
 defaultTargets = ["Main"]
 
+[leanOptions]
+maxHeartbeats = 800000
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

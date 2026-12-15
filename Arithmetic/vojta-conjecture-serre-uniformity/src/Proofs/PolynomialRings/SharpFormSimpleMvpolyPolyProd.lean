@@ -117,7 +117,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {ι : Type} [Fintype ι] [DecidableEq ι
   | mul_X p n hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, pderiv_X, map_add, add_mul,
       Finset.sum_add_distrib, Finset.mul_sum]
-    simp [Pi.single_apply, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc]
 
 
 theorem polynomial_rings_exists_lem_46 {ι : Type} [Fintype ι] (z : ι → K) (hz : ¬ AlgebraicIndependent ℚ z) :

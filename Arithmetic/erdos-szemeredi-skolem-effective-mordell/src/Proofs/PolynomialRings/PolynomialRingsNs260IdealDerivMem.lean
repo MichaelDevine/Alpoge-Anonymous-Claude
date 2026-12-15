@@ -25,7 +25,7 @@ theorem ideal_deriv_mem_of_mvpoly_poly_lem {R σ : Type*} [CommRing R] [Fintype 
     have hs : ∑ t, pderiv t (p * X s) * U t = X s * ∑ t, pderiv t p * U t + p * U s := by
       simp only [Derivation.leibniz, pderiv_X, smul_eq_mul, add_mul, Finset.sum_add_distrib, Finset.mul_sum,
         Pi.single_apply]
-      simp [mul_comm, mul_left_comm, add_comm]
+      simp [mul_comm, mul_left_comm, add_comm, mul_assoc]
     have e : aeval (fun t => X t - U t) (p * X s) - (p * X s - ∑ t, pderiv t (p * X s) * U t) =
         (aeval (fun t => X t - U t) p - (p - ∑ t, pderiv t p * U t)) * (X s - U s) +
           (∑ t, pderiv t p * U t) * U s := by

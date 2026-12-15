@@ -49,12 +49,12 @@ private theorem combinatorics_graph_eq_lem_10 {ι : Type} [Fintype ι] : E.ext �
 private theorem artin_galois_eq_of_inf_place_lem {ι : Type} [Fintype ι] (U V : A.M.Sub ι) : E.ext ι (U ⊓ V) =
     E.ext ι U ⊓ E.ext ι V :=
   E.inj_eq_lem_460 (by rw [map_inf (E.st.e ι), E.matrix_linear_eq_lem_2918, E.matrix_linear_eq_lem_2918, E.matrix_linear_eq_lem_2918]; exact CoreArithmeticNs170.Sub.submodule_eq_lem_58
-                      (fun _ => U) fun _ => V)
+                             (fun _ => U) fun _ => V)
 
 private theorem matrix_eq_lem_22 {ι : Type} [Fintype ι] (U V : A.M.Sub ι) : E.ext ι (U ⊔ V) =
     E.ext ι U ⊔ E.ext ι V :=
   E.inj_eq_lem_460 (by rw [map_sup (E.st.e ι), E.matrix_linear_eq_lem_2918, E.matrix_linear_eq_lem_2918, E.matrix_linear_eq_lem_2918]; exact CoreArithmeticNs170.Sub.submodule_eq_lem_424
-                      (fun _ => U) fun _ => V)
+                             (fun _ => U) fun _ => V)
 
 private theorem schemes_curves_eq_lem_18 {ι κ : Type} [Fintype ι] [Fintype κ] (t : Matrix κ ι ℚ) (U : A.M.Sub ι) :
     E.ext κ (U.map t) = (E.ext ι U).map (t.map (algebraMap ℚ 𝔽)) :=

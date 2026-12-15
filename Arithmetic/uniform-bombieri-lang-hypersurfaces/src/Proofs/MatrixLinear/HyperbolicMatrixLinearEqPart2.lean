@@ -107,6 +107,6 @@ theorem matrix_linear_eq_lem_8744 : ComplexAnalyticNs162 := by
   have h2 := congrFun (congrFun (hWY z hz) i) j
   simp only [Matrix.of_apply] at h2
   rw [Matrix.add_apply, ← h2]
-  simp [h_eq_hyp_5796, Matrix.mul_apply, hGH hz, Finset.mul_sum, mul_comm, mul_left_comm]
+  simp [h_eq_hyp_5796, Matrix.mul_apply, hGH hz, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
 
 end Arithmetic2.Hyperbolic

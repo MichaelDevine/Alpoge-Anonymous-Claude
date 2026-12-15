@@ -17,7 +17,7 @@ private theorem deriv_eq_of_mvpoly_poly_lem_214 {ι : Type} [Fintype ι] (D : De
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, map_add, pderiv_X, add_mul,
       Finset.sum_add_distrib, Finset.mul_sum, Pi.single_apply]
-    simp [mul_comm, mul_left_comm]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 private theorem polynomial_rings_eq_zero_lem_476 {ι : Type} {w : ι → K} (hw : gen w = ⊤)
     (D : Derivation ℚ K K) (hD : ∀ l, D (w l) = 0) : D = 0 := by

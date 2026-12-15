@@ -22,7 +22,7 @@ theorem matrix_linear_eq_lem_10708 {E : Type} [AddCommGroup E] [Module ℚ E] (B
   simp only [e, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, Finset.smul_sum, smul_smul, mul_apply, transpose_apply,
     Finset.sum_mul, Finset.sum_smul]
   rw [s]
-  simp only [mul_comm, mul_left_comm]
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 theorem matrix_linear_eq_lem_1686 (α : D.core_arithmetic_eq_of_matrix_lem_476 3) (h : IsSumExistsPred54 D y v w) : IsSumExistsPred54 D (arithmeticAction α.1 y) (α.1.1 * v * α.1⁻¹.1) (α.1.1 * w * α.1⁻¹.1) := by
   obtain ⟨V, N, p, q, t, pr, e⟩ := h
   have artinGaloisDef_260 := PolynomialRingsNs1260.polynomial_rings_eq_lem_90 α

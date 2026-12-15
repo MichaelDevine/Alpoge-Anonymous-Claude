@@ -252,7 +252,7 @@ theorem deriv_prop_of_sum_lem_2 [Finite ι] [DecidableEq ι] (v : ConvexMeasureN
   | mul_X Q w h =>
     rw [witt_subspace_eq_lem_924, h]
     simp [Derivation.leibniz, pderiv_X, Pi.single_apply, mul_add, Finset.sum_add_distrib,
-      Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm, add_comm]
+      Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm, add_comm, mul_assoc]
 theorem deriv_eq_zero_lem_46 [Finite ι] [DecidableEq ι] {l : ι} {Q : CoreArithmeticNs16 K dep}
     (h : ∀ v : ConvexMeasureNs106 dep, v.1.1 = l → D p K (Finsupp.single v 1) Q = 0) (v : ConvexMeasureNs106 dep)
     (core_arithmetic_eq_lem_15176 : v.1.1 = l) : pderiv v Q = 0 := by

@@ -90,7 +90,7 @@ theorem mvpoly_poly_val_le_lem {p r : ℕ} (hp : p.Prime) (h : w.valuation p < 1
         | add P Q a b => simpa [mulVec, dotProduct, mul_add, sum_add_distrib] using congrArg₂ (· + ·) a b
         | mul_X P j a =>
           rw [map_mul, Derivation.leibniz, ← a]
-          simp [mulVec, dotProduct, mul_add, sum_add_distrib, Pi.single_apply, apply_ite, mul_sum, mul_comm, mul_left_comm]
+          simp [mulVec, dotProduct, mul_add, sum_add_distrib, Pi.single_apply, apply_ite, mul_sum, mul_comm, mul_left_comm, mul_assoc]
     have := congrFun (congrArg (adjugate (of fun i b => D i (t b)) *ᵥ ·) c) i
     simp only [mulVec_mulVec, adjugate_mul, smul_mulVec, one_mulVec, Pi.smul_apply, smul_eq_mul] at this
     rw [this, mulVec, dotProduct]

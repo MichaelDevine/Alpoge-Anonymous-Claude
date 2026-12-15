@@ -27,7 +27,7 @@ theorem log_card_sum_le_lem {r : ℕ} {f : ℂ → V r} {f' : V r} (h : ∀ i, H
     simp only [map_mul, eval_X]
     refine (hp.fun_mul (h i)).congr_deriv ?_
     simp [Derivation.leibniz, pderiv_X, Pi.single_apply, mul_add, Finset.sum_add_distrib, Finset.mul_sum, apply_ite, add_comm,
-      mul_comm, mul_left_comm]
+      mul_comm, mul_left_comm, mul_assoc]
 
 theorem finrank_eq_lem_22 (c2 : MatrixLinearNs826.IsPolynomialRingsEqPred1016) : IsMatrixLinearEqPred912 := by
   intro D M M' b r r' q O O' ψ ψ' G G' S₀ S₁ Q hb val_iff_lem_160 matrix_linear_le_lem_1054 f dq h b' l

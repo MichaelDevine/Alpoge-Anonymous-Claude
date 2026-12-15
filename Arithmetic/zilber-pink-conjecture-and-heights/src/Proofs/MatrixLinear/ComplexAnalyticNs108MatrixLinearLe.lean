@@ -121,7 +121,7 @@ theorem matrix_ne_zero_lem_28 (p q : Fin g → ℝ) (polynomial_rings_eq_lem_144
   · have e : ∀ a b : Fin g → ℝ, vecMulVec a b *ᵥ q = (b ⬝ᵥ q) • a := by
       intro a b
       ext i
-      simp [mulVec, dotProduct, vecMulVec_apply, Finset.mul_sum, mul_comm, mul_left_comm]
+      simp [mulVec, dotProduct, vecMulVec_apply, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
     rw [sub_mulVec, smul_mulVec, smul_mulVec, add_mulVec, e, e, e]
     ext i
     simp only [Pi.sub_apply, Pi.smul_apply, Pi.add_apply, smul_eq_mul]

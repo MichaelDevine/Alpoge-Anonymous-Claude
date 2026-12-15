@@ -112,7 +112,7 @@ theorem mvpoly_poly_val_le_lem (hK : SchemesCurvesStruct36) (hL : LinearRecurren
   · refine by_contra fun hl => ?_
     obtain ⟨s, a, h3, h4, h5⟩ := h (b l l')
     obtain ⟨abelianHeightsDef_260, complexAnalyticDef_38⟩ := h2 (w l l') (by simp only [Finset.mem_union, Finset.mem_image]
-                                                 exact .inr (.inl ⟨(l, l'), Finset.mem_univ _, rfl⟩))
+                                                                             exact .inr (.inl ⟨(l, l'), Finset.mem_univ _, rfl⟩))
     have core_arithmetic_eq_lem_23628 := congrArg φ (show (⟨_, mem l' s⟩ * ⟨_, abelianHeightsDef_260⟩ : A) = ⟨_, mem l' (s₀ l l')⟩ * (⟨_, mem l' s⟩ * ⟨_, mem l (b l l')⟩ -
       ⟨_, mem l' a⟩) from Subtype.ext (hw l l' s a hl (fun h7 => h3 ((congrArg φ (Subtype.ext h7)).trans (map_zero φ))) h4))
     rw [map_mul, map_mul, map_sub, map_mul] at core_arithmetic_eq_lem_23628

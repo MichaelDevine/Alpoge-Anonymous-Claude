@@ -1,6 +1,9 @@
 name = "uniform_mordell_count_serre_uniformity"
 defaultTargets = ["Main"]
 
+[leanOptions]
+maxHeartbeats = 800000
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

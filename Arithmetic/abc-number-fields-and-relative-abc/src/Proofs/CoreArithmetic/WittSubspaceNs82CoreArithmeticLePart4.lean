@@ -114,7 +114,7 @@ theorem core_arithmetic_lt_lem_654 : IsWittSubspaceLePred152 := by
   set T : ℝ := (MatrixLinearNs1090 m : ℝ) with hT
   set K' : ℝ := (wittSubspaceDef_242 q m : ℝ) with hK'
   have h_eq_hyp_7790 : 8 ≤ T := by rw [hT, MatrixLinearNs1090]; push_cast; nlinarith
-                               [sq_nonneg (m : ℝ), (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
+                                     [sq_nonneg (m : ℝ), (Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
   have hrR : (wittSubspaceDef_336 q t : ℝ) = 6 * q * ((t : ℝ) + 1) := by rw [wittSubspaceDef_336]; push_cast; ring
   have h_eq_hyp_6198 : (l : ℝ) = 6 * ((t : ℝ) + 1) * (q + 1) * (s + 1) := by
     rw [hl, wittSubspaceDef_312]; push_cast; ring

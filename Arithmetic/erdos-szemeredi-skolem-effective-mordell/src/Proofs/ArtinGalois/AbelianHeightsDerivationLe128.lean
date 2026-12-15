@@ -64,7 +64,7 @@ private theorem artin_galois_le_of_sum_lem_6 (F : Set K) (l c : ℕ)
     calc v ((l : K) ^ (c + 1) * D α) * v (α ^ l)
         = v ((l : K) ^ c * D α) * (v (l : K) * v (α ^ l)) := by
           rw [pow_succ, v.map_mul, v.map_mul, v.map_mul]
-          simp only [mul_comm, mul_left_comm]
+          simp only [mul_comm, mul_left_comm, mul_assoc]
       _ ≤ v ((l : K) ^ c * D α) * v E := mul_le_mul' le_rfl diff_deriv_eq_lem_12
       _ = v α * v ((l : K) ^ c * ∑ i ∈ range l, α ^ i * D (b i)) := by
           rw [← v.map_mul, ← v.map_mul]

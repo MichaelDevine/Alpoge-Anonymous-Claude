@@ -18,7 +18,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {ι K : Type} [Fintype ι] [DecidableEq 
   | mul_X p n hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, pderiv_X, map_add, add_mul,
       Finset.sum_add_distrib, Finset.mul_sum, Pi.single_apply]
-    simp [mul_comm, mul_left_comm]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 theorem matrix_linear_prop_of_mvpoly_poly_lem_452 {σ ν K : Type} [Fintype σ] [DecidableEq σ] [Fintype ν] [DecidableEq ν] [Field K]
     [CharZero K] {ρ : ν → MvPolynomial (σ ⊕ ν) ℤ} {x : σ ⊕ ν → K} (hρ : ∀ i, aeval x (ρ i) = 0)

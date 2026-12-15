@@ -6462,7 +6462,7 @@ theorem artin_galois_le_lem_2850 {K F : Type} [Field K] [Field F] [Algebra K F] 
   · rw [show (4 : F) = 2 * 2 by norm_num, map_mul]; exact mul_le_one' h1 h1
   · intro i j k
     refine (artin_galois_le_lem_1916 w (artin_galois_le_lem_3542 w b i) (matrix_linear_eq_lem_8968 j k)).trans (le_of_eq ?_)
-    simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
+    simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm, mul_assoc]
   · intro i j k
     refine (artin_galois_le_lem_1916 w ((artin_galois_le_lem_626 w δ hap ζ core_arithmetic_eq_lem_15176 (b i)).trans
       (mul_le_mul' le_rfl (artin_galois_le_lem_3542 w b i))) (matrix_linear_eq_lem_8968 j k)).trans (le_of_eq ?_)

@@ -37,8 +37,8 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {R B : Type} [CommRing R] [CommRing B] [
     simp only [Derivation.leibniz, pderiv_X, map_add, map_mul, smul_eq_mul, aeval_X, add_mul,
       Finset.sum_add_distrib, Pi.single_apply]
     by_cases hi : i ∈ S
-    · simp [hi, Finset.mul_sum, mul_comm, mul_left_comm]
-    · simp [hi, hS i hi, Finset.mul_sum, mul_comm, mul_left_comm]
+    · simp [hi, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+    · simp [hi, hS i hi, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
 
 theorem mvpoly_poly_exists_lem_166 {K ι : Type} [Field K] [CharZero K] (x : ι → K) {y : K}
     (hy : y ∈ Algebra.adjoin ℚ (Set.range x)) :

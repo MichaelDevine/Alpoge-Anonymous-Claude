@@ -38,7 +38,7 @@ private theorem poly_deriv_eq_of_mvpoly_lem_12 (Q : MvPolynomial (Fin 3) ℂ) (g
   | mul_X p n hp =>
     simp only [map_mul, aeval_X, Polynomial.derivative_mul, hp, Derivation.leibniz, pderiv_X,
       smul_eq_mul, map_add, add_mul, Finset.sum_add_distrib, Finset.sum_mul]
-    simp [Pi.single_apply, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc]
     ring
 
 private theorem deriv_sum_eq_zero_of_mvpoly_poly_lem (Q : MvPolynomial (Fin 3) ℂ) (x v : Fin 3 → ℂ)

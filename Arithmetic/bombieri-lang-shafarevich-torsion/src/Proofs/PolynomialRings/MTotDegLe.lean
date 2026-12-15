@@ -142,7 +142,7 @@ theorem log_card_sum_le_lem {MvpolyPolyStruct378 : Type*} [Field MvpolyPolyStruc
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, hp, pderiv_X, map_add,
       add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-    simp [Pi.single_apply, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc]
 
 end PolynomialRingsNs1690
 

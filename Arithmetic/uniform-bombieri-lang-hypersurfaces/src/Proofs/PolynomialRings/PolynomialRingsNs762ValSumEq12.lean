@@ -648,7 +648,7 @@ theorem polynomial_rings_eq_lem_2944 (y : σ → Ω) (q : τ → Ω) {a b : Ω} 
         (ψ.restrictScalars k).comp (aeval (Sum.elim (fun i => C (y i) * X 0) (fun j => C (q j) * X 1))) := by
       apply MvPolynomial.algHom_ext
       rintro (i | j) <;>
-        simp [ψ, hc, Pi.smul_apply, smul_eq_mul, C_mul, mul_comm, mul_left_comm]
+        simp [ψ, hc, Pi.smul_apply, smul_eq_mul, C_mul, mul_comm, mul_left_comm, mul_assoc]
     exact congrArg (fun f => f P) this
   ext P
   simp only [mvpolyPolyIdealDef_114, RingHom.mem_ker, hcomp]

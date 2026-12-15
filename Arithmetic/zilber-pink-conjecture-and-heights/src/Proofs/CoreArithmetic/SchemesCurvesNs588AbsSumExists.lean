@@ -134,7 +134,7 @@ theorem sum_eq_lem_1692 (r : F.MatrixLinearNs1998 δ) {α : Fin m → A} (e : �
       (fun v => (e _).trans ?_) _).trans (congrArg₂ _ ?_ (Finset.sum_congr rfl fun _ _ => mul_comm _ _))⟩
   · simp only [Matrix.sum_apply, Finset.sum_mul]
     rw [Finset.sum_comm, ← Finset.sum_sub_distrib]
-    simp [la, core_arithmetic_eq_lem_5668, vecMul, dotProduct, mul_add, Finset.mul_sum, mul_comm, mul_left_comm]
+    simp [la, core_arithmetic_eq_lem_5668, vecMul, dotProduct, mul_add, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
   · rw [Finset.sum_mul, Matrix.sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     rw [smul_mul_assoc, core_arithmetic_mem_lem_766, show a.absDef j (Pi.single c 1) = a.B j c by ext i; by_cases e : i = c <;> simp [core_arithmetic_eq_lem_5668, e]]; rfl

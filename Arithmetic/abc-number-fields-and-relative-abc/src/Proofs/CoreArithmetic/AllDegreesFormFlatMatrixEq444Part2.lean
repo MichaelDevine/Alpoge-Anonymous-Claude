@@ -272,7 +272,7 @@ omit [DecidableEq n] [Nonempty n] in
 theorem core_arithmetic_eq_lem_9262 (s t : ℝ) (ι : Type) [Fintype ι] (A : coreArithmeticDef_140 N n ι) :
     coreArithmeticDef_2236 N n (s + t) ι A = coreArithmeticDef_2236 N n s ι (coreArithmeticDef_2236 N n t ι A) :=
   (coreArithmeticDef_2788 N n ι).injective <| by rw [core_arithmetic_eq_lem_10474, core_arithmetic_eq_lem_10474, core_arithmetic_eq_lem_10474,
-                                    N.shift_add]
+                                                   N.shift_add]
 
 omit [DecidableEq n] [Nonempty n] in
 theorem core_arithmetic_eq_lem_14752 (s : ℝ) (ι : Type) [Fintype ι] (A B : coreArithmeticDef_140 N n ι) :

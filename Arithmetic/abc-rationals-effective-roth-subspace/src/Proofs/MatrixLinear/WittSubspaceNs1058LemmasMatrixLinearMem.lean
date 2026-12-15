@@ -47,7 +47,7 @@ theorem matrix_linear_le_lem_1214 : IsMatrixLinearEqPred498 := by
     exact PolynomialRingsNs940.matrix_linear_mem_lem_370 (witt_subspace_mem_of_mvpoly_poly_lem_142 (p := p) (K := AlgClosureLoc6 p) h_lin_indep_not_hyp (hl.pow (2 * κ + 1)))
   have h_mem_hyp_2734 : T ∈ IsSubmoduleAbsLePred p _ (AlgClosureLoc6 p) 1 k :=
     PolynomialRingsNs940.matrix_linear_mem_lem_974 (fun _ => le_rfl) (by exact_mod_cast
-                                                    (by omega : 2 * (2 * κ + 1) ≤ k)) val_fld_5822
+                                                                                   (by omega : 2 * (2 * κ + 1) ≤ k)) val_fld_5822
   have h_mem_hyp_3216 : T ∈ IsSubmoduleAbsLePred p _ (AlgClosureLoc6 p) τ ((2 * κ + 1) / 2) := by
     refine supp_iff_lem_50.2 fun a ha => ?_
     have h1 := sum_le_lem_1482 (p := p) (ω' := fun _ => (1 / 4 : ℝ)) (fun l => (hτ l).2) a
@@ -83,8 +83,8 @@ theorem matrix_linear_le_lem_1214 : IsMatrixLinearEqPred498 := by
       PolynomialRingsNs940.matrix_linear_mem_lem_370 (witt_subspace_mem_of_mvpoly_poly_lem_142 h_lin_indep_not_hyp (hq₁.rename_isHomogeneous))
     have h_step_hyp_17264 : IsPolynomialRingsExistsPred102 p _ (AlgClosureLoc6 p) (rename Sum.inl q₂) ∈ IsSubmoduleAbsLePred p _ (AlgClosureLoc6 p) 1 k :=
       PolynomialRingsNs940.matrix_linear_mem_lem_974 (fun _ => le_rfl) (by exact_mod_cast
-                                                      (by omega : 2 * (2 * κ + 1) -
-                                                            (3 * κ + 2) ≤ k))
+                                                                                     (by omega : 2 * (2 * κ + 1) -
+                                                                                           (3 * κ + 2) ≤ k))
         (PolynomialRingsNs940.matrix_linear_mem_lem_370 (witt_subspace_mem_of_mvpoly_poly_lem_142 h_lin_indep_not_hyp (hq₂.rename_isHomogeneous)))
     rw [h_step_hyp_45116]
     refine add_mem ?_ ?_

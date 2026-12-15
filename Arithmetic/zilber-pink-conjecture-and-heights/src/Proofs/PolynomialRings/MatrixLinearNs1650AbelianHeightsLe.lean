@@ -134,8 +134,8 @@ theorem polynomial_rings_prop_of_mvpoly_poly_lem_728 {r₀ B₀ l s κ : ℕ} {v
   have : NeZero (p ^ (m + 1)) := ⟨pow_ne_zero _ (Fact.out : p.Prime).ne_zero⟩
   have hF : ev _ _ (submodulePrimeAbsDef p (MatrixLinearNs370.AlgClosureLoc6 p) ![x, y, x, y, 0, 0, 0]) (coreArithmeticDef_2528 p _ m G') ≠ 0 :=
     matrix_linear_ne_zero_lem_286 G' (polynomial_rings_dvd_of_zmod_lem (m := m) (by simpa only [Int.cast_natCast, ZMod.natCast_zmod_val, Matrix.cons_val_one,
-      Matrix.head_cons, Matrix.cons_val_zero] using hy)) (polynomial_rings_dvd_of_zmod_lem (m := m) (by simpa only [Int.cast_add, Int.cast_natCast,
-      ZMod.natCast_zmod_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using hxy))
+                                                     Matrix.head_cons, Matrix.cons_val_zero] using hy)) (polynomial_rings_dvd_of_zmod_lem (m := m) (by simpa only [Int.cast_add, Int.cast_natCast,
+                                                                         ZMod.natCast_zmod_val, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] using hxy))
   have hpos : (0 : ℝ) < Module.finrank (MatrixLinearNs370.AlgClosureLoc6 p) (SubmoduleStruct50 p (wittSubspaceDef_1006 (m + 1)) (MatrixLinearNs370.AlgClosureLoc6 p) N) := by
     have hfin : {a : CombinatoricsGraphNs4 (wittSubspaceDef_1006 (m + 1)) | deg_ne_lem p 1 a < N}.Finite :=
       (abs_le_lem_1396 (p := p) (dep := wittSubspaceDef_1006 (m + 1)) N).subset fun a (h : deg_ne_lem p 1 a < N) => le_of_lt h

@@ -317,10 +317,10 @@ theorem schemes_curves_eq_lem_874 : SchemesCurvesNs486 := by
   have hT : Y.T = ι' ∘ (x ∘ t) := funext fun k => Subtype.ext (hι' (x (t k))).symm
   have h_eq_hyp_7826 : ∀ a i, AlgOfSize (G (G g)) ((↑) : artinGaloisDef_682 → M) (ι' (u a i)) := fun a i =>
     h_step_hyp_46252 _ (by rw [show ((ι' (u a i) : M) : K₁) = ι (u a i) from hι' _]
-                  exact PolynomialRingsNs10.ArtinGaloisNs748.artin_galois_prop_lem_3028 hA1 (hus a i))
+                           exact PolynomialRingsNs10.ArtinGaloisNs748.artin_galois_prop_lem_3028 hA1 (hus a i))
   have h_eq_hyp_6412 : ∀ a, abelianHeightsDef_608 deriv_sum_eq_of_coeff_lem (u a) ≠ 0 ∧ AlgOfSize (G (G g)) ((↑) : artinGaloisDef_682 → M) (ι' (abelianHeightsDef_608 deriv_sum_eq_of_coeff_lem (u a))) := fun a =>
     ⟨(hjs a).1, h_step_hyp_46252 _ (by rw [show ((ι' (abelianHeightsDef_608 deriv_sum_eq_of_coeff_lem (u a)) : M) : K₁) = ι (abelianHeightsDef_608 deriv_sum_eq_of_coeff_lem (u a)) from hι' _]
-                              exact PolynomialRingsNs10.ArtinGaloisNs748.artin_galois_prop_lem_3028 hA1 (hjs a).2)⟩
+                                       exact PolynomialRingsNs10.ArtinGaloisNs748.artin_galois_prop_lem_3028 hA1 (hjs a).2)⟩
   obtain ⟨ψ, S, 𝒢, h𝒢, h_step_hyp_9288, h_step_hyp_37090, hC⟩ := hcon (G (G g)) Y artinGaloisDef_682 X.γ μ ((↑) : artinGaloisDef_682 → M) abelianHeightsDef_244 h_step_hyp_28614 h_step_hyp_25892 K₀ hfg ι' n deriv_sum_eq_of_coeff_lem
     (x ∘ t) hT B u (by omega) h_eq_hyp_7826 h_eq_hyp_6412
   have val_fld_2980 := h_val_hyp_138 (G (G g))

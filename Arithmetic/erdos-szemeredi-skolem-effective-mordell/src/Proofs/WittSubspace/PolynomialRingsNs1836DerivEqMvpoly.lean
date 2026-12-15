@@ -21,7 +21,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {K ι : Type} [Field K] [CharZero K] [Fi
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, pderiv_X, Pi.single_apply, map_add,
       add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-    simp [mul_comm, mul_left_comm, add_comm]
+    simp [mul_comm, mul_left_comm, add_comm, mul_assoc]
 
 theorem weighted_homog_eq_of_mvpoly_poly_lem_4 {ι : Type} (β : ι → Unit) {ρ : MvPolynomial ι ℤ} {k : ℕ}
     (h : ρ.IsHomogeneous k) : ρ.IsWeightedHomogeneous (fun l => Pi.single (β l) 1) (fun _ => k) := by

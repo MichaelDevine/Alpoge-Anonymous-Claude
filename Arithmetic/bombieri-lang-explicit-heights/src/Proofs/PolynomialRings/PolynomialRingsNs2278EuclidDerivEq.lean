@@ -29,7 +29,7 @@ theorem euclid_deriv_eq_of_mvpoly_poly_lem_8 (G : MvPolynomial (Fin N) ℂ) (y :
       simp
     · ext v
       simp [Derivation.leibniz, pderiv_X, Pi.single_apply, apply_ite, mul_add,
-        Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm]
+        Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
 
 theorem deriv_eq_zero_of_mvpoly_poly_lem_26 (G : MvPolynomial (Fin N) ℂ) {χ : Space2 n → Space2 N}
     {y : Space2 n} (hχ : DifferentiableAt ℂ χ y) (h0 : ∀ᶠ z in 𝓝 y, eval (χ z) G = 0)

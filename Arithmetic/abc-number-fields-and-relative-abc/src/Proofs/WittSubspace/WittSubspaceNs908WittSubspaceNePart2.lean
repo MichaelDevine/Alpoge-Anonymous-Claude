@@ -100,7 +100,7 @@ theorem factor_zeros_in_closed_ball {b : ArtinGaloisNs1088 p κ (CoreArithmeticN
   have one : ∀ (ω : PolynomialRingsStruct44 ι φ s → ℝ) {x : ℝ}, 0 ≤ x →
       (1 : CoreArithmeticNs16 K fun _ : PolynomialRingsStruct44 ι φ s => m + 1) ∈ IsSubmoduleAbsLePred p _ K ω x :=
     fun ω x hx => matrix_linear_le_lem_748 hx (by simpa using abs_mem_lem_232 (Q := 0) (γ := x) (p := p) (ω := ω)
-                                    (Submodule.zero_mem _) 0)
+                                                     (Submodule.zero_mem _) 0)
   have one' : ev K (fun _ : PolynomialRingsStruct392 κ φ s => m + 1) r (monomial 0 1) ∈ IsSubmoduleAbsLtPred p K (m + 1) k τ 0 :=
       fun x hx => by
     classical

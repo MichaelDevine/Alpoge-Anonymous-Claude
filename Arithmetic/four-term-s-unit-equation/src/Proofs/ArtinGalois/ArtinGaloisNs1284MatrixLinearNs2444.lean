@@ -1241,14 +1241,14 @@ theorem artin_galois_le_lem_2808 {F : Type} [Field F] (w : Valuation F Γ) (δ :
         ≤ w 2 * w h ^ 4 * (w 2 * (w h ^ 2) ^ 2) := by
           rw [map_pow] at t2; exact mul_le_mul_right t2 _
       _ = w 2 * (w 2 * w h ^ 8) := by
-          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
+          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm, mul_assoc]
       _ ≤ w 2 * (1 * w h ^ 8) := mul_le_mul_right (mul_le_mul_left core_arithmetic_exists_lem_718 _) _
       _ = w 2 * w h ^ 8 := by rw [one_mul]
   · rw [map_mul, map_mul, map_pow, h_step_hyp_21354]
     calc w 2 * w 2 * w h ^ 6 * w (δ (h ^ 2) - 2 * h * δ h)
         ≤ w 2 * w 2 * w h ^ 6 * (w 2 * w h ^ 2) := mul_le_mul_right matrix_linear_le_lem_2088 _
       _ = w 2 * ((w 2 * w 2) * w h ^ 8) := by
-          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm]
+          simp only [pow_succ, pow_zero, one_mul, mul_comm, mul_left_comm, mul_assoc]
       _ ≤ w 2 * (1 * w h ^ 8) := by
           refine mul_le_mul_right (mul_le_mul_left ?_ _) _
           calc w 2 * w 2 ≤ 1 * 1 := mul_le_mul' core_arithmetic_exists_lem_718 core_arithmetic_exists_lem_718
@@ -1340,7 +1340,7 @@ theorem artin_galois_prop_lem_586 (K F : Type) [Field K] [Field F] [CharZero F] 
     refine le_trans (w.map_add _ _) (max_le ?_ ?_)
     · calc _ ≤ _ := hP
         _ = w (A ^ 8 - 1) * (w 2 * w (h ^ 8)) := by
-          simp only [mul_comm, mul_left_comm]
+          simp only [mul_comm, mul_left_comm, mul_assoc]
     · rw [map_mul, map_pow (w) h 8]
       exact mul_le_mul_right hQ _
   have hpos : (0 : Γ) < w (2 * h ^ 8) :=

@@ -90,7 +90,7 @@ theorem _root_.Arithmetic2.ConvexMeasureBoxNs.convex_measure_le_lem_1010 (c : �
     exact hc
   calc s.lam ^ c * √(Real.binEntropy τ + τ * N) ≤ s.lam ^ c * s.lam⁻¹ ^ (2 * c) := by gcongr
     _ = s.convexMeasureDef_126 c := by rw [Sc.convexMeasureDef_126, two_mul, pow_add, ← mul_assoc, ← mul_pow,
-                            mul_inv_cancel₀ (by positivity)]; simp
+                                         mul_inv_cancel₀ (by positivity)]; simp
 open Classical in
 private theorem convex_measure_iff_lem_352 {J z : ℝ} {L : towerBound → ℤ} : ConvexMeasureNs40 J z L ↔ Loc L ∧ ∀ A :
     Set ℤ, |card_abs_prod_le_lem (fun ω => L ω ∈ A) -

@@ -19,7 +19,7 @@ theorem log_card_sum_le_lem {κ : Type} [Fintype κ] {x : ℂ → κ → ℂ} {y
     convert hp.fun_mul (h i) using 1
     · simp
     · simp [pderiv_X, Pi.single_apply, add_mul, Finset.sum_add_distrib, apply_ite, Finset.sum_mul, add_comm, mul_comm,
-        mul_left_comm, Finset.mul_sum, mul_add]
+        mul_left_comm, Finset.mul_sum, mul_add, mul_assoc]
 theorem matrix_linear_eq_lem_7934 {V W W' ι : Type} [AddCommGroup V] [Module ℂ V] [AddCommGroup W] [Module ℂ W] [AddCommGroup W'] [Module ℂ W']
     {f : V → W} (hf : IsLinearMap ℂ f) (ψ : W →ₗ[ℂ] W') (hψ : Function.Injective ψ) (H : ι → V) :
     (Submodule.span ℂ (f '' Submodule.span ℂ (Set.range H))).map ψ = Submodule.span ℂ (Set.range fun k => ψ (f (H k))) ∧

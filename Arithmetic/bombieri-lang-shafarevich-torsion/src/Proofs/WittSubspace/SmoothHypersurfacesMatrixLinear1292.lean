@@ -45,7 +45,7 @@ theorem pp (i j : σ) (g : MvPolynomial σ k) : pderiv i (pderiv j g) = pderiv j
   | add _ _ a b => simp [a, b]
   | mul_X g l a =>
     simp only [Derivation.leibniz, pderiv_X, smul_eq_mul, map_add, a, Pi.single_apply]
-    split_ifs <;> simp [add_comm, add_left_comm]
+    split_ifs <;> simp [add_comm, add_left_comm, add_assoc]
 theorem mvpolyPolyMvpolyDef {R : Type} [Fintype R] [DecidableEq R] (v : σ → R → k) (h : ∀ y : R → k, (∀ α, ∑ r, v α r * y r = 0) → y = 0) : ∃ I : R → σ, (Matrix.of fun q r => v (I q) r).det ≠ 0 := by
   have t : ⊤ ≤ Submodule.span k (Set.range v) := by
     by_contra n

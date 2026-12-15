@@ -308,7 +308,7 @@ theorem prod_le_lem (w : Valuation F Γ) (a : Fin 4 → F) (ha : ∀ i, a i ≠ 
         rw [show norm_le_lem w a ^ 4 = norm_le_lem w a ^ 2 * norm_le_lem w a ^ 2 by rw [← pow_add]]
         simp only [mul_comm, mul_assoc, mul_left_comm]
     _ ≤ (w 2 * X) * norm_le_lem w a ^ 4 := mul_le_mul' hnn le_rfl
-    _ = X * (w 2 * norm_le_lem w a ^ 4) := by simp only [mul_comm, mul_left_comm]
+    _ = X * (w 2 * norm_le_lem w a ^ 4) := by simp only [mul_comm, mul_left_comm, mul_assoc]
 
 theorem artin_galois_le_lem_2508 (w : Valuation F Γ) (a : Fin 4 → F) (ha : ∀ i, a i ≠ 0) (X : Γ) (h2 : (2 : F) ≠ 0)
     (hnn : polynomial_rings_eq_lem_2 D w a * tensor_liouville_eq_lem D w a ≤ w 2 * X) (matrix_linear_le_lem_662 : w (a 0) = w (a 1)) (hnA : norm_le_lem w a = w (a 3)) :

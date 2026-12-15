@@ -15,7 +15,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {L ι : Type} [Field L] [CharZero L] [Fi
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, pderiv_X, map_add,
       add_mul, Finset.sum_add_distrib, smul_eq_mul, Finset.mul_sum]
-    simp [Pi.single_apply, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc]
 
 theorem deriv_sum_eq_of_mvpoly_poly_lem_132 {K F ι : Type} [Field K] [CharZero K] [Field F] [Fintype ι]
     [DecidableEq ι] (z : Arithmetic2.V.CoreArithmeticNs62 K F) (D : Derivation ℚ K K) (c : ι → K) (hc : ∀ l, c l ∈ z.A)

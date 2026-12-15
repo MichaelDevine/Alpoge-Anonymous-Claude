@@ -72,7 +72,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {L ι : Type} [Field L] [CharZero L] [Fi
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, pderiv_X, map_add,
       add_mul, Finset.sum_add_distrib, smul_eq_mul, Finset.mul_sum]
-    simp [Pi.single_apply, mul_comm, mul_left_comm]
+    simp [Pi.single_apply, mul_comm, mul_left_comm, mul_assoc]
 
 theorem polynomial_rings_prop_of_mvpoly_poly_lem_430 (h_step_hyp_49996 : PolynomialRingsNs1412) {γ σ L : Type} [Fintype γ] [Fintype σ] [DecidableEq σ]
     [Field L] [CharZero L] {s r : ℕ} (𝒮 : MatrixLinearNs598 γ s (σ ⊕ Fin r)) (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ)

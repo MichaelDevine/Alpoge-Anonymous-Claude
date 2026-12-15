@@ -110,7 +110,7 @@ theorem deriv_sum_eq_of_coeff_lem (id : CardStruct106) (IsMvpolyPolyCoeffNeZeroP
   have ex : ∀ a, ∃ D, PolynomialRingsNs448 (RingHom.id _) D ∧ ∀ y, D (T.φ y) = T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y) := fun a => by
     obtain ⟨ψ, p⟩ := PolynomialRingsNs448.hom (i := T.φ) (δ := fun y => T.φ (N⁻¹ a ⬝ᵥ fun l => T.d l y))
       ⟨fun u v => by simp [dotProduct, mul_add, Finset.sum_add_distrib], fun u v => by
-        simp [dotProduct, mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm]⟩
+        simp [dotProduct, mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]⟩
     exact (artin_galois_eq_lem_10342 T.φ.injective ψ fun y => (p y).1).imp fun D q => ⟨q.1, fun y => (q.2 y).trans (p y).2⟩
   choose D d1 d2 using ex
   have := fun (Q : {Q // PolynomialRingsNs8 (s.convex_measure_le_lem_54 12) Q ∧ eval (Sum.elim (polynomial_rings_eq_lem_4492 m ξ) fun l => e (c (.inr l))) Q = 0}) l =>

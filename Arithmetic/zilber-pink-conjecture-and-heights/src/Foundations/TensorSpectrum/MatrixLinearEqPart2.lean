@@ -46,7 +46,7 @@ lemma complex_analytic_eq_lem_98 (a : ℕ) (h : k ≤ a * a) : ∃ g : Fin (4 ^ 
   have hg u v : walshHadamardMatrix ℝ k ξ (fun t => u (e t).1 * v (e t).2) = walshHadamardMatrix ℝ a (w u) v := by
     simp only [walshHadamardMatrix, w, mul_sum, sum_mul]
     rw [sum_comm, ← Fintype.sum_prod_type', sum_comm]
-    simp [mul_ite, ite_mul, mul_comm, mul_left_comm]
+    simp [mul_ite, ite_mul, mul_comm, mul_left_comm, mul_assoc]
   have hp u : propIndicator (w u = 0) + propIndicator (w (u + δ) = 0) ≤ (1 : ℝ) := by
     by_cases h0 : w u = 0 <;> by_cases h1 : w (u + δ) = 0 <;> simp [h0, h1]
     exact (hs (by simpa [h0, h1] using (hw u).symm)).elim

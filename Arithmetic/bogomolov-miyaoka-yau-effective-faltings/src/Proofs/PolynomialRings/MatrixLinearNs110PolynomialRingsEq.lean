@@ -42,7 +42,7 @@ private theorem mvpoly_poly_cont_eq_lem_20 {σ : Type} [Fintype σ] [DecidableEq
       simp
     · ext v
       simp [Derivation.leibniz, Pi.single_apply, mul_add, Finset.sum_add_distrib, Finset.mul_sum,
-        apply_ite (MvPolynomial.aeval w), mul_left_comm, mul_comm]
+        apply_ite (MvPolynomial.aeval w), mul_left_comm, mul_comm, mul_assoc]
 
 private theorem polynomial_rings_prop_of_mvpoly_poly_lem_214 {A : Subalgebra k K} {n M : ℕ} (z : Fin n → K)
     (x : Fin M → K) (hA : ∀ s, Sum.elim z x s ∈ A) (f : Fin M → MvPolynomial (Fin n ⊕ Fin M) k)

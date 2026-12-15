@@ -46,7 +46,7 @@ theorem ideal_exists_of_prime_lem {J : Type} {x : Fin N → R} {y : Fin n → R}
       clear polynomialRingsDef_692
       generalize ∑ a, v (.inr a) • D a = δ at e
       induction (top.ge trivial : w ∈ _) using IntermediateField.adjoin_induction with
-      | mem _ h => obtain ⟨i, j, rfl⟩ := h; rw [δ.leibniz_div, e, e]; simp [mul_left_comm, mul_comm]
+      | mem _ h => obtain ⟨i, j, rfl⟩ := h; rw [δ.leibniz_div, e, e]; simp [mul_left_comm, mul_comm, mul_assoc]
       | algebraMap a => exact δ.map_algebraMap a
       | add a b _ _ p q => rw [map_add, p, q, add_zero]
       | inv a _ p => rw [δ.leibniz_inv, p, smul_zero]

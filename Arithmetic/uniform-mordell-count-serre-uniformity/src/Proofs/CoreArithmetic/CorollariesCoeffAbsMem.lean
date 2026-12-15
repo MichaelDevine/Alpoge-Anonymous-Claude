@@ -112,7 +112,7 @@ private theorem CoreArithmeticNs914.shift {H : ℕ} (hH : 1 ≤ H) {e : ℤ} {B 
   refine ⟨C ((H : ℤ) ^ d) * Q, ?_, ?_⟩
   · rw [Polynomial.map_mul, hQ, Polynomial.map_C, zpow_add₀ h_ne_zero_hyp_280, zpow_natCast, mul_comm,
       mul_smul]
-    simp [Polynomial.smul_eq_C_mul, mul_comm, mul_left_comm]
+    simp [Polynomial.smul_eq_C_mul, mul_comm, mul_left_comm, mul_assoc]
     ring
   · rw [← monomial_zero_left, core_arithmetic_eq_lem_9470]
     push_cast

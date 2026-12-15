@@ -19,7 +19,7 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 (D : Derivation ℚ A A) (x : ι → A) 
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, hp, smul_eq_mul, Derivation.leibniz, map_add, pderiv_X,
       add_mul, Finset.sum_add_distrib, Finset.mul_sum, Pi.single_apply]
-    simp [mul_comm, mul_left_comm]
+    simp [mul_comm, mul_left_comm, mul_assoc]
 
 omit [Fintype ι] in
 theorem polynomial_rings_eq_of_mvpoly_poly_lem_318 (f : MvPolynomial ι ℚ →+* A) (r : MvPolynomial ι ℚ) :

@@ -1,6 +1,9 @@
 name = "effective_faltings_cosets_bombieri_lang"
 defaultTargets = ["Main", "Main2"]
 
+[leanOptions]
+maxHeartbeats = 800000
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

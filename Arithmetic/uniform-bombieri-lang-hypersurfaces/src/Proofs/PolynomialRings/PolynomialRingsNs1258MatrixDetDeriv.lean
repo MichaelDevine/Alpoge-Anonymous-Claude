@@ -40,7 +40,7 @@ theorem has_deriv_eq_of_mvpoly_poly_lem_4 (p : MvPolynomial (Fin N) ℂ) {X : �
     convert hp.mul hj using 1
     simp only [deriv_sum_eq_lem_42, dotProduct, pderiv_mul, pderiv_X, Pi.single_apply, map_add, map_mul, eval_X, add_mul,
       Finset.sum_add_distrib, Finset.sum_mul]
-    simp [apply_ite (eval (X t)), mul_comm, mul_left_comm]
+    simp [apply_ite (eval (X t)), mul_comm, mul_left_comm, mul_assoc]
 
 omit [Fintype ι] in
 theorem has_deriv_eq_of_mvpoly_poly_lem_2 (P : ι → MvPolynomial (Fin N) ℂ) {X : ℂ → Space2 N} {V : Space2 N} {t : ℂ}

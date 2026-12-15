@@ -106,7 +106,7 @@ theorem polynomial_rings_eq_lem_880 (hN : 0 < N) (τ : ArtinGaloisNs1088 g) (y :
   have matrix_linear_eq_lem_662 : (polynomial_rings_eq_of_matrix_lem_166 (vecMulVec w w) * τ).trace = submoduleDef_248 w ⬝ᵥ τ *ᵥ submoduleDef_248 w := by
     rw [trace_mul_comm]
     simp [trace, mul_apply, dotProduct, mulVec, complex_analytic_eq_lem_268, matrix_eq_lem_2764, vecMulVec_apply, Finset.mul_sum, mul_comm,
-      mul_left_comm]
+      mul_left_comm, mul_assoc]
   congr 1
   simp only [matrix_linear_eq_lem_662, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, matrix_linear_eq_lem_13424]
   generalize w ⬝ᵥ (y ∘ .inl) = p

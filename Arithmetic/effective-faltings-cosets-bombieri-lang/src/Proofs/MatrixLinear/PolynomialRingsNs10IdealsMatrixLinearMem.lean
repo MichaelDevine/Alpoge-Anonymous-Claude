@@ -40,7 +40,7 @@ private theorem deriv_sum_eq_of_mvpoly_poly_lem_60 {σ A : Type*} [Fintype σ] [
   | add p q hp hq => simp [hp, hq, add_mul, Finset.sum_add_distrib]
   | mul_X p o hp =>
     simp [Derivation.leibniz, hp, pderiv_X, Pi.single_apply, mul_add, Finset.sum_add_distrib,
-      Finset.mul_sum, apply_ite φ, mul_comm, mul_left_comm]
+      Finset.mul_sum, apply_ite φ, mul_comm, mul_left_comm, mul_assoc]
 
 private theorem mvpoly_poly_eq_lem_2630 [Fintype ι] [DecidableEq ι] (T : Finset ι)
     (ρ : ι → MvPolynomial ι ℤ) (x : ι → F) (hx : IsMvpolyPolyPropPred238 T ρ x) :

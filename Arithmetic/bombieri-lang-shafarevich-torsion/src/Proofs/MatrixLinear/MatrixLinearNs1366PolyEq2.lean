@@ -105,7 +105,7 @@ theorem witt_subspace_eq_lem_308 {A K : Type} [CommRing A] [CommRing K] (φ : A 
     have e' : ∀ j, pderiv j (∑ j, C (g i j) * X j : CombinatoricsGraphNs8 N A) = C (g i j) := fun j => by simp [Pi.single_apply]
     refine ⟨by rw [map_mul, aeval_X, eval₂_mul, eval₂_mul, a.1, e, eval₂_X], fun j => ?_⟩
     rw [map_mul, aeval_X, Derivation.leibniz, e', smul_eq_mul, smul_eq_mul, eval₂_add, eval₂_mul, eval₂_mul, a.1, a.2, e, eval₂_C]
-    simp [mul_add, Finset.sum_add_distrib, Pi.single_apply, Finset.mul_sum, apply_ite, mul_comm, mul_left_comm]
+    simp [mul_add, Finset.sum_add_distrib, Pi.single_apply, Finset.mul_sum, apply_ite, mul_comm, mul_left_comm, mul_assoc]
 
 theorem card_eq_lem_12 (l : Fin r → CombinatoricsGraphNs8 N k) (h : ∀ i, (l i).IsHomogeneous 1) (κ : Fin (N - r) → Fin N) : ∃ g : Matrix (Fin N) (Fin N) k, ∀ (K : Type) [Field K] (φ : k →+* K) (x : Fin N → K),
     (∀ i, eval₂ φ (g.map φ *ᵥ x) (l i) = 0) ∧ (g.map φ *ᵥ x = 0 → ∀ a, x (κ a) = 0) := by

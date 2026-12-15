@@ -41,7 +41,7 @@ theorem convexMeasureDef_624 {η : Q →+* T} {η' : R →+* T} (h : η.range �
 theorem cont_norm_exists_lem_4 (d' : Derivation ℤ R R) (ξ : B →+* R) (φ : S →+* B) (c : Fin n → R) (d : Fin n → Derivation ℤ B B) :
     PolynomialRingsNs448 (ξ.comp φ) fun r => d' (ξ (φ r)) - ∑ j, c j * ξ (d j (φ r)) :=
   ⟨fun a b => by simp [mul_add, Finset.sum_add_distrib]; ring,
-    fun a b => by simp [mul_add, Finset.sum_add_distrib, mul_sub, sub_mul, Finset.mul_sum, mul_comm, mul_left_comm]; ring⟩
+    fun a b => by simp [mul_add, Finset.sum_add_distrib, mul_sub, sub_mul, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]; ring⟩
 theorem log_card_sum_le_lem {t : Fin n → S} (h : MatrixLinearNs2828 t) {β : S →+* R} {δ : S → R} (d : PolynomialRingsNs448 β δ) (z : ∀ j, δ (t j) = 0) : ∀ r, δ r = 0 :=
   artin_galois_eq_zero_lem_220 h d fun _ => MvPolynomial.eval₂_mem (s := tensorKronecker d) (fun _ _ => intCast_mem _ _) z
 variable {s : WittSubspaceNs8}

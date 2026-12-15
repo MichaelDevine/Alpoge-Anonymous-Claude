@@ -102,7 +102,7 @@ private theorem deriv_eq_of_mvpoly_poly_lem_214 {L : Type} [Field L] [Algebra k 
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, hp, Finset.mul_sum, pderiv_X,
       Pi.single_apply, map_add, mul_add, Finset.sum_add_distrib]
-    simp [apply_ite, mul_comm, mul_left_comm]
+    simp [apply_ite, mul_comm, mul_left_comm, mul_assoc]
 
 private theorem polynomial_rings_eq_lem_7244 {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k} {L : Type} [Field L] [Algebra k L]
     {x : Fin (r + 1) → L} (hx : x ≠ 0) (h : ∀ i, aeval x (ρ i) = 0) (D : Derivation k L L) :

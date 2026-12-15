@@ -433,7 +433,7 @@ theorem artin_galois_le_lem_2534 {F : Type} [Field F] (w : Valuation F Γ) (δ :
     rw [pow_two]; exact hm
   · rw [Valuation.map_mul, Valuation.map_mul, pow_two]
     calc w 2 * w h * w (δ h - d) ≤ w 2 * w h * (w 2 * w h) := mul_le_mul_right hh _
-      _ = w 2 * (w h * w h) * w 2 := by simp only [mul_comm, mul_left_comm]
+      _ = w 2 * (w h * w h) * w 2 := by simp only [mul_comm, mul_left_comm, mul_assoc]
       _ ≤ w 2 * (w h * w h) := mul_le_of_le_one_right' h2.le
 
 theorem artin_galois_le_lem_2776 {F : Type} [Field F] (w : Valuation F Γ) (δ : F → F)
@@ -478,7 +478,7 @@ theorem artin_galois_le_lem_2672 {K F : Type} [Field K] [Field F] [Algebra K F]
     · rw [Valuation.map_mul]
       calc w al * w (δ (b ^ 8) - 8 * b ^ 7 * δ b) ≤ w al * (w 2 * w b ^ 8) :=
             mul_le_mul_right (artin_galois_le_lem_2776 w δ h2 hap b) _
-        _ = w 2 * (w b ^ 8 * w al) := by simp only [mul_comm, mul_left_comm]
+        _ = w 2 * (w b ^ 8 * w al) := by simp only [mul_comm, mul_left_comm, mul_assoc]
   have h_eq_hyp_462 : w b ^ 8 * w al ≠ 0 :=
     mul_ne_zero (pow_ne_zero _ ((Valuation.ne_zero_iff w).mpr hb))
       ((Valuation.ne_zero_iff w).mpr matrix_linear_ne_zero_lem_686)
@@ -558,7 +558,7 @@ theorem artin_galois_eq_lem_6986 {M L a matrix_linear_lt_lem_352 : Γ} (hM : M �
   rw [pow_two, witt_subspace_eq_lem_2668, mul_pow M (M * L)]
   generalize M ^ 4 = P
   generalize (M * L) ^ 4 = X
-  simp only [mul_comm, mul_left_comm]
+  simp only [mul_comm, mul_left_comm, mul_assoc]
 
 theorem artin_galois_prop_lem_250 {K F : Type} [Field K] [IsAlgClosed K] [CharZero K] [Field F]
     [Algebra K F] (D : Derivation K F F) (w : Valuation F Γ) (δ : F → F)

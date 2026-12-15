@@ -320,7 +320,7 @@ theorem tower {K k L s r mvpolyPolyDef_1426 l D W MatrixLinearNs556 G2 mvpolyPol
   obtain ⟨-, hK2, -, -, h_step_hyp_10820, -, h_subset_hyp_216, h_log_le_hyp_884⟩ := core_arithmetic_le_lem_5508 (L := L) hk hs hr hK hyA hl
   have h_le_hyp_832 : K ≤ l := by nlinarith only [h_subset_hyp_216, hK2]
   have h_step_hyp_48100 : 10 * K + 15 ≤ l := by nlinarith
-                                         only [h_step_hyp_10820, hK2, Nat.zero_le (K * K), Nat.zero_le (K * mvpolyPolyDef_1426)]
+                                                  only [h_step_hyp_10820, hK2, Nat.zero_le (K * K), Nat.zero_le (K * mvpolyPolyDef_1426)]
   have val_fld_2744 := core_arithmetic_le_lem_1292 h_le_hyp_832 (by omega) hW
   have hWl := core_arithmetic_le_lem_3696 (by omega) hW
   have h_ne_zero_hyp_236 : 2 * l ≤ 2 ^ l := by
@@ -363,7 +363,7 @@ theorem tower {K k L s r mvpolyPolyDef_1426 l D W MatrixLinearNs556 G2 mvpolyPol
       _ ≤ 2 ^ (l + 1) * V := Nat.mul_le_mul_right _ polynomial_rings_mem_of_mvpoly_poly_lem_170
   have h_step_hyp_11328 : TowerConstants z G2 := by
     have h_ne_zero_hyp_1294 : 2 ≤ 2 ^ 2 ^ L := by simpa using Nat.pow_le_pow_right two_pos
-                                         (Nat.one_le_two_pow (n := L))
+                                                    (Nat.one_le_two_pow (n := L))
     have hb : 0 + (W + 2 ^ 2 ^ L) + 2 ≤ 2 ^ (3 * l + 1 + 2 ^ L) := by
       have := core_arithmetic_le_lem_6134 (a := W + 2) (b := 2 ^ 2 ^ L) val_fld_2744 le_rfl (by omega) h_ne_zero_hyp_1294
       omega

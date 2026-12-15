@@ -205,7 +205,7 @@ theorem matrix_linear_prop_of_mvpoly_poly_lem_294 (h_mem_hyp_2074 : IsMvpolyPoly
           (MatrixLinearNs2734 (ι := ι) (φ := Unit) (k := k) κ n i) := by
   have hθ := hL.pos
   have hR : (0 : ℝ) < PolynomialRingsNs10.sz k := by exact_mod_cast
-                                           (show 0 < PolynomialRingsNs10.sz k by have := PolynomialRingsNs10.matrix_linear_mem_of_mvpoly_poly_lem_134 k; omega)
+                                                       (show 0 < PolynomialRingsNs10.sz k by have := PolynomialRingsNs10.matrix_linear_mem_of_mvpoly_poly_lem_134 k; omega)
   have h_le_hyp_1950 : (0 : ℝ) < N := lt_of_lt_of_le hR hN
   have h_step_hyp_31558 : PolynomialRingsNs10.measurableDef_6 (Fintype.card ι) n (polynomialRingsDef_390 k s) < p := lt_trans hL.measurableDef_6 hp
   have hM : ((k : ℕ) : ℝ) * N ≤ ((polynomialRingsDef_390 k s : ℕ) : ℝ) * (artinGaloisDef_1422 k s * N) := by
@@ -316,7 +316,7 @@ theorem matrix_linear_eq_lem_8052 : MatrixLinearListsNs := by
   have he := polynomial_rings_le_lem_1282 hk
   have hc1 : 0 < mvpoly_poly_coeff_le_lem_92 k s 1 := matrix_linear_lt_lem_214 hk one_ne_zero
   have h_step_hyp_14068 : (0 : ℝ) < PolynomialRingsNs10.sz k := by exact_mod_cast
-                                                (show 0 < PolynomialRingsNs10.sz k by have := PolynomialRingsNs10.matrix_linear_mem_of_mvpoly_poly_lem_134 k; omega)
+                                                                     (show 0 < PolynomialRingsNs10.sz k by have := PolynomialRingsNs10.matrix_linear_mem_of_mvpoly_poly_lem_134 k; omega)
   have hA : 0 ≤ matrixLinearDef_94 k := div_nonneg (sq_nonneg _) (by linarith)
   have hE : 0 ≤ IsMatrixLinearLePred58 k s := (one_div_pos.2 (mul_pos h_step_hyp_14068 (mul_pos hc1 he))).le
   set Y := mvpolyPolyDef_328 (s := s) (k := k) n z ρ pl

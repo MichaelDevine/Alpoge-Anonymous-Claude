@@ -91,7 +91,7 @@ theorem log_card_sum_le_lem {D : L → L} (d : PolynomialRingsNs448 (RingHom.id 
   | add p q u v => simp [d.1, u, v, mul_add, Finset.sum_add_distrib]
   | mul_X p i u =>
     rw [map_mul, d.2, u]
-    simp [mul_add, Finset.sum_add_distrib, Pi.single_apply, apply_ite, mul_comm, mul_left_comm, Finset.mul_sum, aeval_def]
+    simp [mul_add, Finset.sum_add_distrib, Pi.single_apply, apply_ite, mul_comm, mul_left_comm, Finset.mul_sum, aeval_def, mul_assoc]
 theorem artin_galois_eq_of_mvpoly_poly_lem_104 {Ω : Type} [Field Ω] [CharZero Ω] [Algebra k Ω] (e : Ω →ₐ[k] L) (c : σ → Ω) (v : σ → L)
     (h : ∀ P : MvPolynomial σ k, aeval c P = 0 → ∑ l, v l * e (aeval c (pderiv l P)) = 0) (j : σ)
     (kl : ∀ D, PolynomialRingsNs448 (RingHom.id Ω) D → (∀ l, v l = 0 → D (c l) = 0) → D (c j) = 0) : v j = 0 := by
@@ -100,7 +100,7 @@ theorem artin_galois_eq_of_mvpoly_poly_lem_104 {Ω : Type} [Field Ω] [CharZero 
   refine (Module.forall_dual_apply_eq_zero_iff Ω _).1 fun φ => ?_
   obtain ⟨ψ, p⟩ := PolynomialRingsNs448.hom (i := (aeval (R := k) c).toRingHom) (δ := fun P => ∑ l, φ (v l) * aeval c (pderiv l P))
     ⟨fun a b => by simp [mul_add, Finset.sum_add_distrib], fun a b => by
-      simp [mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm]⟩
+      simp [mul_add, Finset.sum_add_distrib, Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]⟩
   obtain ⟨D, d, q⟩ := artin_galois_eq_lem_10342 (RingHom.kerLift_injective (aeval (R := k) c).toRingHom) (Ideal.Quotient.lift _ ψ fun P u =>
     TrivSqZeroExt.ext ((p P).1.trans u) ((p P).2.trans (by
       rw [TrivSqZeroExt.snd_zero, ← map_zero φ, ← h P u, map_sum]

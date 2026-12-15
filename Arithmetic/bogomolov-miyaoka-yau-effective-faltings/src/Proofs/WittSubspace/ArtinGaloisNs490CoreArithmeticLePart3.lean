@@ -137,7 +137,7 @@ theorem discr_exists_lem_4 : IsWittSubspaceEqPred1204 := by
     obtain ⟨core_arithmetic_eq_lem_23628, hp⟩ := mul_ne_zero_iff.1 h_ne_zero_hyp_710
     simp only [eq_intCast, Int.cast_natCast]
     exact (h_step_hyp_46990 κ (t : κ) core_arithmetic_eq_lem_23628).1 (by rw [show (t : κ) * (t + 1) * (3 * t - 1) * (t - 3) =
-      (t : κ) * ((t + 1) * (3 * t -          1) * (t - 3)) by ring]; exact hp)
+                                    (t : κ) * ((t + 1) * (3 * t -          1) * (t - 3)) by ring]; exact hp)
   obtain ⟨S, hS, hS0, h_le_hyp_13786⟩ := h_prod_le_hyp_18 ℚ n core_arithmetic_le_lem_1142
   have hp : ∀ v : InfinitePlace ℚ, (C ((t : ℚ) / c) * (X - 1)).natDegree ≤ 1 ∧
       (C ((t : ℚ) / c) * (X - 1)).eval a' ≠ 0 ∧ ∀ σ : ℚ →+* ℂ, InfinitePlace.mk σ = v →

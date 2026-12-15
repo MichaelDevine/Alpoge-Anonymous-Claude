@@ -107,6 +107,6 @@ theorem deriv_eq_of_mvpoly_poly_lem_214 {k : Type} [Field k] [NumberField k] [Al
   | mul_X p i hp =>
     simp only [map_mul, aeval_X, Derivation.leibniz, smul_eq_mul, hp, Finset.mul_sum, pderiv_X,
       Pi.single_apply, map_add, mul_add, Finset.sum_add_distrib]
-    simp [apply_ite, mul_comm, mul_left_comm]
+    simp [apply_ite, mul_comm, mul_left_comm, mul_assoc]
 
 end Corollaries.GeneratedCotangent

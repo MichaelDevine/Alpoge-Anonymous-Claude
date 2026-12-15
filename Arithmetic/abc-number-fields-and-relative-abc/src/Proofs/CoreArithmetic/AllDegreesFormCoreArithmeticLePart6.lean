@@ -14,7 +14,7 @@ private theorem core_arithmetic_le_lem_5508 (F : Type) [Field F] [NumberField F]
   have h_finrank_le_hyp : (Nat.clog 2 (finrank ℚ F) : ℝ) ≤ finrank ℚ F := by
     exact_mod_cast Nat.clog_le_of_le_pow (Nat.lt_two_pow_self).le
   have polynomial_rings_mem_of_mvpoly_poly_lem_170 : (2 : ℝ) ≤ zmod_eq_of_measurable_lem F := by rw [h_step_hyp_27402]; linarith
-                                             [(Nat.cast_nonneg _ : (0 : ℝ) ≤ Nat.clog 2 (finrank ℚ F))]
+                                                                                                   [(Nat.cast_nonneg _ : (0 : ℝ) ≤ Nat.clog 2 (finrank ℚ F))]
   have h_log_le_hyp_540 : (zmod_eq_of_measurable_lem F : ℝ) ≤ 3 * finrank ℚ F := by rw [h_step_hyp_27402]; linarith
   have hdisc : (1 : ℝ) ≤ |(discr F : ℝ)| := by
     have h := Int.one_le_abs (discr_ne_zero F)

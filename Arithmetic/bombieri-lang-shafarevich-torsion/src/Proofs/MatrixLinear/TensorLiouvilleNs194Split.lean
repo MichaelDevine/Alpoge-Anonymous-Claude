@@ -43,7 +43,7 @@ theorem sum_eq_lem_1082 [Fintype σ] (F : MvPolynomial σ k) : D F = ∑ q, D (X
   | add p q hp hq => simp [hp, hq, mul_add, Finset.sum_add_distrib]
   | mul_X p i hp =>
     rw [Derivation.leibniz, hp]
-    simp [Derivation.leibniz, mul_add, Finset.sum_add_distrib, Pi.single_apply, Finset.mul_sum, mul_left_comm, mul_comm]
+    simp [Derivation.leibniz, mul_add, Finset.sum_add_distrib, Pi.single_apply, Finset.mul_sum, mul_left_comm, mul_comm, mul_assoc]
 
 theorem matrix_linear_eq_zero_lem_1668 (t : ℕ) : ∀ m n : ℕ, m + n = t → ∀ a b, D^[m] a = 0 → D^[n] b = 0 → D^[t] (a * b) = 0 := by
   have z : ∀ t, D^[t] 0 = 0 := fun t => Function.iterate_fixed (map_zero D) t

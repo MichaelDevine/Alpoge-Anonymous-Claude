@@ -41,7 +41,7 @@ theorem core_arithmetic_eq_lem_8396 : IsPolynomialRingsExistsPred274 := by
     have := Int.one_le_abs hy
     have := Int.one_le_abs hz
     exact coeff_ne_zero_of_val_lem (by rw [abs_mul, abs_mul, show |x| = 1 by omega, show |y| = 1 by omega,
-      show |z| = 1     by omega]; rfl)
+                       show |z| = 1     by omega]; rfl)
   set M := max |(A : ℝ) * ((x ^ n : ℤ) : ℝ)|
     (max |(B : ℝ) * ((y ^ n : ℤ) : ℝ)| |(C : ℝ) * ((z ^ n : ℤ) : ℝ)|)
   have hM : (2 : ℝ) ^ n ≤ M := by

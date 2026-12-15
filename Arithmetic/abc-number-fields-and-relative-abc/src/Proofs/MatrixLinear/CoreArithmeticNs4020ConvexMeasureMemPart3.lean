@@ -284,7 +284,7 @@ theorem matrix_linear_prop_lem_690 (h_step_hyp_5450 : MatrixLinearNs1420) (h_ste
   have h_log_le_hyp_532 : Real.log s.J ≤ coeff_abs_eq_zero_lem s := ok.2.2.2
   have hC : 198 * C ≤ coeff_abs_eq_zero_lem s :=
     (Arithmetic2.ConvexMeasureBoxNs.convex_measure_le_lem_2968 (by linarith only [(inferInstance : Arithmetic2.ConvexMeasureBoxNs.AbelianHeightsNs314 C).le,
-                                   (Arithmetic2.ConvexMeasureBoxNs.ConvexMeasureSitesNs.m).cast_nonneg (α := ℝ)])).trans ok.1
+                                                                     (Arithmetic2.ConvexMeasureBoxNs.ConvexMeasureSitesNs.m).cast_nonneg (α := ℝ)])).trans ok.1
   have C0 : 0 ≤ C := hA.nonneg
   have t1 : (1 : ℝ) ≤ coeff_abs_eq_zero_lem s := le_trans (by norm_num) matrix_linear_prop_lem_1706
   have h_le_hyp_14810 : coeff_abs_eq_zero_lem s ^ 6 ≤ s.lam := (pow_le_pow_right₀ t1 (by norm_num)).trans IsMatrixLinearExistsPred212
