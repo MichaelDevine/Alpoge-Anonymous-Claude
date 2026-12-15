@@ -117,7 +117,7 @@ theorem matrix_linear_eq_lem_10240 : ArtinGaloisNs928.IsLinIndepDegSumExistsPred
     exact_mod_cast a
   have c : ∑ j, (r - d j + 1) + ∑ j, d j = r * deg_ne_lem k t + deg_ne_lem k t := by
     rw [← Finset.sum_add_distrib, Finset.sum_congr rfl fun j _ => show r - d j + 1 + d j = r + 1 by have := r1 j; omega]
-    simp [mul_add, mul_comm, add_comm]
+    simp [mul_add, mul_comm]; try ring; try ring
   have m := ideal_mem_of_mvpoly_poly_lem B fun v => D v - v.nat_deg_exists_lem h
   rw [funext polynomial_rings_eq_lem_4406] at m
   have w : ((D.degree + deg_ne_lem k t - ∑ j, d j : ℕ) : Cardinal) ≤ coeffAbsSumDef fun v => D v - v.nat_deg_exists_lem h := by
