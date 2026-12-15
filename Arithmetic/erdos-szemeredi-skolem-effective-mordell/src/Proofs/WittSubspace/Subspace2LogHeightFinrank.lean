@@ -130,7 +130,7 @@ private lemma witt_subspace_eq_lem_328 (e : K ≃+* K) (x : K) :
   have hy : y ≠ 0 := fun h => h_ne_zero_hyp_1976 (by simpa [y] using congrArg (fun f => ((f 1 : 𝓞 K) : K)) h)
   have hz : (fun i => matrix_linear_le_lem_604 (y i)) ≠ 0 := fun h =>
     h_ne_zero_hyp_1976 (by simpa [y, matrix_linear_le_lem_604, RingOfIntegers.mapRingEquiv_apply] using
-      congrArg   (fun f => ((f 1 : 𝓞 K) : K)) h)
+                 congrArg   (fun f => ((f 1 : 𝓞 K) : K)) h)
   have hN : ((Ideal.span (Set.range y)).absNorm : ℝ) ≠ 0 :=
     left_ne_zero_of_mul_eq_one (absNorm_mul_finprod_finitePlace_eq_one hy)
   have h_mem_hyp_2074 : Ideal.span (Set.range fun i => matrix_linear_le_lem_604 (y i)) = (Ideal.span (Set.range y)).map matrix_linear_le_lem_604 := by

@@ -56,7 +56,7 @@ private theorem CoreArithmeticNs42.convex_measure_exists_lem_492 (h : S.CoreArit
         ((CoreArithmeticNs1618.core_arithmetic_le_lem_3606 S).const_mul_left (2 * a : ℝ)).congr_left
           fun i => by push_cast; ring⟩
       mean := CoreArithmeticNs1618.core_arithmetic_eq_of_tendsto_lem_4 S (by simpa [sub_div] using
-        (CoreArithmeticNs1618.tendsto_eq_of_abs_lem_12 S (.of_forall h_eq_hyp_8354)).add hy'.1.mean.tendsto_div_nhds_zero)
+                                                 (CoreArithmeticNs1618.tendsto_eq_of_abs_lem_12 S (.of_forall h_eq_hyp_8354)).add hy'.1.mean.tendsto_div_nhds_zero)
       height := (Asymptotics.isBigO_of_le _ fun i => by
         simpa [abs_of_nonneg, S.d.convex_measure_eq_zero_lem_348, IsProdLePred14 i, h.1.fin i] using hD i).trans h.1.height }
   exact ⟨w, CoreArithmeticNs42.tensor_liouville_prop_lem_4 hy' adm (CoreArithmeticNs1618.tendsto_eq_of_abs_lem_12 S

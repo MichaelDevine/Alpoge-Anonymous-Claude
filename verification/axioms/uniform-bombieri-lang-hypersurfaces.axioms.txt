@@ -1,0 +1,22 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [11/15]: Arithmetic/uniform-bombieri-lang-hypersurfaces (upstream: Arithmetic/project-04, package: uniform_bombieri_lang_hypersurfaces)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 7806 | lake build exit code: 0 | elapsed: 1190.70s
+
+# Module: Statements.BombieriLangHeightsProvedA (Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/BombieriLangHeightsProvedA.lean)
+# Proved Statement Type: BombieriLangHeights.FromEquations
+'SchemesCurvesNs630.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.BombieriLangHypersurfaceProved (Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/BombieriLangHypersurfaceProved.lean)
+# Proved Statement Type: BombieriLangHypersurface.Statement
+'SchemesCurvesNs722.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.SerreUniformityQuestionProvedWB (Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/SerreUniformityQuestionProvedWB.lean)
+# Proved Statement Type: SerreUniformityQuestion.StrongUniformity
+'CoreArithmeticNs3156.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.UniformBombieriLangProved (Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/UniformBombieriLangProved.lean)
+# Proved Statement Type: UniformBombieriLang.Statement
+'CoreArithmeticNs3392.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

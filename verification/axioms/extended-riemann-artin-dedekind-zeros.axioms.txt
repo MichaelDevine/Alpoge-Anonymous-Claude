@@ -1,0 +1,22 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [04/15]: Arithmetic/extended-riemann-artin-dedekind-zeros (upstream: Arithmetic/project-zeros, package: extended_riemann_artin_dedekind_zeros)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 6525 | lake build exit code: 0 | elapsed: 602.48s
+
+# Module: Statements.ArtinHolomorphyProved (Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/ArtinHolomorphyProved.lean)
+# Proved Statement Type: ArtinHolomorphy.Statement
+'core_arithmetic_eq_lem_23228' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.DedekindConjectureProvedC (Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/DedekindConjectureProvedC.lean)
+# Proved Statement Type: DedekindConjecture.Quotient
+'CoreArithmeticNs1214.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.DedekindConjectureProvedE (Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/DedekindConjectureProvedE.lean)
+# Proved Statement Type: DedekindConjecture.Compositum
+'ArtinGaloisNs2128.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.ExtendedRiemannHypothesisProvedB (Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean)
+# Proved Statement Type: ExtendedRiemannHypothesis.Statement
+'CoreArithmeticNs2158.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

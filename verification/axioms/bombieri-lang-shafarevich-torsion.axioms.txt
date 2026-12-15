@@ -1,0 +1,30 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [14/15]: Arithmetic/bombieri-lang-shafarevich-torsion (upstream: Arithmetic/project-01, package: bombieri_lang_shafarevich_torsion)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 13129 | lake build exit code: 0 | elapsed: 3887.63s
+
+# Module: Statements.BombieriLangConjectureProvedB (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/BombieriLangConjectureProvedB.lean)
+# Proved Statement Type: BombieriLangConjecture.LangVojtaFiniteness
+'SchemesCurvesNs696.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.LangSilvermanConjectureProved (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/LangSilvermanConjectureProved.lean)
+# Proved Statement Type: LangSilvermanConjecture.Statement
+'AbelianHeightsNs138.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.ShafarevichVarietiesProvedA (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/ShafarevichVarietiesProvedA.lean)
+# Proved Statement Type: ShafarevichVarieties.Hypersurfaces
+'CoreArithmeticNs972.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.ShafarevichVarietiesProvedB (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/ShafarevichVarietiesProvedB.lean)
+# Proved Statement Type: ShafarevichVarieties.Varieties
+'PolynomialRingsNs1964.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.SzpiroConjectureSharpProvedF (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/SzpiroConjectureSharpProvedF.lean)
+# Proved Statement Type: SzpiroConjectureSharp.OverField
+'CoreArithmeticNs3286.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.TorsionConjectureProved (Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/TorsionConjectureProved.lean)
+# Proved Statement Type: TorsionConjecture.Statement
+'AbelianHeightsNs146.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

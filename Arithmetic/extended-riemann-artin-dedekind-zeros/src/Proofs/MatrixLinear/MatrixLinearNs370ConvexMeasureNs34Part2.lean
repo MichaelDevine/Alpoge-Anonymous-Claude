@@ -289,7 +289,7 @@ private theorem matrix_linear_eq_of_lin_indep_zmod_lem_14 (X : ConvexMeasureNs34
   obtain ⟨u, v, fr, h₁, h₂⟩ := matrix_linear_exists_of_lin_indep_zmod_lem hφ hψ h
   obtain ⟨g, -, -, rfl, rfl⟩ := fr.matrix_linear_eq_lem_2362 h₁ h₂
   rw [← LinearMap.add_comp, ← X.prop_fld_2368 g _ (by simpa [absZmodDef_42, add_comm] using
-    (matrix_linear_eq_of_zmod_lem_28 ((-1 : ZMod p) : OnePoint           (ZMod p))).smul (neg_ne_zero.2 (one_ne_zero (α :=
+          (matrix_linear_eq_of_zmod_lem_28 ((-1 : ZMod p) : OnePoint           (ZMod p))).smul (neg_ne_zero.2 (one_ne_zero (α :=
       ZMod p)))),
     ← matrix_linear_eq_lem_8298, ← matrix_linear_eq_lem_8298, ← core_arithmetic_eq_lem_24402, ← core_arithmetic_eq_lem_24402, X.prop_fld_2308]
 

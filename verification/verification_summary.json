@@ -1,0 +1,916 @@
+{
+  "title": "Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Full Build and Axiom Verification Summary",
+  "contact": {
+    "name": "Michael Devine",
+    "email": "mike@circumjovial.com",
+    "website": "https://circumjovial.com"
+  },
+  "repository_url": "https://github.com/MichaelDevine/Alpoge-Anonymous-Claude",
+  "upstream_archive_url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+  "verified_date_pst": "2026-12-15",
+  "timezone": "America/Los_Angeles (PST)",
+  "lean_toolchain": "leanprover/lean4:v4.34.1",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "all_15_passed": true,
+  "total_projects": 15,
+  "total_project_lean_files": 100481,
+  "distinct_project_lean_modules": 39476,
+  "total_proved_statement_modules": 56,
+  "allowed_standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "nonstandard_axioms_found": [],
+  "deobfuscation_build_adjustments": {
+    "modified_lean_files": 290,
+    "unchanged_lean_files": 100191,
+    "unchanged_lean_percentage": 99.71,
+    "modified_lakefiles": 15,
+    "total_modified_files": 305
+  },
+  "runtime_summary": {
+    "parallel_build_vcpus": 128,
+    "concurrent_projects_per_wave": 3,
+    "shared_lake_artifact_cache": true,
+    "final_15_project_sweep_wall_clock_seconds": 7595.5,
+    "final_15_project_sweep_wall_clock_hms": "2h 06m 36s",
+    "total_active_128_vcpu_wall_clock_seconds": 14100,
+    "total_active_128_vcpu_wall_clock_hms": "~3h 55m",
+    "cumulative_per_project_lake_build_seconds": 20671.97,
+    "cumulative_per_project_lake_build_hms": "5h 44m 32s"
+  },
+  "projects": [
+    {
+      "index": 1,
+      "project": "abc-number-fields-and-relative-abc",
+      "upstream_folder": "project-13",
+      "lake_package": "abc_number_fields_and_relative_abc",
+      "lean_modules": 3176,
+      "proved_statement_modules_count": 2,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 434.43,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/abc-number-fields-and-relative-abc.axioms.txt",
+      "axioms_transcript_sha256": "3310d9a5fda6a3b15ae13b6208d90f32b99a1cca777c2c9f1adfc1d8953d59f7",
+      "proved_entries": [
+        {
+          "module": "Statements.AbcInequalityFieldsProved",
+          "source_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Statements/AbcInequalityFieldsProved.lean",
+          "theorem": "CoreArithmeticNs2140.conjecture_proved_entry",
+          "statement_type": "AbcInequalityFields.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.AbcInequalityRelativeProvedA",
+          "source_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Statements/AbcInequalityRelativeProvedA.lean",
+          "theorem": "CoreArithmeticNs252.conjecture_proved_entry",
+          "statement_type": "AbcInequalityRelative.RelativeForm",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "project": "four-term-s-unit-equation",
+      "upstream_folder": "project-12",
+      "lake_package": "four_term_s_unit_equation",
+      "lean_modules": 3283,
+      "proved_statement_modules_count": 1,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 320.41,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/four-term-s-unit-equation.axioms.txt",
+      "axioms_transcript_sha256": "6209aa1c8c6eb68b643d5c04218008c9cb3afec585ca79a6e5c998251059455b",
+      "proved_entries": [
+        {
+          "module": "Statements.FourTermEquationProvedA",
+          "source_path": "Arithmetic/four-term-s-unit-equation/src/Statements/FourTermEquationProvedA.lean",
+          "theorem": "CoreArithmeticNs2286.conjecture_proved_entry",
+          "statement_type": "FourTermEquation.Bound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "project": "abc-rationals-effective-roth-subspace",
+      "upstream_folder": "project-11",
+      "lake_package": "abc_rationals_effective_roth_subspace",
+      "lean_modules": 3435,
+      "proved_statement_modules_count": 5,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 382.42,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/abc-rationals-effective-roth-subspace.axioms.txt",
+      "axioms_transcript_sha256": "75f3df7766fb46e278886a006164e685241a4125fa0933beda9d25e49c050bd1",
+      "proved_entries": [
+        {
+          "module": "Statements.AbcInequalityRationalsProved",
+          "source_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Statements/AbcInequalityRationalsProved.lean",
+          "theorem": "CoreArithmeticNs530.conjecture_proved_entry",
+          "statement_type": "AbcInequalityRationals.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ClassGroupsAndFieldsProved",
+          "source_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Statements/ClassGroupsAndFieldsProved.lean",
+          "theorem": "CoreArithmeticNs990.conjecture_proved_entry",
+          "statement_type": "ClassGroupsAndFields.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveRothProved",
+          "source_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Statements/EffectiveRothProved.lean",
+          "theorem": "CoreArithmeticNs1472.conjecture_proved_entry",
+          "statement_type": "EffectiveRoth.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveSubspaceProved",
+          "source_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Statements/EffectiveSubspaceProved.lean",
+          "theorem": "CoreArithmeticNs2348.conjecture_proved_entry",
+          "statement_type": "EffectiveSubspace.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.MordellPlaneCurvesProved",
+          "source_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Statements/MordellPlaneCurvesProved.lean",
+          "theorem": "CoreArithmeticNs1680.conjecture_proved_entry",
+          "statement_type": "MordellPlaneCurves.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "project": "extended-riemann-artin-dedekind-zeros",
+      "upstream_folder": "project-zeros",
+      "lake_package": "extended_riemann_artin_dedekind_zeros",
+      "lean_modules": 6525,
+      "proved_statement_modules_count": 4,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 602.48,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/extended-riemann-artin-dedekind-zeros.axioms.txt",
+      "axioms_transcript_sha256": "b84c3e6c04777fda4490e64bf2f3c15fc84dc95b4cfd32bbb8c359e595c50939",
+      "proved_entries": [
+        {
+          "module": "Statements.ArtinHolomorphyProved",
+          "source_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/ArtinHolomorphyProved.lean",
+          "theorem": "core_arithmetic_eq_lem_23228",
+          "statement_type": "ArtinHolomorphy.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.DedekindConjectureProvedC",
+          "source_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/DedekindConjectureProvedC.lean",
+          "theorem": "CoreArithmeticNs1214.conjecture_proved_entry",
+          "statement_type": "DedekindConjecture.Quotient",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.DedekindConjectureProvedE",
+          "source_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/DedekindConjectureProvedE.lean",
+          "theorem": "ArtinGaloisNs2128.conjecture_proved_entry",
+          "statement_type": "DedekindConjecture.Compositum",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ExtendedRiemannHypothesisProvedB",
+          "source_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Statements/ExtendedRiemannHypothesisProvedB.lean",
+          "theorem": "CoreArithmeticNs2158.conjecture_proved_entry",
+          "statement_type": "ExtendedRiemannHypothesis.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "project": "szpiro-conjecture-rationals",
+      "upstream_folder": "project-10",
+      "lake_package": "szpiro_conjecture_rationals",
+      "lean_modules": 4077,
+      "proved_statement_modules_count": 2,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 418.45,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/szpiro-conjecture-rationals.axioms.txt",
+      "axioms_transcript_sha256": "45482c629b1f5306acb988388fda313c0b97e3dcba3651fab2a8446e10354d0a",
+      "proved_entries": [
+        {
+          "module": "Statements.SzpiroConjectureProvedB",
+          "source_path": "Arithmetic/szpiro-conjecture-rationals/src/Statements/SzpiroConjectureProvedB.lean",
+          "theorem": "CoreArithmeticNs1268.conjecture_proved_entry",
+          "statement_type": "SzpiroConjecture.OverRationals",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SzpiroConjectureSharpProvedQ",
+          "source_path": "Arithmetic/szpiro-conjecture-rationals/src/Statements/SzpiroConjectureSharpProvedQ.lean",
+          "theorem": "CoreArithmeticNs1588.conjecture_proved_entry",
+          "statement_type": "SzpiroConjectureSharp.OverRationals",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "project": "bombieri-lang-explicit-heights",
+      "upstream_folder": "project-09",
+      "lake_package": "bombieri_lang_explicit_heights",
+      "lean_modules": 4236,
+      "proved_statement_modules_count": 1,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 314.43,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/bombieri-lang-explicit-heights.axioms.txt",
+      "axioms_transcript_sha256": "8bc95f536cb8be583cbb3a7bd9741ad8c624e4b4baa60dd549a37209b0ea8797",
+      "proved_entries": [
+        {
+          "module": "Statements.BombieriLangHeightsProvedD",
+          "source_path": "Arithmetic/bombieri-lang-explicit-heights/src/Statements/BombieriLangHeightsProvedD.lean",
+          "theorem": "SchemesCurvesNs396.conjecture_proved_entry",
+          "statement_type": "BombieriLangHeights.ExplicitlyComputed",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "project": "uniform-mordell-count-serre-uniformity",
+      "upstream_folder": "project-08",
+      "lake_package": "uniform_mordell_count_serre_uniformity",
+      "lean_modules": 4667,
+      "proved_statement_modules_count": 3,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 642.44,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/uniform-mordell-count-serre-uniformity.axioms.txt",
+      "axioms_transcript_sha256": "13c47dfbec95eb6ffc3d62581b84f6150118b56ed5be0a209a48db3e8ed88eb6",
+      "proved_entries": [
+        {
+          "module": "Statements.SerreUniformityQuestionProvedWC",
+          "source_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Statements/SerreUniformityQuestionProvedWC.lean",
+          "theorem": "CoreArithmeticNs1178.conjecture_proved_entry",
+          "statement_type": "SerreUniformityQuestion.SerreUniformity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.UniformMordellCountProved",
+          "source_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Statements/UniformMordellCountProved.lean",
+          "theorem": "CoreArithmeticNs3864.conjecture_proved_entry",
+          "statement_type": "UniformMordellCount.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.UniformMordellCountSharpProvedM",
+          "source_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Statements/UniformMordellCountSharpProvedM.lean",
+          "theorem": "CoreArithmeticNs738.conjecture_proved_entry",
+          "statement_type": "UniformMordellCountSharp.Model",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "project": "polynomial-values-fueter-polya",
+      "upstream_folder": "project-07",
+      "lake_package": "polynomial_values_fueter_polya",
+      "lean_modules": 4787,
+      "proved_statement_modules_count": 4,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 636.45,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/polynomial-values-fueter-polya.axioms.txt",
+      "axioms_transcript_sha256": "62b195e14b260e54c8bd0c1d8418aa643fdda384d9ae1f07046ed2da735b8e0a",
+      "proved_entries": [
+        {
+          "module": "Statements.FueterPolyaConjectureProvedA",
+          "source_path": "Arithmetic/polynomial-values-fueter-polya/src/Statements/FueterPolyaConjectureProvedA.lean",
+          "theorem": "CoreArithmeticNs3896.conjecture_proved_entry",
+          "statement_type": "FueterPolyaConjecture.IntegerStatement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.PolynomialValuesProvedA",
+          "source_path": "Arithmetic/polynomial-values-fueter-polya/src/Statements/PolynomialValuesProvedA.lean",
+          "theorem": "CoreArithmeticNs1684.conjecture_proved_entry",
+          "statement_type": "PolynomialValues.FewValues",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.PolynomialValuesProvedB",
+          "source_path": "Arithmetic/polynomial-values-fueter-polya/src/Statements/PolynomialValuesProvedB.lean",
+          "theorem": "CoreArithmeticNs1562.conjecture_proved_entry",
+          "statement_type": "PolynomialValues.Sectors",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SerreUniformityQuestionProvedWD",
+          "source_path": "Arithmetic/polynomial-values-fueter-polya/src/Statements/SerreUniformityQuestionProvedWD.lean",
+          "theorem": "CoreArithmeticNs408.conjecture_proved_entry",
+          "statement_type": "SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "project": "vojta-conjecture-serre-uniformity",
+      "upstream_folder": "project-06",
+      "lake_package": "vojta_conjecture_serre_uniformity",
+      "lean_modules": 6154,
+      "proved_statement_modules_count": 3,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 1080.63,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/vojta-conjecture-serre-uniformity.axioms.txt",
+      "axioms_transcript_sha256": "410ec3254392c8419f6ec992bf4f7c73751c9b177424eea859c8dc8ce0cba51a",
+      "proved_entries": [
+        {
+          "module": "Statements.EffectiveMordellSharpProvedB",
+          "source_path": "Arithmetic/vojta-conjecture-serre-uniformity/src/Statements/EffectiveMordellSharpProvedB.lean",
+          "theorem": "CoreArithmeticNs2688.conjecture_proved_entry",
+          "statement_type": "EffectiveMordellSharp.AllDegrees",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SerreUniformityQuestionProvedWA",
+          "source_path": "Arithmetic/vojta-conjecture-serre-uniformity/src/Statements/SerreUniformityQuestionProvedWA.lean",
+          "theorem": "CoreArithmeticNs556.conjecture_proved_entry",
+          "statement_type": "SerreUniformityQuestion.LargeImageAbove (2 ^ 2 ^ 2 ^ 20)",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.VojtaConjectureProved",
+          "source_path": "Arithmetic/vojta-conjecture-serre-uniformity/src/Statements/VojtaConjectureProved.lean",
+          "theorem": "CoreArithmeticNs3808.conjecture_proved_entry",
+          "statement_type": "VojtaConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "project": "effective-faltings-cosets-bombieri-lang",
+      "upstream_folder": "project-05",
+      "lake_package": "effective_faltings_cosets_bombieri_lang",
+      "lean_modules": 7093,
+      "proved_statement_modules_count": 5,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 1164.75,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/effective-faltings-cosets-bombieri-lang.axioms.txt",
+      "axioms_transcript_sha256": "c551abcfac7d882720cc00f5d890daf431f2ea2693573848ec735053b4803906",
+      "proved_entries": [
+        {
+          "module": "Statements.BombieriLangConjectureProvedA",
+          "source_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Statements/BombieriLangConjectureProvedA.lean",
+          "theorem": "SchemesCurvesNs496.conjecture_proved_entry",
+          "statement_type": "BombieriLangConjecture.BombieriLangBound",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.BombieriLangHeightsProvedC",
+          "source_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Statements/BombieriLangHeightsProvedC.lean",
+          "theorem": "SchemesCurvesNs260.conjecture_proved_entry",
+          "statement_type": "BombieriLangHeights.WithForms",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveFaltingsCosetsProved",
+          "source_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Statements/EffectiveFaltingsCosetsProved.lean",
+          "theorem": "AbelianHeightsNs362.conjecture_proved_entry",
+          "statement_type": "EffectiveFaltingsCosets.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.FueterPolyaConjectureProvedB",
+          "source_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Statements/FueterPolyaConjectureProvedB.lean",
+          "theorem": "CoreArithmeticNs2116.conjecture_proved_entry",
+          "statement_type": "FueterPolyaConjecture.RationalCase",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SzpiroConjectureProvedA",
+          "source_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Statements/SzpiroConjectureProvedA.lean",
+          "theorem": "CoreArithmeticNs1460.conjecture_proved_entry",
+          "statement_type": "SzpiroConjecture.OverField \u2227 SzpiroConjecture.ConstantComputable",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "project": "uniform-bombieri-lang-hypersurfaces",
+      "upstream_folder": "project-04",
+      "lake_package": "uniform_bombieri_lang_hypersurfaces",
+      "lean_modules": 7806,
+      "proved_statement_modules_count": 4,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 1190.7,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/uniform-bombieri-lang-hypersurfaces.axioms.txt",
+      "axioms_transcript_sha256": "945fc4882832f25e5925c2429b926d05744000c9482bcf13ca7002b0e57c1298",
+      "proved_entries": [
+        {
+          "module": "Statements.BombieriLangHeightsProvedA",
+          "source_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/BombieriLangHeightsProvedA.lean",
+          "theorem": "SchemesCurvesNs630.conjecture_proved_entry",
+          "statement_type": "BombieriLangHeights.FromEquations",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.BombieriLangHypersurfaceProved",
+          "source_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/BombieriLangHypersurfaceProved.lean",
+          "theorem": "SchemesCurvesNs722.conjecture_proved_entry",
+          "statement_type": "BombieriLangHypersurface.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SerreUniformityQuestionProvedWB",
+          "source_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/SerreUniformityQuestionProvedWB.lean",
+          "theorem": "CoreArithmeticNs3156.conjecture_proved_entry",
+          "statement_type": "SerreUniformityQuestion.StrongUniformity",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.UniformBombieriLangProved",
+          "source_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Statements/UniformBombieriLangProved.lean",
+          "theorem": "CoreArithmeticNs3392.conjecture_proved_entry",
+          "statement_type": "UniformBombieriLang.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "project": "erdos-szemeredi-skolem-effective-mordell",
+      "upstream_folder": "project-03",
+      "lake_package": "erdos_szemeredi_skolem_effective_mordell",
+      "lean_modules": 8043,
+      "proved_statement_modules_count": 9,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 2965.37,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/erdos-szemeredi-skolem-effective-mordell.axioms.txt",
+      "axioms_transcript_sha256": "cde609b5825b560945912edd6795ddf679034c24d184faebc4ddc89041f8bfc1",
+      "proved_entries": [
+        {
+          "module": "Statements.EffectiveMordellProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/EffectiveMordellProved.lean",
+          "theorem": "CoreArithmeticNs3082.conjecture_proved_entry",
+          "statement_type": "EffectiveMordell.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveMordellSharpProvedA",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/EffectiveMordellSharpProvedA.lean",
+          "theorem": "CoreArithmeticNs1328.conjecture_proved_entry",
+          "statement_type": "EffectiveMordellSharp.Special",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveRidoutProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/EffectiveRidoutProved.lean",
+          "theorem": "CoreArithmeticNs3628.conjecture_proved_entry",
+          "statement_type": "EffectiveRidout.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ErdosSzemerediProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/ErdosSzemerediProved.lean",
+          "theorem": "CoreArithmeticNs2446.conjecture_proved_entry",
+          "statement_type": "ErdosSzemeredi.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.FueterPolyaExplicitProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/FueterPolyaExplicitProved.lean",
+          "theorem": "CoreArithmeticNs1080.conjecture_proved_entry",
+          "statement_type": "FueterPolyaExplicit.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.HeightConjectureProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/HeightConjectureProved.lean",
+          "theorem": "CoreArithmeticNs1760.conjecture_proved_entry",
+          "statement_type": "HeightConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SkolemPositivityProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/SkolemPositivityProved.lean",
+          "theorem": "LinearRecurrenceNs160.conjecture_proved_entry",
+          "statement_type": "SkolemPositivity.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SkolemProblemProved",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/SkolemProblemProved.lean",
+          "theorem": "LinearRecurrenceNs32.conjecture_proved_entry",
+          "statement_type": "SkolemProblem.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.UniformMordellCountSharpProvedC",
+          "source_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Statements/UniformMordellCountSharpProvedC.lean",
+          "theorem": "CoreArithmeticNs3176.conjecture_proved_entry",
+          "statement_type": "UniformMordellCountSharp.Count",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "project": "bogomolov-miyaoka-yau-effective-faltings",
+      "upstream_folder": "project-02",
+      "lake_package": "bogomolov_miyaoka_yau_effective_faltings",
+      "lean_modules": 11459,
+      "proved_statement_modules_count": 5,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 3734.63,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/bogomolov-miyaoka-yau-effective-faltings.axioms.txt",
+      "axioms_transcript_sha256": "7e3644e9abfbd059d738c2bcc8d5a0d82a55936ccbbd91823d5ceadf3057eafc",
+      "proved_entries": [
+        {
+          "module": "Statements.AbcInequalityRelativeProvedB",
+          "source_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/AbcInequalityRelativeProvedB.lean",
+          "theorem": "CoreArithmeticNs546.conjecture_proved_entry",
+          "statement_type": "AbcInequalityRelative.AllDegrees",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.BogomolovMiyaokaYauProved",
+          "source_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/BogomolovMiyaokaYauProved.lean",
+          "theorem": "CoreArithmeticNs3842.conjecture_proved_entry",
+          "statement_type": "BogomolovMiyaokaYau.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveFaltingsProved",
+          "source_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/EffectiveFaltingsProved.lean",
+          "theorem": "CoreArithmeticNs2140.conjecture_proved_entry",
+          "statement_type": "EffectiveFaltings.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.EffectiveShafarevichProved",
+          "source_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/EffectiveShafarevichProved.lean",
+          "theorem": "CoreArithmeticNs3046.conjecture_proved_entry",
+          "statement_type": "EffectiveShafarevich.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SharpMordellConjectureProved",
+          "source_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/SharpMordellConjectureProved.lean",
+          "theorem": "CoreArithmeticNs1210.conjecture_proved_entry",
+          "statement_type": "SharpMordellConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "project": "bombieri-lang-shafarevich-torsion",
+      "upstream_folder": "project-01",
+      "lake_package": "bombieri_lang_shafarevich_torsion",
+      "lean_modules": 13129,
+      "proved_statement_modules_count": 6,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 3887.63,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/bombieri-lang-shafarevich-torsion.axioms.txt",
+      "axioms_transcript_sha256": "bc773030b037890c44331784941a1e4c269a5a13328edd8f239db5954ff93b2c",
+      "proved_entries": [
+        {
+          "module": "Statements.BombieriLangConjectureProvedB",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/BombieriLangConjectureProvedB.lean",
+          "theorem": "SchemesCurvesNs696.conjecture_proved_entry",
+          "statement_type": "BombieriLangConjecture.LangVojtaFiniteness",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.LangSilvermanConjectureProved",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/LangSilvermanConjectureProved.lean",
+          "theorem": "AbelianHeightsNs138.conjecture_proved_entry",
+          "statement_type": "LangSilvermanConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ShafarevichVarietiesProvedA",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/ShafarevichVarietiesProvedA.lean",
+          "theorem": "CoreArithmeticNs972.conjecture_proved_entry",
+          "statement_type": "ShafarevichVarieties.Hypersurfaces",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ShafarevichVarietiesProvedB",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/ShafarevichVarietiesProvedB.lean",
+          "theorem": "PolynomialRingsNs1964.conjecture_proved_entry",
+          "statement_type": "ShafarevichVarieties.Varieties",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.SzpiroConjectureSharpProvedF",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/SzpiroConjectureSharpProvedF.lean",
+          "theorem": "CoreArithmeticNs3286.conjecture_proved_entry",
+          "statement_type": "SzpiroConjectureSharp.OverField",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.TorsionConjectureProved",
+          "source_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Statements/TorsionConjectureProved.lean",
+          "theorem": "AbelianHeightsNs146.conjecture_proved_entry",
+          "statement_type": "TorsionConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "project": "zilber-pink-conjecture-and-heights",
+      "upstream_folder": "project-zilber-pink",
+      "lake_package": "zilber_pink_conjecture_and_heights",
+      "lean_modules": 12611,
+      "proved_statement_modules_count": 2,
+      "status": "PASS",
+      "build_exit_code": 0,
+      "axioms_exit_code": 0,
+      "build_elapsed_seconds": 2896.75,
+      "nonstandard_axioms": [],
+      "axioms_transcript": "verification/axioms/zilber-pink-conjecture-and-heights.axioms.txt",
+      "axioms_transcript_sha256": "87e54529320d81f190a85ed2e685a913e2567e32f9478274cd226f7e651f8d9b",
+      "proved_entries": [
+        {
+          "module": "Statements.ZilberPinkConjectureProvedC",
+          "source_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Statements/ZilberPinkConjectureProvedC.lean",
+          "theorem": "CoreArithmeticNs542.conjecture_proved_entry",
+          "statement_type": "ZilberPinkConjecture.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "module": "Statements.ZilberPinkHeightsProvedC",
+          "source_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Statements/ZilberPinkHeightsProvedC.lean",
+          "theorem": "CoreArithmeticNs1090.conjecture_proved_entry",
+          "statement_type": "ZilberPinkHeights.Statement",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -143,14 +143,14 @@ theorem convex_measure_eq_lem_5342 (hu : (CoreArithmeticNs226.fin u).ConvexMeasu
 theorem WittSubspaceNs282.convex_measure_le_lem_860 (h : S.WittSubspaceNs282 T) (h' : S.WittSubspaceNs282 T') (hu : (CoreArithmeticNs226.fin u).ConvexMeasureSitesNs2 R) (hg : 0 ≤ g) (V : S.MatrixLinearNs1734) :
     S.mvpolyPolySuppDef u g (T ⊔ T') V ≤ S.mvpolyPolySuppDef u g T V + S.mvpolyPolySuppDef u g T' V + S.logPrimeSumDef T T' :=
   convex_measure_le_of_tendsto_lem_36 (tendsto_eq_lem_428 hu hg (T ⊔ T') V) (by simpa only [add_div] using
-    ((tendsto_eq_lem_428 hu hg T V).add (tendsto_eq_lem_428 hu hg T' V)).add (h.tendsto_log_prime_eq_lem h'))
+                                           ((tendsto_eq_lem_428 hu hg T V).add (tendsto_eq_lem_428 hu hg T' V)).add (h.tendsto_log_prime_eq_lem h'))
     (.of_forall fun i => (log_sum_le_lem_56 (tendsto_eventually_lem_18 hg i) (h.word i) (h'.word i)).trans
       (add_le_add le_rfl (log_prime_prop_lem_2 (h.word i) (h'.word i) _)))
 
 theorem WittSubspaceNs282.convex_measure_le_lem_2098 (h : S.WittSubspaceNs282 T) (h' : S.WittSubspaceNs282 T') (hu : (CoreArithmeticNs226.fin u).ConvexMeasureSitesNs2 R) (hg : 0 ≤ g) (V : S.MatrixLinearNs1734) :
     S.mvpolyPolySuppDef u g V (T ⊓ T') ≤ S.mvpolyPolySuppDef u g V T + S.mvpolyPolySuppDef u g V T' + S.logPrimeSumDef T T' :=
   convex_measure_le_of_tendsto_lem_36 (tendsto_eq_lem_428 hu hg V (T ⊓ T')) (by simpa only [add_div] using
-    ((tendsto_eq_lem_428 hu hg V T).add (tendsto_eq_lem_428 hu hg V T')).add (h.tendsto_log_prime_eq_lem h'))
+                                           ((tendsto_eq_lem_428 hu hg V T).add (tendsto_eq_lem_428 hu hg V T')).add (h.tendsto_log_prime_eq_lem h'))
     (.of_forall fun i => (log_sum_le_lem_20 (tendsto_eventually_lem_18 hg i) (h.word i) (h'.word i)).trans
       (add_le_add le_rfl (log_prime_prop_lem_2 (h.word i) (h'.word i) _)))
 

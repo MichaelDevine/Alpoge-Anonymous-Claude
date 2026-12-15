@@ -108,7 +108,7 @@ theorem convex_measure_eq_of_matrix_det_lem_28 {N : ConvexMeasureNs826.{0} K} {�
 
 theorem convex_measure_le_lem_2882 : 𝔟.artinGaloisDef_56 ≤ M.mass_2 := by
   simpa [ConvexMeasureNs826.card_eq_lem_38, 𝔟.convex_measure_eq_lem_3672 (g := (1 : Matrix (Fin 2) (Fin 2) K)) (by simp)] using
-    ConvexMeasureNs826.tendsto_mono_exists_lem_2.monotone (le_top : 𝔟.mvpoly_poly_ideal_eq_zero_lem_10 1 1 ≤ ⊤)
+                                         ConvexMeasureNs826.tendsto_mono_exists_lem_2.monotone (le_top : 𝔟.mvpoly_poly_ideal_eq_zero_lem_10 1 1 ≤ ⊤)
 
 end MatrixLinearNs1896
 end ConvexMeasureNs2026

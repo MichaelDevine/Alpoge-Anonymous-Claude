@@ -68,7 +68,7 @@ theorem core_arithmetic_exists_lem_1050 {submoduleAbsDef_18 : ℕ} (abs_lt_lem_4
   have a2 := fun I => mem_ball_zero_iff.2 ((a1 I).trans_lt (show ε < 1 by linarith))
   have mvpolyPolyIdealDef_20 := fun y I => ((ch y).pt _ (a2 I)).1.1
   have dl : ∀ y I, derivDef_10 D y.1 (χ y (a I)) ≤ ε ^ 2 := fun y I => le_trans (by simpa only [(ch y).combinatorics_graph_eq_lem_462.1, zero_sub, norm_neg] using
-    (((ch y).pt 0 (mem_ball_self one_pos)).2.2 _ (a2 I)).2) (pow_le_pow_left₀ (norm_nonneg _) (a1 I) 2)
+        (((ch y).pt 0 (mem_ball_self one_pos)).2.2 _ (a2 I)).2) (pow_le_pow_left₀ (norm_nonneg _) (a1 I) 2)
   have d1 : (ε / (2 * m)) ^ 2 / c₁ ≤ ε ^ 2 := (div_le_self (by positivity) c1).trans
     (pow_le_pow_left₀ (by positivity) (div_le_self ε0.le (by linarith)) 2)
   have e1 : ε ^ 2 ≤ 1 := pow_le_one₀ ε0.le (by linarith)

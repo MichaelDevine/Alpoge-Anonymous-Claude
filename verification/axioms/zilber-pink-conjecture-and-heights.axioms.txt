@@ -1,0 +1,14 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [15/15]: Arithmetic/zilber-pink-conjecture-and-heights (upstream: Arithmetic/project-zilber-pink, package: zilber_pink_conjecture_and_heights)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 12611 | lake build exit code: 0 | elapsed: 2896.75s
+
+# Module: Statements.ZilberPinkConjectureProvedC (Arithmetic/zilber-pink-conjecture-and-heights/src/Statements/ZilberPinkConjectureProvedC.lean)
+# Proved Statement Type: ZilberPinkConjecture.Statement
+'CoreArithmeticNs542.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.ZilberPinkHeightsProvedC (Arithmetic/zilber-pink-conjecture-and-heights/src/Statements/ZilberPinkHeightsProvedC.lean)
+# Proved Statement Type: ZilberPinkHeights.Statement
+'CoreArithmeticNs1090.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

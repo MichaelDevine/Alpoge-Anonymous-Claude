@@ -1,0 +1,14 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [01/15]: Arithmetic/abc-number-fields-and-relative-abc (upstream: Arithmetic/project-13, package: abc_number_fields_and_relative_abc)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 3176 | lake build exit code: 0 | elapsed: 434.43s
+
+# Module: Statements.AbcInequalityFieldsProved (Arithmetic/abc-number-fields-and-relative-abc/src/Statements/AbcInequalityFieldsProved.lean)
+# Proved Statement Type: AbcInequalityFields.Statement
+'CoreArithmeticNs2140.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.AbcInequalityRelativeProvedA (Arithmetic/abc-number-fields-and-relative-abc/src/Statements/AbcInequalityRelativeProvedA.lean)
+# Proved Statement Type: AbcInequalityRelative.RelativeForm
+'CoreArithmeticNs252.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

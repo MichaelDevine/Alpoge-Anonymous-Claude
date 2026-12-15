@@ -34,7 +34,7 @@ theorem core_arithmetic_le_of_tendsto_lem_8 (h : S.CoreArithmeticNs42 y x) (fin 
 
 theorem tendsto_eventually_lem_28 (h : S.CoreArithmeticNs42 y x) (h' : S.CoreArithmeticNs42 y x') : x = x' :=
   eq_of_dist_eq_zero (tendsto_nhds_unique (h.tendsto_eq_lem_554 h') (by simpa only [dist_self, zero_div] using
-    tendsto_const_nhds))
+               tendsto_const_nhds))
 
 theorem tendsto_eq_lem_94 (h : S.CoreArithmeticNs42 y x) {n : ℕ → ℕ}
     (approx : ∀ ε > 0, ∃ a, ∃ x' ∈ S.ConvexMeasureCalculusNs a, dist x x' < ε ∧

@@ -185,7 +185,7 @@ protected theorem tensor_liouville_prop_lem_2 {A : Type} [Fintype A] [DecidableE
         one_lt_two _⟩
   have e1 := F.tensor_liouville_le_lem_2 (core_arithmetic_prop_of_card_lem_10 (A := Fin k → Bool) (B := Fin n → A) univ (by simpa using h1)).tensor_liouville_le_lem_2 y
   have e2 := F.tensor_liouville_le_lem_2 (core_arithmetic_prop_of_card_lem_10 (A := Fin n → A) (B := Fin (k + 1) → Bool) univ (by simpa using
-      h2.le)).tensor_liouville_le_lem_2 y
+                                                    h2.le)).tensor_liouville_le_lem_2 y
   have r1 := Real.log_le_log (by positivity) (by exact_mod_cast h1 : (2 : ℝ) ^ k ≤ (Fintype.card A :
       ℝ) ^ n)
   have r2 := Real.log_le_log (by positivity) (by exact_mod_cast h2.le : (Fintype.card A : ℝ) ^ n ≤

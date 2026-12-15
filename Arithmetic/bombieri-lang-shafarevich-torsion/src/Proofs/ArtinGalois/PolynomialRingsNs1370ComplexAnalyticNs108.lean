@@ -228,7 +228,7 @@ theorem artin_galois_eventually_of_mvpoly_poly_lem [Finite τ] (P : ℕ → MvPo
   obtain ⟨A, rfl⟩ := (mem_range_map_iff_coeffs_subset (f := algebraMap S.PolynomialRingsStruct14 Q) (x := A)).2 fun a q => by
     obtain ⟨α, -, rfl⟩ := mem_coeffs_iff.1 q
     exact ⟨⟨_, S.coreArithmeticDef_8 h (by filter_upwards [e, hP, mvpoly_poly_coeff_eventually_lem_4 (τ := τ) (K := ArtinGaloisStruct462)] with n x y z using
-        (by have w : (val_mem_lem n A).coeff α ∈ (E n).F := x ▸ y.2 α; rw [z] at w; exact w))⟩, rfl⟩
+                    (by have w : (val_mem_lem n A).coeff α ∈ (E n).F := x ▸ y.2 α; rw [z] at w; exact w))⟩, rfl⟩
   exact ⟨A, e⟩
 theorem artin_galois_eventually_of_mvpoly_poly_lem_12 [Finite τ] (P : ∀ n, MvPolynomial τ (S.d n).K) {b : ℕ} (hP : ∀ᶠ n in convexMeasureDef_686, (P n).totalDegree ≤ b) :
     ∃ A, ∀ᶠ n in convexMeasureDef_686, S.sum_iff_lem n A = map (S.d n).σ (P n) := by

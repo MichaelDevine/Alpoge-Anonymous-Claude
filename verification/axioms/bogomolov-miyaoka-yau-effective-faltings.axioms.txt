@@ -1,0 +1,26 @@
+# Deobfuscated Alpoge-Anonymous-Claude Lean 4.34.1 Axiom Verification Transcript
+# Contact: Michael Devine | mike@circumjovial.com | https://circumjovial.com
+# Verified Date: 2026-12-15 PST (America/Los_Angeles)
+# Project [13/15]: Arithmetic/bogomolov-miyaoka-yau-effective-faltings (upstream: Arithmetic/project-02, package: bogomolov_miyaoka_yau_effective_faltings)
+# Toolchain: leanprover/lean4:v4.34.1 | Mathlib: d13f23b723b8a846827a245b89c10fc7d3f11612
+# Project Lean Modules: 11459 | lake build exit code: 0 | elapsed: 3734.63s
+
+# Module: Statements.AbcInequalityRelativeProvedB (Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/AbcInequalityRelativeProvedB.lean)
+# Proved Statement Type: AbcInequalityRelative.AllDegrees
+'CoreArithmeticNs546.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.BogomolovMiyaokaYauProved (Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/BogomolovMiyaokaYauProved.lean)
+# Proved Statement Type: BogomolovMiyaokaYau.Statement
+'CoreArithmeticNs3842.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.EffectiveFaltingsProved (Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/EffectiveFaltingsProved.lean)
+# Proved Statement Type: EffectiveFaltings.Statement
+'CoreArithmeticNs2140.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.EffectiveShafarevichProved (Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/EffectiveShafarevichProved.lean)
+# Proved Statement Type: EffectiveShafarevich.Statement
+'CoreArithmeticNs3046.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+# Module: Statements.SharpMordellConjectureProved (Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Statements/SharpMordellConjectureProved.lean)
+# Proved Statement Type: SharpMordellConjecture.Statement
+'CoreArithmeticNs1210.conjecture_proved_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

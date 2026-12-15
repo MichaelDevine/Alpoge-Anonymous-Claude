@@ -197,8 +197,8 @@ theorem CoreArithmeticNs228.derivDef_2 (p : CoreArithmeticNs228 e c o) (κ : W �
       rw [t1, mv, mm, tt, sub_self]) fun d' u => by
     change q _ o - τ _ = 0
     rw [t2, ← matrix_linear_ne_zero_lem_334 { toFun := fun x => conj (d' (κ x))
-                        map_add' := fun x y => by rw [map_add, map_add, map_add]
-                        map_smul' := fun a x => by rw [LinearMap.map_smulₛₗ κ, map_smul, smul_eq_mul, map_mul, conj_conj]; rfl } d'
+                                              map_add' := fun x y => by rw [map_add, map_add, map_add]
+                                              map_smul' := fun a x => by rw [LinearMap.map_smulₛₗ κ, map_smul, smul_eq_mul, map_mul, conj_conj]; rfl } d'
       (fun x => by
         change _ = conj (conj (d' (κ (κ x))))
         rw [conj_conj, hκ]), p.co, map_zero, sub_zero]

@@ -40,9 +40,9 @@ theorem matrix_linear_eq_lem_566 : IsMatrixExistsPred12 := by
                    map_one' := by simp only [map_one]; exact blockDiagonal_one
                    map_mul' := fun a b => by simp only [map_mul]; exact blockDiagonal_mul _ _ }
             matrix_fld_24 := { toFun := fun a => blockDiagonal fun _ : q => R.matrix_fld_24 a
-                         map_add' := fun a b => by simp only [map_add]; exact blockDiagonal_add _ _
-                         map_smul' := fun c a => by
-                           simp only [map_smul, RingHom.id_apply]; exact blockDiagonal_smul c (fun _ : q => R.matrix_fld_24 a) }
+                               map_add' := fun a b => by simp only [map_add]; exact blockDiagonal_add _ _
+                               map_smul' := fun c a => by
+                                 simp only [map_smul, RingHom.id_apply]; exact blockDiagonal_smul c (fun _ : q => R.matrix_fld_24 a) }
             Hp := fun a b => if a.2 = b.2 then R.Hp a.1 b.1 else 0
             pos := ?_, inv := ?_, deriv_sum_eq_of_coeff_lem := ?_ }, fun γ => rfl, fun a => rfl⟩
   · intro v core_arithmetic_eq_lem_15176
