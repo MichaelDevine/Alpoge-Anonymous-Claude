@@ -1,0 +1,27 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs3364CoreArithmeticStruct360
+import Proofs.CoreArithmetic.ECoreArithmeticEqPart13
+import Proofs.CoreArithmetic.ECoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs42CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs216CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs908CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs48CoreArithmeticEq
+import Proofs.CoreArithmetic.PolynomialRingsNs34WittSubspaceEq
+import Proofs.CoreArithmetic.CoreArithmeticNs2322CoreArithmeticEqPart2
+
+namespace Arithmetic2.E.CoreArithmeticNs3364
+
+theorem core_arithmetic_prop_lem_3032 : CoreArithmeticStruct360 where
+  var := core_arithmetic_eq_lem_19060
+  coprimeDef_2 := core_arithmetic_eq_lem_6440
+  rep := CoreArithmeticNs42.core_arithmetic_eq_lem_13696
+  core_arithmetic_eq_lem_19302 := CoreArithmeticNs42.core_arithmetic_eq_lem_19302
+  fib := CoreArithmeticNs216.core_arithmetic_eq_lem_4700
+  core_arithmetic_eq_lem_15508 := CoreArithmeticNs216.core_arithmetic_eq_lem_15508
+  steps :=
+    let ⟨e1, e2, core_arithmetic_le_lem_4728, abelianHeightsDef_260, mk, abs_eq_lem_1284, log_sum_prod_exists_lem, r1, r2, _, IsCombinatoricsGraphLtPred14⟩ := CoreArithmeticNs908.core_arithmetic_eq_lem_25350
+    ⟨e1, e2, core_arithmetic_le_lem_4728, abelianHeightsDef_260, mk, abs_eq_lem_1284, log_sum_prod_exists_lem, r1, r2, IsCombinatoricsGraphLtPred14⟩
+  MatrixLinearNs2798 := CoreArithmeticNs48.core_arithmetic_eq_lem_16744 core_arithmetic_eq_lem_19060 core_arithmetic_eq_lem_6440 CoreArithmeticNs42.core_arithmetic_eq_lem_13696
+  exact := PolynomialRingsNs34.witt_subspace_eq_of_mvpoly_poly_lem_350
+  IsCombinatoricsGraphIffPred16 := CoreArithmeticNs2322.CombinatoricsGraphNs812.core_arithmetic_le_lem_6760 CoreArithmeticNs2322.combinatorics_graph_eq_lem_4776 CoreArithmeticNs2322.combinatorics_graph_le_lem_138 CoreArithmeticNs2322.combinatorics_graph_le_lem_70 CoreArithmeticNs2322.combinatorics_graph_eq_lem_5312 CoreArithmeticNs2322.CombinatoricsGraphNs812.core_arithmetic_le_lem_5682
+
+end Arithmetic2.E.CoreArithmeticNs3364

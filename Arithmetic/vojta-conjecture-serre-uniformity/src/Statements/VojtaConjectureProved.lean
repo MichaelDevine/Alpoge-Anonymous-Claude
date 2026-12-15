@@ -1,0 +1,5 @@
+import Statements.VojtaConjectureDefinitions
+import Proofs.WittSubspace.TowerBoundsPolynomialRingsMvpoly
+
+theorem CoreArithmeticNs3808.conjecture_proved_entry : VojtaConjecture.Statement :=
+  SchemesCurvesNs864.iff.mpr ⟨Arithmetic2.TowerBounds.witt_subspace_eq_lem_2492, Arithmetic2.TowerBounds.witt_subspace_eq_lem_1210⟩

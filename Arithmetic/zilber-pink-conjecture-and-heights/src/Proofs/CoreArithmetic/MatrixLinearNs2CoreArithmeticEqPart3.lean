@@ -1,0 +1,15 @@
+import Proofs.CoreArithmetic.MatrixLinearNs1452MatrixLinearEq
+import Proofs.CoreArithmetic.MatrixLinearNs2CoreArithmeticEqPart2
+import Proofs.CombinatoricsGraph.MatrixLinearNs2CoreArithmeticNs3162
+import Proofs.CoreArithmetic.MatrixLinearNs2CoreArithmeticEq
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.MatrixLinearNs1452.MatrixLinearNs2
+
+theorem core_arithmetic_eq_lem_21286 : IsArtinGaloisLtPred84 := core_arithmetic_prop_lem_422 MatrixLinearNs208
+theorem core_arithmetic_eq_lem_20056 : IsMatrixLinearExistsPred376 := core_arithmetic_eq_lem_12114 MatrixLinearNs208
+theorem core_arithmetic_eq_lem_3836 : IsCardNcardAbsIffPred := combinatorics_graph_eq_lem_4136 MatrixLinearNs208
+theorem core_arithmetic_eq_lem_5578 : TensorLiouvilleNs22 := complex_analytic_eq_lem_220 core_arithmetic_eq_lem_3836
+theorem core_arithmetic_eq_lem_9762 : IsMatrixLinearExistsPred404 := core_arithmetic_eq_lem_8442 MatrixLinearNs208
+
+end PureShimura.MatrixLinearNs1452.MatrixLinearNs2

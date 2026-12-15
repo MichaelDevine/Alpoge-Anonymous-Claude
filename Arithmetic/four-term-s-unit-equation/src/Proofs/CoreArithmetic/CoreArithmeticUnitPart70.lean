@@ -1,0 +1,2 @@
+module
+public import Proofs.PolynomialRings.FieldArtinGalois3028Part2

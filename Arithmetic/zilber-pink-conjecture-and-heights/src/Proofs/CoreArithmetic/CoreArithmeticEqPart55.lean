@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.XCoreArithmeticEqPart4
+import Proofs.MatrixLinear.ArtinGaloisNs1208MatrixLinearEq
+import Proofs.WittSubspace.FMatrixMatrix106
+import Proofs.ArtinGalois.FArtinGaloisMvpoly
+
+set_option autoImplicit false
+
+theorem PureShimura.PolynomialRingsNs1568.H.X.core_arithmetic_eq_lem_23302 : PureShimura.PolynomialRingsNs1568.IsPolynomialRingsEqPred254 := PureShimura.PolynomialRingsNs1568.H.X.core_arithmetic_eq_lem_1464 PureShimura.PolynomialRingsNs1568.H.F.mvpoly_poly_exists_lem_126 PureShimura.PolynomialRingsNs1568.H.F.artin_galois_eq_lem_5576 PureShimura.PolynomialRingsNs1568.H.ArtinGaloisNs1208.core_arithmetic_eq_lem_224

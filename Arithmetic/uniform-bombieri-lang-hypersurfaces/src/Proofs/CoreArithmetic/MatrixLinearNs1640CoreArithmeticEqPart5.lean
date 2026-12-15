@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.AbelianHeights.MatrixLinearGradedNs4BasicAbelianHeightsEq
+import Proofs.ComplexAnalytic.PolynomialRingsNs408AbelianHeightsEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.MatrixLinearNs1640
+
+theorem core_arithmetic_eq_lem_19186 : Z.IsMvpolyPolyIdealExistsPred120 := abs_le_lem_422 complex_analytic_eq_lem_158
+
+end AbelianHeightsNs446.MatrixLinearNs1640

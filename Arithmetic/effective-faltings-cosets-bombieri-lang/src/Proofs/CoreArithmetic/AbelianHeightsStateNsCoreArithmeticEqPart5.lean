@@ -1,0 +1,16 @@
+import Proofs.AbelianHeights.AbelianHeightsStateNsStateSubmoduleMem284
+import Proofs.MatrixLinear.CoreArithmeticNs12Sum76
+import Proofs.MatrixLinear.CoreArithmeticNs12MatrixLinearNe
+import Proofs.PolynomialRings.CoreArithmeticNs12CardMvpolyPoly
+import Proofs.AbelianHeights.CoreArithmeticNs12MatrixDet24
+import Proofs.AbelianHeights.CoreArithmeticNs12LogHeightLog
+import Proofs.AbelianHeights.CoreArithmeticNs12AbelianHeightsEq
+
+namespace Arithmetic2.AbelianHeightsStateNs
+
+open CoreArithmeticNs12
+
+theorem core_arithmetic_eq_lem_6658 : IsAbelianHeightsEqPred342 := fun h =>
+  abelian_heights_lt_lem_74 h matrix_linear_ne_zero_lem_846 matrix_linear_ne_zero_lem_144 polynomial_rings_eq_lem_6476 prod_ne_zero_lem_2 supp_eq_lem_40
+
+end Arithmetic2.AbelianHeightsStateNs

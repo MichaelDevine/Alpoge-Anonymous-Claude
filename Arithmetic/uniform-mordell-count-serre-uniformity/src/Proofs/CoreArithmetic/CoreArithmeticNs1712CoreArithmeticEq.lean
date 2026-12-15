@@ -1,0 +1,9 @@
+import Proofs.CoreArithmetic.CoreArithmeticUnitPart52
+import Proofs.CoreArithmetic.CoreArithmeticNs1714CoreArithmetic884Part2
+
+namespace Arithmetic2.CoreArithmeticNs1712
+
+theorem core_arithmetic_eq_lem_23408 : Arithmetic2.V.MatrixLinearNs768.IsCoreArithmeticEqPred762 Arithmetic2.V.MatrixLinearNs768.linearRecurrenceDef_166 :=
+  Arithmetic2.Variants.PolynomialRingsNs966.CoreArithmeticNs1714.core_arithmetic_eq_lem_14320 Arithmetic2.VojtaEffective.Closed2.core_arithmetic_eq_lem_14566
+
+end Arithmetic2.CoreArithmeticNs1712

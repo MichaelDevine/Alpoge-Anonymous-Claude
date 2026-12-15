@@ -1,0 +1,14 @@
+import Proofs.WittSubspace.CoreArithmeticNs2618SumLePrime
+import Proofs.CoreArithmetic.CoreArithmeticNs2618CoreArithmeticEqPart2
+import Proofs.ConvexMeasure.CoreArithmeticNs2618ConvexMeasureEq
+import Proofs.CoreArithmetic.CoreArithmeticNs2618LogSumLe
+import Proofs.CoreArithmetic.CoreArithmeticNs2618SumMem446
+import Proofs.CoreArithmetic.CoreArithmeticNs2618CoreArithmeticLe
+
+namespace ExplicitBounds.CoreArithmeticNs2618
+
+theorem core_arithmetic_eq_lem_21036 : CoreArithmeticStruct402 :=
+  ⟨witt_subspace_eq_lem_2098, prime_eq_lem_146, core_arithmetic_eq_lem_24046, log_le_lem_546, core_arithmetic_eq_lem_2460,
+    core_arithmetic_eq_lem_8106, core_arithmetic_eq_lem_19266, core_arithmetic_eq_lem_3624, core_arithmetic_eq_lem_5300, core_arithmetic_lt_lem_676⟩
+
+end ExplicitBounds.CoreArithmeticNs2618

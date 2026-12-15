@@ -1,0 +1,116 @@
+module
+public import Proofs.PolynomialRings.BinaryValuesArtinGaloisMem
+public import Proofs.PolynomialRings.BinaryValuesMono
+public import Proofs.CombinatoricsGraph.BinaryValuesCoreArithmeticMatrix
+public import Proofs.CombinatoricsGraph.BinaryValuesAbelianHeightsLe
+public import Proofs.PolynomialRings.BinaryValuesSuppCoeffMem
+public import Proofs.PolynomialRings.BinaryValuesPolyCoeffMem
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsNe
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRings662
+public import Proofs.PolynomialRings.BinaryValuesCardLe262
+public import Proofs.PolynomialRings.BinaryValuesSumProd2
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart4
+public import Proofs.CombinatoricsGraph.BinaryValuesAbsLeNat
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart2
+public import Proofs.LinearRecurrence.BinaryValuesSuppExistsMvpoly
+public import Proofs.PolynomialRings.BinaryValuesMvpolyPolyCoeff
+public import Proofs.CoreArithmetic.BinaryValuesAbsLe1346
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart6
+public import Proofs.PolynomialRings.BinaryValuesMatrixLinearEq
+public import Proofs.ArtinGalois.BinaryValuesArtinGaloisEq
+public import Proofs.PolynomialRings.BinaryValuesAbsLe1596
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart3
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEq
+public import Proofs.PolynomialRings.BinaryValuesPolyEq370
+public import Proofs.PolynomialRings.BinaryValuesDerivEqZero
+public import Proofs.CoreArithmetic.BinaryValuesAbsLe446
+public import Proofs.PolynomialRings.BinaryValuesWittSubspaceEq
+public import Proofs.PolynomialRings.BinaryValuesDegLe74
+public import Proofs.WittSubspace.BinaryValuesCombinatoricsGraph576
+public import Proofs.CombinatoricsGraph.BinaryValuesNatDegNe
+public import Proofs.PolynomialRings.BinaryValuesAbsIff126
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRings738
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsSubset
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRings898
+public import Proofs.PolynomialRings.BinaryValuesTensorLiouvillePred8
+public import Proofs.PolynomialRings.BinaryValuesSchemesCurvesExists
+public import Proofs.MatrixLinear.BinaryValuesCoreArithmeticNe
+public import Proofs.PolynomialRings.BinaryValuesMvpolyPolyEq
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart8
+public import Proofs.ZetaLSeries.BinaryValuesZetaLseriesNe
+public import Proofs.ZetaLSeries.BinaryValuesAbsZmodEq
+public import Proofs.ZetaLSeries.ZetaLSeriesNs18PrimeSumLe
+public import Proofs.PolynomialRings.BinaryValuesCoreArithmeticNe
+public import Proofs.CombinatoricsGraph.BinaryValuesLogSqrtLe
+public import Proofs.PolynomialRings.BinaryValuesMatrixLinearEqPart2
+public import Proofs.CoreArithmetic.BinaryValuesCoreArithmeticEqPart2
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsCard
+public import Proofs.CombinatoricsGraph.BinaryValuesCombinatoricsGraphEq
+public import Proofs.CoreArithmetic.BinaryValuesArtinGaloisMem
+public import Proofs.CoreArithmetic.BinaryValuesCoreArithmeticEqPart3
+public import Proofs.PolynomialRings.BinaryValuesPolynomialRingsEqPart7
+public import Proofs.PolynomialRings.BinaryValuesAbsEqZero
+public import Proofs.PolynomialRings.BinaryValuesProj
+
+@[expose] public section
+
+namespace Arithmetic2.Deduction.BinaryValues
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  coreArithmeticDef_296 := coreArithmeticDef_296
+  polynomial_rings_eq_lem_7172 := polynomial_rings_eq_lem_7172
+  matrixAbsDef_16 := matrixAbsDef_16
+  combinatorics_graph_exists_lem_192 := combinatorics_graph_exists_lem_192
+  polynomial_rings_eq_lem_2702 := polynomial_rings_eq_lem_2702
+  polynomial_rings_eq_lem_1728 := polynomial_rings_eq_lem_1728
+  polynomial_rings_eq_lem_3628 := polynomial_rings_eq_lem_3628
+  polynomial_rings_eq_lem_3826 := polynomial_rings_eq_lem_3826
+  polynomial_rings_eq_lem_636 := polynomial_rings_eq_lem_636
+  polyDef_34 := polyDef_34
+  polynomial_rings_eq_lem_7028 := polynomial_rings_eq_lem_7028
+  combinatorics_graph_eq_lem_576 := combinatorics_graph_eq_lem_576
+  artin_galois_eq_lem_9820 := artin_galois_eq_lem_9820
+  abelianHeightsDef_528 := abelianHeightsDef_528
+  polynomial_rings_eq_lem_3076 := polynomial_rings_eq_lem_3076
+  core_arithmetic_eq_lem_21192 := core_arithmetic_eq_lem_21192
+  polynomial_rings_eq_lem_4356 := polynomial_rings_eq_lem_4356
+  polynomial_rings_eq_lem_4536 := polynomial_rings_eq_lem_4536
+  artin_galois_eq_lem_9200 := artin_galois_eq_lem_9200
+  polynomial_rings_eq_lem_3186 := polynomial_rings_eq_lem_3186
+  polynomial_rings_eq_lem_3744 := polynomial_rings_eq_lem_3744
+  polynomial_rings_eq_lem_2426 := polynomial_rings_eq_lem_2426
+  polynomial_rings_eq_lem_4906 := polynomial_rings_eq_lem_4906
+  polynomial_rings_ne_zero_lem_518 := polynomial_rings_ne_zero_lem_518
+  core_arithmetic_lt_lem_488 := core_arithmetic_lt_lem_488
+  transport := convex_measure_le_lem_14
+  abs_eq_lem_246 := abs_eq_lem_246
+  witt_subspace_eq_lem_3216 := witt_subspace_eq_lem_3216
+  combinatorics_graph_eq_lem_3318 := combinatorics_graph_eq_lem_3318
+  polynomial_rings_eq_lem_214 := polynomial_rings_eq_lem_214
+  polynomial_rings_exists_lem_44 := polynomial_rings_exists_lem_44
+  polynomial_rings_eq_lem_688 := polynomial_rings_eq_lem_688
+  deg_le_lem_56 := deg_le_lem_56
+  abs_le_lem_854 := abs_le_lem_854
+  parameter := schemes_curves_exists_lem
+  IsCoreArithmeticLtPred80 := IsCoreArithmeticLtPred80
+  mvpoly_poly_irred_exists_lem_4 := mvpoly_poly_irred_exists_lem_4
+  polynomial_rings_eq_lem_6854 := polynomial_rings_eq_lem_6854
+  val_lt_lem_298 := val_lt_lem_298
+  zeta_lseries_eq_lem_24 := zeta_lseries_eq_lem_24
+  zeta_lseries_eq_lem := zeta_lseries_eq_lem
+  abs_eq_lem_1340 := abs_eq_lem_1340
+  combinatorics_graph_eq_lem_1676 := combinatorics_graph_eq_lem_1676
+  abs_eq_lem_102 := abs_eq_lem_102
+  core_arithmetic_eq_lem_10294 := core_arithmetic_eq_lem_10294
+  polynomial_rings_eq_lem_3816 := polynomial_rings_eq_lem_3816
+  combinatorics_graph_eq_lem_6222 := combinatorics_graph_eq_lem_6222
+  core_arithmetic_eq_lem_24538 := core_arithmetic_eq_lem_24538
+  tot_deg_le_lem_186 := tot_deg_le_lem_186
+  polynomial_rings_eq_lem_1094 := polynomial_rings_eq_lem_1094
+  polynomial_rings_eq_lem_2982 := polynomial_rings_eq_lem_2982
+  polynomial_rings_eq_lem_3474 := polynomial_rings_eq_lem_3474
+
+theorem core_arithmetic_eq_lem_2052 (J : complexAnalyticDef_28) (K : IsPolynomialRingsExistsPred120) : NotOntoNat ∧ FewIfBelow ∧ PairingUnique ∧ NoIntPairing :=
+  core_arithmetic_prop_lem_2590.core_arithmetic_eq_lem_2052 J K
+
+end Arithmetic2.Deduction.BinaryValues

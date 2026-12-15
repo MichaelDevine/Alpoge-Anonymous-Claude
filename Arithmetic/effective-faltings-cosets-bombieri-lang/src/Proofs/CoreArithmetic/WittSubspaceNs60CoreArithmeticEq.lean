@@ -1,0 +1,16 @@
+module
+public import Proofs.MatrixLinear.ArtinGaloisNs2402MatrixLinearEq
+public import Proofs.ArtinGalois.ArtinGaloisNs2402WittCoeff4
+public import Proofs.ArtinGalois.ArtinGaloisNs2402FrobeniusPrime154
+public import Proofs.ArtinGalois.ArtinGaloisNs2402FrobeniusCoeffEq88
+public import Proofs.ArtinGalois.ArtinGaloisNs2402CoeffEq118
+
+@[expose] public section
+
+namespace Arithmetic2.V.WittSubspaceNs60
+
+theorem core_arithmetic_eq_lem_15732 : IsWittSubspaceEqPred422 :=
+  Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.witt_subspace_prop_lem_766 Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.matrix_linear_eq_lem_2324 Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.artin_galois_eq_lem_4698 Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.artin_galois_exists_lem_172 Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.artin_galois_exists_lem_96
+    Arithmetic2.Variants.WittSubspaceNs612.ArtinGaloisNs2402.coeff_eq_lem_764
+
+end Arithmetic2.V.WittSubspaceNs60

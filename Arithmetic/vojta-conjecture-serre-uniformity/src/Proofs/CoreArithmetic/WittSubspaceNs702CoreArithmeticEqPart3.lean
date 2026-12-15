@@ -1,0 +1,16 @@
+import Proofs.CoreArithmetic.WittSubspaceNs702CoreArithmeticEqPart2
+import Proofs.WittSubspace.WittSubspaceNs702MatrixPrimeSum
+import Proofs.WittSubspace.WittSubspaceNs702WittSubspaceEqPart2
+import Proofs.WittSubspace.WittSubspaceNs702WittCoeffAbs
+import Proofs.CoreArithmetic.WittSubspaceNs702WittSubspaceEq
+import Proofs.CoreArithmetic.WittSubspaceNs702CoreArithmeticEqPart7
+import Proofs.CombinatoricsGraph.WittSubspaceNs702BlocksCombinatoricsGraphEq
+
+namespace Arithmetic2.AllDegreesForm.WittSubspaceNs702
+open Arithmetic2.AllDegreesForm
+
+theorem core_arithmetic_eq_lem_6810 : IsWittSubspaceExistsPred42 :=
+  core_arithmetic_prop_lem_3020 witt_subspace_eq_lem_2060 witt_subspace_eq_zero_lem_48 witt_subspace_eq_lem_940 core_arithmetic_eq_lem_16632 core_arithmetic_eq_lem_17938
+    combinatorics_graph_eq_lem_1328
+
+end Arithmetic2.AllDegreesForm.WittSubspaceNs702

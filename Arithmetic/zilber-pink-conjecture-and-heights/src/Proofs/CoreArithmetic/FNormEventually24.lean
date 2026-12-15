@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.AbelianHeights.AbelianHeightsNs240PrimeSpectrum
+import Proofs.ArtinGalois.ArtinGaloisNs3058ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs1436ArtinGaloisEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.F
+
+theorem norm_eventually_lem_24 : AbelianHeightsNs446.F.IsTendstoEqPred14 := AbelianHeightsNs446.F.abelian_heights_eq_lem_314 AbelianHeightsNs446.F.artin_galois_mem_lem_450 AbelianHeightsNs446.F.artin_galois_eq_lem_700
+theorem core_arithmetic_eq_lem_17546 : AbelianHeightsNs446.F.LogStruct10 := AbelianHeightsNs446.F.abelian_heights_eq_lem_2984 AbelianHeightsNs446.F.artin_galois_mem_lem_450 AbelianHeightsNs446.F.artin_galois_eq_lem_700
+
+end AbelianHeightsNs446.F

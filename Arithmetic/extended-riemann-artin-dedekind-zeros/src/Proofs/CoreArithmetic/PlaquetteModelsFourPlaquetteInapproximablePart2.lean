@@ -1,0 +1,13 @@
+module
+public import Proofs.CoreArithmetic.PlaquetteModelsContradictionPlaquetteAndPart2
+public import Proofs.CoreArithmetic.PlacedTensorLiouvilleLogCardLePart2
+
+@[expose] public section
+
+namespace PlacedTensorLiouville.PlaquetteModels
+
+theorem four_plaquette_inapproximable : FourPlaquetteInapproximable := by
+  by_contra h
+  exact contradiction_of_plaquette_and_expander_routing (ExpanderPlaquetteDuality.core_arithmetic_eq_lem_2712 h) (ExpanderPlaquetteDuality.core_arithmetic_eq_lem_19836 h)
+
+end PlacedTensorLiouville.PlaquetteModels

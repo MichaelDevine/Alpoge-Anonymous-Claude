@@ -1,0 +1,19 @@
+module
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEqPart23
+public import Proofs.MatrixLinear.AbelianHeightsMatrixLinearEqPart14
+public import Proofs.MatrixLinear.AbelianHeightsMatrixLinearEqPart8
+public import Proofs.MatrixLinear.AbelianHeightsMatrixMatrix188Part2
+public import Proofs.MatrixLinear.AbelianHeightsDetProdMatrix
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_eq_lem_8174 : IsMatrixExistsPred182 :=
+  matrix_linear_eq_lem_6786 matrix_linear_eq_lem_14128 core_arithmetic_eq_lem_12620
+    abs_eq_lem_774
+
+theorem core_arithmetic_eq_lem_3750 : IsMvpolyPolyWeightedHomogExistsPred38 :=
+  core_arithmetic_prop_lem_3718 matrix_linear_eq_lem_14128 core_arithmetic_eq_lem_8174
+
+end Arithmetic2.AbelianHeights

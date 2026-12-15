@@ -1,0 +1,23 @@
+module
+public import Proofs.ArtinGalois.ArtinGaloisNs60HeightFinrankLt70
+public import Proofs.AbelianHeights.ArtinGaloisNs60AbelianHeightsEq
+public import Proofs.WittSubspace.ArtinGaloisNs60FinPlaceLog
+public import Proofs.WittSubspace.ArtinGaloisNs60InfPlaceFin
+public import Proofs.ArtinGalois.ArtinGaloisNs60ArtinGalois432
+public import Proofs.ArtinGalois.ArtinGaloisNs60MvpolyPolyNe
+public import Proofs.ArtinGalois.ArtinGaloisNs60ArtinGalois1624
+public import Proofs.PolynomialRings.ArtinGaloisNs60ArtinGaloisNs84
+public import Proofs.WittSubspace.ArtinGaloisNs60ValuesPolynomialRingsEq
+public import Proofs.ArtinGalois.ArtinGaloisNs60ArtinGaloisInj
+public import Proofs.ArtinGalois.ArtinGaloisNs60PointPolynomialRingsEq
+public import Proofs.ArtinGalois.ArtinGaloisNs60ArtinGalois2894
+
+@[expose] public section
+
+namespace Arithmetic2.V.ArtinGaloisNs60
+
+theorem core_arithmetic_eq_lem_3342 : AbelianHeightsNs386 :=
+  witt_subspace_prop_lem_536 sum_le_lem_1128 abelian_heights_eq_lem_1784 fin_place_eq_lem_34 witt_subspace_le_lem_1142 mvpoly_poly_prod_mem_lem artin_galois_eq_lem_3782
+    artin_galois_subset_lem_40 polynomial_rings_eq_lem_4518 witt_subspace_eq_lem_2226 artin_galois_eq_lem_932 abs_eq_lem_440 artin_galois_eq_lem_4434
+
+end Arithmetic2.V.ArtinGaloisNs60

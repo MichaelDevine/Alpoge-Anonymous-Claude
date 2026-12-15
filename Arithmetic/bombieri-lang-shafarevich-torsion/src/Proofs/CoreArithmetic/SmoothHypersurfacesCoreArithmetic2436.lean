@@ -1,0 +1,150 @@
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmetic3326
+import Proofs.CoreArithmetic.SmoothHypersurfacesPolynomialRingsEq
+import Proofs.PolynomialRings.SmoothHypersurfacesMvpolyPolySum
+import Proofs.PolynomialRings.SmoothHypersurfacesMatrixEq1288
+import Proofs.PolynomialRings.SmoothHypersurfacesMvpolyPolyEq
+import Proofs.CoreArithmetic.CoreArithmeticEqPart25
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart2
+import Proofs.WittSubspace.SmoothHypersurfacesMatrixLinear1292
+import Proofs.CoreArithmetic.SmoothHypersurfacesSchemesCurvesNs494
+import Proofs.MatrixLinear.SmoothHypersurfacesMvpolyPolyMatrix
+import Proofs.PolynomialRings.SmoothHypersurfacesMatrixEq16
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart7
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart7
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart10
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart8
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart11
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart10
+import Proofs.PolynomialRings.SmoothHypersurfacesArtinGaloisEq
+import Proofs.PolynomialRings.SmoothHypersurfacesMvpolyPolyEqPart2
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart8
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisMatrix
+import Proofs.ArtinGalois.SmoothHypersurfacesPolynomialRingsEq
+import Proofs.PolynomialRings.SmoothHypersurfacesWittSubspaceEq
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEq
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart12
+import Proofs.CoreArithmetic.SmoothHypersurfacesMatrixDetEq
+import Proofs.MatrixLinear.SmoothHypersurfacesConvexMeasureEnds
+import Proofs.MatrixLinear.SmoothHypersurfacesMatrixDetEq
+import Proofs.TensorLiouville.SmoothHypersurfacesCoreArithmeticEq
+import Proofs.PolynomialRings.SmoothHypersurfacesDerivSumEq
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart2
+import Proofs.MatrixLinear.SmoothHypersurfacesMatrixLinear732
+import Proofs.TensorLiouville.SmoothHypersurfacesAbelianHeightsNs314
+import Proofs.AbelianHeights.MatrixLinearNs2180ConvexMeasureMem
+import Proofs.WittSubspace.PolynomialRingsNs120Conj
+import Proofs.PolynomialRings.MatrixLinearNs352Mono
+import Proofs.PolynomialRings.PolynomialRingsEqPart6
+import Proofs.PolynomialRings.SmoothHypersurfacesEq430
+import Proofs.PolynomialRings.PolynomialRingsNs16MatrixLinearMvpoly
+import Proofs.MatrixLinear.SmoothHypersurfacesNormAbsLe
+import Proofs.CoreArithmetic.SmoothHypersurfacesArtinGaloisNs2110
+import Proofs.CoreArithmetic.SmoothHypersurfacesMvpolyPolyEq
+import Proofs.ArtinGalois.SmoothHypersurfacesMatrixLinearNs1574
+import Proofs.CoreArithmetic.SmoothHypersurfacesSumMem1122
+import Proofs.CoreArithmetic.SmoothHypersurfacesSchemesCurvesNs476
+import Proofs.CoreArithmetic.CoreArithmeticEqPart12
+import Proofs.ArtinGalois.AbsExistsPred14
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisNs42
+import Proofs.AbelianHeights.SmoothHypersurfacesAbelianHeightsEq
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart5
+import Proofs.AbelianHeights.SmoothHypersurfacesMatrixLinear
+import Proofs.AbelianHeights.SmoothHypersurfacesMvpolyPolyMatrix
+import Proofs.CoreArithmetic.ArtinGaloisEq
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart11
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisEqPart3
+import Proofs.PolynomialRings.SmoothHypersurfacesConvexMeasureEq
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart4
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart3
+import Proofs.ArtinGalois.SmoothHypersurfacesAbsEq144
+import Proofs.SchemesCurves.SmoothHypersurfacesMatrixLinearEq
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisEq
+import Proofs.ComplexAnalytic.SmoothHypersurfacesMatrixLinearNs1730
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart5
+import Proofs.MatrixLinear.SmoothHypersurfacesSchemesCurvesNs876
+import Proofs.CoreArithmetic.CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart4
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart6
+
+namespace SmoothHypersurfaces
+
+theorem core_arithmetic_prop_lem_2436 : CoreArithmeticStruct358 where
+  val_fld_3862 := mvpoly_poly_sum_exists_lem_22
+  val_fld_954 := matrix_eq_lem_1288
+  val_fld_2308 := mvpoly_poly_eq_lem_1800
+  val_fld_4424 := core_arithmetic_eq_lem_11322
+  schemes_curves_eq_lem_248 := core_arithmetic_eq_lem_20034
+  val_fld_4900 := SchemesCurvesNs140
+  lift := SchemesCurvesNs494
+  val_fld_4962 := matrix_linear_eq_lem_4360
+  val_fld_286 := polynomial_rings_eq_lem_3610
+  base := polynomial_rings_eq_lem_1302
+  desc := core_arithmetic_eq_lem_21958
+  val_fld_1766 := core_arithmetic_eq_lem_14860
+  flow := core_arithmetic_eq_lem_23818
+  val_fld_3064 := matrix_det_eq_lem_170
+  positive := ConvexMeasureEndsNs
+  val_fld_3434 := matrix_det_eq_lem_120
+  val_fld_4682 := core_arithmetic_eq_lem_4884
+  log_sum_prod_mem_lem_4 := polynomial_rings_eq_lem_6268
+  combinatorics_graph_eq_lem_2160 := polynomial_rings_eq_lem_6348
+  val_fld_2100 := matrix_linear_eq_lem_13340
+  core := tensor_liouville_prop_lem_94
+  val_fld_2904 := polynomial_rings_eq_lem_6946
+  IsSumMemPred8 := polynomial_rings_eq_lem_1704
+  core_arithmetic_eq_lem_936 := artin_galois_eq_lem_6272
+  MatrixLinearNs2798 := core_arithmetic_eq_lem_5774
+  val_fld_6310 := abelian_heights_eq_lem_1170
+  val_fld_6696 := witt_subspace_eq_lem_2488
+  sizeRoot := coeff_nat_deg_exists_lem_4
+  specialise := SchemesCurvesNs490
+  val_fld_728 := polynomial_rings_eq_lem_1144
+  polynomial_rings_eq_lem_2166 := polynomial_rings_eq_lem_5220
+  artin_galois_eq_lem_526 := polynomial_rings_eq_lem_2580
+  val_fld_4864 := val_eq_lem_430
+  val_fld_4006 := card_exists_lem_72
+  reduced := matrix_linear_eq_lem_1766
+  traceDual := ArtinGaloisNs2110
+  val_fld_4984 := core_arithmetic_eq_lem_11222
+  dualBasis := sum_mem_lem_1122
+  core_arithmetic_eq_lem_18102 := MatrixLinearNs1574
+  val_fld_6668 := artin_galois_eq_lem_4076
+  glue := SchemesCurvesNs476
+  val_fld_1182 := core_arithmetic_eq_lem_24182
+  computable_eq_lem_998 := artin_galois_prop_lem_1722
+  core_arithmetic_eq_lem_3320 := abelian_heights_eq_lem_2916
+  core_arithmetic_eq_lem_25472 := polynomial_rings_eq_lem_2322
+  finiteness := ideal_norm_ideal_prod_lt_lem
+  core_arithmetic_eq_lem_10868 := ideal_norm_ideal_card_ne_zero_lem
+  core_arithmetic_eq_lem_12806 := artin_galois_eq_lem_1786
+
+theorem core_arithmetic_prop_lem_1044 : CoreArithmeticStruct486 where
+  val_fld_2094 := artin_galois_eq_lem_4424
+  val_fld_1566 := polynomial_rings_eq_lem_7440
+  core_arithmetic_eq_lem_8156 := polynomial_rings_eq_lem_7072
+
+theorem core_arithmetic_prop_lem_590 : CoreArithmeticStruct84 where
+  val_fld_6454 := core_arithmetic_eq_lem_14310
+  val_fld_2244 := artin_galois_eq_lem_7856
+  submoduleSubmoduleDef_18 := polynomial_rings_eq_lem_430
+  reg := matrix_linear_eq_lem_4466
+  val_fld_3238 := artin_galois_eq_lem_7326
+  val_fld_328 := abs_eq_lem_864
+  val_fld_898 := MatrixLinearNs1730
+  val_fld_6024 := core_arithmetic_eq_lem_4056
+  nat_deg_ne_zero_of_coeff_lem := SchemesCurvesNs876
+  below := core_arithmetic_eq_lem_6120
+  absDef_402 := core_arithmetic_eq_lem_16792
+  val_fld_1978 := polynomial_rings_eq_lem_6318
+  core_arithmetic_eq_lem_4706 := polynomial_rings_eq_lem_4502
+  val_fld_2106 := abs_eq_lem_144
+
+theorem finiteness : IsPolynomialRingsExistsPred12 := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).1
+theorem core_arithmetic_eq_lem_3320 : IsMvpolyPolyPrimeSpectrumExistsPred := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.1
+theorem core_arithmetic_eq_lem_25472 : MatrixLinearNs1456 := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.2.1
+theorem core_arithmetic_eq_lem_10868 : Quantitative.Szpiro := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.2.2.1
+theorem core_arithmetic_eq_lem_12806 : Quantitative.ArtinGaloisNs1736 := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.2.2.2.1
+theorem core_arithmetic_eq_lem_8156 : Quantitative.IsMvpolyPolyExistsPred140 := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.2.2.2.2.1
+theorem core_arithmetic_eq_lem_4706 : Quantitative.IsMvpolyPolyIdealExistsPred154 := (core_arithmetic_prop_lem_3326 artinGaloisDef_8 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_1044 core_arithmetic_prop_lem_590).2.2.2.2.2.2
+
+end SmoothHypersurfaces

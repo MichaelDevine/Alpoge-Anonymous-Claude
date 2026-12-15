@@ -1,0 +1,83 @@
+module
+public import Proofs.PolynomialRings.MatrixLinearNs8PolynomialRings732
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8CardLt38
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8SuppCoeffExists
+public import Proofs.PolynomialRings.MatrixLinearNs8SuppCoeffExists
+public import Proofs.CoreArithmetic.MatrixLinearNs8MatrixEq1046
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8CardCoeffLt
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8SuppCoeffMem
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8CombinatoricsGraphEq
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinear32
+public import Proofs.MatrixLinear.MatrixLinearNs8InjEq106
+public import Proofs.CoreArithmetic.MatrixLinearNs8CoreArithmetic2376
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8CardEqZero
+public import Proofs.CoreArithmetic.MatrixLinearNs8SuppCoeffMem
+public import Proofs.MatrixLinear.MatrixLinearNs8SubmoduleSubmodule
+public import Proofs.MatrixLinear.MatrixLinearNs8CoeffDegNe
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearEqPart3
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearSubmodule
+public import Proofs.MatrixLinear.MatrixLinearNs8MvpolyPolySubmodule
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearMvpoly
+public import Proofs.MatrixLinear.MatrixLinearNs8CoeffDegIff
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearEq
+public import Proofs.CoreArithmetic.MatrixLinearNs8CoreArithmeticEq
+public import Proofs.MatrixLinear.MatrixLinearNs8MvpolyPolyCoeff
+public import Proofs.PolynomialRings.MatrixLinearNs8PolynomialRingsNs1566
+public import Proofs.CoreArithmetic.MatrixLinearNs8CoreArithmeticSurj
+public import Proofs.MatrixLinear.MatrixLinearNs8RingMvpolyPoly1428
+public import Proofs.MatrixLinear.MatrixLinearNs8SuppExistsMvpoly
+public import Proofs.MatrixLinear.MatrixLinearNs8MvpolyPolyIdeal
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearIff
+public import Proofs.CombinatoricsGraph.MatrixLinearNs8CombinatoricsGraph588
+public import Proofs.MatrixLinear.MatrixLinearNs8TransportMatrixLinearEq
+public import Proofs.MatrixLinear.MatrixLinearNs8MatrixLinearEqPart2
+
+@[expose] public section
+
+universe u
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs8
+
+theorem core_arithmetic_eq_lem_1486 : CardStruct14.{u} :=
+  combinatorics_graph_eq_lem_4532 coeff_mem_lem_158 combinatorics_graph_eq_lem_3912
+
+theorem core_arithmetic_eq_lem_11526 : CardStruct16.{u} :=
+  core_arithmetic_eq_lem_6804 combinatorics_graph_ne_lem_20 combinatorics_graph_eq_lem_5138
+    card_eq_lem_252 matrix_eq_lem_1046
+    (core_arithmetic_eq_lem_15610 matrix_linear_eq_lem_7516)
+    (combinatorics_graph_eq_lem_1162 matrix_linear_eq_lem_1366 matrix_linear_eq_lem_7516) core_arithmetic_eq_lem_1486
+
+theorem core_arithmetic_eq_lem_22278 : CardStruct58.{u} :=
+  core_arithmetic_prop_lem_1708 core_arithmetic_eq_lem_11526 core_arithmetic_eq_lem_1486 combinatorics_graph_eq_lem_5138
+
+theorem core_arithmetic_eq_lem_3694 : CardStruct36.{u} := core_arithmetic_eq_lem_11138 core_arithmetic_eq_lem_22278
+
+theorem core_arithmetic_eq_lem_6730 : CardStruct62.{u} := core_arithmetic_eq_lem_21720 core_arithmetic_eq_lem_22278
+
+theorem core_arithmetic_eq_lem_25690 : IsPolynomialRingsLePred80.{u} :=
+  matrix_linear_eq_lem_10710 matrix_linear_eq_lem_8824 matrix_linear_eq_lem_9298 matrix_linear_eq_lem_10872
+    matrix_linear_eq_lem_12084
+
+theorem core_arithmetic_eq_lem_1830 : IsPolynomialRingsEqPred306.{u} :=
+  matrix_linear_eq_lem_12396 matrix_linear_eq_lem_9298 matrix_linear_eq_lem_10872
+
+theorem core_arithmetic_eq_lem_19956 : IdealStruct10.{u} := matrix_linear_eq_lem_5318
+
+theorem core_arithmetic_eq_lem_17724 : IsPolynomialRingsEqPred1148.{u} :=
+  matrix_linear_eq_lem_7332 matrix_linear_eq_lem_9298 matrix_linear_eq_lem_10872
+
+theorem core_arithmetic_eq_lem_10160 : PolynomialRingsStruct218.{u} := core_arithmetic_eq_lem_5770 matrix_linear_eq_lem_8824
+
+theorem core_arithmetic_eq_lem_1080 : MvpolyPolyMatrixStruct58.{u} :=
+  polynomial_rings_eq_lem_5474 matrix_linear_eq_lem_6280
+
+theorem core_arithmetic_eq_lem_3258 : MvpolyPolyIdealStruct132.{u} :=
+  polynomial_rings_prop_lem_732 core_arithmetic_eq_lem_3694 matrix_linear_eq_lem_7134
+    (matrix_linear_eq_lem_7288 core_arithmetic_eq_lem_898)
+
+theorem core_arithmetic_eq_lem_12470 : MvpolyPolyIdealStruct190 :=
+  polynomial_rings_prop_lem_1260 core_arithmetic_eq_lem_6730 core_arithmetic_eq_lem_3258
+    (matrix_linear_eq_lem_4530 core_arithmetic_eq_lem_1080) core_arithmetic_eq_lem_25690 mvpoly_poly_eq_lem_2064
+    combinatorics_graph_eq_lem_200 matrix_linear_eq_lem_7122 submodule_eq_lem_194
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs8

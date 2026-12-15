@@ -1,0 +1,58 @@
+module
+public import Proofs.PolynomialRings.Subspace2PolynomialRings1750
+public import Proofs.AbelianHeights.Subspace2LogHeightLe
+public import Proofs.WittSubspace.Subspace2WittSubspaceEqPart12
+public import Proofs.CoreArithmetic.Subspace2SumMem654
+public import Proofs.WittSubspace.Subspace2WittSubspaceFin
+public import Proofs.CombinatoricsGraph.Subspace2CombinatoricsGraphSum
+public import Proofs.CoreArithmetic.Subspace2AbsExists262
+public import Proofs.CoreArithmetic.Subspace2DisjointExistsPred6
+public import Proofs.MatrixLinear.Subspace2DetAbsLe
+public import Proofs.CoreArithmetic.Subspace2CoreArithmetic446
+public import Proofs.CombinatoricsGraph.Subspace2CombinatoricsGraphAbs
+public import Proofs.CoreArithmetic.Subspace2CoreArithmeticNe
+public import Proofs.CombinatoricsGraph.Subspace2CombinatoricsGraphLt
+public import Proofs.CombinatoricsGraph.Subspace2PrimeSharingSubsum
+public import Proofs.CoreArithmetic.Subspace2AbsSumLe
+public import Proofs.CombinatoricsGraph.Subspace2AbsSumLe
+public import Proofs.LinearRecurrence.Subspace2IntegersLinearRecurrenceEq
+public import Proofs.CoreArithmetic.Subspace2ComputableEq380
+public import Proofs.CoreArithmetic.Subspace2CoreArithmeticEqPart2
+public import Proofs.MatrixLinear.Subspace2SumMem1910
+public import Proofs.WittSubspace.Subspace2LogHeightFinrankPart2
+public import Proofs.WittSubspace.Subspace2WittSubspaceEqPart8
+
+@[expose] public section
+
+namespace Arithmetic2.Roth.Subspace2
+
+theorem core_arithmetic_eq_lem_18550 : IsWittSubspaceEqPred1282 :=
+  polynomial_rings_prop_lem_1750 log_height_finrank_abs_le_lem_2 fin_place_eq_lem_48 card_eq_zero_lem_6
+    witt_subspace_eq_lem_194 combinatorics_graph_eq_lem_4268 core_arithmetic_eq_lem_17256
+    abs_eq_zero_lem_446
+
+theorem core_arithmetic_eq_lem_14912 (A : ℕ → ℕ → ℕ) : IsWittSubspaceEqPred1088 A :=
+  polynomial_rings_prop_lem_894 A combinatorics_graph_eq_lem_4268 (witt_subspace_eq_lem_3282 A)
+    (witt_subspace_eq_lem_3050 A)
+
+theorem core_arithmetic_eq_lem_10718 (A : ℕ → ℕ) : IsWittSubspaceEqPred454 A :=
+  polynomial_rings_prop_lem_1448 A matrix_eq_lem_2744 core_arithmetic_eq_lem_15260 combinatorics_graph_eq_lem_820
+    core_arithmetic_le_lem_5506 combinatorics_graph_eq_lem_4268 (combinatorics_graph_eq_lem_2414 A) compress_sunit_exponents_mod_period
+    (core_arithmetic_eq_lem_25738 A) (combinatorics_graph_eq_lem_5516 A)
+
+theorem core_arithmetic_eq_lem_10924 : IsWittSubspaceEqPred1472 :=
+  polynomial_rings_prop_lem_1806 matrix_eq_lem_2744 core_arithmetic_eq_lem_15260 combinatorics_graph_eq_lem_820
+    core_arithmetic_le_lem_5506 combinatorics_graph_eq_lem_4268 combinatorics_graph_eq_lem_2414 compress_sunit_exponents_mod_period
+    core_arithmetic_eq_lem_25738 combinatorics_graph_eq_lem_5516
+
+theorem core_arithmetic_eq_lem_5468 : IsWittSubspaceEqPred740 :=
+  polynomial_rings_prop_lem_598 matrix_eq_lem_2744 core_arithmetic_eq_lem_15260 combinatorics_graph_eq_lem_820
+    core_arithmetic_le_lem_5506 combinatorics_graph_eq_lem_4268 combinatorics_graph_eq_lem_2414 compress_sunit_exponents_mod_period
+    core_arithmetic_eq_lem_25738 combinatorics_graph_eq_lem_5516 computable_eq_lem_528 computable_eq_lem_388
+
+theorem core_arithmetic_eq_lem_4414 : IsWittSubspaceEqPred1452 :=
+  polynomial_rings_prop_lem_176 log_height_finrank_abs_le_lem_2 fin_place_eq_lem_48 card_eq_zero_lem_6
+    witt_subspace_eq_lem_194 combinatorics_graph_eq_lem_4268 core_arithmetic_eq_lem_17256
+    abs_eq_zero_lem_446 core_arithmetic_eq_lem_24274 matrix_linear_eq_lem_7180
+
+end Arithmetic2.Roth.Subspace2

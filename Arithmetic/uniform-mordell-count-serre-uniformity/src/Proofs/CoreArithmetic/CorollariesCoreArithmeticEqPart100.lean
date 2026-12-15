@@ -1,0 +1,62 @@
+module
+public import Proofs.AbelianHeights.CorollariesAbelianHeights358
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart102
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart57
+public import Proofs.AbelianHeights.CorollariesPolyCoeffEq
+public import Proofs.CoreArithmetic.CorollariesCoreArithmetic3012
+public import Proofs.AbelianHeights.CorollariesSumMem1784
+public import Proofs.AbelianHeights.CorollariesFamilyAbelianHeightsFamily
+public import Proofs.AbelianHeights.CorollariesAbelianHeights338
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart66
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsNePart8
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart68
+public import Proofs.AbelianHeights.CorollariesSumMem1370
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsExistsPart5
+public import Proofs.CombinatoricsGraph.CorollariesMvpolyPoly888
+public import Proofs.CoreArithmetic.CorollariesDerivEq188
+public import Proofs.CoreArithmetic.CorollariesPolyEq336
+public import Proofs.AbelianHeights.CorollariesTransferMatrixLinear378Part2
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart56
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart62
+public import Proofs.AbelianHeights.CorollariesSequenceAbelianHeightsPred6
+public import Proofs.ZetaLSeries.CorollariesZetaLseriesEq
+public import Proofs.ComplexAnalytic.CorollariesComplexAnalyticEq
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart41
+
+@[expose] public section
+
+namespace Corollaries
+
+private theorem core_arithmetic_eq_lem_7152 : IsSurjIffPred2 :=
+  core_arithmetic_eq_lem_22554 deriv_eq_lem_500
+
+private theorem core_arithmetic_eq_lem_16096 : PrimeProdStruct6 :=
+  abelian_heights_eq_lem_2242
+    (abelian_heights_eq_lem_1946 zeta_lseries_eq_lem_36 core_arithmetic_eq_lem_7152
+      (core_arithmetic_eq_lem_5232 deriv_eq_lem_500))
+
+private theorem core_arithmetic_eq_lem_21972 : PrimeStruct88 :=
+  abelian_heights_eq_lem_2356 core_arithmetic_eq_lem_7152
+
+private theorem core_arithmetic_eq_lem_13368 : PrimeStruct76 :=
+  abelian_heights_eq_lem_1012 abelian_heights_eq_lem_1188 core_arithmetic_eq_lem_21972
+    core_arithmetic_eq_lem_16096 abelian_heights_eq_lem_1380 combinatorics_graph_eq_lem_6372
+    core_arithmetic_eq_lem_3084 poly_eq_lem_336 core_arithmetic_eq_lem_11550
+    core_arithmetic_eq_lem_9592
+
+private theorem core_arithmetic_eq_lem_14314 : PrimeStruct152 :=
+  abelian_heights_eq_lem_3222 abelian_heights_eq_lem_1188
+    (abelian_heights_eq_zero_lem_200 abelian_heights_ne_zero_lem_202
+      (abs_eq_lem_66 abelian_heights_eq_lem_3052))
+    (abs_dvd_lem_4 core_arithmetic_eq_lem_16096)
+
+private theorem core_arithmetic_eq_lem_17796 : PrimeStruct12 :=
+  abelian_heights_eq_lem_592 core_arithmetic_eq_lem_16096
+    (abelian_heights_eq_lem_652 abelian_heights_eq_lem_1188 core_arithmetic_eq_lem_21972
+      core_arithmetic_eq_lem_13368)
+
+theorem core_arithmetic_eq_lem_6190 : PrimeStruct130 :=
+  core_arithmetic_eq_lem_25200 core_arithmetic_eq_lem_14314 core_arithmetic_eq_lem_17796
+    core_arithmetic_eq_lem_22336
+
+end Corollaries

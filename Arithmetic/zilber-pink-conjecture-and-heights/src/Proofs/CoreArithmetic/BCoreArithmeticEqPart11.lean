@@ -1,0 +1,12 @@
+import Proofs.CombinatoricsGraph.BWittSubspaceNs754
+import Proofs.MatrixLinear.AMatrixLinearExists
+import Proofs.CoreArithmetic.CoreArithmeticNs1734CardExistsPred116
+
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.CoreArithmeticNs1734.B
+
+theorem core_arithmetic_eq_lem_23428 (matrix_linear_ne_zero_lem_760 : MatrixLinearNs1452.IsAbsLePred72) (artin_galois_exists_lem_268 : AbelianHeightsStruct196) (combinatoricsGraphDef_234 : CoreArithmeticNs3962) : A.IsMatrixLinearExistsPred154 := core_arithmetic_exists_lem_446 matrix_linear_ne_zero_lem_760 artin_galois_exists_lem_268 combinatoricsGraphDef_234
+theorem core_arithmetic_eq_lem_3372 (matrix_linear_ne_zero_lem_760 : MatrixLinearNs1452.IsAbsLePred72) (artin_galois_exists_lem_268 : AbelianHeightsStruct196) (combinatoricsGraphDef_234 : CoreArithmeticNs3962) (artin_galois_exists_lem_806 : IsArtinGaloisExistsPred554) (red : IsArtinGaloisExistsPred504) (core_arithmetic_eq_lem_4600 : IsCoreArithmeticExistsPred470) : IsCardExistsPred116 := combinatorics_graph_eq_lem_4546 matrix_linear_ne_zero_lem_760 artin_galois_exists_lem_268 combinatoricsGraphDef_234 artin_galois_exists_lem_806 red core_arithmetic_eq_lem_4600
+
+end PureShimura.CoreArithmeticNs1734.B

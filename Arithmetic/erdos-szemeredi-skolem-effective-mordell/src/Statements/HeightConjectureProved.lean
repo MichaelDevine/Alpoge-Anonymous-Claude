@@ -1,0 +1,8 @@
+import Statements.HeightConjectureDefinitions
+import Proofs.CoreArithmetic.SemiabelianWittSubspaceEq
+import Proofs.CoreArithmetic.CoreArithmeticNs1780CoreArithmeticEq
+
+theorem CoreArithmeticNs1760.conjecture_proved_entry : HeightConjecture.Statement := AbelianHeightsNs46.iff.2
+  ⟨_root_.Arithmetic2.AbelianHeights.Semiabelian.artin_galois_eq_lem_2558, _root_.Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs1780.core_arithmetic_eq_lem_15100,
+    _root_.Arithmetic2.AbelianHeights.Semiabelian.core_arithmetic_eq_lem_20312, _root_.Arithmetic2.AbelianHeights.Semiabelian.SchemesCurvesNs290,
+    _root_.Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs1780.core_arithmetic_eq_lem_16520⟩

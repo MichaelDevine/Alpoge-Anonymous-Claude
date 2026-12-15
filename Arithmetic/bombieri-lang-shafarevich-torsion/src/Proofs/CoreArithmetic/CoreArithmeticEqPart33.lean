@@ -1,0 +1,5 @@
+import Proofs.SchemesCurves.CanonicalHeightsSchemesCurvesStruct258
+import Proofs.CoreArithmetic.CombinatoricsGraphNs468CombinatoricsGraph634
+set_option autoImplicit false
+
+theorem CanonicalHeights.P.core_arithmetic_eq_lem_90 : CanonicalHeights.IsMatrixLinearExistsPred482 := CanonicalHeights.P.CombinatoricsGraphNs468.matrix_linear_prop_of_matrix_lem

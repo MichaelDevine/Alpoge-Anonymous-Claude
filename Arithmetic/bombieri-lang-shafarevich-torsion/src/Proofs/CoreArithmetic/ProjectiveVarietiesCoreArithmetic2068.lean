@@ -1,0 +1,43 @@
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmetic182
+import Proofs.MatrixLinear.CoreArithmeticNs3214MatrixLinearEqPart9
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticEqPart31
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticExistsPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs3214LinIndepDet
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticIff
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticEqPart14
+import Proofs.MatrixLinear.CoreArithmeticNs3214DiffDerivEq
+import Proofs.CoreArithmetic.CoreArithmeticNs3214AbsEqZero
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticEqPart7
+import Proofs.MatrixLinear.CoreArithmeticNs3214MatrixLinearNs1510
+import Proofs.PolynomialRings.CoreArithmeticNs3214PolynomialRingsEqPart4
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticEqPart21
+import Proofs.PolynomialRings.CoreArithmeticNs3214ContEqMvpoly
+import Proofs.CoreArithmetic.CoreArithmeticNs3214CoreArithmeticEqPart26
+import Proofs.TensorLiouville.CoreArithmeticNs3214TensorLiouvilleEqPart3
+import Proofs.MatrixLinear.CoreArithmeticNs3214MatrixLinearEqPart7
+import Proofs.TensorLiouville.CoreArithmeticNs3214TensorLiouvilleEqPart4
+
+namespace ProjectiveVarieties
+
+theorem CoreArithmeticNs3214.core_arithmetic_prop_lem_2068 : CoreArithmeticNs3214.TensorLiouvilleNs70 where
+  CoreArithmeticNs2152 := CoreArithmeticNs3214.matrix_linear_eq_lem_6018
+  CoreArithmeticNs1616 := CoreArithmeticNs3214.core_arithmetic_eq_lem_1912
+  CoreArithmeticNs3740 := CoreArithmeticNs3214.core_arithmetic_exists_lem_962
+  MatrixLinearNs1676 := CoreArithmeticNs3214.core_arithmetic_eq_lem_6048
+  PolynomialRingsNs1568 := CoreArithmeticNs3214.core_arithmetic_eq_lem_20530
+  MatrixLinearNs2614 := CoreArithmeticNs3214.core_arithmetic_eq_lem_20582
+  MatrixLinearNs1368 := CoreArithmeticNs3214.matrix_linear_eq_lem_13838
+  CoreArithmeticNs416 := CoreArithmeticNs3214.core_arithmetic_eq_lem_5370
+  CoreArithmeticNs3146 := CoreArithmeticNs3214.core_arithmetic_eq_lem_9200
+  MatrixLinearNs1718 := CoreArithmeticNs3214.matrix_linear_eq_lem_658
+  WittSubspaceNs1126 := CoreArithmeticNs3214.polynomial_rings_eq_lem_5508
+  ComplexAnalyticNs164 := CoreArithmeticNs3214.core_arithmetic_eq_lem_25342
+  MatrixLinearNs988 := CoreArithmeticNs3214.polynomial_rings_eq_lem_3456
+  MatrixLinearNs2394 := CoreArithmeticNs3214.core_arithmetic_eq_lem_6268
+  CoreArithmeticNs3344 := CoreArithmeticNs3214.tensor_liouville_eq_lem_80
+  ArtinGaloisNs372 := CoreArithmeticNs3214.matrix_linear_eq_lem_13132
+  ArtinGaloisNs472 := CoreArithmeticNs3214.tensor_liouville_eq_lem_232
+
+theorem core_arithmetic_eq_lem_9254 (a : ℕ) (ha : 0 < a) : MatrixLinearNs206 a 0 := CoreArithmeticNs3214.core_arithmetic_prop_lem_2068.artinGaloisDef_8 (CoreArithmeticNs3214.core_arithmetic_prop_lem_182.tensor_liouville_eq_lem_914 CoreArithmeticNs3214.core_arithmetic_eq_zero_lem_8) a ha
+
+end ProjectiveVarieties

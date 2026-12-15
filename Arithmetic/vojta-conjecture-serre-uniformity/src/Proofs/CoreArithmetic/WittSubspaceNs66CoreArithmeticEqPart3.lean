@@ -1,0 +1,17 @@
+module
+public import Proofs.MatrixLinear.WittSubspaceNs66DegreesCoeffTotDeg
+public import Proofs.WittSubspace.WittSubspaceNs66WittSubspaceEqPart3
+public import Proofs.PolynomialRings.WittSubspaceNs66MvpolyPolyEq
+public import Proofs.WittSubspace.WittSubspaceNs66DegreeMatrixLinearEq
+public import Proofs.WittSubspace.WittSubspaceNs66WittSubspaceMvpoly
+public import Proofs.PolynomialRings.WittSubspaceNs66PolynomialRingsEq
+
+@[expose] public section
+
+namespace Arithmetic2.V.WittSubspaceNs66
+
+theorem core_arithmetic_eq_lem_4166 : IsPrimeEqPred88 :=
+  polynomial_rings_eq_lem_5720 tot_deg_le_lem_178 witt_subspace_eq_lem_2078 polynomial_rings_eq_lem_6632
+    witt_subspace_eq_lem_3380 witt_subspace_eq_lem_3120
+
+end Arithmetic2.V.WittSubspaceNs66

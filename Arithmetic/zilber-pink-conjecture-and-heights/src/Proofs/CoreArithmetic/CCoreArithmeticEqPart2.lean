@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.ArtinGalois.CMatrixInjEq
+import Proofs.AbelianHeights.AbelianHeightsNs60AbelianHeightsEq
+import Proofs.PolynomialRings.PolynomialRingsNs1476LogSqrtSum
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.C
+
+theorem core_arithmetic_eq_lem_9286 : PolynomialRingsNs360.C.MatrixLinearNs1582 :=
+  PolynomialRingsNs360.C.artin_galois_prop_lem_2488 PolynomialRingsNs360.G.card_eq_lem_362 PolynomialRingsNs360.C.polynomial_rings_eq_lem_3572
+
+end PolynomialRingsNs360.C

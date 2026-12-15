@@ -1,0 +1,17 @@
+import Proofs.MatrixLinear.MatrixLinearNs2294SchemesCurves666
+import Proofs.MatrixLinear.SchemesCurvesNs592GaloisMem4
+import Proofs.MatrixLinear.MatrixLinearNs2294MatrixLinearExists
+import Proofs.MatrixLinear.MatrixLinearNs2294MatrixLinearIff
+
+set_option autoImplicit false
+namespace PureShimura.ArtinGaloisNs1838.MatrixLinearNs2294
+open CoreArithmeticNs1734
+variable (w : IsNcardAbsExistsPred22)
+theorem polynomial_rings_le_lem_2 : MatrixLinearNs2372.F.IsAbsExistsPred170 := MatrixLinearNs2372.F.artin_galois_eq_lem_8254 MatrixLinearNs2372.F.polynomial_rings_eq_lem_770
+include w
+theorem schemes_curves_eq_lem_1776 : IsConvexMeasureIffPred6 := measurableDef_2 w (SchemesCurvesNs592.prime_exists_lem_60 w) (SchemesCurvesNs592.artin_galois_exists_lem_670 polynomial_rings_le_lem_2 (SchemesCurvesNs592.prime_exists_lem_60 w))
+theorem core_arithmetic_prop_lem_2886 : MatrixLinearNs2598 := SchemesCurvesNs592.norm_integral_eq_of_measurable_lem w matrix_linear_eq_lem_8002 (SchemesCurvesNs592.core_arithmetic_eq_lem_5364 polynomial_rings_le_lem_2) (SchemesCurvesNs592.artin_galois_exists_lem_670 polynomial_rings_le_lem_2 (SchemesCurvesNs592.prime_exists_lem_60 w))
+theorem matrix_linear_eq_lem_12920 : IsMatrixLinearExistsPred372 := SchemesCurvesNs592.matrix_linear_eq_lem_12920 w matrix_linear_eq_lem_8002 (core_arithmetic_prop_lem_2886 w)
+theorem core_arithmetic_eq_lem_522 : normSumDef_14 := matrix_linear_eq_lem_1378 w (SchemesCurvesNs592.prime_exists_lem_60 w) (SchemesCurvesNs592.artin_galois_exists_lem_670 polynomial_rings_le_lem_2 (SchemesCurvesNs592.prime_exists_lem_60 w)) (SchemesCurvesNs592.core_arithmetic_eq_lem_5364 polynomial_rings_le_lem_2) (core_arithmetic_prop_lem_2886 w) IsCoreArithmeticExistsPred526 (PureShimura.ArtinGaloisNs1838.MatrixLinearNs2294.matrix_linear_eq_lem_2978 polynomial_rings_le_lem_2)
+
+end PureShimura.ArtinGaloisNs1838.MatrixLinearNs2294

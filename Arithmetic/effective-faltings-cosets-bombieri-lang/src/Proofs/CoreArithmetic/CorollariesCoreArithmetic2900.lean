@@ -1,0 +1,73 @@
+module
+public import Proofs.CoreArithmetic.CorollariesCoreArithmetic894
+public import Proofs.PolynomialRings.CorollariesPolynomialRingsEqPart10
+public import Proofs.PolynomialRings.CorollariesPolynomialRingsEqPart7
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticIffPart2
+public import Proofs.PolynomialRings.CorollariesMvpolyPolyDvd
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart61
+public import Proofs.CombinatoricsGraph.CorollariesDerivDvd10
+public import Proofs.CoreArithmetic.CorollariesAbsLe1962
+public import Proofs.CoreArithmetic.CorollariesAbsLe1304
+public import Proofs.LinearRecurrence.CorollariesPrimeNeZero
+public import Proofs.LinearRecurrence.CorollariesNatDegAbs
+public import Proofs.PolynomialRings.CorollariesMvpolyPolyEqPart3
+public import Proofs.CoreArithmetic.CorollariesPolynomialRings372
+public import Proofs.ZetaLSeries.CorollariesCardEq28
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart64
+public import Proofs.CombinatoricsGraph.CorollariesCardLeAbs
+public import Proofs.LinearRecurrence.CorollariesLinearRecurrenceIff
+public import Proofs.PolynomialRings.CorollariesAbsZmodLe
+public import Proofs.MatrixLinear.CorollariesNatDegLt
+public import Proofs.PolynomialRings.CorollariesAbsSumLe
+public import Proofs.PolynomialRings.CorollariesMvpolyPolyEqPart4
+public import Proofs.PolynomialRings.CorollariesPolynomialRingsExists
+public import Proofs.AbelianHeights.CorollariesMvpolyPolyPrime
+public import Proofs.PolynomialRings.CorollariesIdealLeIdeal
+public import Proofs.WittSubspace.CorollariesMod12
+public import Proofs.AbelianHeights.CorollariesCoeffNatDeg
+public import Proofs.ArtinGalois.CorollariesNormLeCoeff
+public import Proofs.AbelianHeights.CorollariesCardNatDeg
+public import Proofs.CombinatoricsGraph.CorollariesCombinatoricsGraphLePart6
+public import Proofs.PolynomialRings.CorollariesMvpolyPolyInj
+public import Proofs.PolynomialRings.CorollariesPolyEqMvpoly
+public import Proofs.PolynomialRings.CorollariesPolynomialRingsEqPart9
+public import Proofs.PolynomialRings.CorollariesMvpolyPolyCoeff
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart59
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem core_arithmetic_prop_lem_2900 (h : IsSeparableNatDegAbsExistsPred8) :
+    IsSeparableLePred6 :=
+  core_arithmetic_prop_lem_894 polynomial_rings_eq_lem_888 prime_mem_lem_2
+    core_arithmetic_eq_lem_22366 polynomial_rings_eq_lem_2606 core_arithmetic_eq_lem_13110 prime_eq_lem_54
+    core_arithmetic_eq_lem_4988 core_arithmetic_eq_lem_22126 linear_recurrence_eq_lem_146
+    separable_eq_lem_26 polynomial_rings_eq_lem_1526 core_arithmetic_eq_lem_25306 h
+
+theorem core_arithmetic_eq_lem_19008 : IsPrimeSeparableIffPred4 :=
+  core_arithmetic_prop_lem_2948 core_arithmetic_eq_lem_13110 prime_eq_lem_54
+    core_arithmetic_le_lem_988
+
+theorem core_arithmetic_prop_lem_2864 (h : IsSeparableNatDegAbsExistsPred8) :
+    IsPrimeSeparableAbsExistsPred4 :=
+  core_arithmetic_prop_lem_1398 (fun h' => core_arithmetic_prop_lem_2900 h')
+    core_arithmetic_eq_lem_19008 combinatorics_graph_lt_lem_290 h
+
+theorem core_arithmetic_prop_lem_716 (h : IsSeparableNatDegAbsExistsPred8) :
+    IsCardAbsExistsPred :=
+  core_arithmetic_prop_lem_3676 (fun h' => core_arithmetic_prop_lem_2900 h')
+    prime_prod_mem_lem_2 separable_eq_lem_14 h
+
+theorem core_arithmetic_eq_lem_9300 (h : IsSeparableExistsPred14) : IsMvpolyPolyLePred86 :=
+  core_arithmetic_prop_lem_2754 polynomial_rings_eq_lem_888 prime_mem_lem_2
+    core_arithmetic_eq_lem_22366 polynomial_rings_eq_lem_2606 core_arithmetic_eq_lem_13110 prime_eq_lem_54
+    core_arithmetic_eq_lem_4988 core_arithmetic_eq_lem_22126 polynomial_rings_eq_lem_502
+    matrix_linear_eq_lem_11352 polynomial_rings_eq_lem_5126 polynomial_rings_eq_lem_3110
+    abs_eq_lem_1556 abelian_heights_eq_lem_1000 polynomial_rings_eq_lem_684
+    witt_subspace_eq_lem_354 log_coeff_abs_eq_lem abs_lt_lem_262
+    abelian_heights_eq_lem_406 combinatorics_graph_eq_lem_4982 mvpoly_poly_eq_lem_1316
+    polynomial_rings_eq_lem_3580 polynomial_rings_eq_lem_6152 abs_eq_lem_1342
+    core_arithmetic_eq_lem_12260 h
+
+end Corollaries

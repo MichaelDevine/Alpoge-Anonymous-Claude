@@ -1,0 +1,23 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs186Abs12
+import Proofs.ComplexAnalytic.MatrixLinearRingNs4Lt92
+import Proofs.ArtinGalois.MatrixLinearRingNs4PolynomialRingsLe
+import Proofs.ComplexAnalytic.MatrixLinearNs248MvpolyPolyAbs
+import Proofs.PolynomialRings.PolynomialRingsNs1908PolynomialRingsEq
+import Proofs.ArtinGalois.FMatrixLinearExists
+import Proofs.ArtinGalois.ArtinGaloisNs1664ArtinGaloisExists
+import Proofs.ConvexMeasure.ConvexMeasureNs1412CombinatoricsGraphEq
+import Proofs.ComplexAnalytic.ComplexAnalyticNs70ComplexAnalyticEq
+import Proofs.PolynomialRings.ComplexAnalyticNs70PolynomialRingsEq
+import Proofs.ArtinGalois.TensorLiouvilleNs172MatrixLinearEq
+import Proofs.ArtinGalois.ArtinGaloisNs1606CardLeMvpoly
+
+set_option autoImplicit false
+namespace PureShimuraBounds.TensorLiouvilleNs194
+open CoreArithmeticNs2088 PureShimuraBounds.F.CoreArithmeticNs186
+theorem core_arithmetic_eq_lem_54 (o : SchemesCurvesNs36) (F : ℕ → ℕ) (ok : ArtinGaloisStruct214 F) : RelativeForm := MatrixLinearRingNs4.top (coreArithmeticDef_62 o) K.CoreArithmeticNs186.polynomialRingsDef_528 K.CoreArithmeticNs186.core_arithmetic_eq_lem_8224
+  (PureShimuraBounds.F.matrix_linear_exists_lem_1044 (abs_exists_lem o) (core_arithmetic_eq_lem_19040 o) (core_arithmetic_eq_lem_23114 o) (core_arithmetic_eq_lem_19462 o) (core_arithmetic_eq_lem_11280 o) (core_arithmetic_eq_lem_12524 o) (core_arithmetic_eq_lem_16022 o) (core_arithmetic_eq_lem_18500 o)
+    (PureShimura.ArtinGaloisNs2422.M.combinatorics_graph_eq_lem_5002 (core_arithmetic_eq_lem_4008 o) (core_arithmetic_eq_lem_5786 o) (core_arithmetic_eq_lem_21624 o) (core_arithmetic_eq_lem_19596 o) (absDef_12 o) (matrix_linear_iff_of_mvpoly_poly_lem_2 o))) PolynomialRingsNs1908.polynomial_rings_eq_lem_5872
+  (PolynomialRingsNs1908.core_arithmetic_eq_lem_90 (core_arithmetic_eq_lem_19040 o) (core_arithmetic_eq_lem_22304 o) (core_arithmetic_eq_lem_12524 o) (core_arithmetic_eq_lem_2328 o) (core_arithmetic_eq_lem_5308 o) (core_arithmetic_eq_lem_16022 o))
+  (MatrixLinearRingNs4.ExpStruct28 (core_arithmetic_eq_lem_21152 o) (ComplexAnalyticNs70.polynomial_rings_eq_lem_338 (core_arithmetic_eq_lem_15506 o) (core_arithmetic_eq_lem_12650 o) (core_arithmetic_eq_lem_19040 o)) ComplexAnalyticNs70.complex_analytic_eq_lem_336 ConvexMeasureNs1412.cont_mem_lem_26 ConvexMeasureNs1412.convex_measure_eq_lem_4656 MatrixLinearNs248.polynomial_rings_mem_lem_436 MatrixLinearNs248.core_arithmetic_eq_lem_9302)
+  (ArtinGaloisNs1664.artin_galois_eq_lem_6736 ArtinGaloisNs1606.artin_galois_eq_lem_4524 (TensorLiouvilleNs172.artin_galois_subset_lem_28 ArtinGaloisNs1606.artin_galois_eq_lem_4524)) F ok
+end PureShimuraBounds.TensorLiouvilleNs194

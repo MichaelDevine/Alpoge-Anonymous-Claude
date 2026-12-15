@@ -1,0 +1,13 @@
+import Proofs.WittSubspace.AllDegreesFormDefsWittSubspaceExistsPart2
+import Proofs.MatrixLinear.AllDegreesFormSumEqEuclid
+import Proofs.MatrixLinear.AllDegreesFormMatrixLinearEqPart4
+import Proofs.CoreArithmetic.AllDegreesFormCoreArithmeticEqPart10
+import Proofs.MatrixLinear.AllDegreesFormMatrixEq828
+
+namespace Arithmetic2.AllDegreesForm
+
+theorem core_arithmetic_eq_lem_19294 : IsMatrixAbsSumExistsPred :=
+  matrix_linear_eq_lem_12156 matrix_linear_eq_lem_13858 core_arithmetic_eq_lem_1430
+    matrix_eq_lem_828
+
+end Arithmetic2.AllDegreesForm

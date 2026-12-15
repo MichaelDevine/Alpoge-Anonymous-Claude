@@ -1,0 +1,173 @@
+import Proofs.ArtinGalois.CurvesArtinGalois2004
+import Proofs.ArtinGalois.CurvesPolynomialRingsEq
+import Proofs.MatrixLinear.CurvesLinIndep78
+import Proofs.MatrixLinear.CurvesArtinGaloisMem
+import Proofs.CombinatoricsGraph.CoreArithmeticNs2070PolynomialRingsNs1660
+import Proofs.CombinatoricsGraph.CoreArithmeticNs2070MatrixLinearNs770
+import Proofs.ArtinGalois.ArtinGaloisNs304NormEqZero
+import Proofs.ArtinGalois.ArtinGaloisNs304HelpersPolynomialRingsNe
+import Proofs.ArtinGalois.ArtinGaloisNs304PolynomialRingsNe
+import Proofs.ArtinGalois.ArtinGaloisNs304ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs304ArtinGaloisNe
+import Proofs.PolynomialRings.ArtinGaloisNs304PolynomialRings168
+import Proofs.MatrixLinear.ArtinGaloisNs304Submodule18
+import Proofs.MatrixLinear.ArtinGaloisNs304SubmoduleLtPred2
+import Proofs.PolynomialRings.ArtinGaloisNs304SchemesCurves786
+import Proofs.CoreArithmetic.ArtinGaloisNs304CoreArithmeticNonempty
+import Proofs.ArtinGalois.ArtinGaloisNs304MvpolyPolyMatrix
+import Proofs.PolynomialRings.ArtinGaloisNs304PolynomialRingsNs308
+import Proofs.ArtinGalois.ArtinGaloisNs304NormLtPrime
+import Proofs.CombinatoricsGraph.LevelSevenCoreArithmeticEq
+import Proofs.CoreArithmetic.LevelSevenSizesSubmoduleMatrixAbs
+import Proofs.CoreArithmetic.LevelSevenIff150
+import Proofs.CoreArithmetic.LevelSevenDet26
+import Proofs.CoreArithmetic.LevelSevenDirLogLe776
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphNe
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphExistsPart2
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphLe
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphLePart2
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphEqPart6
+import Proofs.CombinatoricsGraph.LevelSevenArtinGaloisEqPart2
+import Proofs.CombinatoricsGraph.LevelSevenIff
+import Proofs.CombinatoricsGraph.LevelSevenMatrixLinearNs708
+import Proofs.CombinatoricsGraph.LevelSevenArtinGaloisEqPart3
+import Proofs.CoreArithmetic.LevelSevenCoreArithmeticEq
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphEqPart2
+import Proofs.CoreArithmetic.LevelSevenVMatrixLinearNs380
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphEqPart5
+import Proofs.CombinatoricsGraph.LevelSevenFinalCoreArithmeticNs2062
+import Proofs.PolynomialRings.LevelSevenPolynomialRingsNe
+import Proofs.PolynomialRings.LevelSevenMatrixLinearNs104
+import Proofs.PolynomialRings.LevelSevenArtinGaloisEq
+import Proofs.CoreArithmetic.LevelSevenArtinGaloisNe
+import Proofs.CombinatoricsGraph.LevelSevenArtinGaloisEq
+import Proofs.CombinatoricsGraph.LevelSevenAbsNeZero
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphLt
+import Proofs.CoreArithmetic.LevelSevenArtinGaloisMem
+import Proofs.CoreArithmetic.LevelSevenCoreArithmeticEqPart3
+import Proofs.CoreArithmetic.LevelSevenCoreArithmeticEqPart5
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphEqPart4
+import Proofs.CoreArithmetic.LevelSevenCoreArithmeticEqPart4
+import Proofs.ArtinGalois.ArtinGaloisNs1284CombinatoricsGraphNs720
+import Proofs.ArtinGalois.ArtinGaloisNs1284ApproxCombinatoricsGraphLe
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGalois972
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisEqPart3
+import Proofs.ArtinGalois.ArtinGaloisNs1284CombinatoricsGraphLtPart2
+import Proofs.ArtinGalois.ArtinGaloisNs1284AlgCombinatoricsGraphEq
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisEqPart4
+import Proofs.ArtinGalois.ArtinGaloisNs1284RepArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs1284CoeffEq156Part2
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisNe
+import Proofs.ArtinGalois.ArtinGaloisNs1284CoeffEq156
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisEqPart5
+import Proofs.ArtinGalois.ArtinGaloisNs1284Rep
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs1284MatrixLinearNs2444
+import Proofs.ArtinGalois.ArtinGaloisNs1284CombinatoricsGraphLt
+import Proofs.ArtinGalois.ArtinGaloisNs1284ArtinGaloisEqPart2
+import Proofs.CombinatoricsGraph.ArtinGaloisNs1284CombinatoricsGraphEq
+import Proofs.ArtinGalois.ArtinGaloisNs1284PolynomialRingsEq
+import Proofs.ArtinGalois.ArtinGaloisNs1284Abs28
+import Proofs.ArtinGalois.ArtinGaloisNs780NatDegNe
+import Proofs.ArtinGalois.ArtinGaloisNs780ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs780PolynomialRingsMem
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticNe
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticEqPart6
+import Proofs.CoreArithmetic.ArtinGaloisNs780ModuleUnit
+import Proofs.CoreArithmetic.ArtinGaloisNs780ArtinGaloisNs800
+import Proofs.CoreArithmetic.ArtinGaloisNs780PolynomialRingsLt
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.ArtinGaloisNs780ZmodEq698
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticEqPart9
+import Proofs.CombinatoricsGraph.ArtinGaloisNs780SuppCoeffEq
+import Proofs.ArtinGalois.ArtinGaloisNs780PolyEventually4
+import Proofs.SchemesCurves.ExplicitInequalitiesSchemesCurvesEq
+import Proofs.CoreArithmetic.CoreArithmeticNs862CoreArithmeticNs518
+import Proofs.ArtinGalois.CoreArithmeticNs862Fin
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862CombinatoricsGraphNe
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862MatrixLinearLe
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862AbsEqZero
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs862Loc
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862ArtinGaloisLe
+import Proofs.CombinatoricsGraph.CoreArithmeticNs862AbsProdEq
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphLtPart3
+import Proofs.CoreArithmetic.CoreArithmeticNs306CoreArithmetic324
+import Proofs.ArtinGalois.CoreArithmeticNs862PolyEventually4
+
+namespace Arithmetic2.WittSubspaceNs66
+
+section Curves
+open Polynomial Corollaries Arithmetic2.ArtinGaloisNs304
+
+theorem nat_deg_eq_lem_210 (h : Curves.NatDegStruct12) : ArtinGaloisNs490 := by
+  intro k K _ _ _ _ f t y hf hd ⟨h1, h2, h3, h4⟩
+  have hn : (X ^ 2 - C f : k[X][X]).natDegree = 2 := natDegree_X_pow_sub_C
+  exact (h k K f t y hf hd ⟨h1, h2, by simp [h3], by omega, by rw [hn, h4]⟩).2
+
+theorem artin_galois_eq_lem_2352 : IsInjNatDegEqPred :=
+  have h := Curves.matrix_linear_eq_lem_8142 Curves.artin_galois_eq_lem_1848 Curves.matrix_linear_eq_lem_88 (Curves.matrix_linear_eq_lem_11852 Curves.matrix_linear_eq_lem_88)
+  MatrixLinearNs2762 h.2 (nat_deg_eq_lem_210 h.1)
+
+theorem artin_galois_iff_of_mvpoly_poly_lem_72 : WittSubspaceNs1084 := ArtinGaloisHelpersNs2 ArtinGaloisNs2318 artin_galois_eq_lem_3428 ArtinGaloisNs2140
+
+theorem core_arithmetic_eq_lem_22570 : IsNormExistsPred92 := PolynomialRingsNs278 artin_galois_iff_of_mvpoly_poly_lem_72 ArtinGaloisNs496 PolynomialRingsNs1334 ArtinGaloisNs892
+
+theorem core_arithmetic_eq_lem_23326 : IsNormExistsPred86 := polynomial_rings_eq_lem_940 artin_galois_iff_of_mvpoly_poly_lem_72 ArtinGaloisNs496 PolynomialRingsNs1334 ArtinGaloisNs892
+end Curves
+
+section LevelSeven
+open Arithmetic2.LevelSeven
+
+theorem core_arithmetic_eq_lem_236 : Loc :=
+  have a : WittSubspaceNs1056 := ⟨CoreArithmeticSizesNs, CoreArithmeticNs410, CoreArithmeticNs1258 CoreArithmeticNs410, CoreArithmeticDirNs⟩
+  have s := combinatorics_graph_lt_lem_444 a
+  ⟨a, s, ArtinGaloisNs338 a s, CombinatoricsGraphNs986 a s, combinatorics_graph_lt_lem_528 a s (CombinatoricsGraphNs986 a s), combinatorics_graph_eq_lem_4218 a s⟩
+
+theorem tac_step_26 : CoreArithmeticNs912 :=
+  ⟨core_arithmetic_eq_lem_236, CombinatoricsGraphNs532 core_arithmetic_eq_lem_236, CombinatoricsGraphNs242 core_arithmetic_eq_lem_236, CombinatoricsGraphNs752 core_arithmetic_eq_lem_236, CombinatoricsGraphNs158 core_arithmetic_eq_lem_236,
+    CoreArithmeticNs2450 core_arithmetic_eq_lem_236.2.1 (CombinatoricsGraphNs532 core_arithmetic_eq_lem_236) (CombinatoricsGraphNs242 core_arithmetic_eq_lem_236) (CombinatoricsGraphNs752 core_arithmetic_eq_lem_236) (CombinatoricsGraphNs158 core_arithmetic_eq_lem_236),
+    CombinatoricsGraphNs136, CoreArithmeticVNs, CombinatoricsGraphNs960, CombinatoricsGraphFinalNs⟩
+
+theorem core_arithmetic_eq_lem_15876 : IsMatrixLinearLePred32 :=
+  core_arithmetic_eq_lem_7588 (ArtinGaloisNs2728 tac_step_26) (core_arithmetic_subset_lem_64 tac_step_26 (CombinatoricsGraphNs404 core_arithmetic_eq_lem_236)) (core_arithmetic_eq_lem_1374 tac_step_26)
+    (core_arithmetic_eq_lem_6878 tac_step_26) (core_arithmetic_eq_lem_9144 tac_step_26 CombinatoricsGraphNs474) (CombinatoricsGraphNs848 tac_step_26 CombinatoricsGraphNs474)
+
+theorem defect : IsFinrankCoeffValExistsPred :=
+  PolynomialRingsNs834 (PolynomialRingsNs666 (CoreArithmeticNs2070.CombinatoricsGraphNs336 CoreArithmeticNs2070.CombinatoricsGraphNs290) CombinatoricsGraphNs284 tac_step_26)
+end LevelSeven
+
+section ArtinGaloisNs1284
+open Arithmetic2.ArtinGaloisNs1284
+
+theorem core_arithmetic_eq_lem_14120 : CoreArithmeticNs3244 ∧ ConvexMeasureNs8 :=
+  have r := ArtinGaloisNs688
+  have c := ArtinGaloisApproxNs r
+  have t := ArtinGaloisNs338 r c
+  have e := ArtinGaloisNs1056 t (ArtinGaloisNs1216 r c t) (ArtinGaloisNs608 r c t) CombinatoricsGraphNs136 CoreArithmeticVNs CombinatoricsGraphFinalNs
+  ⟨ArtinGaloisNs2728 c t CombinatoricsGraphNs136 CoreArithmeticVNs CombinatoricsGraphFinalNs e (ArtinGaloisNs1102 r c t) (ArtinGaloisNs3208 r c t)
+      (ArtinGaloisNs694 r c t) (ArtinGaloisNs800 r c t),
+    combinatorics_graph_eq_lem_5120 c CombinatoricsGraphNs136 CoreArithmeticVNs CombinatoricsGraphFinalNs e (ArtinGaloisNs216 r c t) ArtinGaloisNs2134 (artin_galois_eq_lem_5730 r c t)⟩
+end ArtinGaloisNs1284
+
+open Arithmetic2.ArtinGaloisNs304 Arithmetic2.ArtinGaloisNs780 in
+theorem injCardDef_2 : AbelianHeightsStruct178 :=
+  have c := ArtinGaloisNs1284.ArtinGaloisApproxNs ArtinGaloisNs1284.ArtinGaloisNs688
+  PolynomialRingsBasicNs artin_galois_eq_lem_2352
+    (artin_galois_eq_lem_5322 CoreArithmeticNs2070.CombinatoricsGraphNs290 (MatrixLinearNs732 ArtinGaloisNs2902) ArtinGaloisNs892 core_arithmetic_eq_lem_22570 core_arithmetic_eq_lem_23326
+      (ArtinGaloisNs340 artin_galois_eq_lem_7970 CombinatoricsGraphNs606 LevelSeven.PolynomialRingsNs630))
+    ArtinGaloisNs1284.ArtinGaloisNs466 ArtinGaloisNs1284.ArtinGaloisNs836
+    (schemes_curves_prop_lem_1152 ArtinGaloisNs1284.ArtinGaloisNs688 c (ArtinGaloisNs1284.ArtinGaloisNs338 ArtinGaloisNs1284.ArtinGaloisNs688 c) ArtinGaloisNs1284.ArtinGaloisNs466 core_arithmetic_eq_lem_14120.1
+      core_arithmetic_eq_lem_14120.2 artin_galois_eq_lem_7970 core_arithmetic_ne_zero_lem_560 core_arithmetic_eq_lem_6756 core_arithmetic_eq_lem_13806 ArtinGaloisNs800 core_arithmetic_subset_lem_60 core_arithmetic_eq_lem_24312
+      core_arithmetic_eq_lem_15320 polynomial_rings_lt_lem_56 core_arithmetic_eq_lem_848 combinatorics_graph_eq_lem_5822)
+
+open Arithmetic2.ArtinGaloisNs304 Arithmetic2.CoreArithmeticNs862 in
+theorem core_arithmetic_eq_lem_4746 : SumStruct104 :=
+  abs_eq_lem_710 artin_galois_eq_lem_2352 defect
+    (ArtinGaloisNs2244 CoreArithmeticNs2070.CombinatoricsGraphNs290 (MatrixLinearNs732 ArtinGaloisNs2902) ArtinGaloisNs892 core_arithmetic_eq_lem_22570 core_arithmetic_eq_lem_23326
+      (CoreArithmeticNs2132 CombinatoricsGraphNs606 LevelSeven.PolynomialRingsNs630 LevelSeven.CoreArithmeticNs3398))
+    (combinatorics_graph_eq_lem_2954 LevelSeven.combinatorics_graph_eq_lem_5794 core_arithmetic_eq_lem_16072 tac_step_26 core_arithmetic_eq_lem_15876 (combinatorics_graph_eq_lem_2652 tac_step_26 core_arithmetic_eq_lem_15876) CoreArithmeticNs1974
+      (combinatorics_graph_eq_lem_5550 CombinatoricsGraphNs896 CombinatoricsGraphNs710 CombinatoricsGraphNs466 CoreArithmeticNs1974))
+    LevelSeven.ExplicitInequalities.ArtinGaloisFieldNs10 injCardDef_2
+
+end Arithmetic2.WittSubspaceNs66

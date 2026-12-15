@@ -1,0 +1,16 @@
+import Proofs.CoreArithmetic.JCoreArithmeticEqPart6
+import Proofs.CoreArithmetic.JPolynomialRingsEq
+import Proofs.CoreArithmetic.JPrimeSpectrumIdeal
+
+set_option autoImplicit false
+
+namespace ArtinGaloisNs298.J
+open MatrixLinearNs2372 CoreArithmeticNs1846
+
+theorem IsCombinatoricsGraphLtPred14 : CoreArithmeticNs706 := core_arithmetic_eq_lem_13550 core_arithmetic_eq_lem_14142 primeSpectrumIdealPrimeDef
+
+theorem deriv_coeff_abs_mem_lem : IsWittSubspaceEqPred242 := core_arithmetic_eq_lem_25424 IsCombinatoricsGraphLtPred14
+
+theorem core_arithmetic_eq_lem_226 : IsMvpolyPolyAbsExistsPred16 ∧ IsMvpolyPolyIffPred14 := core_arithmetic_eq_lem_15276 IsCombinatoricsGraphLtPred14
+
+end ArtinGaloisNs298.J

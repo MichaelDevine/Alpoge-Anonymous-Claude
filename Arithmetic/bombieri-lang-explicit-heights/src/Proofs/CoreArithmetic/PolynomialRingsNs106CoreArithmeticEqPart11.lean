@@ -1,0 +1,23 @@
+module
+public import Proofs.CoreArithmetic.MatrixLinearNs2526CoreArithmeticEq
+public import Proofs.CoreArithmetic.ArtinGaloisNs60CoreArithmeticEq
+public import Proofs.WittSubspace.PolynomialRingsNs106WeightedHomogMvpoly
+public import Proofs.WittSubspace.PolynomialRingsNs106Prod66
+public import Proofs.WittSubspace.PolynomialRingsNs106WeightedHomogEq
+public import Proofs.PolynomialRings.MatrixLinearNs1894MvpolyPolyIdeal
+public import Proofs.ArtinGalois.PolynomialRingsNs106PolynomialRingsEq
+public import Proofs.WittSubspace.PolynomialRingsNs106SuppCoeffEq
+public import Proofs.WittSubspace.WittSubspaceNs452FinPlaceNe
+public import Proofs.MatrixLinear.PolynomialRingsNs106Value
+public import Proofs.AbelianHeights.PolynomialRingsNs106AbelianHeightsEq
+public import Proofs.AbelianHeights.PolynomialRingsNs106DiscrAbsLe
+
+@[expose] public section
+
+namespace Arithmetic2.V.PolynomialRingsNs106
+
+theorem core_arithmetic_eq_lem_23390 (abelian_heights_prop_lem_146 : IsWittSubspaceExistsPred298) (gate : IsWittSubspaceEqPred664) : WittSubspaceNs424.PolynomialRingsNs106 :=
+  witt_subspace_prop_lem_326 abelian_heights_prop_lem_146 MatrixLinearNs2526.core_arithmetic_eq_lem_3742 MatrixLinearNs2526.core_arithmetic_eq_lem_308 gate ArtinGaloisNs60.core_arithmetic_eq_lem_3342 absDef_402 convex_measure_eq_lem_5998 witt_subspace_eq_lem_1648
+    mvpoly_poly_ideal_eq_lem_2 exit witt_subspace_eq_lem_240 log_card_eq_lem_46 matrix_linear_eq_lem_8212 abelian_heights_eq_lem_272 abelian_heights_eq_lem_170
+
+end Arithmetic2.V.PolynomialRingsNs106

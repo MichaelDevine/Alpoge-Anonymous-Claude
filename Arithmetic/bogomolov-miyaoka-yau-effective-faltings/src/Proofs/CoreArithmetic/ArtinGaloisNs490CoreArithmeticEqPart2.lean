@@ -1,0 +1,66 @@
+import Proofs.WittSubspace.ArtinGaloisNs490FinrankEq
+import Proofs.CoreArithmetic.ArtinGaloisNs490CoreArithmeticEq
+import Proofs.ConvexMeasure.ArtinGaloisNs490ConvexMeasureMem
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisEqPart3
+import Proofs.ArtinGalois.ArtinGaloisNs490Le108
+import Proofs.MatrixLinear.ArtinGaloisNs490AbsLe1742
+import Proofs.ArtinGalois.ArtinGaloisNs490DiscrLogAbs
+import Proofs.ArtinGalois.ArtinGaloisNs490ValuationPolynomialRingsEq
+import Proofs.ConvexMeasure.ArtinGaloisNs490NormIntegralLt
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisLe
+import Proofs.ArtinGalois.ArtinGaloisNs490Coprime26
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisEqPart2
+import Proofs.CombinatoricsGraph.ArtinGaloisNs490AbsLtIntegral
+import Proofs.WittSubspace.ArtinGaloisNs490InfPlaceLog
+import Proofs.WittSubspace.ArtinGaloisNs490CoreArithmeticLePart2
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisEqPart6
+import Proofs.WittSubspace.ArtinGaloisNs490DerivNeZero
+import Proofs.ArtinGalois.ArtinGaloisNs490DerivCoeffEq
+import Proofs.ArtinGalois.ArtinGaloisNs490MatrixLinearNs108
+import Proofs.ConvexMeasure.ArtinGaloisNs490EvalConvexMeasure1236
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisMemPart2
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGalois840
+import Proofs.ArtinGalois.ArtinGaloisNs490CoeffEqZero
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisEqPart4
+import Proofs.ArtinGalois.ArtinGaloisNs490IdealIffFin
+import Proofs.WittSubspace.ArtinGaloisNs490CoreArithmeticLePart3
+import Proofs.ArtinGalois.ArtinGaloisNs490LogLe1300
+import Proofs.ArtinGalois.ArtinGaloisNs490MatrixLinearEq
+import Proofs.ArtinGalois.ArtinGaloisNs490LocConvexMeasure116
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisMem
+import Proofs.ArtinGalois.ArtinGaloisNs490ArtinGaloisNe
+import Proofs.WittSubspace.ArtinGaloisNs490WittSubspaceEq
+
+namespace Arithmetic2.MilnorWood.ArtinGaloisNs490
+
+theorem core_arithmetic_eq_lem_20108 : CoreArithmeticNs2570 ∧ IsWittSubspaceLePred72 :=
+  core_arithmetic_prop_lem_1570 core_arithmetic_eq_lem_11594 ArtinGaloisNs826 CoreArithmeticNs3106 ArtinGaloisNs1598 ArtinGaloisNs1804 artin_galois_eq_lem_2112 ArtinGaloisLocNs4
+    deriv_eq_lem_670 matrix_linear_eq_lem_998 ArtinGaloisNs2678 artin_galois_eq_lem_3028 core_arithmetic_eq_lem_11560 ConvexMeasureEvalNs polynomial_rings_eq_zero_lem_324
+    witt_subspace_lt_lem_60 ArtinGaloisNs2144 witt_subspace_eq_lem_168 artin_galois_mem_lem_140 artin_galois_eq_lem_3786 core_arithmetic_eq_lem_17884 ArtinGaloisValuationNs4
+    integral_exists_lem_6 ArtinGaloisNs1108 discr_exists_lem_4 WittSubspaceNs358 ArtinGaloisNs838 ArtinGaloisNs624 witt_subspace_ne_zero_lem_242
+    polynomial_rings_eq_lem_2322 ArtinGaloisNs778 artin_galois_eq_lem_576
+
+theorem before : CoreArithmeticStruct334 where
+  toIsMvpolyPolyDegLtPred4 := core_arithmetic_eq_lem_11594
+  slope := core_arithmetic_eq_lem_22174.1
+  val_fld_2660 := core_arithmetic_eq_lem_22174.2
+  val_fld_3602 := ArtinGaloisNs826
+  normal := CoreArithmeticNs3106
+  val_fld_1300 := ArtinGaloisNs1598 CoreArithmeticNs3106
+  reverse := ArtinGaloisNs1804
+  val_fld_3154 := artin_galois_eq_lem_2112 core_arithmetic_eq_lem_11594 CoreArithmeticNs3106 (ArtinGaloisNs1598 CoreArithmeticNs3106) ArtinGaloisNs1804
+  leibniz := deriv_eq_lem_670
+  radical := matrix_linear_eq_lem_998
+  val_fld_4248 := ArtinGaloisNs2678
+  measurable_det_deriv_subset_lem := core_arithmetic_eq_lem_11560
+  val_fld_1462 := witt_subspace_lt_lem_60
+  IsPrimeSpectrumAbsExistsPred := ArtinGaloisNs2144
+  val_fld_2098 := artin_galois_eq_lem_3786
+  val_fld_212 := ArtinGaloisValuationNs4 ArtinGaloisNs1804 matrix_linear_eq_lem_998 ArtinGaloisNs2678 artin_galois_mem_lem_140 artin_galois_eq_lem_3786 core_arithmetic_eq_lem_17884
+  val_fld_1572 := integral_exists_lem_6
+  val_fld_6594 := ArtinGaloisNs1108
+  val_fld_2918 := ArtinGaloisNs624
+  IsArtinGaloisLtPred100 := witt_subspace_ne_zero_lem_242
+  polyIrredDef := ArtinGaloisNs778
+
+end Arithmetic2.MilnorWood.ArtinGaloisNs490

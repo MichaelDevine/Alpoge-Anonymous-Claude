@@ -1,0 +1,7 @@
+module
+public import Proofs.MatrixLinear.CurvesDefsMatrixLinearDefs
+public import Proofs.MatrixLinear.CoreArithmeticNs3454MatrixDetCoeff
+public import Proofs.ArtinGalois.CoreArithmeticNs3454MatrixCoeffStruct
+public import Proofs.PolynomialRings.CoreArithmeticNs3454PolynomialRingsNs318
+
+@[expose] public section

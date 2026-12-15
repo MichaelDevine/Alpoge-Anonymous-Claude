@@ -1,0 +1,12 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs386ArtinGalois8
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmetic2436
+
+namespace CoreArithmeticNs386
+theorem finiteness : SmoothHypersurfaces.IsPolynomialRingsExistsPred12 := SmoothHypersurfaces.finiteness
+theorem core_arithmetic_eq_lem_3320 : SmoothHypersurfaces.IsMvpolyPolyPrimeSpectrumExistsPred := SmoothHypersurfaces.core_arithmetic_eq_lem_3320
+theorem core_arithmetic_eq_lem_25472 : SmoothHypersurfaces.MatrixLinearNs1456 := SmoothHypersurfaces.core_arithmetic_eq_lem_25472
+theorem core_arithmetic_eq_lem_10868 : SmoothHypersurfaces.Quantitative.Szpiro := SmoothHypersurfaces.core_arithmetic_eq_lem_10868
+theorem core_arithmetic_eq_lem_12806 : SmoothHypersurfaces.Quantitative.ArtinGaloisNs1736 := SmoothHypersurfaces.core_arithmetic_eq_lem_12806
+theorem core_arithmetic_eq_lem_8156 : SmoothHypersurfaces.Quantitative.IsMvpolyPolyExistsPred140 := SmoothHypersurfaces.core_arithmetic_eq_lem_8156
+theorem core_arithmetic_eq_lem_4706 : SmoothHypersurfaces.Quantitative.IsMvpolyPolyIdealExistsPred154 := SmoothHypersurfaces.core_arithmetic_eq_lem_4706
+end CoreArithmeticNs386

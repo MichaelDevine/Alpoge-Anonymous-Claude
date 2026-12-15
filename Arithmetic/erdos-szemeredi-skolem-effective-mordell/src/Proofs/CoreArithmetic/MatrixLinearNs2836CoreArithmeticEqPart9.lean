@@ -1,0 +1,17 @@
+module
+public import Proofs.MatrixLinear.MatrixLinearNs2424MvpolyPolyEq
+public import Proofs.PolynomialRings.MatrixLinearNs2424PolynomialRingsEq
+public import Proofs.MatrixLinear.MatrixLinearNs2424SubmoduleEq42
+public import Proofs.PolynomialRings.MatrixLinearNs2424DerivTotDeg
+
+@[expose] public section
+
+noncomputable section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs2836
+
+public theorem core_arithmetic_eq_lem_11046 : MatrixLinearNs2424 :=
+  MatrixLinearNs2424.matrix_linear_prop_lem_52 MatrixLinearNs2424.polynomial_rings_eq_lem_4252 MatrixLinearNs2424.submodule_eq_lem_42
+    MatrixLinearNs2424.polynomial_rings_ne_zero_lem_398
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs2836

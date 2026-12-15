@@ -1,0 +1,76 @@
+import Proofs.SchemesCurves.ArtinGaloisNs1838SchemesCurvesEq
+import Proofs.PolynomialRings.ArtinGaloisNs1838LinearRecurrence
+import Proofs.PolynomialRings.ArtinGaloisNs1838MvpolyPolyLe
+import Proofs.SchemesCurves.SchemesCurvesNs194MvpolyPolyLe
+import Proofs.CoreArithmetic.SchemesCurvesNs194PolynomialRingsExists
+import Proofs.PolynomialRings.SchemesCurvesNs194PolynomialRingsEq
+import Proofs.PolynomialRings.MatrixLinearNs1352MatrixLinearNs612
+import Proofs.SchemesCurves.MatrixLinearNs1352SchemesCurvesEq
+import Proofs.PolynomialRings.MatrixLinearNs1352PolynomialRingsEqPart2
+import Proofs.CoreArithmetic.SchemesCurvesNs592CoreArithmeticEqPart2
+import Proofs.PolynomialRings.SchemesCurvesNs592MatrixLinearLe
+import Proofs.PolynomialRings.CoreArithmeticNs3740PolynomialRingsEq
+import Proofs.CoreArithmetic.CoreArithmeticNs3740CoreArithmeticNs1746
+import Proofs.CoreArithmetic.CoreArithmeticNs3740MatrixLinearEq
+import Proofs.CoreArithmetic.CoreArithmeticNs3740MonoMem
+import Proofs.CoreArithmetic.MatrixLinearNs1452MatrixLinearNs1132
+import Proofs.CoreArithmetic.ArtinGaloisNs1838PolynomialRingsNe
+import Proofs.CoreArithmetic.MatrixLinearNs1452CoreArithmetic178
+import Proofs.PolynomialRings.CoreArithmeticNs626TensorLiouville20
+import Proofs.CoreArithmetic.CoreArithmeticNs626SumEq20
+import Proofs.CoreArithmetic.CoreArithmeticNs2084CoreArithmeticNs1236
+import Proofs.CoreArithmetic.CoreArithmeticNs2084CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs1984CoreArithmeticNs6
+import Proofs.CoreArithmetic.CoreArithmeticNs2084IdealEq134
+import Proofs.CoreArithmetic.CoreArithmeticNs1984CoreArithmetic370
+import Proofs.PolynomialRings.CoreArithmeticNs2466MatrixLinearNs68
+import Proofs.PolynomialRings.CoreArithmeticNs626PolynomialRingsEq
+import Proofs.CoreArithmetic.ArtinGaloisNs2186LinIndepEq
+import Proofs.PolynomialRings.ArtinGaloisNs1838PolynomialRingsMem
+import Proofs.PolynomialRings.ArtinGaloisNs1838PolynomialRingsExists
+import Proofs.CoreArithmetic.SchemesCurvesNs948CoreArithmetic1676
+import Proofs.PolynomialRings.CoreArithmeticNs2466CoreArithmeticNs2740
+import Proofs.CoreArithmetic.NCoreArithmetic2592
+import Proofs.PolynomialRings.NPolynomialRings1302
+import Proofs.PolynomialRings.NPolynomialRingsExists
+import Proofs.MatrixLinear.SchemesCurvesNs592GaloisMem4
+import Proofs.MatrixLinear.MatrixLinearNs2294MatrixMatrix222
+
+set_option autoImplicit false
+namespace PureShimura.ArtinGaloisNs1838
+open CoreArithmeticNs1734
+
+theorem top (w : IsNcardAbsExistsPred22) (ty : IsPolynomialRingsEqPred130) (nat : IsMatrixExistsPred180) (artinGaloisDef_1108 : CoreArithmeticNs1694) (fb : IsFinrankExistsPred178) (core_arithmetic_eq_lem_9548 : IsIdealExistsPred44) (matrixDef_160 : IsCoreArithmeticEqZeroPred38) (sr : IsIdealPrimeExistsPred12) (core_arithmetic_ne_zero_lem_632 : IsCoreArithmeticIffPred100) (polynomial_rings_eq_lem_3886 : IsCoreArithmeticEqPred118) (polynomial_rings_exists_lem_116 : IsIdealExistsPred54)
+    (coreArithmeticDef_926 : IsCoreArithmeticExistsPred112) (gp : IsMatrixLinearExistsPred648) (mvpolyPolyIdealDef_138 : IsInjMemPred2) (finrankDef_12 : IsArtinGaloisExistsPred554) (co : AbelianHeightsStruct196) (combinatoricsGraphDef_234 : CoreArithmeticNs3962) (normSumDef_16 : TensorLiouvilleNs180.IsMatrixDetExistsPred64) (rel : MatrixLinearNs1452.MvpolyPolyStruct108) (aut : MatrixLinearNs1452.IsArtinGaloisExistsPred448) (matrixLinearDef_900 : MatrixLinearNs1452.IsIdealIffPred6)
+    (lb : MatrixLinearNs1452.IdealPrimeStruct52) (re : MatrixLinearNs1452.LinIndepAbsStruct) (matrix_linear_ne_zero_lem_760 : MatrixLinearNs1452.IsAbsLePred72) (a2 : MatrixLinearNs2372.F.IsAbsExistsPred170) (measurableDef_2 : IsConvexMeasureIffPred6) (artin_galois_eq_lem_1714 : normSumDef_14) : IsSubmoduleAbsExistsPred60 ∧ IsCoreArithmeticMemPred56 :=
+  have e2 := polynomial_rings_eq_lem_2514 linearRecurrenceDef polynomial_rings_eq_lem_5636
+  have matrix_linear_eq_lem_9940 := polynomial_rings_eq_lem_6428 linearRecurrenceDef
+  have o := sumZmodDef_10 linearRecurrenceDef polynomial_rings_eq_lem_5636
+  have un := SchemesCurvesNs194.polynomial_rings_eq_zero_of_inj_lem_4 linearRecurrenceDef ex
+  have cl := MatrixLinearNs1352.tac_step_34 linearRecurrenceDef
+  have cn := CoreArithmeticNs3740.polynomial_rings_eq_lem_3320 linearRecurrenceDef matrix_linear_eq_lem_9940
+  have nb := N.absDef w linearRecurrenceDef complexAnalyticDef_134 expDef_4 polynomial_rings_eq_lem_5636 e2 matrix_linear_eq_lem_9940 (SchemesCurvesNs592.convexMeasureDef_4 aut) cn (SchemesCurvesNs592.polynomial_rings_eq_lem_4112 aut matrixLinearDef_900 ex linearRecurrenceDef complexAnalyticDef_134 cn polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940 fb)
+  have sp := N.submodule_abs_le_of_matrix_lem w complexAnalyticDef_134 polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940
+  have core_arithmetic_eq_lem_17954 := N.polynomial_rings_le_lem_176 w complexAnalyticDef_134 polynomial_rings_eq_lem_5636 e2 matrix_linear_eq_lem_9940 finrankDef_12
+  have ta := SchemesCurvesNs592.matrix_linear_eq_lem_12920 w MatrixLinearNs2294.matrix_linear_eq_lem_8002 (SchemesCurvesNs592.norm_integral_eq_of_measurable_lem w MatrixLinearNs2294.matrix_linear_eq_lem_8002 (SchemesCurvesNs592.core_arithmetic_eq_lem_5364 a2) (SchemesCurvesNs592.artin_galois_exists_lem_670 a2 (SchemesCurvesNs592.prime_exists_lem_60 w)))
+  have k := PureShimura.CoreArithmeticNs1734.X.mvpolyPolyDef_32 ty nat artinGaloisDef_1108 fb w
+  have matrix_linear_le_lem_1054 := CoreArithmeticNs2084.core_arithmetic_eq_lem_17266 k aut lb re normSumDef_16
+  have r := CoreArithmeticNs2084.IsMvpolyPolyCoeffNeZeroPred k aut matrixLinearDef_900 measurableDef_2 ta matrix_linear_le_lem_1054
+  have c := CoreArithmeticNs1984.combinatorics_graph_eq_lem_2818 w polynomial_rings_eq_lem_5636 o linearRecurrenceDef expDef_4 coreArithmeticDef_926 cn nb sp ta
+  have polynomial_rings_eq_lem_4404 := CoreArithmeticNs1984.core_arithmetic_prop_lem_370 w polynomial_rings_eq_lem_5636 o linearRecurrenceDef expDef_4 coreArithmeticDef_926 cn nb sp (SchemesCurvesNs592.convexMeasureDef_4 aut) (MatrixLinearNs1452.core_arithmetic_eq_lem_5112 w) c (CoreArithmeticNs2084.core_arithmetic_prop_lem_3332 k aut matrix_linear_ne_zero_lem_760 co combinatoricsGraphDef_234 linearRecurrenceDef expDef_4 polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940 cn nb artin_galois_eq_lem_1714 matrix_linear_le_lem_1054 c) matrix_linear_ne_zero_lem_760 co combinatoricsGraphDef_234
+  have h := coreArithmeticDef_20 ty coreArithmeticDef_926
+  have t := abs_lt_lem_380 nb sp
+  have polynomial_rings_iff_lem_218 := abs_lt_lem_142 w o matrix_linear_eq_lem_9940 complexAnalyticDef_134 coreArithmeticDef_926 mvpolyPolyIdealDef_138 (mvpoly_poly_mem_lem_130 w o h coreArithmeticDef_926 fb cn CoreArithmeticNs3740.core_arithmetic_prop_lem_2650 r) r CoreArithmeticNs626.polynomial_rings_eq_lem_148 t polynomial_rings_eq_lem_6198
+  have ge := CoreArithmeticNs2466.sum_prod_eq_lem_152 w rel sr complexAnalyticDef_134 polynomial_rings_eq_lem_5636 e2 matrix_linear_eq_lem_9940 o (MatrixLinearNs1352.matrix_linear_mem_lem_1406 linearRecurrenceDef ex polynomial_rings_eq_lem_5636 e2) ty nat artinGaloisDef_1108 fb core_arithmetic_eq_lem_9548 matrixDef_160 coreArithmeticDef_926 gp CoreArithmeticNs3740.core_arithmetic_prop_lem_2650 CoreArithmeticNs3740.core_arithmetic_eq_lem_15522 (CoreArithmeticNs626.diff_on_diff_exists_of_poly_lem w) r polynomial_rings_eq_lem_4404
+  have on := ArtinGaloisNs2186.mvpoly_poly_eq_lem w polynomial_rings_eq_lem_5636 coreArithmeticDef_926 gp cn (MatrixLinearNs1452.core_arithmetic_eq_lem_8278 w) (abelianHeightsDef_230 fun _ _ _ _ e _ _ => e.val_fld_2590.up) nb r polynomial_rings_eq_lem_4404 polynomial_rings_iff_lem_218 ge (core_arithmetic_eq_lem_17954 polynomial_rings_iff_lem_218) (CoreArithmeticNs626.convexMeasureDef_422 w ty nat artinGaloisDef_1108 finrankDef_12 r polynomial_rings_iff_lem_218 (core_arithmetic_eq_lem_17954 polynomial_rings_iff_lem_218))
+  have ch := polynomial_rings_prop_of_matrix_det_lem_6 w linearRecurrenceDef mvpolyPolyIdealDef_138 CoreArithmeticNs626.polynomial_rings_eq_lem_148 polynomial_rings_iff_lem_218 t
+  have g := SchemesCurvesNs948.matrixDef_8 w sr SchemesCurvesNs744.mvpoly_poly_tot_deg_exists_lem_44 linearRecurrenceDef ex complexAnalyticDef_134 polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940 o (MatrixLinearNs1352.artin_galois_exists_lem_598 complexAnalyticDef_134 polynomial_rings_eq_lem_5636 e2 matrix_linear_eq_lem_9940) polynomial_rings_eq_lem_3886 (SchemesCurvesNs194.polynomial_rings_eq_lem_6424 linearRecurrenceDef sr w) coreArithmeticDef_926 mvpolyPolyIdealDef_138 h cn (CoreArithmeticNs3740.matrix_linear_mem_of_tendsto_lem_2 w sr core_arithmetic_eq_lem_9548 polynomial_rings_exists_lem_116) CoreArithmeticNs626.polynomial_rings_eq_lem_148 polynomial_rings_iff_lem_218 ge
+    (absDef_436 w o polynomial_rings_iff_lem_218 on) (sum_exists_lem_6 expDef_4) ch
+  have st := CoreArithmeticNs2466.polynomial_rings_prop_lem_1196 w rel expDef_4 cl complexAnalyticDef_134 polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940 un fb coreArithmeticDef_926 mvpolyPolyIdealDef_138 cn (MatrixLinearNs1452.core_arithmetic_eq_lem_8278 w) (polynomial_rings_ne_zero_of_matrix_abs_lem w) nb r polynomial_rings_iff_lem_218 on (sum_exists_lem_6 expDef_4) g
+  have pr := abs_lt_lem_214 w linearRecurrenceDef expDef_4 cl complexAnalyticDef_134 polynomial_rings_eq_lem_5636 r nb
+  have norm_abs_exists_lem_4 := toj w polynomial_rings_eq_lem_5636 matrix_linear_eq_lem_9940 un nb h
+  have tensor_liouville_eq_lem_620 := threeSiteGhzOrWittVar w o matrix_linear_eq_lem_9940 complexAnalyticDef_134 (complexAnalyticDef_140 rel) mvpolyPolyIdealDef_138 pr norm_abs_exists_lem_4 st (absDef_436 w o polynomial_rings_iff_lem_218 on)
+  ⟨IsSuppAbsLePred w mvpolyPolyIdealDef_138 CoreArithmeticNs626.polynomial_rings_eq_lem_148 (PolynomialRingsStruct354 w matrix_linear_eq_lem_9940 un SchemesCurvesNs194.polynomial_rings_exists_of_coeff_lem_2 fb CoreArithmeticNs3740.core_arithmetic_prop_lem_2650 CoreArithmeticNs3740.core_arithmetic_eq_lem_15522 (polynomial_rings_ne_zero_of_matrix_abs_lem w) core_arithmetic_ne_zero_lem_632 coreArithmeticDef_926 (complexAnalyticDef_140 rel) mvpolyPolyIdealDef_138 norm_abs_exists_lem_4 g ch polynomial_rings_iff_lem_218 tensor_liouville_eq_lem_620 (sum_exists_lem_6 expDef_4)) tensor_liouville_eq_lem_620
+    (polynomial_rings_prop_lem_878 w linearRecurrenceDef matrix_linear_eq_lem_9940 sr matrixDef_160 CoreArithmeticNs3740.convex_measure_eq_lem_4656 coreArithmeticDef_926 (complexAnalyticDef_140 rel) mvpolyPolyIdealDef_138 pr norm_abs_exists_lem_4 st polynomial_rings_iff_lem_218), abs_lt_lem_178 w linearRecurrenceDef expDef_4 cl complexAnalyticDef_134 r t polynomial_rings_eq_lem_6198⟩
+
+end PureShimura.ArtinGaloisNs1838

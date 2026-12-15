@@ -1,0 +1,9 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs2322CoreArithmeticLePart7
+
+noncomputable section
+namespace Arithmetic2.E.CoreArithmeticNs2322.CombinatoricsGraphNs812
+open PlacedTensorLiouville
+open PlacedTensorLiouville.MatrixLinearNs1650 (ArtinGaloisJoinNs CoreArithmeticNs3364)
+open PlacedTensorLiouville.MatrixLinearNs1650.ConvexMeasureNs1770 (absDef_456)
+
+end Arithmetic2.E.CoreArithmeticNs2322.CombinatoricsGraphNs812

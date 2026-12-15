@@ -1,0 +1,10 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs3994CoreArithmeticEq
+
+namespace CoreArithmeticNs3346
+theorem core_arithmetic_eq_lem_54 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.RelativeForm := CoreArithmeticNs3994.core_arithmetic_eq_lem_54
+theorem core_arithmetic_eq_lem_58 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.CoreArithmeticNs120 := CoreArithmeticNs3994.core_arithmetic_eq_lem_58
+theorem matrixDef_584 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.Heights := CoreArithmeticNs3994.matrixDef_584
+theorem prime_exists_lem : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.WittSubspaceNs138 := CoreArithmeticNs3994.prime_exists_lem
+theorem core_arithmetic_eq_lem_12472 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.IsCoreArithmeticEqPred1702 := CoreArithmeticNs3994.core_arithmetic_eq_lem_12472
+theorem schemes_curves_exists_of_scheme_lem : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.CoreArithmeticNs150 := CoreArithmeticNs3994.schemes_curves_exists_of_scheme_lem
+end CoreArithmeticNs3346

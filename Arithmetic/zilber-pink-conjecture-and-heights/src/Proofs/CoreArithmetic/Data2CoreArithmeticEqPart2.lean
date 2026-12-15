@@ -1,0 +1,39 @@
+import Proofs.CoreArithmetic.Data2CoreArithmeticEq
+import Proofs.CoreArithmetic.Data2ExpLt4
+import Proofs.CoreArithmetic.Data2LogAbsEq
+import Proofs.CoreArithmetic.Data2LogLe1058
+import Proofs.WittSubspace.Data2IdealNormIdeal
+import Proofs.WittSubspace.Data2InfPlaceLe
+import Proofs.WittSubspace.Data2LogLeInf
+import Proofs.WittSubspace.Data2InfPlaceLePart2
+import Proofs.WittSubspace.Data2InfPlaceLog
+import Proofs.WittSubspace.Data2MvpolyPolyEq
+import Proofs.WittSubspace.Data2WittSubspaceEq
+import Proofs.CoreArithmetic.Data2CoreArithmeticLe
+import Proofs.WittSubspace.WittSubspaceNs82InfPlaceLog
+import Proofs.CombinatoricsGraph.WittSubspaceNs82InfPlaceLe
+import Proofs.PolynomialRings.WittSubspaceNs82PolynomialRingsEqPart2
+import Proofs.PolynomialRings.WittSubspaceNs82PolynomialRingsEqPart4
+import Proofs.PolynomialRings.WittSubspaceNs82SuppCoeffMem
+import Proofs.PolynomialRings.WittSubspaceNs82MvpolyPolyIdeal
+import Proofs.AbelianHeights.WittSubspaceNs82AbelianHeightsEq
+import Proofs.AbelianHeights.WittSubspaceNs82AbelianHeightsLe
+import Proofs.WittSubspace.FAuxFinPlaceIdeal
+import Proofs.PolynomialRings.FPolynomialRingsNe
+
+noncomputable section
+namespace Arithmetic2.AllDegreesForm.PolynomialRingsNs232.Data2
+open Arithmetic2.AllDegreesForm
+
+theorem core_arithmetic_eq_lem_4708 (h_step_hyp_35208 : InfPlaceIdealNormIdealStruct18) (hSR : InfPlaceStruct2) : MvpolyPolyExpStruct :=
+  core_arithmetic_eq_lem_18988 (core_arithmetic_eq_lem_8328 core_arithmetic_eq_lem_15086)
+    (witt_subspace_prop_lem_306 core_arithmetic_eq_lem_15086 finrank_lt_lem_14
+      (witt_subspace_prop_lem_522 (witt_subspace_prop_lem_960 h_step_hyp_35208 (Arithmetic2.WittSubspaceNs82.witt_subspace_ne_zero_lem_198 Arithmetic2.F.finrank_lt_lem_66) core_arithmetic_eq_lem_15086) core_arithmetic_eq_lem_15086
+        Arithmetic2.WittSubspaceNs82.combinatorics_graph_eq_lem_1314 Arithmetic2.WittSubspaceNs82.polynomial_rings_eq_lem_5218 Arithmetic2.WittSubspaceNs82.polynomial_rings_le_lem_1496
+        Arithmetic2.WittSubspaceNs82.polynomial_rings_eq_lem_1788 Arithmetic2.WittSubspaceNs82.polynomial_rings_eq_lem_6512 Arithmetic2.WittSubspaceNs82.abelian_heights_eq_lem_1672
+        (Arithmetic2.WittSubspaceNs82.abelian_heights_eq_lem_892 Arithmetic2.WittSubspaceNs82.polynomial_rings_eq_lem_5218))
+      (witt_subspace_eq_lem_1996 h_step_hyp_35208 core_arithmetic_eq_lem_15086 finrank_lt_lem_14) (finrank_lt_lem_102 h_step_hyp_35208 Arithmetic2.F.core_arithmetic_eq_lem_14082 core_arithmetic_eq_lem_15086 finrank_lt_lem_14)
+      (witt_subspace_eq_lem_158 hSR core_arithmetic_eq_lem_15086) (witt_subspace_le_lem_1078 h_step_hyp_35208 hSR core_arithmetic_eq_lem_15086))
+    (core_arithmetic_eq_lem_16938 core_arithmetic_eq_lem_15086 finrank_lt_lem_14)
+
+end Arithmetic2.AllDegreesForm.PolynomialRingsNs232.Data2

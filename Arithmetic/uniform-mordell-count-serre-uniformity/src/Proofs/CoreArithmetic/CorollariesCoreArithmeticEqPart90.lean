@@ -1,0 +1,23 @@
+module
+public import Proofs.AbelianHeights.CorollariesCoreArithmeticNs1998
+public import Proofs.CoreArithmetic.MatrixLinearNs12ExpNormEq
+public import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticLePart3
+public import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticEqPart9
+public import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticLePart4
+public import Proofs.CoreArithmetic.MatrixLinearNs12Term
+public import Proofs.ConvexMeasure.MatrixLinearNs12ConvexMeasureLe
+public import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticEqPart6
+public import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticLe
+
+@[expose] public section
+
+namespace Corollaries
+
+open Arithmetic2.Variants.MatrixLinearNs12
+
+theorem core_arithmetic_eq_lem_23906 : Corollaries.IsPrimeNormAbsExistsPred :=
+  core_arithmetic_eq_lem_11800
+    (core_arithmetic_lt_lem_352 core_arithmetic_eq_lem_24306 core_arithmetic_le_lem_4070 core_arithmetic_lt_lem_460)
+    (core_arithmetic_lt_lem_530 zmod_eq_lem_174 convex_measure_lt_lem_206 core_arithmetic_le_lem_4070)
+
+end Corollaries

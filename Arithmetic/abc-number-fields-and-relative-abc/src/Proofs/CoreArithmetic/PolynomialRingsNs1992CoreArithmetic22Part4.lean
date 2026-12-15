@@ -1,0 +1,30 @@
+import Proofs.MatrixLinear.PolynomialRingsNs1992StepPolynomialRingsEq
+import Proofs.MatrixLinear.PolynomialRingsNs1992BoxMvpolyPolySuppPart2
+import Proofs.MatrixLinear.PolynomialRingsNs1992WeightMatrixLinearMvpolyPart2
+import Proofs.CombinatoricsGraph.PolynomialRingsNs1992BoxCombinatoricsGraph238Part2
+import Proofs.PolynomialRings.PolynomialRingsNs1992SliceArtinGaloisEq
+import Proofs.PolynomialRings.PolynomialRingsNs1992PolynomialRings512Part2
+import Proofs.PolynomialRings.PolynomialRingsNs1992AbelianHeightsEq
+import Proofs.WittSubspace.PolynomialRingsNs1992MvpolyPolyPrimePart2
+import Proofs.WittSubspace.PolynomialRingsNs1992InjEq526Part2
+import Proofs.WittSubspace.PolynomialRingsNs1992InjEq526Part3
+
+noncomputable section
+namespace Arithmetic2.PolynomialRingsNs1992
+
+theorem core_arithmetic_prop_lem_22 : IsMvpolyPolyPrimeLePred4 abelianHeightsDef_770 ∧ PolynomialRingsNs1714 ∧ MatrixLinearNs2590 ∧
+    IsMvpolyPolyCardExistsPred34 E.CoreArithmeticNs156.coreArithmeticDef_32 E.CoreArithmeticNs156.coreArithmeticDef_260 mvpolyPolyDef_960 ∧
+    ∀ d, IsPrimeEqZeroPred14 d :=
+  polynomial_rings_prop_of_det_lem_2
+    polynomial_rings_eq_lem_7398 matrix_linear_eq_lem_6808 mvpoly_poly_eq_lem_2340 polynomial_rings_eq_lem_6972 polynomial_rings_eq_lem_472
+        mvpoly_poly_ideal_mem_lem_50 matrix_linear_lt_lem_288 combinatorics_graph_eq_lem_4210 core_arithmetic_eq_lem_9586 artin_galois_eq_lem_5872
+    supp_le_lem_4 polynomial_rings_mem_lem_288 coeff_eq_lem_734 matrix_linear_mem_lem_1554 polynomial_rings_eq_lem_838 polynomial_rings_lt_lem_214 polynomial_rings_eq_zero_lem_202
+        polynomial_rings_eq_lem_814 polynomial_rings_eq_lem_6176 matrix_linear_eq_lem_7442
+    witt_subspace_eq_lem_738 witt_subspace_eq_lem_2340 matrix_linear_le_lem_1312 supp_le_lem_26 artin_galois_eq_lem_9884 matrix_linear_lt_lem_20 witt_subspace_eq_lem_3472 matrix_linear_eq_lem_2428
+        polynomial_rings_eq_lem_5310
+
+theorem elim : PolynomialRingsNs1714 := core_arithmetic_prop_lem_22.2.1
+
+theorem core_arithmetic_eq_lem_21602 (d : ℕ) : IsPrimeEqZeroPred14 d := core_arithmetic_prop_lem_22.2.2.2.2 d
+
+end Arithmetic2.PolynomialRingsNs1992

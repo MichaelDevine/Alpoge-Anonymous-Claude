@@ -1,0 +1,14 @@
+module
+public import Proofs.PolynomialRings.AbelianHeightsNs164PolynomialRings496
+public import Proofs.PolynomialRings.AbelianHeightsNs50SchemesCurvesEq
+public import Proofs.ArtinGalois.AbelianHeightsNs164Iff10
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic2.AbelianHeights.Neron
+
+public theorem core_arithmetic_eq_lem_13538 : IsAbelianHeightsEqPred302 :=
+  AbelianHeightsNs164.polynomial_rings_prop_lem_496 AbelianHeightsNs164.polynomial_rings_eq_lem_558 AbelianHeightsNs164.artin_galois_eq_lem_9652
+
+end Arithmetic2.AbelianHeights.Neron

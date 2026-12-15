@@ -1,0 +1,10 @@
+import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEqPart5
+import Proofs.AbelianHeights.SmoothCurveFinPlaceAbs
+
+namespace Arithmetic2.SmoothCurve
+
+theorem core_arithmetic_eq_lem_8620 : AbelianHeightsStruct172 := abelian_heights_prop_of_prime_spectrum_fin_place_lem core_arithmetic_eq_lem_17024.2 core_arithmetic_eq_lem_13530.core_arithmetic_eq_lem_11450 core_arithmetic_eq_lem_13530.core_arithmetic_eq_lem_1640 core_arithmetic_eq_lem_2052.abelianHeightsDef_132
+
+theorem core_arithmetic_eq_lem_2116 : IsFinrankExistsPred192 := abelian_heights_eq_lem_2070 core_arithmetic_eq_lem_8620 core_arithmetic_eq_lem_25522
+
+end Arithmetic2.SmoothCurve

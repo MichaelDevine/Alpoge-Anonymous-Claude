@@ -1,0 +1,6 @@
+import Statements.ZilberPinkConjectureDefinitions
+import Proofs.CoreArithmetic.CoreArithmeticEqPart51
+import Proofs.CoreArithmetic.CoreArithmeticEqPart53
+
+theorem CoreArithmeticNs542.conjecture_proved_entry : ZilberPinkConjecture.Statement :=
+  CoreArithmeticPureNs.iff.mpr ⟨Closed2.PureShimura.core_arithmetic_eq_lem_11114, Closed2.MixedShimura.core_arithmetic_eq_lem_11114, Closed2.CoreArithmeticNs3346.core_arithmetic_eq_lem_9202, Closed2.MixedShimuraBounds.J.core_arithmetic_eq_lem_226⟩

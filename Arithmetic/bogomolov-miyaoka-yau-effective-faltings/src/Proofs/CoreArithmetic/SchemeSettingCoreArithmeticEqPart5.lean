@@ -1,0 +1,24 @@
+module
+public import Proofs.SchemesCurves.SchemeSettingAttributeSchemesCurves380
+public import Proofs.PolynomialRings.SchemeSettingIdealLe76
+public import Proofs.SchemesCurves.SchemeSettingBij58
+public import Proofs.SchemesCurves.SchemeSettingAbsExistsPred186
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart6
+public import Proofs.SchemesCurves.SchemeSettingIdealLe70
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesNe
+public import Proofs.SchemesCurves.SchemeSettingIdealPrimeIff
+public import Proofs.SchemesCurves.SchemeSettingIdealPrimeIffPart2
+public import Proofs.SchemesCurves.SchemeSettingMvpolyPolyStruct422
+public import Proofs.SchemesCurves.SchemeSettingMvpolyPoly578
+
+@[expose] public section
+
+namespace Arithmetic2.V.SchemeSetting
+
+theorem core_arithmetic_eq_lem_19034 : IsSchemesCurvesExistsPred34 :=
+  schemes_curves_eq_lem_3412 polynomial_rings_eq_lem_1298 mvpoly_poly_eq_lem_2378 schemes_curves_eq_lem_3842
+    schemes_curves_eq_lem_3334 ideal_le_lem_70 schemes_curves_eq_lem_1572
+    schemes_curves_mem_lem_234 schemes_curves_eq_lem_454 schemes_curves_eq_lem_3130
+    schemes_curves_eq_lem_832
+
+end Arithmetic2.V.SchemeSetting

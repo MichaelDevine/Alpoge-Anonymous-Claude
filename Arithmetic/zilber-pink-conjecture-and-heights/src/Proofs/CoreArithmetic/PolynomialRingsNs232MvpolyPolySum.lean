@@ -1,0 +1,21 @@
+import Proofs.PolynomialRings.PolynomialRingsNs232PolynomialRings520
+import Proofs.PolynomialRings.PolynomialRingsNs232PolynomialRingsLt
+import Proofs.PolynomialRings.PolynomialRingsNs232DegreeInj40
+import Proofs.CoreArithmetic.PolynomialRingsNs232CoreArithmeticLe
+import Proofs.WittSubspace.PolynomialRingsNs232CoeffEq564
+import Proofs.PolynomialRings.PolynomialRingsNs232PolynomialRingsEqPart2
+import Proofs.PolynomialRings.PolynomialRingsNs232PolynomialRingsEq
+import Proofs.CoreArithmetic.Data2CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.WittSubspaceNs1056CoreArithmeticEq
+import Proofs.CoreArithmetic.PolynomialRingsNs232CoreArithmetic558
+import Proofs.CoreArithmetic.CoreArithmeticNs156CoreArithmeticLePart2
+
+noncomputable section
+namespace Arithmetic2.AllDegreesForm.PolynomialRingsNs232
+open Arithmetic2.WittSubspaceNs82 Arithmetic2.WittSubspaceNs82.CoreArithmeticNs156
+
+theorem mvpolyPolySumDef_66 (hT : FinrankLogStruct6) (h_step_hyp_35208 : InfPlaceIdealNormIdealStruct18) (hSR : InfPlaceStruct2) : IsPolynomialRingsEqPred1158 coreArithmeticDef_2116 :=
+  fun B hB q n hq => polynomial_rings_eq_lem_996 polynomial_rings_lt_lem_162 abelianHeightsDef_400 core_arithmetic_eq_lem_19088 witt_subspace_exists_lem_66 polynomial_rings_eq_lem_4654 polynomial_rings_eq_lem_7088
+    (Data2.core_arithmetic_eq_lem_4708 h_step_hyp_35208 hSR) WittSubspaceNs1056.core_arithmetic_eq_lem_24512 hT B _ _ _ q n hq (computable_eq_lem_776 q) hB
+
+end Arithmetic2.AllDegreesForm.PolynomialRingsNs232

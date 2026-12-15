@@ -1,0 +1,41 @@
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmetic2590
+import Proofs.CombinatoricsGraph.CoreArithmeticNs46CoeffLe178
+import Proofs.PolynomialRings.CoreArithmeticNs46MvpolyPolyMem
+import Proofs.PolynomialRings.CoreArithmeticNs46PolynomialRingsEq
+import Proofs.PolynomialRings.CoreArithmeticNs46MapsCoreArithmeticEq
+import Proofs.MatrixLinear.CoreArithmeticNs46CoeffEqZero
+import Proofs.CombinatoricsGraph.CoreArithmeticNs46ExponentialCoreArithmeticLe
+import Proofs.PolynomialRings.CoreArithmeticNs46SeminormPolynomialRings284
+import Proofs.PolynomialRings.CoreArithmeticNs46CoeffEq958
+import Proofs.PolynomialRings.CoreArithmeticNs46PolynomialRingsLt
+import Proofs.PolynomialRings.CoreArithmeticNs46BoundsPolynomialRingsMem
+import Proofs.CoreArithmetic.CoreArithmeticNs46AbsLe1504
+import Proofs.PolynomialRings.CoreArithmeticNs46SpanPolynomialRingsSpan
+import Proofs.MatrixLinear.CoreArithmeticNs46CoeffEq670
+import Proofs.PolynomialRings.CoreArithmeticNs46CoreArithmeticLt
+import Proofs.MatrixLinear.CoreArithmeticNs46CoreArithmeticEq
+import Proofs.LinearRecurrence.CoreArithmeticNs46LinearRecurrenceNs148
+
+namespace Arithmetic2.MilnorWood.Genus.CoreArithmeticNs46
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_3094 := polynomial_rings_eq_lem_3202
+  val_fld_5762 := combinatorics_graph_eq_lem_5298
+  val_fld_3016 := matrix_linear_eq_lem_9906
+  val_fld_2766 := polynomial_rings_eq_lem_4944
+  val_fld_1878 := polynomial_rings_eq_lem_7070
+  zero := linear_recurrence_eq_lem_258
+  core_arithmetic_eq_lem_20278 := polynomial_rings_eq_lem_6870
+  trunc := matrix_linear_eq_lem_1104
+  val_fld_5004 := mvpoly_poly_ideal_eq_lem_62
+  val_fld_5050 := core_arithmetic_eq_lem_528
+  val_fld_4088 := combinatorics_graph_eq_lem_1710
+  val_fld_618 := polynomial_rings_eq_lem_2198
+  val_fld_3832 := mvpoly_poly_ideal_eq_lem_58
+  val_fld_5966 := polynomial_rings_eq_lem_4622
+  val_fld_6170 := polynomial_rings_eq_lem_4500
+  mvpolyPolyDef_1390 := card_eq_lem_224
+
+theorem mvpolyPolyDef_1390 : IsWittSubmoduleMatrixLePred := core_arithmetic_prop_lem_2590.top PolynomialRingsNs50.card_le_lem_4.core_arithmetic_eq_lem_24118 PolynomialRingsNs50.card_le_lem_4
+
+end Arithmetic2.MilnorWood.Genus.CoreArithmeticNs46

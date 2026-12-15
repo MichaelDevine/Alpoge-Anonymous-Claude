@@ -1,0 +1,13 @@
+import Proofs.PolynomialRings.FixedDegreePolynomialRings402
+import Proofs.WittSubspace.FixedDegreeHelpersWittEqCoeff
+import Proofs.WittSubspace.FixedDegreeBoundedPolyStruct8
+import Proofs.WittSubspace.FixedDegreeInductionWittCoeffLt
+import Proofs.WittSubspace.FixedDegreeMvpolyPolyMvpoly
+import Proofs.WittSubspace.FixedDegreeCardProdMem
+
+namespace Arithmetic2.FixedDegree
+
+theorem core_arithmetic_eq_lem_14542 : IsWittSubspaceEqPred1000 :=
+  polynomial_rings_prop_lem_402 witt_subspace_eq_lem_1040 supp_abs_eq_lem_2 witt_subspace_eq_lem_2292 witt_subspace_eq_lem_2336 witt_subspace_eq_lem_1946
+
+end Arithmetic2.FixedDegree

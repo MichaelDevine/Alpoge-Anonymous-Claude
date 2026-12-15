@@ -1,0 +1,6 @@
+import Proofs.ArtinGalois.ArtinGaloisNs366CombinatoricsGraph32
+import Proofs.CoreArithmetic.ArtinGaloisNs1898MvpolyPolyMvpoly
+set_option autoImplicit false
+namespace ProjectiveVarieties.K
+theorem core_arithmetic_eq_lem_18540 : CoreArithmeticStruct478 → MatrixValAbsStruct → ValAbsStruct4 := fun o core_arithmetic_eq_lem_3926 => ArtinGaloisNs366.top o core_arithmetic_eq_lem_3926 B.ArtinGaloisNs1898.mvpolyPolyMvpolyDef
+end ProjectiveVarieties.K

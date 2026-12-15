@@ -1,0 +1,13 @@
+module
+public import Proofs.MatrixLinear.PolynomialRingsNs730MatrixLinearLt
+public import Proofs.PolynomialRings.PolynomialRingsNs730CombinatoricsGraphEq
+public import Proofs.SchemesCurves.PolynomialRingsNs730LawsSchemesCurvesEq
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs2836
+
+public theorem core_arithmetic_eq_lem_23528 : PolynomialRingsNs730 :=
+  PolynomialRingsNs730.schemes_curves_mem_lem_314 PolynomialRingsNs730.matrix_linear_lt_lem_466 PolynomialRingsNs730.polynomial_rings_exists_lem_130 PolynomialRingsNs730.schemes_curves_eq_lem_3208
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs2836

@@ -1,0 +1,41 @@
+import Proofs.CoreArithmetic.Arithmetic2NcardEq
+import Proofs.CoreArithmetic.CoreArithmeticNs190CoreArithmeticEqPart8
+import Proofs.CoreArithmetic.ConstantFamilyCoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs156CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs2322CoreArithmeticEqPart2
+import Proofs.PolynomialRings.WittSubspaceNs908PolynomialRings612
+import Proofs.CoreArithmetic.WittSubspaceNs908CoreArithmeticLePart2
+import Proofs.PolynomialRings.WittSubspaceNs908PolynomialRingsLePart2
+import Proofs.PolynomialRings.WittSubspaceNs908SumProdEq
+import Proofs.CoreArithmetic.WittSubspaceNs908MvpolyPolySupp
+import Proofs.CoreArithmetic.CoreArithmeticNs3364CoreArithmetic2590
+import Proofs.CoreArithmetic.EAbsLe2044
+
+namespace Arithmetic2
+open E
+
+open ConstantTuple in
+theorem E.core_arithmetic_eq_lem_21156 : IsPolynomialRingsEqPred498 :=
+  WittSubspaceNs908.polynomial_rings_prop_lem_612 coreArithmeticDef_42 matrix_linear_mem_lem_730 polynomial_rings_eq_lem_488 IsCoreArithmeticLePred4 (polynomial_rings_le_lem_130 core_arithmetic_eq_lem_17624) combinatorics_graph_le_lem_950 polynomial_rings_eq_lem_1044 (matrix_linear_le_lem_2330 polynomial_rings_eq_lem_488 core_arithmetic_eq_lem_17624 matrix_linear_lt_lem_460 mvpoly_poly_supp_subset_lem_2 matrix_linear_eq_lem_7042 matrix_linear_eq_lem_11390 witt_subspace_exists_lem_120) matrix_linear_le_lem_1420 matrix_linear_eq_lem_1130 core_arithmetic_eq_lem_17624
+    WittSubspaceNs908.core_arithmetic_le_lem_530 WittSubspaceNs908.polynomial_rings_le_lem_1736 WittSubspaceNs908.abs_eq_lem_656
+
+theorem core_arithmetic_eq_lem_1372 : IsCardLePred14 constantZero :=
+  polynomial_rings_prop_lem_572 ConstantFamily.core_arithmetic_eq_lem_15076 CoreArithmeticNs3364.core_arithmetic_eq_lem_546 CoreArithmeticNs2322.core_arithmetic_eq_lem_5042 E.core_arithmetic_eq_lem_21156 WittSubspaceNs908.IsMvpolyPolySuppLePred16
+
+theorem core_arithmetic_eq_lem_18324 (d n : ℕ) : AbcStatement.ArtinGaloisNs1958 d (1 / (n + 1)) (PolynomialRingsNs498 d n) :=
+  polynomial_rings_prop_lem_746 core_arithmetic_eq_lem_1372 core_arithmetic_prop_lem_326 F.core_arithmetic_eq_lem_20340 A.core_arithmetic_eq_lem_21770 CoreArithmeticNs156.core_arithmetic_eq_lem_9430 d n
+
+theorem core_arithmetic_eq_lem_18002 (n : ℕ) : AbcStatement.NaturalInequalityAt (1 / (n + 1)) (CoreArithmeticNs98 n) := CoreArithmeticNs190.core_arithmetic_eq_lem_15312 n _ (core_arithmetic_eq_lem_18324 1 n)
+
+theorem core_arithmetic_eq_lem_8960 : AbcStatement.IsCoreArithmeticEqPred1212 := core_arithmetic_eq_lem_14568 core_arithmetic_eq_lem_18324
+theorem core_arithmetic_eq_lem_8500 : AbcStatement.IsCoreArithmeticEqPred1682 := core_arithmetic_eq_lem_1816 core_arithmetic_eq_lem_18002
+
+theorem E.core_arithmetic_eq_lem_19534 : AbcStatement.IsComputableExistsPred148 ∧ AbcStatement.IsComputableExistsPred136 ∧ AbcStatement.IsComputableExistsPred154 :=
+  CoreArithmeticNs190.core_arithmetic_prop_lem_2342 ConstantFamily.core_arithmetic_eq_lem_15076 CoreArithmeticNs3364.core_arithmetic_eq_lem_546 CoreArithmeticNs2322.core_arithmetic_eq_lem_5042 E.core_arithmetic_eq_lem_21156 WittSubspaceNs908.IsMvpolyPolySuppLePred16
+    core_arithmetic_prop_lem_326 F.core_arithmetic_eq_lem_20340 A.core_arithmetic_eq_lem_21770 CoreArithmeticNs156.core_arithmetic_eq_lem_9430 ConstantFamily.computable_eq_lem_1272
+
+theorem core_arithmetic_eq_lem_20482 : AbcStatement.IsComputableExistsPred148 := E.core_arithmetic_eq_lem_19534.1
+theorem core_arithmetic_eq_lem_5816 : AbcStatement.IsComputableExistsPred136 := E.core_arithmetic_eq_lem_19534.2.1
+theorem core_arithmetic_eq_lem_5876 : AbcStatement.IsComputableExistsPred154 := E.core_arithmetic_eq_lem_19534.2.2
+
+end Arithmetic2

@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.MatrixLinear.MatrixLinearNs1294MatrixLinearLt
+import Proofs.CombinatoricsGraph.CoreArithmeticNs892CardLe700
+import Proofs.MatrixLinear.CoreArithmeticNs892MvpolyPoly182
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.H
+
+theorem poly_iff_lem_10 : PolynomialRingsNs360.H.ArtinGaloisNs2688 :=
+  PolynomialRingsNs360.H.abs_sum_le_lem_176 PolynomialRingsNs360.H.combinatorics_graph_eq_lem_3896 PolynomialRingsNs360.H.combinatorics_graph_eq_lem_3266 PolynomialRingsNs360.H.abelian_heights_eq_lem_1458
+
+end PolynomialRingsNs360.H

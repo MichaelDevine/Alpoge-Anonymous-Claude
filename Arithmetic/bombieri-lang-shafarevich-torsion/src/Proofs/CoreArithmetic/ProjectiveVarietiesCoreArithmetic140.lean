@@ -1,0 +1,146 @@
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart4
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart2
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart5
+import Proofs.CoreArithmetic.ProjectiveVarietiesSchemesCurvesNs388
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart16
+import Proofs.PolynomialRings.ProjectiveVarietiesSchemesCurvesNs942
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart18
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart23
+import Proofs.MatrixLinear.ProjectiveVarietiesMatrixLinearEq
+import Proofs.MatrixLinear.MatrixLinearNs2084Iff160
+import Proofs.PolynomialRings.PolynomialRingsNs1048MvpolyPolyEq
+import Proofs.MatrixLinear.PolynomialRingsNs1554CoreArithmeticEq
+import Proofs.CoreArithmetic.ProjectiveVarietiesMatrixLinearNs858
+import Proofs.CoreArithmetic.CoreArithmeticEqPart39
+import Proofs.CoreArithmetic.CoreArithmeticEqPart34
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart9
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart2
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart10
+import Proofs.MatrixLinear.MatrixLinearNs2744MatrixLinearMvpoly
+import Proofs.ArtinGalois.ProjectiveVarietiesArtinGaloisEqPart3
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart16
+import Proofs.PolynomialRings.ProjectiveVarietiesMatrixLinearEq
+import Proofs.CoreArithmetic.CoreArithmeticEqPart9
+import Proofs.CoreArithmetic.CoreArithmeticEqPart19
+import Proofs.MatrixLinear.MatrixLinearEqPart3
+import Proofs.ArtinGalois.ProjectiveVarietiesArtinGaloisMem
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsIff
+import Proofs.PolynomialRings.MatrixLinearNs792PolynomialRingsEq
+import Proofs.ArtinGalois.ProjectiveVarietiesArtinGaloisEq
+import Proofs.ArtinGalois.ProjectiveVarietiesArtinGaloisEqPart2
+import Proofs.PolynomialRings.PolynomialRingsEqPart5
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart26
+import Proofs.PolynomialRings.ProjectiveVarietiesSchemesCurvesNs550
+import Proofs.CoreArithmetic.ProjectiveVarietiesMatrixLinearNs1758
+import Proofs.PolynomialRings.ProjectiveVarietiesArtinGaloisAbs
+import Proofs.CoreArithmetic.CoreArithmeticEqPart41
+import Proofs.ComplexAnalytic.ComplexAnalyticNs140DerivSumEq
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart27
+import Proofs.PolynomialRings.ProjectiveVarietiesIdealIff110
+import Proofs.PolynomialRings.ProjectiveVarietiesTensorLiouville6
+import Proofs.PolynomialRings.PolynomialRingsNs790SuppCoeffEq
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart20
+import Proofs.PolynomialRings.ProjectiveVarietiesMatrixLinearNs174
+import Proofs.CoreArithmetic.CoreArithmeticEqPart21
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart7
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticNe
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart9
+import Proofs.PolynomialRings.PolynomialRingsEqPart8
+import Proofs.PolynomialRings.ProjectiveVarietiesComplexAnalytic2
+import Proofs.PolynomialRings.PolynomialRingsNs1524Fin
+import Proofs.PolynomialRings.ProjectiveVarietiesTensorLiouville120
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsNs938
+import Proofs.MatrixLinear.ProjectiveVarietiesMatrixLinearEqPart12
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart20
+import Proofs.PolynomialRings.ProjectiveVarietiesPush
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart15
+import Proofs.ArtinGalois.ProjectiveVarietiesArtinGaloisExists
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart3
+import Proofs.PolynomialRings.PolynomialRingsEvNsEvSumLe30
+import Proofs.AbelianHeights.ProjectiveVarietiesArtinGaloisNs3066
+import Proofs.ArtinGalois.ProjectiveVarietiesTensorLiouvilleLt
+import Proofs.PolynomialRings.PolynomialRingsNs744TensorLiouville2
+import Proofs.PolynomialRings.MatrixLinearNs1868PolynomialRingsEq
+import Proofs.PolynomialRings.ProjectiveVarietiesMatrixLinearMatrix
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart14
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart12
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticEqPart6
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart21
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart25
+import Proofs.PolynomialRings.ProjectiveVarietiesMono
+
+namespace ProjectiveVarieties
+
+theorem core_arithmetic_prop_lem_140 : CoreArithmeticStruct372 where
+  rings := polynomial_rings_eq_lem_6712
+  val_fld_5812 := core_arithmetic_eq_lem_10058
+  matrix_linear_mem_of_val_lem := core_arithmetic_eq_lem_24692
+  val_fld_1066 := SchemesCurvesNs388
+  val_fld_5772 := core_arithmetic_eq_lem_24414
+  polynomial_rings_le_lem_78 := SchemesCurvesNs942
+  wittDef_14 := polynomial_rings_eq_lem_7394
+  val_fld_5140 := polynomial_rings_eq_lem_5328
+  patches := matrix_linear_eq_lem_6792
+  val_fld_6566 := matrix_linear_eq_lem_12238
+  val_fld_1860 := polynomial_rings_eq_lem_2590
+  val_fld_796 := matrix_linear_eq_lem_11722
+  card_le_lem_860 := MatrixLinearNs858
+  measurable_det_deriv_subset_lem := core_arithmetic_eq_lem_11560
+  null := core_arithmetic_eq_lem_7406
+  val_fld_1960 := polynomial_rings_eq_lem_2324
+  val_fld_404 := polynomial_rings_eq_zero_lem_324
+  val_fld_1934 := polynomial_rings_eq_lem_4148
+  irred := matrix_linear_eq_lem_13782
+  polynomial_rings_eq_lem_3916 := artin_galois_eq_lem_3726
+  val_fld_1984 := polynomial_rings_eq_lem_3762
+  val_fld_4908 := polynomial_rings_eq_lem_3450
+  val_fld_3980 := core_arithmetic_eq_lem_24972
+  val_fld_6650 := core_arithmetic_eq_lem_6050
+  artin_galois_prop_lem_1672 := matrix_linear_eq_lem_6026
+  integral := artin_galois_mem_lem_1196
+  val_fld_6730 := polynomial_rings_eq_lem_3446
+  core_arithmetic_eq_lem_5498 := ArtinGaloisNs922
+  core_arithmetic_eq_lem_8462 := artin_galois_eq_lem_1288
+  val_fld_4524 := artin_galois_eq_lem_9304
+  mvpolyPolyDef_522 := polynomial_rings_eq_lem_1132
+  abelianHeightsDef_404 := polynomial_rings_eq_lem_7326
+  product := SchemesCurvesNs550
+  root := MatrixLinearNs1758
+  wittSubspaceDef_534 := polynomial_rings_prop_lem_1650
+  val_fld_6412 := core_arithmetic_eq_lem_6652
+  val_fld_2658 := complex_analytic_eq_lem_834
+  val_fld_3758 := polynomial_rings_eq_lem_6596
+  core_arithmetic_eq_lem_1296 := polynomial_rings_eq_lem_2778
+  val_fld_2198 := polynomial_rings_eq_lem_7442
+  val_fld_4512 := polynomial_rings_eq_lem_6490
+  connected := core_arithmetic_eq_lem_5250
+  bounded := MatrixLinearNs174
+  convex_measure_prop_of_closed_lem := core_arithmetic_eq_lem_6438
+  line := polynomial_rings_eq_lem_7134
+  val_fld_5552 := core_arithmetic_ne_zero_lem_734
+  val_fld_5634 := core_arithmetic_eq_lem_15980
+  val_fld_4406 := polynomial_rings_eq_lem_1454
+  val_fld_686 := polynomial_rings_eq_lem_7302
+  val_fld_4272 := polynomial_rings_eq_lem_1920
+  val_fld_2376 := polynomial_rings_eq_lem_6812
+  mvpolyPolyMvpolyDef_172 := PolynomialRingsNs938
+  val_fld_3276 := matrix_linear_eq_lem_11434
+  core_arithmetic_prop_lem_956 := polynomial_rings_eq_lem_5194
+  val_fld_342 := polynomial_rings_eq_lem_3286
+  val_fld_4608 := core_arithmetic_eq_lem_5820
+  val_fld_3978 := artin_galois_eq_lem_10176
+  core_arithmetic_eq_lem_24148 := polynomial_rings_eq_lem_6502
+  core_arithmetic_eq_lem_22120 := polynomial_rings_eq_lem_5610
+  present := ArtinGaloisNs3066
+  val_fld_3378 := artin_galois_eq_lem_9766
+  val_fld_674 := polynomial_rings_eq_lem_842
+  abs_eq_lem_252 := polynomial_rings_eq_lem_7196
+  val_fld_4546 := polynomial_rings_eq_lem_6846
+  defect := polynomial_rings_eq_lem_1034
+  val_fld_6750 := core_arithmetic_eq_lem_17918
+  val_fld_1918 := core_arithmetic_eq_lem_14730
+  val_fld_3234 := polynomial_rings_eq_lem_2838
+  reduce := polynomial_rings_eq_lem_6934
+  core_arithmetic_eq_lem_25452 := polynomial_rings_lt_lem_26
+
+end ProjectiveVarieties

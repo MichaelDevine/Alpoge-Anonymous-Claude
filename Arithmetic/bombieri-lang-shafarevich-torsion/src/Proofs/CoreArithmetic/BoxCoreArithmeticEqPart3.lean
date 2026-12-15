@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.BoxCoreArithmeticNs2362
+import Proofs.ConvexMeasure.CoreArithmeticNs2056ConvexMeasureLe
+
+namespace Arithmetic2.AllDegreesForm.CoreArithmeticNs134.Box
+
+def IsCoreArithmeticEqPred854 : Prop := CoreArithmeticNs2056.IsConvexMeasureLePred40 ∧ CoreArithmeticNs2056.CoreArithmeticNs2180 ∧ CoreArithmeticNs2362
+
+end Arithmetic2.AllDegreesForm.CoreArithmeticNs134.Box

@@ -1,0 +1,31 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs3364WittSubspaceLe
+import Proofs.CoreArithmetic.CoreArithmeticNs3364MatrixLinearExists
+import Proofs.CoreArithmetic.CoreArithmeticNs2322ArtinGaloisNs1088Part3
+import Proofs.ConvexMeasure.EConvexMeasureStruct124Part2
+import Proofs.CoreArithmetic.ECoreArithmeticLePart4
+import Proofs.CoreArithmetic.CoreArithmeticNs42ExpSumEqPart2
+import Proofs.WittSubspace.CoreArithmeticNs216ExpInjAbsPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs908CoreArithmeticEqPart6
+import Proofs.CoreArithmetic.CoreArithmeticNs48DisjointStruct8Part2
+import Proofs.CoreArithmetic.PolynomialRingsNs34DiffDerivEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs2322CoreArithmeticLePart7
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace Arithmetic2.E.CoreArithmeticNs3364
+open PlacedTensorLiouville PlacedTensorLiouville.Heights CoreArithmeticNs3666 Arithmetic2.E.CoreArithmeticNs42 Arithmetic2.E.PolynomialRingsNs34
+open Arithmetic2.G (WittSubspaceNs122 MatrixLinearNs1586)
+
+structure CoreArithmeticStruct360 : Prop where
+  var : IsConvexMeasureEqPred252
+  coprimeDef_2 : IsCoreArithmeticEqPred1778
+  rep : CoreArithmeticNs42.IsCoreArithmeticEqPred1736
+  core_arithmetic_eq_lem_19302 : CoreArithmeticNs42.IsCoreArithmeticEqPred426
+  fib : CoreArithmeticNs216.IsWittSubspaceEqPred1234
+  core_arithmetic_eq_lem_15508 : CoreArithmeticNs216.IsWittSubspaceEqPred868
+  steps : CoreArithmeticNs908.IsCoreArithmeticEqPred250
+  MatrixLinearNs2798 : CoreArithmeticNs48.IsCoreArithmeticEqPred2432
+  exact : PolynomialRingsNs34.CoreArithmeticNs96
+  IsCombinatoricsGraphIffPred16 : CoreArithmeticNs2322.IsCoreArithmeticLePred392
+
+end Arithmetic2.E.CoreArithmeticNs3364

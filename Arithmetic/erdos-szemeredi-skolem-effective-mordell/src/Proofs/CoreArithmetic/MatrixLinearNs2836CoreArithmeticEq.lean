@@ -1,0 +1,13 @@
+module
+public import Proofs.WittSubspace.PolynomialRingsNs1836DerivEqMvpoly
+public import Proofs.PolynomialRings.PolynomialRingsNs1836MvpolyPolySupp
+public import Proofs.PolynomialRings.PolynomialRingsNs1836ArtinGaloisEq
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs2836
+
+public theorem core_arithmetic_eq_lem_18040 : PolynomialRingsNs1836 :=
+  PolynomialRingsNs1836.artin_galois_eq_lem_2428 PolynomialRingsNs1836.supp_coeff_deg_le_lem PolynomialRingsNs1836.card_eq_lem_226
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs2836

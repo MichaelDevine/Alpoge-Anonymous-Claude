@@ -1,0 +1,32 @@
+module
+public import Proofs.PolynomialRings.Arithmetic2PolynomialRings1270
+public import Proofs.PolynomialRings.Arithmetic2PolynomialRingsEq
+public import Proofs.WittSubspace.Arithmetic2CoeffEqWitt
+public import Proofs.WittSubspace.Arithmetic2GenWittSubspaceMem
+public import Proofs.WittSubspace.Arithmetic2MvpolyPolyEq
+public import Proofs.MatrixLinear.Arithmetic2MatrixLinearEq
+public import Proofs.WittSubspace.Arithmetic2CombinatoricsGraphEq
+public import Proofs.MatrixLinear.Arithmetic2DetCardLe
+public import Proofs.WittSubspace.Arithmetic2WittWittCoeffEq
+public import Proofs.MatrixLinear.Arithmetic2LogLe1348
+public import Proofs.MatrixLinear.Arithmetic2PolyEqNat
+public import Proofs.WittSubspace.Arithmetic2WittPrime
+public import Proofs.MatrixLinear.Arithmetic2MatrixLinearLe
+public import Proofs.ArtinGalois.Arithmetic2ArtinGaloisLe
+public import Proofs.WittSubspace.Arithmetic2WittSubspaceEq
+public import Proofs.CoreArithmetic.Arithmetic2CoreArithmeticLe
+public import Proofs.ArtinGalois.Arithmetic2GenArtinGaloisLe
+public import Proofs.MatrixLinear.Arithmetic2CoeffNatDeg
+public import Proofs.WittSubspace.Arithmetic2HouseSchemesCurvesEq
+public import Proofs.CombinatoricsGraph.Arithmetic2CombinatoricsGraphEq
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic2
+
+theorem core_arithmetic_prop_lem_326 :
+    IsCardLePred122 blockSize :=
+  polynomial_rings_prop_lem_874 (core_arithmetic_le_lem_676) (artin_galois_eq_lem_1814) (matrix_linear_eq_lem_6068) (mvpoly_poly_ne_zero_lem_194) (matrix_linear_le_lem_2360) (matrix_linear_le_lem_1074) (witt_subspace_eq_lem_3478) (combinatorics_graph_eq_lem_4200) (witt_subspace_eq_lem_1992) (polynomial_rings_le_lem_1104) (artin_galois_eq_lem_1284) (supp_sum_mem_lem_44) (mvpoly_poly_eq_lem_2452) (coeff_eq_lem_868) (matrix_linear_le_lem_1048) (submodule_eq_lem_156) (witt_subspace_eq_lem_318 supp_sum_mem_lem_44 mvpoly_poly_eq_lem_2452) (witt_subspace_eq_lem_3152) (witt_eq_lem_236)
+
+end Arithmetic2

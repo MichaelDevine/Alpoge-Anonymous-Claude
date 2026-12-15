@@ -1,0 +1,150 @@
+module
+public import Proofs.PolynomialRings.BinaryValuesBinaryPolynomial
+
+@[expose] public section
+
+namespace Arithmetic2.Deduction.BinaryValues
+
+open MvPolynomial
+
+namespace PolynomialRingsNs1520
+
+noncomputable def polynomialRingsDef_738 : BinaryPolynomial ≃ₐ[ℚ] BinaryPolynomial := renameEquiv ℚ (Equiv.swap (0 : Fin 2) 1)
+
+theorem tot_deg_eq_lem_36 : CombinatoricsGraphNs350 polynomialRingsDef_738 = Prod.swap := by
+  funext z
+  simp [CombinatoricsGraphNs350, polynomialRingsDef_738, ev]
+  rfl
+
+theorem tot_deg_eq_lem_14 (f : BinaryPolynomial) :
+    (rename (Equiv.swap (0 : Fin 2) 1) f).totalDegree = f.totalDegree := by
+  refine le_antisymm (totalDegree_rename_le _ _) ?_
+  have h : rename (Equiv.swap (0 : Fin 2) 1) (rename (Equiv.swap (0 : Fin 2) 1) f) = f := by
+    rw [rename_rename]
+    convert rename_id_apply f using 3
+    funext i
+    simp
+  calc f.totalDegree = _ := by rw [h]
+    _ ≤ _ := totalDegree_rename_le _ _
+
+theorem deg_eq_lem_54 (f : BinaryPolynomial) :
+    (rename (Equiv.swap (0 : Fin 2) 1) f).degreeOf 0 = f.degreeOf 1 := by
+  have h := degreeOf_rename_of_injective (p := f) (Equiv.swap (0 : Fin 2) 1).injective 1
+  rwa [Equiv.swap_apply_right] at h
+
+theorem polynomial_rings_lt_lem_28 {f : BinaryPolynomial} {S T : Set (ℚ × ℚ)} (h : S ⊆ T) : Below f T → Below f S := by
+  rintro ⟨M, b, hM, hb⟩
+  exact ⟨M, b, hM, fun z hz => hb z (h hz)⟩
+
+theorem polynomial_rings_not_lem_12 (hEven : IsPolynomialRingsLtPred102) {f : BinaryPolynomial} {lam μ : ℚ} {a : ℝ}
+    {S : Set (ℚ × ℚ)} (hf : CoreArithmeticNs54 f lam μ) (val_fld_4140 : 0 < lam) (ha : 0 < a) (hk : sumDef_10 f lam μ a = 1)
+    (hS : CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 lam a) (· ⊆ S)) : ¬ Below f S := by
+  obtain ⟨κ, c, hκ, hc, hsub⟩ := hS
+  intro hB
+  have h := hEven f lam μ a κ c hf val_fld_4140 ha hκ hc (polynomial_rings_lt_lem_28 hsub hB)
+  rw [hk] at h
+  exact Nat.not_even_one h
+
+theorem polynomial_rings_prop_lem_208 (hT : IsMatrixLinearExistsPred6) {f : BinaryPolynomial} {S : Set (ℚ × ℚ)}
+    (h : WittSubspaceNs904 (rename (Equiv.swap (0 : Fin 2) 1) f) (Prod.swap ⁻¹' S)) : WittSubspaceNs904 f S := by
+  have hp := tot_deg_eq_lem_36
+  have h' := (hT polynomialRingsDef_738 f S (by rw [hp]; rfl)).2.2.2.2.2.1
+  rw [hp] at h'
+  exact h' h
+
+theorem polynomial_rings_prop_lem_1424 (hT : IsMatrixLinearExistsPred6) {f : BinaryPolynomial} {T : Set (ℚ × ℚ)}
+    (h : IsAbsEqZeroPred28 (rename (Equiv.swap (0 : Fin 2) 1) f) T) : IsAbsEqZeroPred28 f (Prod.swap ⁻¹' T) := by
+  have hp := tot_deg_eq_lem_36
+  have h' := (hT polynomialRingsDef_738 f T (by rw [hp]; rfl)).2.2.2.2.2.2
+  rw [hp, Set.image_swap_eq_preimage_swap] at h'
+  exact h' (fun z => ⟨z.swap, rfl⟩) h
+
+theorem polynomial_rings_prop_of_deg_tot_deg_lem_2 (h_step_hyp_6282 : IsDegTotDegLePred4) {f : BinaryPolynomial} {n : ℕ} {μ r : ℚ} {S : Set (ℚ × ℚ)}
+    (hf : CoreArithmeticNs54 f n μ) (hn : (0 : ℚ) < n) (hS : CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 n (r : ℝ)) (· ⊆ S))
+    (h3 : 3 ≤ f.totalDegree) (val_fld_4140 : (n : ℚ) ≤ 1 ∨ 2 ≤ f.degreeOf 0)
+    (IH : ∀ g : BinaryPolynomial, CoreArithmeticNs54 g n μ → (core_arithmetic_eq_lem_258 g n μ).natTrailingDegree = sumDef_10 f n μ r → IsDegTotDegLePred2 g n) :
+    CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 n (r : ℝ)) (IsAbsEqZeroPred28 f) ∨ WittSubspaceNs904 f S := by
+  have hn1 : 1 ≤ n := Nat.cast_pos.mp hn
+  refine h_step_hyp_6282 f n μ r S hf hn1 hS h3 ?_ IH
+  rcases val_fld_4140 with h | h
+  · exact Or.inl (le_antisymm (by exact_mod_cast h) hn1)
+  · exact Or.inr h
+
+theorem polynomial_rings_prop_of_deg_tot_deg_lem (h_eq_hyp_746 : IsAbsLePred84) (hT : IsMatrixLinearExistsPred6) (h_step_hyp_6282 : IsDegTotDegLePred4) (hSM : IsPolynomialRingsLtPred18)
+    (hST : IsPolynomialRingsLtPred54) (hRS : IsNatDegLePred10) {f : BinaryPolynomial} {q : ℕ} {μ r : ℚ} {a : ℝ} {S : Set (ℚ × ℚ)}
+    (hq : 2 ≤ q) (hr : a ^ q = r) (hf : CoreArithmeticNs54 f (1 / q) μ) (ha : 0 < a)
+    (hk : 1 ≤ sumDef_10 f (1 / q) μ a) (hS : CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 (1 / q) a) (· ⊆ S)) (h3 : 3 ≤ f.totalDegree)
+    (h2 : 2 ≤ f.degreeOf 1)
+    (IH : ∀ (g : BinaryPolynomial) (n : ℕ) (ν : ℚ), CoreArithmeticNs54 g n ν → 1 ≤ n →
+      (core_arithmetic_eq_lem_258 g n ν).natTrailingDegree = sumDef_10 f (1 / q) μ a →
+      ((n : ℚ) = 1 / q ∨ sumDef_10 f (1 / q) μ a < (core_arithmetic_eq_lem_258 f (1 / q) μ).natDegree) → IsDegTotDegLePred2 g n) :
+    CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 (1 / q) a) (IsAbsEqZeroPred28 f) ∨ WittSubspaceNs904 f S := by
+  have polynomial_rings_eq_lem_1442 : (0 : ℚ) < q := by exact_mod_cast (by omega : 0 < q)
+  have val_fld_4140 : (0 : ℚ) < 1 / q := by positivity
+  have hinv : (1 : ℚ) / (1 / q) = q := one_div_one_div _
+  have matrix_linear_eq_lem_5150 : (1 / (((1 : ℚ) / q : ℚ) : ℝ)) = q := by push_cast; exact one_div_one_div _
+  have witt_subspace_prop_of_mvpoly_poly_lem_138 : a ^ (-(q : ℝ)) = ((r⁻¹ : ℚ) : ℝ) := by
+    rw [Real.rpow_neg ha.le, Real.rpow_natCast, hr, Rat.cast_inv]
+  have h_finrank_lt_hyp_28 : (0 : ℝ) < ((r⁻¹ : ℚ) : ℝ) := by rw [← witt_subspace_prop_of_mvpoly_poly_lem_138]; positivity
+  have h_step_hyp_16948 : ((r⁻¹ : ℚ) : ℝ) ^ (-(1 / ((q : ℚ) : ℝ))) = a := by
+    rw [← witt_subspace_prop_of_mvpoly_poly_lem_138, ← Real.rpow_mul ha.le, Rat.cast_natCast]
+    have hq' : (q : ℝ) ≠ 0 := by positivity
+    rw [show -(q : ℝ) * -(1 / (q : ℝ)) = 1 by field_simp, Real.rpow_one]
+  obtain ⟨h_mem_hyp_2526, h_eq_hyp_3004⟩ := hSM f (1 / q) μ a hf val_fld_4140 ha
+  rw [hinv] at h_mem_hyp_2526 h_eq_hyp_3004
+  rw [matrix_linear_eq_lem_5150, witt_subspace_prop_of_mvpoly_poly_lem_138] at h_eq_hyp_3004
+  have hlt : sumDef_10 f (1 / q) μ a < (core_arithmetic_eq_lem_258 f (1 / q) μ).natDegree := by
+    have h := hRS f q μ a hf (by omega) ha
+    calc sumDef_10 f (1 / q) μ a < 2 * sumDef_10 f (1 / q) μ a := by omega
+      _ ≤ q * sumDef_10 f (1 / q) μ a := Nat.mul_le_mul_right _ hq
+      _ ≤ _ := h
+  have hS' : CoreArithmeticNs2236 (IsMatrixLinearExistsPred266 q ((r⁻¹ : ℚ) : ℝ)) (· ⊆ Prod.swap ⁻¹' S) := by
+    obtain ⟨κ, c, hκ, hc, hsub⟩ := hS
+    obtain ⟨κ', c', hκ', hc', h_step_hyp_7400⟩ := hST q _ κ c polynomial_rings_eq_lem_1442 h_finrank_lt_hyp_28 hκ
+    rw [h_step_hyp_16948] at h_step_hyp_7400
+    exact ⟨κ', c', hκ', hc', h_step_hyp_7400.trans (Set.preimage_mono hsub)⟩
+  have h_eq_hyp_9622 : 3 ≤ (rename (Equiv.swap (0 : Fin 2) 1) f).totalDegree := by
+    rw [tot_deg_eq_lem_14]; exact h3
+  have h2' : 2 ≤ (rename (Equiv.swap (0 : Fin 2) 1) f).degreeOf 0 := by
+    rw [deg_eq_lem_54]; exact h2
+  rcases h_step_hyp_6282 _ q _ r⁻¹ (Prod.swap ⁻¹' S) h_mem_hyp_2526 (by omega) hS' h_eq_hyp_9622 (Or.inr h2')
+      (fun g hg ht => IH g q _ hg (by omega) (ht.trans h_eq_hyp_3004) (Or.inr hlt)) with h | h
+  · left
+    obtain ⟨κ, c, hκ, hc, mvpoly_poly_submodule_exists_lem_6⟩ := h
+    obtain ⟨κ', c', hκ', hc', hsub⟩ := hST (1 / q) a κ c val_fld_4140 ha hκ
+    rw [hinv, matrix_linear_eq_lem_5150, witt_subspace_prop_of_mvpoly_poly_lem_138] at hsub
+    exact ⟨κ', c', hκ', hc', (h_eq_hyp_746 f).1 _ _ hsub (polynomial_rings_prop_lem_1424 hT mvpoly_poly_submodule_exists_lem_6)⟩
+  · exact Or.inr (polynomial_rings_prop_lem_208 hT h)
+
+end PolynomialRingsNs1520
+
+open PolynomialRingsNs1520 in
+theorem polynomial_rings_exists_lem_44 : IsPolynomialRingsEqPred542 := by
+  intro h_eq_hyp_746 hT hEven h_step_hyp_1524 h_step_hyp_6282 hSM hST hRS f lam μ a S hf val_fld_4140 ha hk hS h3 h2 h_le_hyp_9244 IH
+  by_cases hA : lam.den = 1 ∧ ∃ r : ℚ, a = r
+  · obtain ⟨hden, r, rfl⟩ := hA
+    obtain ⟨n, rfl⟩ : ∃ n : ℕ, lam = n := by
+      refine ⟨lam.num.toNat, ?_⟩
+      have h1 := (Rat.den_eq_one_iff lam).mp hden
+      have h2 : (lam.num.toNat : ℤ) = lam.num := Int.toNat_of_nonneg (Rat.num_pos.mpr val_fld_4140).le
+      rw [← Int.cast_natCast, h2, h1]
+    exact polynomial_rings_prop_of_deg_tot_deg_lem_2 h_step_hyp_6282 hf val_fld_4140 hS h3 h_le_hyp_9244
+      (fun g hg ht => IH g n μ hg (Nat.cast_pos.mp val_fld_4140) ht (Or.inl rfl))
+  by_cases hB : lam.num = 1 ∧ ∃ r : ℚ, a ^ lam.den = r
+  · obtain ⟨hnum, r, hr⟩ := hB
+    have norm_le_lem_540 : 2 ≤ lam.den := by
+      by_contra hlt
+      have h1 : lam.den = 1 := by have := lam.den_pos; omega
+      exact hA ⟨h1, r, by rw [h1, pow_one] at hr; exact hr⟩
+    have hlq : lam = 1 / (lam.den : ℚ) := by
+      conv_lhs => rw [← Rat.num_div_den lam]
+      rw [hnum, Int.cast_one]
+    generalize lam.den = q at norm_le_lem_540 hr hlq
+    subst hlq
+    exact polynomial_rings_prop_of_deg_tot_deg_lem h_eq_hyp_746 hT h_step_hyp_6282 hSM hST hRS norm_le_lem_540 hr hf ha hk hS h3 h2 IH
+  rcases h_step_hyp_1524 f lam μ a hf val_fld_4140 ha hk hA hB with h | h | ⟨hq, h1⟩
+  · exact Or.inl h
+  · exact Or.inr (Or.inr (Or.inl h))
+  · exact Or.inr (Or.inr (Or.inr ⟨hq, polynomial_rings_not_lem_12 hEven hf val_fld_4140 ha h1 hS⟩))
+
+end Arithmetic2.Deduction.BinaryValues

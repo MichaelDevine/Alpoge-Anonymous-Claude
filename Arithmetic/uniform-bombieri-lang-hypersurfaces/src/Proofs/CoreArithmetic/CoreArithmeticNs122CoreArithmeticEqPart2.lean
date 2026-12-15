@@ -1,0 +1,21 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs122CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.ConvexMeasureNs62PrimeEq240
+import Proofs.AbelianHeights.ConvexMeasureNs62AbelianHeightsEq
+import Proofs.CoreArithmetic.ConvexMeasureNs62DiscrNeZero
+import Proofs.CombinatoricsGraph.ConvexMeasureNs62CombinatoricsGraphNe
+import Proofs.CoreArithmetic.ConvexMeasureNs62LinearRecurrenceEq
+import Proofs.AbelianHeights.ConvexMeasureNs62AbelianHeightsEqPart11
+import Proofs.CoreArithmetic.ConvexMeasureNs62CoreArithmeticEqPart3
+import Proofs.AbelianHeights.ConvexMeasureNs62PrimeEq154
+import Proofs.CoreArithmetic.ConvexMeasureNs62FinrankLt78
+
+namespace Arithmetic2.CoreArithmeticNs202.CoreArithmeticNs122
+
+open Corollaries.ConvexMeasureNs62
+
+theorem core_arithmetic_eq_lem_7396 (B : ℕ → ℕ) (hB : FinrankStruct136 B) : FinrankPrimeStruct12 (degreeBound B) :=
+  core_arithmetic_prop_lem_3150 prime_eq_lem_240 discr_ne_zero_lem_4 finrank_lt_lem_78
+    abelian_heights_eq_lem_950 combinatorics_graph_ne_lem_16 linear_recurrence_eq_lem_1004 core_arithmetic_eq_lem_21500 abelian_heights_eq_lem_3236
+    prime_eq_lem_154 B hB
+
+end Arithmetic2.CoreArithmeticNs202.CoreArithmeticNs122

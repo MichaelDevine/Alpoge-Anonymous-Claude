@@ -1,0 +1,34 @@
+import Proofs.CoreArithmetic.ParshinCoreArithmeticEq
+import Proofs.SchemesCurves.ParshinSchemesCurvesEqPart2
+import Proofs.ArtinGalois.AbelianHeightsNs112ArtinGalois3012
+
+namespace Arithmetic2.Parshin
+
+open WittSubspaceNs958
+
+theorem core_arithmetic_eq_lem_5110 : IsMvpolyPolyFinrankExistsPred102 ∧ IsLinIndepMatrixMatrixEqZeroPred :=
+  schemes_curves_prop_of_scheme_lem_234 scheme_eq_lem_210 change scheme_eq_lem_200 (ConvexMeasureNs34.schemes_curves_eq_lem_2738 convexMeasureDef_638.2.2.1 convexMeasureDef_638.2.2.2.1 convexMeasureDef_638.2.2.2.2)
+
+theorem sum_le_lem_4 : IsMvpolyPolyFinrankExistsPred102 := core_arithmetic_eq_lem_5110.1
+
+theorem core_arithmetic_eq_lem_5180 : IsLinIndepMatrixMatrixEqZeroPred := core_arithmetic_eq_lem_5110.2
+
+theorem core_arithmetic_eq_lem_10868 : Szpiro := AbelianHeightsNs112.core_arithmetic_eq_lem_10868 sum_le_lem_4 abelian_heights_eq_lem_572
+
+theorem abelian_heights_eq_lem_2630 : IsIdealNormIdealDiscrNeZeroPred := AbelianHeightsNs112.abelian_heights_eq_lem_2630 sum_le_lem_4 abelian_heights_eq_lem_2048 scheme_eq_lem_356
+
+theorem abelian_heights_le_lem_1144 : IsSchemesCurvesLePred38 := AbelianHeightsNs112.abelian_heights_le_lem_1144 core_arithmetic_eq_lem_5180 abelian_heights_eq_lem_572
+
+theorem abelian_heights_le_lem_418 : IsIdealNormIdealDiscrNeZeroPred2 := AbelianHeightsNs112.abelian_heights_le_lem_418 core_arithmetic_eq_lem_5180 abelian_heights_eq_lem_2048 scheme_eq_lem_356
+
+theorem abelian_heights_eq_lem_1514 : ValStruct34 := AbelianHeightsNs112.abelian_heights_eq_lem_1514 abelian_heights_eq_lem_2630 scheme_eq_lem_356 SmoothCurve.core_arithmetic_eq_lem_15456
+
+theorem abelian_heights_lt_lem_136 : ValStruct38 := AbelianHeightsNs112.abelian_heights_lt_lem_136 abelian_heights_eq_lem_1514
+
+theorem schemes_curves_prop_lem_286 : IsPrimeSpectrumValExistsPred14 :=
+  AbelianHeightsNs112.schemes_curves_prop_lem_286 WittSubspaceNs2.prime_abs_eq_lem convexMeasureDef_638.1 convexMeasureDef_638.2.1 convexMeasureDef_638.2.2.1 convexMeasureDef_638.2.2.2.1 convexMeasureDef_638.2.2.2.2
+
+theorem artin_galois_prop_lem_3012 : IsPrimeSpectrumValExistsPred12 :=
+  AbelianHeightsNs112.artin_galois_prop_lem_3012 (core_arithmetic_eq_lem_136 scheme_eq_lem_210 change) matrix_linear_eq_lem_7804.val_fld_4818 convexMeasureDef_638.1 convexMeasureDef_638.2.1 convexMeasureDef_638.2.2.1 convexMeasureDef_638.2.2.2.1 convexMeasureDef_638.2.2.2.2
+
+end Arithmetic2.Parshin

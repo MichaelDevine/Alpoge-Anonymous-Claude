@@ -1,0 +1,52 @@
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart9
+import Proofs.ArtinGalois.SmoothHypersurfacesConj
+import Proofs.ArtinGalois.SmoothHypersurfacesConvexMeasureMem
+import Proofs.CoreArithmetic.CoreArithmeticEqPart22
+import Proofs.ConvexMeasure.SmoothHypersurfacesCombinatoricsGraph2
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart3
+import Proofs.ConvexMeasure.SmoothHypersurfacesConvexMeasureClosed
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart6
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisMem
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs102Bound
+import Proofs.ArtinGalois.SmoothHypersurfacesSubmoduleMem140
+import Proofs.CoreArithmetic.SmoothHypersurfacesArtinGaloisNs1584
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmeticEqPart13
+import Proofs.ArtinGalois.SmoothHypersurfacesArtinGaloisEqPart2
+import Proofs.ArtinGalois.SmoothHypersurfacesCombinatoricsGraphEq
+import Proofs.PolynomialRings.SmoothHypersurfacesFourCycleEndpoints
+import Proofs.PolynomialRings.SmoothHypersurfacesPolynomialRingsEqPart9
+import Proofs.PolynomialRings.SmoothHypersurfacesAbsEq564
+import Proofs.ArtinGalois.SmoothHypersurfacesGen
+import Proofs.AbelianHeights.MatrixLinearNs2180ConvexMeasureMem
+import Proofs.CoreArithmetic.SmoothHypersurfacesArtinGaloisNs2110
+
+namespace SmoothHypersurfaces
+
+theorem core_arithmetic_prop_lem_890 : ArtinGaloisStruct680 where
+  val_fld_600 := core_arithmetic_eq_lem_10232
+  hull := artin_galois_mem_lem_712
+  val_fld_4234 := artin_galois_eq_lem_3104
+  val_fld_6716 := core_arithmetic_eq_lem_21840
+  CombinatoricsGraphNs350 := coeff_nat_deg_norm_le_lem_10
+  val_fld_6704 := core_arithmetic_eq_lem_15372
+  val_fld_668 := convex_measure_eq_lem_3212
+  monodromy := core_arithmetic_eq_lem_11418
+  generation := artin_galois_mem_lem_890
+  val_fld_4162 := combinatorics_graph_eq_lem_4966
+  schemes_curves_eq_lem_1644 := MatrixLinearNs2402
+  constants := ArtinGaloisNs1584
+  irrational := core_arithmetic_eq_lem_16246
+  val_fld_1224 := artin_galois_eq_lem_2138
+  val_fld_1660 := artin_galois_eq_lem_6360
+  core_arithmetic_eq_lem_20108 := polynomial_rings_eq_lem_510
+  val_fld_1060 := polynomial_rings_eq_lem_5744
+  val_fld_3668 := abs_eq_lem_564
+  generated := artin_galois_eq_lem_3976
+
+theorem core_arithmetic_eq_lem_7966 : ArtinGaloisStruct560 :=
+  have h := core_arithmetic_prop_lem_890.hull core_arithmetic_prop_lem_890.val_fld_600
+  core_arithmetic_prop_lem_890.val_fld_1660 (core_arithmetic_prop_lem_890.val_fld_4234 (ArtinGaloisNs2110 abelian_heights_eq_lem_1170) h) core_arithmetic_prop_lem_890.val_fld_6716 (core_arithmetic_prop_lem_890.val_fld_1224 h
+    (core_arithmetic_prop_lem_890.schemes_curves_eq_lem_1644 h (core_arithmetic_prop_lem_890.generation (core_arithmetic_prop_lem_890.monodromy core_arithmetic_prop_lem_890.CombinatoricsGraphNs350 (core_arithmetic_prop_lem_890.val_fld_668 core_arithmetic_prop_lem_890.val_fld_6704)))
+      core_arithmetic_prop_lem_890.val_fld_4162) (core_arithmetic_prop_lem_890.constants core_arithmetic_prop_lem_890.val_fld_600) core_arithmetic_prop_lem_890.irrational)
+
+end SmoothHypersurfaces

@@ -1,0 +1,36 @@
+import Proofs.PolynomialRings.ABijEq46
+import Proofs.ArtinGalois.HAbelianHeights120
+import Proofs.ArtinGalois.GCoeffProdEq
+import Proofs.ArtinGalois.AComp
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs948MvpolyPolySupp
+import Proofs.MatrixLinear.CombinatoricsGraphNs948DerivEq280
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs948DerivEq694
+import Proofs.MatrixLinear.CombinatoricsGraphNs948LinIndepEq
+import Proofs.MatrixLinear.CombinatoricsGraphNs948MatrixLinearEq
+import Proofs.MatrixLinear.CombinatoricsGraphNs948MvpolyPoly1436
+import Proofs.MatrixLinear.CombinatoricsGraphNs948SumMem1060
+import Proofs.PolynomialRings.CombinatoricsGraphNs948Cont78
+import Proofs.MatrixLinear.AMatrixLinearEqPart6
+import Proofs.MatrixLinear.ASubmoduleMvpolyPoly
+import Proofs.LinearRecurrence.XMatrixMatrixExists
+import Proofs.CombinatoricsGraph.CoreArithmeticNs3744CombinatoricsGraphLt
+import Proofs.WittSubspace.WittSubspaceNs112ArtinGaloisNe
+
+set_option autoImplicit false
+namespace PureShimura.CombinatoricsGraphNs948.CoreArithmeticNs186
+variable (aut : MatrixLinearNs2372.F.IsArtinGaloisExistsPred448) (cn : CombinatoricsGraphNs1064.IsDiffAbsExistsPred) (matrix_linear_le_lem_368 : ComplexAnalyticNs6.IsDiffExistsPred10) (card_norm_prod_iff_lem : AbelianHeightsNs16.IsDiffOnDiffDerivExistsPred4) (core_arithmetic_le_lem_6338 : F.MatrixLinearNs992) (val_fld_3436 : F.MatrixLinearNs2856) (matrix_linear_eq_lem_7418 : E.IsDetIffPred8) (core_arithmetic_ne_zero_lem_632 : MatrixLinearNs1772.IsCardSumExistsPred8) (S : WittSubspaceNs1120)
+
+theorem core_arithmetic_eq_lem_12410 : IsLogCoeffExistsPred := A.core_arithmetic_eq_lem_12410 A.bij_eq_lem_46 A.fin combinatorics_graph_eq_lem_192 (A.polynomial_rings_eq_lem_7418 A.matrix_linear_eq_lem_7804 A.fin (G.core_arithmetic_eq_lem_15124 H.artin_galois_eq_lem_4258))
+include aut cn matrix_linear_le_lem_368 card_norm_prod_iff_lem core_arithmetic_le_lem_6338 val_fld_3436 matrix_linear_eq_lem_7418 core_arithmetic_ne_zero_lem_632
+theorem convex_measure_eq_lem_30 : IsMvpolyPolyLogHeightExistsPred6 S :=
+  have r := matrix_linear_eq_lem_5174 core_arithmetic_le_lem_6338
+  have b : IsCardEqPred4 S := matrix_linear_eq_lem_9822 S core_arithmetic_le_lem_6338 matrix_linear_eq_lem_10838
+  have h_eq_hyp_2820 := polynomial_rings_eq_lem_6526 S
+  A.convex_measure_eq_lem_30 A.matrix_linear_eq_lem_7804 A.bij_eq_lem_46 core_arithmetic_eq_lem_12410 (matrix_linear_eq_lem_13150 matrix_linear_eq_lem_7418 A.matrix_linear_eq_lem_7804) combinatorics_graph_eq_lem_4772 (matrix_linear_eq_lem_13748 A.matrix_linear_eq_lem_7804 matrix_linear_eq_lem_2012) r b polynomial_rings_eq_lem_3716 h_eq_hyp_2820 (A.tac_step_34 cn matrix_linear_le_lem_368 r b)
+    (A.submodule_abs_le_of_matrix_lem aut cn matrix_linear_le_lem_368 r b) (A.exp_abs_eq_lem matrix_linear_eq_lem_9276 r b polynomial_rings_eq_lem_3716 h_eq_hyp_2820 (A.deriv_sum_eq_zero_lem card_norm_prod_iff_lem matrix_linear_le_lem_368 core_arithmetic_le_lem_6338 val_fld_3436 r)) core_arithmetic_ne_zero_lem_632
+theorem matrix_linear_eq_zero_lem_392 (h : IsMatrixLinearEqPred1458 S) (core_arithmetic_eq_lem_15206 : CoreArithmeticNs1250 S) (pl : MatrixLinearNs1772.IsMatrixLePred6) (lp : MatrixLinearNs1772.IsFinrankExistsPred72 S) : PolynomialRingsNs606.IsCoprimeAbsExistsPred6 S ∧ PolynomialRingsNs606.IsFinrankCoprimeExistsPred2 S :=
+  have a := convex_measure_eq_lem_30 aut cn matrix_linear_le_lem_368 card_norm_prod_iff_lem core_arithmetic_le_lem_6338 val_fld_3436 matrix_linear_eq_lem_7418 core_arithmetic_ne_zero_lem_632 S
+  ⟨h core_arithmetic_eq_lem_15206 a X.linear_recurrence_eq_lem_990 polynomial_rings_eq_lem_3716 pl lp MatrixLinearNs1772.Q.IsSubmoduleIffPred W.LinearRecurrenceNs124.exp_norm_le_lem_38,
+    CoreArithmeticNs3744.combinatorics_graph_eq_lem_80 cn matrix_linear_le_lem_368 core_arithmetic_le_lem_6338 S core_arithmetic_eq_lem_15206 a X.linear_recurrence_eq_lem_990 polynomial_rings_eq_lem_3716 pl lp MatrixLinearNs1772.Q.IsSubmoduleIffPred W.LinearRecurrenceNs124.exp_norm_le_lem_38 (PolynomialRingsNs606.PolynomialRingsNs1828.polynomial_rings_eq_lem_2026 cn matrix_linear_le_lem_368)⟩
+
+end PureShimura.CombinatoricsGraphNs948.CoreArithmeticNs186

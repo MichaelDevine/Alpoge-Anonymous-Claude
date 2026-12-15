@@ -1,0 +1,5 @@
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
+import Proofs.MatrixLinear.CoreArithmeticNs626Abs232
+namespace ProjectiveVarieties
+theorem core_arithmetic_eq_lem_14272 : IsSubmoduleCoeffExistsPred := CoreArithmeticNs626.ideal_exists_of_prime_lem
+end ProjectiveVarieties

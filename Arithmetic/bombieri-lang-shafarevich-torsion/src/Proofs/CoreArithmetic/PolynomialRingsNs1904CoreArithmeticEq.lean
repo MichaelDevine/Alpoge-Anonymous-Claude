@@ -1,0 +1,11 @@
+module
+public import Proofs.WittSubspace.PolynomialRingsNs1904PolynomialRingsNs958
+public import Proofs.CoreArithmetic.ExplicitInequalitiesCoreArithmetic3802
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.PolynomialRingsNs1904
+
+theorem core_arithmetic_eq_lem_18524 : IsWittSubspaceEqPred524 := ExplicitInequalities.core_arithmetic_prop_lem_1108
+
+end Arithmetic2.AbelianHeights.PolynomialRingsNs1904

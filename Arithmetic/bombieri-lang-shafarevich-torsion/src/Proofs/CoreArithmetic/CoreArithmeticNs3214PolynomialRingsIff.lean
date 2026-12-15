@@ -1,0 +1,10 @@
+import Proofs.MatrixLinear.CoreArithmeticNs3214IdealExistsPrime
+import Proofs.MatrixLinear.CoreArithmeticNs3214Low
+
+open SmoothHypersurfaces SmoothHypersurfaces.CoreArithmeticNs3214
+
+namespace ProjectiveVarieties.CoreArithmeticNs3214
+
+theorem polynomial_rings_iff_lem_420 : IsMatrixBijNormLePred → LinIndepSubmoduleMatrixStruct2 → ConvexMeasureNs1350 → IsMatrixDetExpEventuallyPred → IsSubmoduleMatrixNormLePred → IsSubmoduleDerivLtPred := fun polynomial_rings_eq_lem_1228 => MatrixLinearNs1582.ideal_exists_of_prime_lem (MatrixLinearNs1010.polynomialRingsDef_124 polynomial_rings_eq_lem_1228) polynomial_rings_eq_lem_1228
+
+end ProjectiveVarieties.CoreArithmeticNs3214

@@ -1,0 +1,8 @@
+import Proofs.PolynomialRings.WArtinGaloisNs2734
+import Proofs.ArtinGalois.MatrixLinearNs2212ArtinGalois1038
+import Proofs.ArtinGalois.ArtinGaloisNs2964AbsLeMono
+
+set_option autoImplicit false
+namespace UniformPoints2.W
+def IsConvexMeasureEqPred136 : Prop := MatrixLinearNs2212.IsIdealSubmodulePrimeExistsPred → IsMatrixLinearEqPred1446
+end UniformPoints2.W

@@ -1,0 +1,23 @@
+import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticEqPart7
+import Proofs.CombinatoricsGraph.CorollariesPolynomialRingsNe
+import Proofs.CoreArithmetic.MatrixLinearNs12NormSumPart2
+import Proofs.CombinatoricsGraph.MatrixLinearNs12CombinatoricsGraph186
+import Proofs.MatrixLinear.MatrixLinearNs12CubePrime
+import Proofs.ArtinGalois.MatrixLinearNs12CardSumLe
+import Proofs.MatrixLinear.MatrixLinearNs12Prime
+import Proofs.MatrixLinear.MatrixLinearNs12IntegralMatrixLinearEq
+
+namespace Arithmetic2.Variants.MatrixLinearNs12
+
+open Corollaries
+
+theorem core_arithmetic_prop_lem_3710 (h_step_hyp_63126 : CombinatoricsGraphNs78) (h_step_hyp_46050 : IsMatrixPrimeZmodExistsPred6)
+    (h_step_hyp_864 : IsPolynomialRingsEqZeroPred4) : IsPrimeSpectrumDiscrMatrixLePred :=
+  matrix_linear_le_lem_2170 h_step_hyp_46050 (core_arithmetic_eq_lem_23644 h_step_hyp_46050) h_step_hyp_864
+    (matrix_linear_le_lem_1080 (core_arithmetic_eq_lem_13108 h_step_hyp_63126) combinatorics_graph_ne_zero_lem_438)
+    artin_galois_ne_zero_lem_250 matrix_linear_eq_lem_11072
+
+theorem core_arithmetic_eq_lem_19908 : IsAbelianHeightsEqPred614 :=
+  fun _ h_step_hyp_46050 h_step_hyp_864 => core_arithmetic_prop_lem_3710 combinatorics_graph_eq_lem_2486 h_step_hyp_46050 h_step_hyp_864
+
+end Arithmetic2.Variants.MatrixLinearNs12

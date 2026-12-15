@@ -1,0 +1,50 @@
+import Proofs.CoreArithmetic.PolynomialRingsNs1842CoreArithmetic2590
+import Proofs.WittSubspace.TowerBoundsExpNormLe
+import Proofs.WittSubspace.TowerBoundsNatDegSum
+import Proofs.PolynomialRings.TowerBoundsPolynomialRingsMvpoly
+import Proofs.PolynomialRings.TowerBoundsPolynomialRingsEqPart2
+import Proofs.SchemesCurves.TowerBoundsPolynomialRingsEq
+import Proofs.SchemesCurves.SchemeSettingWittSubspaceMvpoly
+import Proofs.AbelianHeights.SchemeSettingWittSubspaceMvpoly
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesMem
+import Proofs.CoreArithmetic.SchemeSettingCoreArithmetic1516
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart2
+import Proofs.SchemesCurves.SchemeSettingSchemesCurves196
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEq
+import Proofs.MatrixLinear.SchemeSettingSchemesCurvesEq
+import Proofs.SchemesCurves.SchemeSettingMvpolyPolyMvpoly
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart9
+import Proofs.SchemesCurves.SchemeSettingIdealEq380
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesScheme
+import Proofs.SchemesCurves.SchemeSettingMatrixLinearEqPart2
+import Proofs.ArtinGalois.SchemeSettingArtinGaloisEq
+import Proofs.SchemesCurves.SchemeSettingIdealEq2
+import Proofs.ArtinGalois.SchemeSettingArtinGaloisEqPart2
+import Proofs.MatrixLinear.SchemeSettingIdealSubset4
+import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart10
+import Proofs.ArtinGalois.SchemeSettingArtinGaloisMem
+import Proofs.SchemesCurves.SchemeSettingSumEq2276
+import Proofs.SchemesCurves.SchemeSettingMatrixLinearEq
+import Proofs.SchemesCurves.SchemeSettingMatrixDetSum
+
+namespace Arithmetic2.TowerBounds
+open Arithmetic2.V.SchemeSetting Arithmetic2.PolynomialRingsNs1842
+
+theorem core_arithmetic_eq_lem_20410 : (IsArtinGaloisEqPred1706 → IsPolynomialRingsEqPred122) ∧ (IsCoreArithmeticExistsPred522 → IsLogEqPred16) :=
+  schemes_curves_eq_lem_3072 matrix_linear_eq_lem_948 (schemes_curves_eq_lem_1810 schemes_curves_eq_lem_50)
+    (schemes_curves_eq_lem_800 (core_arithmetic_eq_lem_2256 artin_galois_ne_zero_lem_884 schemes_curves_eq_lem_4010) schemes_curves_eq_lem_3082
+      (schemes_curves_eq_lem_960 (schemes_curves_eq_lem_802 schemes_curves_eq_lem_2868
+        schemes_curves_eq_lem_362 matrix_det_sum_eq_lem_20)))
+    (fun _ _ _ => core_arithmetic_prop_lem_2724) polynomial_rings_eq_lem_1566
+    (inj_eq_lem_118 core_arithmetic_eq_lem_136.sizes (polynomial_rings_eq_lem_4238 core_arithmetic_eq_lem_136.sized)) witt_subspace_eq_lem_2270
+    (witt_subspace_eq_lem_3078 _ witt_subspace_eq_lem_2270)
+
+theorem core_arithmetic_eq_lem_21120 : IsPolynomialRingsEqPred122 := core_arithmetic_eq_lem_20410.1 core_arithmetic_eq_lem_21492
+
+theorem core_arithmetic_eq_lem_19220 : IdealFinrankSuppStruct :=
+  abelian_heights_eq_lem_514 (schemes_curves_eq_lem_4048 (schemes_curves_eq_lem_2280 artin_galois_eq_lem_9918
+    schemes_curves_eq_lem_1646 schemes_curves_eq_lem_3636 schemes_curves_eq_lem_320 schemes_curves_eq_lem_50 artin_galois_eq_lem_4658
+    matrix_linear_eq_lem_1524) schemes_curves_eq_lem_3636 schemes_curves_eq_lem_4010 schemes_curves_eq_lem_3082
+    schemes_curves_eq_lem_362) _ core_arithmetic_eq_lem_21120
+
+end Arithmetic2.TowerBounds

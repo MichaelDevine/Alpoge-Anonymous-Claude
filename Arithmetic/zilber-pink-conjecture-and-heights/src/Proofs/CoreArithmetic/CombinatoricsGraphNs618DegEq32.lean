@@ -1,0 +1,24 @@
+module
+public import Proofs.CoreArithmetic.CombinatoricsGraphNs618CoreArithmeticEqPart11
+public import Proofs.CoreArithmetic.CombinatoricsGraphNs618CoreArithmeticEqPart7
+public import Proofs.CoreArithmetic.CombinatoricsGraphNs618FinrankEq80
+public import Proofs.ArtinGalois.CombinatoricsGraphNs618GaloisDegStruct
+public import Proofs.ArtinGalois.CombinatoricsGraphNs618ArtinGaloisLtPart2
+
+namespace PlacedTensorLiouville.CombinatoricsGraphNs618
+end PlacedTensorLiouville.CombinatoricsGraphNs618
+open PlacedTensorLiouville.CombinatoricsGraphNs618
+
+@[expose] public section
+
+noncomputable section
+namespace AnalyticZeroFree.Field.Quantitative
+
+theorem deg_eq_lem_32 : GaloisDegStruct :=
+  ⟨AnalyticZeroFree.core_arithmetic_eq_lem_15302, AnalyticZeroFree.core_arithmetic_eq_lem_13418.degree, AnalyticZeroFree.core_arithmetic_eq_lem_13418.witt_subspace_eq_of_mvpoly_poly_lem_350, AnalyticZeroFree.core_arithmetic_eq_lem_13418.matrix_linear_mem_lem_64,
+    AnalyticZeroFree.Field.finrank_eq_lem_80 AnalyticZeroFree.core_arithmetic_eq_lem_13418.degree⟩
+
+theorem _root_.AnalyticZeroFree.all_number_fields_zero_free_above_half : AnalyticZeroFree.AllNumberFieldsZeroFreeAboveHalf :=
+  artin_galois_eq_lem_4694 deg_eq_lem_32
+
+end AnalyticZeroFree.Field.Quantitative

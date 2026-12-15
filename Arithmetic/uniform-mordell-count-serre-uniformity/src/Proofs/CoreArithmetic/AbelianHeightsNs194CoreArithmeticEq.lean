@@ -1,0 +1,15 @@
+import Proofs.AbelianHeights.AbelianHeightsNs194AbelianHeightsEqPart2
+import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmetic1780
+
+namespace Arithmetic2.CoreArithmeticNs202.AbelianHeightsNs194
+
+open Corollaries Corollaries.AbelianHeightsNs352 Arithmetic2.Variants.MatrixLinearNs12
+
+theorem core_arithmetic_eq_lem_24226 : FinrankPrimeStruct10 ∧ IsDiscrFinrankPrimeNeZeroPred2 ∧ IsDiscrFinrankPrimeNeZeroPred :=
+  core_arithmetic_prop_lem_1780 core_arithmetic_eq_lem_5030 core_arithmetic_eq_lem_21928 abelian_heights_eq_lem_1932 abelian_heights_eq_lem_3014
+    bij_abs_eq_lem_2
+
+theorem core_arithmetic_eq_lem_16126 : MatrixPrimeZmodStruct16 :=
+  abelian_heights_ne_zero_lem_88 core_arithmetic_eq_lem_8580 core_arithmetic_eq_lem_9358 core_arithmetic_eq_lem_7416 abelian_heights_eq_lem_3014 abelian_heights_eq_lem_1932
+
+end Arithmetic2.CoreArithmeticNs202.AbelianHeightsNs194

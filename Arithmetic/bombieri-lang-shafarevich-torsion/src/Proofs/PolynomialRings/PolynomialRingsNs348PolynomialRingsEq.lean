@@ -1,0 +1,14 @@
+import Proofs.CombinatoricsGraph.PolynomialRingsNs348MatrixLinearMatrix
+import Proofs.PolynomialRings.PolynomialRingsNs348PolynomialRingsNe
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace ArtinGaloisNs2890.PolynomialRingsNs348
+open MvPolynomial ArtinGaloisNs3042 PolynomialRingsNs ArtinGaloisNs2890.PolynomialRingsNs1370
+open Filter hiding map map_map map_id map_one map_mul map_add map_zero map_injective map_neg map_inv map_div map_smul
+noncomputable section
+
+theorem polynomial_rings_eq_lem_1514 : IsPolynomialRingsEqPred882 := fun hV artin_galois_prop_of_mvpoly_poly_lem_186 => polynomial_rings_eq_of_tendsto_lem fun _ _ _ hp hm => matrix_linear_prop_of_matrix_lem hV artin_galois_prop_of_mvpoly_poly_lem_186 hp hm
+
+end
+end ArtinGaloisNs2890.PolynomialRingsNs348

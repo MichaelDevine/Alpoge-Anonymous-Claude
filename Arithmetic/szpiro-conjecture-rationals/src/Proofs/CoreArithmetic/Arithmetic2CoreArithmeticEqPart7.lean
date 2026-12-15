@@ -1,0 +1,10 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs128CoreArithmetic432
+import Proofs.CoreArithmetic.ConvexMeasureNs16CoreArithmeticEq
+
+namespace Arithmetic2
+
+theorem core_arithmetic_eq_lem_15546 : AbcStatement.IsCoreArithmeticEqPred500 := (CoreArithmeticNs128.core_arithmetic_eq_lem_20998 Variants.ConvexMeasureNs16.core_arithmetic_eq_lem_18480).1
+
+theorem core_arithmetic_eq_lem_4024 : AbcStatement.IsCoreArithmeticEqPred2102 := (CoreArithmeticNs128.core_arithmetic_eq_lem_20998 Variants.ConvexMeasureNs16.core_arithmetic_eq_lem_18480).2
+
+end Arithmetic2

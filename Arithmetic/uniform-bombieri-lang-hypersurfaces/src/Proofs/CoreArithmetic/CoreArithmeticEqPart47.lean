@@ -1,0 +1,5 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs122CoreArithmeticLe
+import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart34
+
+theorem core_arithmetic_eq_lem_5838 : DiscrFinrankPrimeStruct4 :=
+  Arithmetic2.CoreArithmeticNs202.CoreArithmeticNs122.core_arithmetic_eq_lem_4660 Corollaries.core_arithmetic_eq_lem_7862

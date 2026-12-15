@@ -1,0 +1,16 @@
+import Mathlib
+import Proofs.ArtinGalois.ArtinGaloisFramesNs2FramesArtinGaloisNe
+import Proofs.ArtinGalois.ArtinGaloisNs1436ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs1862ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs1436IdealNormIdeal
+import Proofs.ArtinGalois.ArtinGaloisNs3202ProdEq2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.F
+
+theorem core_arithmetic_eq_lem_13438 : AbelianHeightsNs446.F.PolynomialRingsNs2176 :=
+  AbelianHeightsNs446.F.artin_galois_eq_lem_1424 AbelianHeightsNs446.F.artin_galois_eq_lem_3592 AbelianHeightsNs446.G.artin_galois_ne_zero_lem_76 AbelianHeightsNs446.G.artin_galois_eq_lem_6640 AbelianHeightsNs446.G.artin_galois_eq_lem_2996
+
+end AbelianHeightsNs446.F

@@ -1,0 +1,5 @@
+import Proofs.SchemesCurves.CanonicalHeightsSchemesCurvesStruct258
+import Proofs.CoreArithmetic.AbelianHeightsLe
+set_option autoImplicit false
+
+theorem CanonicalHeights.P.core_arithmetic_eq_lem_20880 (core_arithmetic_eq_lem_17394 : CanonicalHeights.IsMatrixLinearLePred100) : CanonicalHeights.IsSchemesCurvesLePred18 := CanonicalHeights.P.CoreArithmeticNs2684.abelian_heights_le_lem_14 core_arithmetic_eq_lem_17394.2.1 core_arithmetic_eq_lem_17394.2.2.1 core_arithmetic_eq_lem_17394.2.2.2.2.1

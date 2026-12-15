@@ -1,0 +1,21 @@
+import Proofs.CoreArithmetic.Frames2CoreArithmetic328
+import Proofs.CoreArithmetic.Frames2CoreArithmeticLePart2
+import Proofs.CoreArithmetic.Frames2MatrixEq2976
+import Proofs.CoreArithmetic.Frames2CoreArithmeticLe
+import Proofs.ConvexMeasure.Frames2TendstoIntegralEq
+import Proofs.WittSubspace.Frames2WittSubspaceMatrix
+import Proofs.WittSubspace.Frames2WittTeichmullerMatrixPart3
+import Proofs.WittSubspace.Frames2WittTeichmullerMatrixPart2
+import Proofs.WittSubspace.Frames2PointsWittSubspaceMatrix
+import Proofs.WittSubspace.Frames2WittSubspaceEqPart3
+import Proofs.WittSubspace.Frames2RuleMatrix12
+import Proofs.MatrixLinear.Frames2MatrixDet52
+
+namespace Arithmetic2.AllDegreesForm
+open WittSubspaceNs702.Frames2
+
+theorem core_arithmetic_eq_lem_13276 : IsWittSubspaceEqPred832 :=
+  core_arithmetic_prop_lem_1962 core_arithmetic_eq_lem_16066 core_arithmetic_eq_lem_4244 ArtinGaloisNs962 convex_measure_eq_lem_5998 witt_subspace_eq_lem_1624 witt_subspace_eq_lem_1472 witt_teichmuller_eq_lem_48 witt_subspace_eq_lem_2374 witt_subspace_eq_lem_1808
+    witt_subspace_eq_lem_3544 matrix_linear_eq_lem_8950
+
+end Arithmetic2.AllDegreesForm

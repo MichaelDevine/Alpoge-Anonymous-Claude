@@ -1,0 +1,7 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs186Flat
+import Proofs.PolynomialRings.PolynomialRingsNs1070PolynomialRingsLe
+
+set_option autoImplicit false
+namespace PureShimuraBounds.K.CoreArithmeticNs186
+theorem polyIdealPrimeDef : CardStruct106 := PolynomialRingsNs1070.polyIdealPrimeDef core_arithmetic_eq_lem_19180 polynomialRingsDef_528 artin_galois_ne_zero_of_mvpoly_poly_lem_36 core_arithmetic_eq_lem_8224 polynomial_rings_eq_lem_1386
+end PureShimuraBounds.K.CoreArithmeticNs186

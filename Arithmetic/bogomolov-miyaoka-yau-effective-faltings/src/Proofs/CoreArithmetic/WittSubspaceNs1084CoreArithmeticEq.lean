@@ -1,0 +1,20 @@
+module
+public import Proofs.CoreArithmetic.WittSubspaceNs1084DetNeZero
+public import Proofs.AbelianHeights.AbelianHeightsNs10MvpolyPolyEq
+public import Proofs.CoreArithmetic.WittSubspaceNs1084CoreArithmeticLe
+public import Proofs.ArtinGalois.WittSubspaceNs1084HomogenizeMvpolyPolySum
+public import Proofs.PolynomialRings.WittSubspaceNs1084MvpolyPoly892
+public import Proofs.SchemesCurves.SchemesCurvesFieldNsFieldMvpolyPolyTot
+public import Proofs.LinearRecurrence.WittSubspaceNs1084LinearRecurrenceEq
+public import Proofs.PolynomialRings.WittSubspaceNs1084DerivEqMvpoly
+
+@[expose] public section
+
+namespace Arithmetic2.V.WittSubspaceNs1084
+
+theorem core_arithmetic_eq_lem_13672 : CoreArithmeticNs1992 := witt_subspace_eq_lem_486 abelian_heights_eq_lem_670 core_arithmetic_le_lem_3502
+
+theorem core_arithmetic_eq_lem_7282 : IsWittSubspaceEqPred68 :=
+  witt_subspace_prop_lem_584 artin_galois_eq_lem_5744 polynomial_rings_ne_zero_lem_130 ideal_prime_eq_lem_20 linear_recurrence_exists_lem_60 polynomial_rings_exists_lem_70
+
+end Arithmetic2.V.WittSubspaceNs1084

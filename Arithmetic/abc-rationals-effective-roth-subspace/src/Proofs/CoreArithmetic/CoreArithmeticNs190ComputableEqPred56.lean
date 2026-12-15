@@ -1,0 +1,9 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs190CoreArithmeticEqPart10
+import Proofs.PolynomialRings.WittSubspaceComplexNsLogNorm
+import Proofs.WittSubspace.MatrixLinearNs2016WittSubspace212
+
+namespace Arithmetic2.E.CoreArithmeticNs190
+
+def IsComputableEqPred56 : Prop := IsCoreArithmeticEqPred2144 → ComputableStruct6 → Computable ExplicitBounds.MatrixLinearNs2016.wittSubspaceDef_782
+
+end Arithmetic2.E.CoreArithmeticNs190

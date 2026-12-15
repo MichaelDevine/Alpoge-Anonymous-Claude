@@ -1,0 +1,15 @@
+import Proofs.CoreArithmetic.WittSubspaceNs2CoreArithmetic746
+import Proofs.WittSubspace.WittSubspaceNs2IdealNormIdeal
+import Proofs.MatrixLinear.WittSubspaceNs2First
+import Proofs.WittSubspace.WittSubspaceNs2LogLeExp
+import Proofs.MatrixLinear.WittSubspaceNs2SumLe1208
+import Proofs.ArtinGalois.WittSubspaceNs2WittPolyCoeff
+import Proofs.PolynomialRings.WittSubspaceNs2LogCardSum
+import Proofs.PolynomialRings.WittSubspaceNs2MvpolyPolyCoeff
+
+namespace Arithmetic2.Parshin.WittSubspaceNs2
+
+theorem core_arithmetic_eq_lem_8514 : WittSubspaceNs188 → WittSubspaceStruct314 :=
+  core_arithmetic_prop_lem_746 ArtinGaloisNs1546 PolynomialRingsNs1674 MatrixLinearNs2548 matrix_det_exp_le_lem_2 PolynomialRingsNs1240 witt_subspace_eq_lem_2688 witt_subspace_eq_lem_2680
+
+end Arithmetic2.Parshin.WittSubspaceNs2

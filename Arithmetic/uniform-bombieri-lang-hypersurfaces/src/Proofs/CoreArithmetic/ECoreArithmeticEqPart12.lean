@@ -1,0 +1,27 @@
+import Mathlib
+import Proofs.PolynomialRings.PolynomialRingsNs236SumEqZero
+import Proofs.PolynomialRings.EPolynomialRings1234
+import Proofs.ArtinGalois.EPolyEq290
+import Proofs.PolynomialRings.ECardSuppLe
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs1032LogCardSum
+import Proofs.PolynomialRings.PolynomialRingsNs1890CardSuppCoeff
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.E
+
+theorem core_arithmetic_eq_lem_6838 : AbelianHeightsNs446.E.IsMvpolyPolyCoeffExistsPred := AbelianHeightsNs446.E.polynomial_rings_eq_lem_4852 AbelianHeightsNs446.E.polynomial_rings_eq_lem_5368
+theorem core_arithmetic_eq_lem_18890 : AbelianHeightsNs446.E.MvpolyPolyTotDegStruct38 := AbelianHeightsNs446.E.artin_galois_eq_lem_3354 core_arithmetic_eq_lem_6838
+theorem core_arithmetic_eq_lem_4732 : AbelianHeightsNs446.E.MvpolyPolyTotDegStruct18 := AbelianHeightsNs446.E.artin_galois_le_lem_2294 core_arithmetic_eq_lem_18890
+theorem core_arithmetic_eq_lem_21034 : AbelianHeightsNs446.E.MvpolyPolyStruct192 := AbelianHeightsNs446.E.polynomial_rings_eq_lem_6280 core_arithmetic_eq_lem_18890
+theorem core_arithmetic_eq_lem_5880 : AbelianHeightsNs446.E.MvpolyPolyStruct22 := AbelianHeightsNs446.E.combinatorics_graph_eq_lem_5754 core_arithmetic_eq_lem_4732
+theorem core_arithmetic_eq_lem_18844 : AbelianHeightsNs446.E.MvpolyPolyStruct296 := AbelianHeightsNs446.E.combinatorics_graph_le_lem_202 core_arithmetic_eq_lem_6838
+
+end AbelianHeightsNs446.E
+
+namespace AbelianHeightsNs446.X
+
+theorem core_arithmetic_eq_lem_3178 : AbelianHeightsNs446.X.PolyCoeffNatDegStruct2 := AbelianHeightsNs446.X.polynomial_rings_eq_lem_5278 AbelianHeightsNs446.E.core_arithmetic_eq_lem_18890
+
+end AbelianHeightsNs446.X

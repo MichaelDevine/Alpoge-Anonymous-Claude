@@ -1,0 +1,7 @@
+import Proofs.ArtinGalois.UniformPoints2SuppSum
+import Proofs.ArtinGalois.ArtinGaloisNs2656TotDegNe
+set_option autoImplicit false
+
+namespace UniformPoints2.ArtinGaloisNs2656
+theorem core_arithmetic_eq_lem_21488 (matrixLinearDef_1116 : UniformBounds.MvpolyPolyCoeffStruct60) (matrix_linear_eq_lem_7804 : SmoothHypersurfaces.EffectiveForm.IsComputableEqPred14) (rel : UniformPoints2.MvpolyPolyStruct108) (core_arithmetic_eq_lem_11002 : UniformPoints2.IsLinIndepSumLePred) (matrix_linear_exists_lem_284 : UniformPoints2.IsCardEqPred4) : UniformPoints2.IsMvpolyPolyTotDegExistsPred54 := tot_deg_ne_zero_lem_2 matrixLinearDef_1116 matrix_linear_eq_lem_7804 rel core_arithmetic_eq_lem_11002 matrix_linear_exists_lem_284
+end UniformPoints2.ArtinGaloisNs2656

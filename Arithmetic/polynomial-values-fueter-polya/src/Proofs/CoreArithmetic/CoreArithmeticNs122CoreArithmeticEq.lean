@@ -1,0 +1,23 @@
+import Proofs.CoreArithmetic.CoreArithmeticEqPart47
+import Proofs.AbelianHeights.CorollariesTorsionAbelianHeightsEqPart2
+import Proofs.AbelianHeights.ZetaLSeriesNs34MvpolyPoly18
+import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart37
+import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart25
+import Proofs.CoreArithmetic.MatrixLinearNs12CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.CorollariesZmodZmod96
+import Proofs.MatrixLinear.CorollariesZmodPrime
+import Proofs.CoreArithmetic.CorollariesDiscr2
+
+namespace Arithmetic2.CoreArithmeticNs202.CoreArithmeticNs122
+
+open Corollaries Arithmetic2.Variants.MatrixLinearNs12
+
+theorem core_arithmetic_eq_lem_3388 : DiscrPrimeStruct6 :=
+  prime_eq_lem_284
+    (abelian_heights_ne_zero_lem_88 core_arithmetic_eq_lem_8580 core_arithmetic_eq_lem_9358 core_arithmetic_eq_lem_7416 core_arithmetic_eq_lem_6788 core_arithmetic_eq_lem_3544)
+    core_arithmetic_eq_lem_18044 matrix_linear_eq_lem_13250 core_arithmetic_eq_lem_14074
+
+theorem core_arithmetic_eq_lem_11238 : DiscrFinrankPrimeStruct8 IsCoreArithmeticLePred40 :=
+  core_arithmetic_prop_lem_826 core_arithmetic_eq_lem_18388 core_arithmetic_eq_lem_3388
+
+end Arithmetic2.CoreArithmeticNs202.CoreArithmeticNs122

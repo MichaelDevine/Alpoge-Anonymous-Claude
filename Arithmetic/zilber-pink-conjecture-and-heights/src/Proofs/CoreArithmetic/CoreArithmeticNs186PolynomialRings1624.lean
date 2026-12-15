@@ -1,0 +1,26 @@
+import Proofs.CoreArithmetic.AbelianHeightsNs516DerivNormIntegral
+import Proofs.PolynomialRings.CoreArithmeticNs1540PolynomialRingsMem
+import Proofs.MatrixLinear.CoreArithmeticNs2366MatrixLinearMem
+import Proofs.PolynomialRings.CoreArithmeticNs2366MatrixLinearEq
+import Proofs.PolynomialRings.ArtinGaloisNs188CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs3976AbelianHeightsEventually
+import Proofs.PolynomialRings.PolynomialRingsNs758CoreArithmeticEq
+import Proofs.PolynomialRings.ArtinGaloisNs188IntegralExists
+import Proofs.PolynomialRings.ArtinGaloisNs188PolynomialRingsEqPart2
+import Proofs.PolynomialRings.HPolynomialRings988
+
+set_option autoImplicit false
+namespace PureShimuraBounds.PolynomialRingsNs2102.CoreArithmeticNs186
+open CoreArithmeticNs2088
+variable (o : SchemesCurvesNs36)
+include o
+theorem polynomial_rings_prop_lem_1624 : IsArtinGaloisExistsPred236 := PolynomialRingsNs1550.polynomial_rings_prop_lem_1624 (core_arithmetic_eq_lem_21966 o) (core_arithmetic_eq_lem_8152 o) (core_arithmetic_eq_lem_7672 o) (core_arithmetic_eq_lem_4958 o) (core_arithmetic_eq_lem_2784 o) (core_arithmetic_eq_lem_19040 o) (core_arithmetic_eq_lem_7528 o)
+  (core_arithmetic_eq_lem_21152 o) (core_arithmetic_eq_lem_15506 o) (core_arithmetic_eq_lem_21964 o) (core_arithmetic_eq_lem_16702 o) (core_arithmetic_eq_lem_20288 o) (core_arithmetic_eq_lem_12936 o) (core_arithmetic_eq_lem_24764 o) (core_arithmetic_eq_lem_21466 o)
+  (core_arithmetic_eq_lem_18684 o)
+theorem matrix_linear_eq_lem_3930 : IsArtinGaloisExistsPred272 := CoreArithmeticNs2366.matrix_linear_eq_lem_3930 (core_arithmetic_eq_lem_7528 o) (core_arithmetic_eq_lem_16498 o) (core_arithmetic_eq_lem_19040 o)
+theorem mvpoly_poly_matrix_eq_lem_12 : IsPolynomialRingsEventuallyPred22 := ArtinGaloisNs188.mvpoly_poly_matrix_eq_lem_12 (core_arithmetic_eq_lem_7528 o) (ArtinGaloisNs188.polynomial_rings_eq_lem_4216 ArtinGaloisNs188.deriv_sum_eq_of_coeff_lem ArtinGaloisNs188.core_arithmetic_eq_lem_236 (core_arithmetic_eq_lem_7528 o) (core_arithmetic_eq_lem_16498 o) (core_arithmetic_eq_lem_9182 o) CoreArithmeticNs3976.prod_eq_lem_2)
+  (core_arithmetic_eq_lem_9182 o) CoreArithmeticNs2366.sym ArtinGaloisNs188.deriv_sum_eq_of_coeff_lem CoreArithmeticNs3976.mvpoly_poly_log_height_le_lem_8
+theorem core_arithmetic_eq_lem_13414 : IsArtinGaloisExistsPred424 := PolynomialRingsNs758.core_arithmetic_eq_lem_13414 (core_arithmetic_eq_lem_19040 o) (core_arithmetic_eq_lem_22304 o) (core_arithmetic_eq_lem_12524 o) (core_arithmetic_eq_lem_16022 o) K.CoreArithmeticNs186.polyIdealPrimeDef K.CoreArithmeticNs186.polynomialRingsDef_528 K.CoreArithmeticNs186.norm_le_lem_130
+theorem primeSpectrumIdealPrimeDef (h : IsArtinGaloisExistsPred226) : IsPolynomialRingsExistsPred402 :=
+  Q.H.polynomial_rings_eq_lem_6036 (core_arithmetic_eq_lem_19040 o) (core_arithmetic_eq_lem_22304 o) (core_arithmetic_eq_lem_12524 o) (core_arithmetic_eq_lem_18500 o) (AbelianHeightsNs516.deriv_norm_integral_le_lem o) (core_arithmetic_eq_lem_14176 o) PolynomialRingsNs758.core_arithmetic_prop_lem_2 h
+end PureShimuraBounds.PolynomialRingsNs2102.CoreArithmeticNs186

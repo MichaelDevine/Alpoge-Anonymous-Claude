@@ -1,0 +1,50 @@
+import Proofs.WittSubspace.CoreArithmeticNs1322WittMvpolyPoly
+import Proofs.CoreArithmetic.IsValidWittAuxiliaryPolyCoreArithmeticEqPart2
+import Proofs.WittSubspace.WittSubspaceDegreesNs2DegreesMatrixLinearEq
+import Proofs.WittSubspace.WittSubspaceNs828WittSubspaceExists
+import Proofs.WittSubspace.CoreArithmeticNs1322Prime100
+import Proofs.WittSubspace.CoreArithmeticNs1322InverseSumMem314
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs40CombinatoricsGraphIff
+import Proofs.MatrixLinear.CombinatoricsGraphNs40MatrixLinearEq
+import Proofs.WittSubspace.CoreArithmeticNs1322DegreeWittSubspaceEq
+import Proofs.WittSubspace.IsValidWittAuxiliaryPolyWittSubspaceMono
+import Proofs.PolynomialRings.IsValidWittAuxiliaryPolyMvpolyPoly858
+import Proofs.WittSubspace.IsValidWittAuxiliaryPolyWittSubspaceWitt
+import Proofs.MatrixLinear.IsValidWittAuxiliaryPolyMatrixLinearEq
+import Proofs.WittSubspace.IsValidWittAuxiliaryPolyConstructionDerivTotDeg
+import Proofs.PolynomialRings.WittSubspaceNs896PolynomialRingsMem
+import Proofs.PolynomialRings.IsValidWittAuxiliaryPolyLemmasWittSubspaceMem
+import Proofs.WittSubspace.WittSubspaceWeightNsWeightMvpolyPoly600
+import Proofs.CoreArithmetic.IsValidWittAuxiliaryPolyCoreArithmeticPrime
+import Proofs.CoreArithmetic.IsValidWittAuxiliaryPolyCoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs950SumEq38
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs430Sum186
+import Proofs.MatrixLinear.IsValidWittAuxiliaryPolyFinrankSumLe
+import Proofs.PolynomialRings.IsValidWittAuxiliaryPolyPolynomialRingsEq
+import Proofs.PolynomialRings.IsValidWittAuxiliaryPolyAbsSumLe
+import Proofs.WittSubspace.CoreArithmeticNs1322CoeffEqWitt
+import Proofs.WittSubspace.CoreArithmeticNs1322Prime238
+import Proofs.WittSubspace.CoreArithmeticNs1322MatrixLinearLe
+import Proofs.WittSubspace.CoreArithmeticNs1322UniversalWittSubspaceMem
+import Proofs.CoreArithmetic.CoreArithmeticNs1322CoreArithmeticLt
+import Proofs.WittSubspace.CoreArithmeticNs1322WittSubspaceEq
+
+namespace Arithmetic2.V
+
+open Arithmetic2.WittSubspaceWeightNs10.CoreArithmeticNs1322 in
+theorem core_arithmetic_eq_lem_17390 : Arithmetic2.WittSubspaceWeightNs10.WittSubspaceNs42.PolynomialRingsNs54 :=
+  witt_subspace_prop_of_witt_mvpoly_lem_78 (witt_mvpoly_poly_prop_lem_6 witt_teichmuller_coeff_eq_zero_lem witt_subspace_le_lem_1240 abelianHeightsDef_650 witt_subspace_exists_lem_190 core_arithmetic_lt_lem_212
+    witt_subspace_eq_lem_1598 supp_exists_lem_36 deg_eq_lem_8 submodule_eq_lem_80 witt_subspace_le_lem_1286) submodule_prime_eq_lem prime_prop_lem_20
+    prime_prop_lem_34 clear
+
+open Arithmetic2.WittSubspaceWeightNs10.CombinatoricsGraphNs40 in
+theorem prime_eq_lem_178 : Arithmetic2.WittSubspaceWeightNs10.Core.MatrixDetCardStruct := matrix_linear_eq_lem_7260 card_lt_lem_22
+
+open Arithmetic2.WittSubspaceWeightNs10.IsValidWittAuxiliaryPolynomial in
+theorem core_arithmetic_eq_lem_5490 : ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p], WittSubspaceNs392 p K :=
+  fun p _ K _ _ => core_arithmetic_prop_lem_3900 p K (prime_eq_lem_206 p) polynomial_rings_eq_lem_5598 (witt_prime_eq_lem p) (prime_eq_lem_132 p K)
+    (witt_subspace_eq_of_prime_lem p K) (prime_prop_lem p K) (prime_prop_lem_26 p K) (prime_prop_lem_6 p K) (prime_ne_zero_lem_16 p)
+    (prime_eq_lem_100 p) (prime_eq_lem_168 p) (prime_eq_lem_140 p) (MatrixLinearStruct90 K) (prime_prop_lem_22 p K)
+    (prime_card_lt_lem p K)
+
+end Arithmetic2.V

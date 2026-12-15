@@ -1,0 +1,11 @@
+import Proofs.MatrixLinear.SmoothCurveUniformModel
+import Proofs.CoreArithmetic.SmoothCurveCoreArithmetic2590Part2
+
+namespace Arithmetic2.SmoothCurve
+open CurveBounds
+
+theorem core_arithmetic_eq_lem_3902 : UniformPoints degreeBound := matrix_linear_eq_lem_6168 IsCombinatoricsGraphIffPred16 deg_eq_lem_58
+
+theorem core_arithmetic_eq_lem_22286 : UniformModel strongBound := matrix_linear_eq_lem_4766 IsCombinatoricsGraphIffPred16 core_arithmetic_eq_lem_23742
+
+end Arithmetic2.SmoothCurve

@@ -1,0 +1,4 @@
+import Proofs.ArtinGalois.ArtinGaloisNs2208AbsSumEq
+
+set_option autoImplicit false
+theorem UniformBounds.ArtinGaloisNs2208.matrix_det_eq_lem_252 : UniformBounds.IsArtinGaloisEqPred1990 := UniformBounds.ArtinGaloisNs2208.deg_abs_eq_lem_6

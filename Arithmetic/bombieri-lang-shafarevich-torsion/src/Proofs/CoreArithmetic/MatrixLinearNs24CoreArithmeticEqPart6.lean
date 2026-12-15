@@ -1,0 +1,22 @@
+module
+public import Proofs.MatrixLinear.MatrixLinearNs24FractionsArtinGaloisEq
+public import Proofs.MatrixLinear.MatrixLinearNs24MvpolyPolyEq
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart7
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticMemPart4
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEq
+public import Proofs.SchemesCurves.MatrixLinearNs24SchemesCurvesEqPart4
+public import Proofs.SchemesCurves.MatrixLinearNs24SchemesCurvesEqPart3
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticMemPart2
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmetic416
+public import Proofs.MatrixLinear.MatrixLinearNs24LinIndepNot
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearMem
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs24
+
+theorem core_arithmetic_eq_lem_17922 : IsMvpolyPolyIdealLtPred20 :=
+  core_arithmetic_eq_lem_1876 mvpoly_poly_card_exists_lem_6 core_arithmetic_eq_lem_25744
+    core_arithmetic_eq_lem_13046 schemes_curves_eq_lem_3108
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs24

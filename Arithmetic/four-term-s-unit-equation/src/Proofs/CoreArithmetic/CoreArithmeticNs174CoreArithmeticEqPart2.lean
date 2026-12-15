@@ -1,0 +1,26 @@
+module
+public import Proofs.PolynomialRings.CoreArithmeticNs174FintypeMvpolyPoly998
+public import Proofs.WittSubspace.CoreArithmeticNs174PolynomialRings672
+public import Proofs.WittSubspace.CoreArithmeticNs174EvalMvpolyPoly228
+public import Proofs.CoreArithmetic.CoreArithmeticNs174CoreArithmeticEq
+public import Proofs.WittSubspace.CoreArithmeticNs174FinPlaceSupp
+public import Proofs.WittSubspace.CoreArithmeticNs174PrimeSpectrumIdeal
+public import Proofs.WittSubspace.CoreArithmeticNs174FinPlaceIdeal
+public import Proofs.WittSubspace.CoreArithmeticNs174ProdMemFin
+public import Proofs.CoreArithmetic.CoreArithmeticNs174LogEq74
+public import Proofs.WittSubspace.CoreArithmeticNs174LogHeightFinrank
+public import Proofs.WittSubspace.CoreArithmeticNs174LogLe56
+public import Proofs.WittSubspace.CoreArithmeticNs174WittSubspaceMemPart2
+public import Proofs.WittSubspace.CoreArithmeticNs174WittSubspaceMem
+public import Proofs.AbelianHeights.CoreArithmeticNs174AbelianHeightsEq
+
+@[expose] public section
+
+namespace Arithmetic2.V.CoreArithmeticNs174
+
+theorem core_arithmetic_eq_lem_17944 (prime_eq_lem_156 : ∀ (p : ℕ) [Fact p.Prime], Arithmetic2.WittSubspaceWeightNs10.WittSubspaceWeightsNs4.IsWittCardExistsPred p (PlacedTensorLiouville.MatrixLinearNs370.AlgClosureLoc6 p))
+    (family : WittSubspaceNs48.WittMvpolyPolyStruct24) : IsWittSubspaceEqPred474 :=
+  witt_subspace_prop_of_prime_lem_54 prime_eq_lem_156 family nat_deg_eq_lem_132 witt_subspace_eq_lem_2428 witt_subspace_ne_zero_lem_218 core_arithmetic_eq_lem_22142 fin_place_supp_eq_lem prime_spectrum_ideal_val_ne_zero_lem
+    primeSpectrumIdealPrimeSpectrumDef_12 core_arithmetic_ne_zero_lem_702 finrank_lt_lem_92 witt_subspace_le_lem_254 witt_subspace_eq_lem_1298 witt_subspace_eq_lem_286 witt_subspace_eq_lem_1174 abelian_heights_eq_lem_2780
+
+end Arithmetic2.V.CoreArithmeticNs174

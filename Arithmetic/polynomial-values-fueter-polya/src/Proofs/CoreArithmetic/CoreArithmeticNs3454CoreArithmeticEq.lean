@@ -1,0 +1,12 @@
+module
+public import Proofs.MatrixLinear.CoreArithmeticNs3454PointPolynomialRingsEq
+public import Proofs.SchemesCurves.CoreArithmeticNs3454SchemesCurves16
+public import Proofs.CoreArithmetic.CoreArithmeticNs3454CoreArithmetic2728
+
+@[expose] public section
+
+namespace Arithmetic2.CoreArithmeticNs3454
+
+theorem core_arithmetic_eq_lem_10258 : Corollaries.Curves.IsWittSubspaceEqPred430 := core_arithmetic_eq_lem_18914 matrix_linear_eq_lem_3190 schemes_curves_eq_lem_2358
+
+end Arithmetic2.CoreArithmeticNs3454

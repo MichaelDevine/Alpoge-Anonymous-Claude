@@ -1,0 +1,183 @@
+module
+
+public import Proofs.CoreArithmetic.CoreArithmeticUnitPart36
+public import Proofs.CoreArithmetic.PlacedTensorLiouvilleMatrixLinear2
+
+@[expose] public section
+
+open Filter Topology
+open scoped ENNReal PlacedTensorLiouville.CoreArithmeticTendstoNs
+noncomputable section
+namespace PlacedTensorLiouville.CoreArithmeticNs3206
+open Closed2 CoreArithmeticNs3316
+
+variable {T : Closed2} {A : Type} {ι κ : Type} [Fintype ι] [Fintype κ] {U V : A → T.Sub Unit}
+  {S S' X X' : T.Sub ι} {B B' : T.Sub κ}
+
+theorem core_arithmetic_le_lem_6302 (φ : ℝ) (hS : S ∈ T.C ι) : T.coreArithmeticDef_804 φ S ∈ T.L ι := T.prop_fld_1992 φ S hS
+
+theorem core_arithmetic_eq_lem_8356 {φ φ' : ℝ} (h : φ ≤ φ') (S : T.Sub ι) : T.coreArithmeticDef_804 φ (T.coreArithmeticDef_804 φ' S) = T.coreArithmeticDef_804 φ S := by
+  rw [coreArithmeticDef_804, coreArithmeticDef_804, coreArithmeticDef_804, sup_assoc, sup_eq_right.2 (convex_measure_le_lem_3892 h convex_measure_le_lem_3976)]
+
+theorem matrix_eq_lem_904 (φ : ℝ) (S X : T.Sub ι) : T.coreArithmeticDef_804 φ (S ⊔ X) = T.coreArithmeticDef_804 φ S ⊔ T.coreArithmeticDef_804 φ X := sup_sup_distrib_right _ _ _
+
+theorem core_arithmetic_eq_of_matrix_lem_350 (φ : ℝ) (t : Matrix κ ι ℤ) (S : T.Sub ι) :
+    T.coreArithmeticDef_804 φ (S.map t) = (T.coreArithmeticDef_804 φ S).map t ⊔ T.tensorPower φ (T.o.pow κ) := by
+  have le : (T.tensorPower φ (T.o.pow ι)).map t ≤ T.tensorPower φ (T.o.pow κ) := by
+    rw [← convex_measure_eq_of_matrix_lem_154 φ t convex_measure_le_lem_3976]
+    exact (submodule_abs_le_lem_32 φ (T.matrix_mem_fld_2 t _ convex_measure_le_lem_3976) convex_measure_le_lem_3976).2 (CoreArithmeticNs170.Sub.sum_le_of_matrix_lem_28 t _)
+  rw [coreArithmeticDef_804, coreArithmeticDef_804, CoreArithmeticNs170.Sub.core_arithmetic_prop_of_matrix_lem_2, sup_assoc, sup_eq_right.2 le]
+
+theorem core_arithmetic_mem_lem_454 (φ : ℝ) (S : T.Sub ι) (B : T.Sub κ) : T.coreArithmeticDef_804 φ (S.convex_measure_eq_lem_4092 B) = (T.coreArithmeticDef_804 φ S).convex_measure_eq_lem_4092 (T.coreArithmeticDef_804 φ B) := by
+  rw [coreArithmeticDef_804, coreArithmeticDef_804, coreArithmeticDef_804, CoreArithmeticNs170.Sub.matrix_linear_eq_lem_3912, CoreArithmeticNs170.Sub.matrix_eq_lem_128, convex_measure_eq_lem_2482 φ convex_measure_le_lem_3976 convex_measure_le_lem_3976]
+
+theorem convex_measure_le_lem_918 (φ t : ℝ) (hS : S ∈ T.C ι) : T.coreArithmeticDef_804 φ (T.tensorPower t S) = T.tensorPower t (T.coreArithmeticDef_804 (φ - t) S) := T.core_arithmetic_eq_lem_20178 t φ S hS
+
+theorem core_arithmetic_mem_of_tendsto_lem_2 (hU : ∀ a, U a ∈ T.L Unit) {e : ℕ → CoreArithmeticNs3316 ℤ A ι}
+    (h : Tendsto (fun n => (e n).eval U) atTop (𝓝 S)) : S ∈ T.L ι :=
+  T.closed _ S (fun n => T.toConvexMeasureNs1682.core_arithmetic_le_lem_10 hU (e n)) (CoreArithmeticTendstoNs.tendsto_iff_lem_6.1 h)
+
+theorem core_arithmetic_mem_lem_312 (gen : T.toConvexMeasureNs1682.GeneralPosition U) (hS : S ∈ T.L ι) : S ∈ core_arithmetic_eq_lem_154 (M := T.toCoreArithmeticNs3872) U ι := by
+  choose e he using fun n : ℕ => gen.2 ι S hS (n : ℝ≥0∞)⁻¹ (ENNReal.inv_pos.2 (ENNReal.natCast_ne_top n))
+  refine artin_galois_iff_lem_860.2 ⟨e, CoreArithmeticTendstoNs.tendsto_iff_lem_6.2 ?_⟩
+  exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ENNReal.tendsto_inv_nat_nhds_zero
+    (fun _ => zero_le) fun n => (add_comm _ _).trans_le (he n).le
+
+theorem core_arithmetic_eq_lem_17748 (hU : ∀ a, U a ∈ T.L Unit) (t : ℝ) (e : CoreArithmeticNs3316 ℤ A ι) :
+    (e.eval fun a => T.tensorPower t (U a)) = T.tensorPower t (e.eval U) := by
+  have mem : ∀ {ι : Type} [Fintype ι] (e : CoreArithmeticNs3316 ℤ A ι), e.eval U ∈ T.C ι := fun e =>
+    T.prop_fld_1106 _ (T.toConvexMeasureNs1682.core_arithmetic_le_lem_10 hU e)
+  induction e with
+  | gen a => rfl
+  | convex_measure_eq_lem_4092 e e' ih ih' => rw [eval, eval, ih, ih', convex_measure_eq_lem_2482 t (mem e) (mem e')]
+  | map p _ e ih => rw [eval, eval, ih, convex_measure_eq_of_matrix_lem_154 t p (mem e)]
+  | IsMatrixIffPred12 p e e' ih ih' => rw [eval, eval, ih, ih', convex_measure_eq_of_matrix_lem_60 t p (mem e) (mem e')]
+
+theorem tendsto_eq_lem_350 (hU : ∀ a, U a ∈ T.L Unit) (t : ℝ) {e : ℕ → CoreArithmeticNs3316 ℤ A ι}
+    (h : Tendsto (fun n => (e n).eval U) atTop (𝓝 S)) :
+    Tendsto (fun n => (e n).eval fun a => T.tensorPower t (U a)) atTop (𝓝 (T.tensorPower t S)) := by
+  have hS := T.prop_fld_1106 _ (core_arithmetic_mem_of_tendsto_lem_2 hU h)
+  refine CoreArithmeticTendstoNs.tendsto_iff_lem_6.2 ((CoreArithmeticTendstoNs.tendsto_iff_lem_6.1 h).congr fun n => ?_)
+  have he := T.prop_fld_1106 _ (T.toConvexMeasureNs1682.core_arithmetic_le_lem_10 hU (e n))
+  rw [core_arithmetic_eq_lem_17748 hU, convex_measure_eq_lem_4098 t he hS, convex_measure_eq_lem_4098 t hS he]
+
+variable (U V) in
+structure CoreArithmeticNs194 : Prop where
+  gen : T.toConvexMeasureNs1682.GeneralPosition U
+  mem : ∀ a, V a ∈ T.L Unit
+  isom : CoreArithmeticNs1370 (M := T.toCoreArithmeticNs3872) U V
+  base : ∃ a, U a = T.o ∧ V a = T.o
+  shift : ∀ t a, ∃ a', U a' = T.tensorPower t (U a) ∧ V a' = T.tensorPower t (V a)
+
+namespace CoreArithmeticNs194
+variable (c : CoreArithmeticNs194 U V)
+include c
+
+theorem core_arithmetic_exists_lem_1040 (hS : S ∈ T.L ι) : ∃ S' ∈ T.L ι, (S, S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι := by
+  obtain ⟨S', h⟩ := c.isom.core_arithmetic_exists_lem_1040 (core_arithmetic_mem_lem_312 c.gen hS)
+  obtain ⟨e, -, he⟩ := tendsto_eq_lem_10.1 h
+  exact ⟨S', core_arithmetic_mem_of_tendsto_lem_2 c.mem he, h⟩
+
+theorem core_arithmetic_mem_lem_112 : (T.o.pow ι, T.o.pow ι) ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι := by
+  obtain ⟨a, h, h'⟩ := c.base
+  simpa only [h, h'] using core_arithmetic_mem_lem_1162 (M := T.toCoreArithmeticNs3872) (ι := ι) (U := U) (V := V) a
+
+theorem core_arithmetic_mem_lem_540 (t : ℝ) (h : (S, S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι) :
+    (T.tensorPower t S, T.tensorPower t S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι := by
+  choose σ hU hV using c.shift t
+  obtain ⟨e, h₁, h₂⟩ := tendsto_eq_lem_10.1 h
+  refine tendsto_eq_lem_10.2 ⟨fun n => (e n).absDef_136 σ, ?_, ?_⟩
+  · simpa only [abs_le_lem_1480, Function.comp_def, hU] using tendsto_eq_lem_350 c.gen.1 t h₁
+  · simpa only [abs_le_lem_1480, Function.comp_def, hV] using tendsto_eq_lem_350 c.mem t h₂
+
+theorem core_arithmetic_mem_lem_1126 (φ : ℝ) (h : (S, S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι) :
+    (T.coreArithmeticDef_804 φ S, T.coreArithmeticDef_804 φ S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι := core_arithmetic_mem_lem_952 h (c.core_arithmetic_mem_lem_540 φ c.core_arithmetic_mem_lem_112)
+end CoreArithmeticNs194
+
+variable (U V) in
+structure CoreArithmeticNs262 (S S' : T.Sub ι) : Prop where
+  left : S ∈ T.C ι
+  right : S' ∈ T.C ι
+  coreArithmeticDef_804 : ∀ φ, (T.coreArithmeticDef_804 φ S, T.coreArithmeticDef_804 φ S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι
+
+namespace CoreArithmeticNs262
+
+theorem core_arithmetic_eq_lem_114 (gen : T.toConvexMeasureNs1682.GeneralPosition U) (hS : S ∈ T.C ι) : CoreArithmeticNs262 U U S S :=
+  ⟨hS, hS, fun φ => core_arithmetic_mem_lem_312 gen (core_arithmetic_le_lem_6302 φ hS)⟩
+
+theorem abs_eq_lem_14 (h : CoreArithmeticNs262 U V S S') (h' : CoreArithmeticNs262 U V X X') : CoreArithmeticNs262 U V (S ⊔ X) (S' ⊔ X') :=
+  ⟨(T.C ι).sup_mem h.left h'.left, (T.C ι).sup_mem h.right h'.right, fun φ => by
+    rw [matrix_eq_lem_904, matrix_eq_lem_904]
+    exact core_arithmetic_mem_lem_952 (h.coreArithmeticDef_804 φ) (h'.coreArithmeticDef_804 φ)⟩
+
+theorem convex_measure_eq_lem_4092 (h : CoreArithmeticNs262 U V S S') (h' : CoreArithmeticNs262 U V B B') : CoreArithmeticNs262 U V (S.convex_measure_eq_lem_4092 B) (S'.convex_measure_eq_lem_4092 B') :=
+  ⟨T.prop_fld_1370 _ h.left _ h'.left, T.prop_fld_1370 _ h.right _ h'.right, fun φ => by
+    rw [core_arithmetic_mem_lem_454, core_arithmetic_mem_lem_454]
+    exact core_arithmetic_mem_lem_726 (h.coreArithmeticDef_804 φ) (h'.coreArithmeticDef_804 φ)⟩
+end CoreArithmeticNs262
+
+namespace CoreArithmeticNs194
+variable (c : CoreArithmeticNs194 U V)
+include c
+
+theorem core_arithmetic_prop_lem_2566 (hS : S ∈ T.C ι) (hS' : S' ∈ T.C ι) (h : (S, S') ∈ matrix_linear_prop_lem_2 (M := T.toCoreArithmeticNs3872) U V ι) :
+    CoreArithmeticNs262 U V S S' := ⟨hS, hS', fun φ => c.core_arithmetic_mem_lem_1126 φ h⟩
+
+theorem core_arithmetic_eq_lem_15780 (a : A) : CoreArithmeticNs262 U V (U a) (V a) :=
+  c.core_arithmetic_prop_lem_2566 (T.prop_fld_1106 _ (c.gen.1 a)) (T.prop_fld_1106 _ (c.mem a)) (core_arithmetic_mem_lem_324 (.gen a))
+
+theorem core_arithmetic_mem_lem_356 : CoreArithmeticNs262 U V (T.o.pow ι) (T.o.pow ι) := c.core_arithmetic_prop_lem_2566 convex_measure_le_lem_3976 convex_measure_le_lem_3976 c.core_arithmetic_mem_lem_112
+
+theorem core_arithmetic_exists_lem_1218 (hS : S ∈ T.C ι) : ∃ S', CoreArithmeticNs262 U V S S' := by
+  choose W mem hW using fun n : ℕ => c.core_arithmetic_exists_lem_1040 (core_arithmetic_le_lem_6302 n hS)
+  obtain ⟨S', hS', e⟩ := T.limit W mem fun n => by
+    have h := c.core_arithmetic_mem_lem_1126 n (hW (n + 1))
+    rw [core_arithmetic_eq_lem_8356 (Nat.cast_le.2 n.le_succ)] at h
+    exact c.isom.convex_measure_mem_lem_14 (hW n) h
+  refine ⟨S', hS, hS', fun φ => ?_⟩
+  have h := c.core_arithmetic_mem_lem_1126 φ (hW ⌈φ⌉₊)
+  rwa [← e, ← coreArithmeticDef_804, core_arithmetic_eq_lem_8356 (Nat.le_ceil φ), core_arithmetic_eq_lem_8356 (Nat.le_ceil φ)] at h
+
+theorem tensor_liouville_eq_of_matrix_lem_4 (h : CoreArithmeticNs262 U V S S') (h' : CoreArithmeticNs262 U V X X') : T.rel S' X' = T.rel S X :=
+  tendsto_nhds_unique (tendsto_eq_lem_586 h.right h'.right)
+    ((tendsto_eq_lem_586 h.left h'.left).congr fun φ => (c.isom.tensor_liouville_eq_of_matrix_lem_4 (h.coreArithmeticDef_804 φ) (h'.coreArithmeticDef_804 φ)).symm)
+
+theorem val_iff_lem (h : CoreArithmeticNs262 U V S S') (h' : CoreArithmeticNs262 U V X X') : S' ≤ X' ↔ S ≤ X :=
+  ⟨fun le => T.strict (c.tensor_liouville_eq_of_matrix_lem_4 h h' ▸ T.convex_measure_eq_zero_lem_766 le), fun le => T.strict (c.tensor_liouville_eq_of_matrix_lem_4 h h' ▸ T.convex_measure_eq_zero_lem_766 le)⟩
+
+theorem convex_measure_mem_lem_14 (h : CoreArithmeticNs262 U V S S') (h' : CoreArithmeticNs262 U V S X') : S' = X' :=
+  le_antisymm ((c.val_iff_lem h h').2 le_rfl) ((c.val_iff_lem h' h).2 le_rfl)
+
+theorem core_arithmetic_eq_of_matrix_lem_888 (t : Matrix κ ι ℤ) (h : CoreArithmeticNs262 U V S S') : CoreArithmeticNs262 U V (S.map t) (S'.map t) :=
+  ⟨T.matrix_mem_fld_2 t _ h.left, T.matrix_mem_fld_2 t _ h.right, fun φ => by
+    rw [core_arithmetic_eq_of_matrix_lem_350, core_arithmetic_eq_of_matrix_lem_350]
+    exact core_arithmetic_mem_of_matrix_lem_22 t (h.coreArithmeticDef_804 φ) (c.core_arithmetic_mem_lem_540 φ c.core_arithmetic_mem_lem_112)⟩
+
+theorem core_arithmetic_eq_lem_25374 (t : ℝ) (h : CoreArithmeticNs262 U V S S') : CoreArithmeticNs262 U V (T.tensorPower t S) (T.tensorPower t S') :=
+  ⟨T.submodule_lt_lem_10 t _ h.left, T.submodule_lt_lem_10 t _ h.right, fun φ => by
+    rw [convex_measure_le_lem_918 φ t h.left, convex_measure_le_lem_918 φ t h.right]
+    exact c.core_arithmetic_mem_lem_540 t (h.coreArithmeticDef_804 _)⟩
+
+theorem core_arithmetic_prop_lem_198 {f : A → A} {S'' : T.Sub ι} (h : CoreArithmeticNs262 U (U ∘ f) S S') (h' : CoreArithmeticNs262 U V S' S'') :
+    CoreArithmeticNs262 U (V ∘ f) S S'' := ⟨h.left, h'.right, fun φ => c.isom.core_arithmetic_mem_lem_264 (h.coreArithmeticDef_804 φ) (h'.coreArithmeticDef_804 φ)⟩
+
+theorem core_arithmetic_prop_of_matrix_lem_96 (combinatorics_graph_eq_lem_462 : ∀ Y' ∈ T.C ι, ∃ Y, CoreArithmeticNs262 U V Y Y') (t : Matrix κ ι ℤ) (h : CoreArithmeticNs262 U V S S')
+    (h' : CoreArithmeticNs262 U V B B') : CoreArithmeticNs262 U V (S ⊓ B.tensorLiouvilleDef_10 t) (S' ⊓ B'.tensorLiouvilleDef_10 t) := by
+  have key : ∀ {Y Y' : T.Sub ι}, CoreArithmeticNs262 U V Y Y' → (Y' ≤ S' ⊓ B'.tensorLiouvilleDef_10 t ↔ Y ≤ S ⊓ B.tensorLiouvilleDef_10 t) := fun hY => by
+    rw [le_inf_iff, le_inf_iff, ← CoreArithmeticNs170.Sub.matrix_iff_lem_18, ← CoreArithmeticNs170.Sub.matrix_iff_lem_18, c.val_iff_lem hY h,
+      c.val_iff_lem (c.core_arithmetic_eq_of_matrix_lem_888 t hY) h']
+  obtain ⟨Y, hY⟩ := combinatorics_graph_eq_lem_462 _ (T.convex_measure_prop_of_matrix_lem_4 t _ h.right _ h'.right)
+  obtain ⟨Z', IsConvexMeasureExistsPred82⟩ := c.core_arithmetic_exists_lem_1218 (T.convex_measure_prop_of_matrix_lem_4 t _ h.left _ h'.left)
+  rwa [← le_antisymm ((key hY).1 le_rfl) ((c.val_iff_lem IsConvexMeasureExistsPred82 hY).1 ((key IsConvexMeasureExistsPred82).2 le_rfl))]
+
+open Classical in
+def matrix_linear_exists_lem_20 (S : T.Sub ι) : T.Sub ι := if h : S ∈ T.C ι then (c.core_arithmetic_exists_lem_1218 h).choose else S
+
+theorem core_arithmetic_eq_lem_2290 (hS : S ∈ T.C ι) : CoreArithmeticNs262 U V S (c.matrix_linear_exists_lem_20 S) := by
+  rw [matrix_linear_exists_lem_20, dite_eq_left hS]
+  exact (c.core_arithmetic_exists_lem_1218 hS).choose_spec
+
+theorem core_arithmetic_eq_lem_262 (h : CoreArithmeticNs262 U V S S') : c.matrix_linear_exists_lem_20 S = S' := c.convex_measure_mem_lem_14 (c.core_arithmetic_eq_lem_2290 h.left) h
+end CoreArithmeticNs194
+
+end PlacedTensorLiouville.CoreArithmeticNs3206

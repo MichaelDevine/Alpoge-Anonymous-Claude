@@ -1,0 +1,18 @@
+import Proofs.CoreArithmetic.AllDegreesFormCoreArithmeticEqPart25
+import Proofs.ConvexMeasure.Bounded2IntegralEq266Part2
+import Proofs.ConvexMeasure.Bounded2PadicLe10
+import Proofs.CombinatoricsGraph.Bounded2DedekindCombinatoricsGraphDvdPart2
+import Proofs.WittSubspace.Bounded2WittSubspaceDvdPart2
+import Proofs.WittSubspace.Bounded2WittSubspacePrimePart2
+import Proofs.WittSubspace.Bounded2CoreArithmeticLePart2
+import Proofs.CoreArithmetic.Bounded2GraphMatrixEq416Part2
+
+namespace Arithmetic2.AllDegreesForm.CoreArithmeticNs2854.Bounded2
+
+theorem core_arithmetic_eq_lem_14064 : IsCoreArithmeticExistsPred510 :=
+  witt_subspace_eq_lem_2810 core_arithmetic_eq_lem_6282 (witt_subspace_eq_lem_2982 convex_measure_eq_lem_6032 log_le_lem_486
+    (witt_subspace_eq_lem_2670 core_arithmetic_eq_lem_21962 matrix_abs_ne_lem) (core_arithmetic_eq_lem_17332 core_arithmetic_eq_lem_21962) core_arithmetic_eq_lem_3302
+    (witt_subspace_eq_lem_178 witt_subspace_eq_lem_2076 sum_prod_le_lem witt_subspace_eq_lem_1694 finrank_abs_lt_lem convex_measure_eq_lem_6968 core_arithmetic_eq_lem_3302)
+        witt_subspace_eq_lem_2462)
+
+end Arithmetic2.AllDegreesForm.CoreArithmeticNs2854.Bounded2

@@ -1,0 +1,15 @@
+module
+public import Proofs.PolynomialRings.MatrixLinearNs2836AbelianHeights178
+public import Proofs.PolynomialRings.MatrixLinearNs2836WittSubspaceMvpoly
+public import Proofs.WittSubspace.MatrixLinearNs2836TotDegLe
+public import Proofs.PolynomialRings.MatrixLinearNs2836MvpolyPolyLe
+public import Proofs.AbelianHeights.MatrixLinearNs2836AbelianHeightsEq
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs2836
+
+public theorem core_arithmetic_eq_lem_10738 : MatrixLinearNs2302 :=
+  MatrixLinearNs2302.schemes_curves_mem_lem_314 polynomial_rings_eq_lem_7164 witt_subspace_eq_lem_2306 mvpoly_poly_le_lem_300 abelian_heights_eq_lem_2106
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs2836

@@ -1,0 +1,29 @@
+import Proofs.PolynomialRings.WittSubspaceNs10PolynomialRingsEqPart2
+import Proofs.WittSubspace.WittSubspaceNs10FinrankLt4
+import Proofs.WittSubspace.WittSubspaceNs10WittSubspaceLe
+import Proofs.WittSubspace.WittSubspaceNs10FinrankLe226
+import Proofs.CoreArithmetic.WittSubspaceNs10FinrankLogEq
+import Proofs.MatrixLinear.WittSubspaceNs10MatrixLinearLe
+import Proofs.PolynomialRings.WittSubspaceNs10MatrixLinearEq
+import Proofs.PolynomialRings.WittSubspaceNs10PolynomialRingsEq
+import Proofs.WittSubspace.WittSubspaceNs10CoeffEqPrime
+import Proofs.WittSubspace.WittSubspaceNs10WittMvpolyPoly
+import Proofs.WittSubspace.WittSubspaceNs10WittEq238
+import Proofs.WittSubspace.WittSubspaceNs10DegreesWittSubspaceEq
+import Proofs.WittSubspace.WittSubspaceNs10WittSubspaceMem
+import Proofs.PolynomialRings.WittSubspaceNs10PolynomialRingsLe
+import Proofs.PolynomialRings.WittSubspaceNs10LogHeightNe
+import Proofs.CoreArithmetic.WittSubspaceNs10LogAbsLe
+import Proofs.MatrixLinear.AllDegreesFormFieldSubmoduleExistsPred112
+
+namespace Arithmetic2.AllDegreesForm.WittSubspaceNs908.WittSubspaceNs10
+
+theorem core_arithmetic_eq_lem_22338 (hE : InfPlaceIdealNormIdealStruct6) (hT : FinrankLogStruct6) : IsWittSubspaceEqPred360 :=
+  polynomial_rings_prop_lem_698 (witt_subspace_eq_lem_2600 (witt_subspace_ne_zero_lem_82 hE) witt_subspace_le_lem_204) (core_arithmetic_eq_lem_24834 hT) abs_eq_lem_46 tot_deg_abs_eq_lem
+    core_arithmetic_le_lem_6450 (witt_subspace_prop_lem_514 matrix_linear_le_lem_1908 polynomial_rings_eq_lem_1960 (witt_subspace_eq_lem_2678 polynomial_rings_eq_lem_1960 polynomial_rings_eq_lem_6334) coeff_eq_lem_588 polynomial_rings_eq_lem_6334
+      witt_subspace_eq_lem_480 mvpoly_poly_abs_eq_lem_26)
+
+theorem core_arithmetic_eq_lem_7436 (hE : InfPlaceIdealNormIdealStruct18) (hT : FinrankLogStruct6) : IsWittSubspaceEqPred360 :=
+  core_arithmetic_eq_lem_22338 hE hT
+
+end Arithmetic2.AllDegreesForm.WittSubspaceNs908.WittSubspaceNs10

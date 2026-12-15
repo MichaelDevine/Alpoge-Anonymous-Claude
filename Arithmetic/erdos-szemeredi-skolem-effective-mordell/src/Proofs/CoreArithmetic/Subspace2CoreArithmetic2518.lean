@@ -1,0 +1,34 @@
+import Proofs.CoreArithmetic.Subspace2CoreArithmetic2436
+import Proofs.WittSubspace.Subspace2WittSubspaceLe
+import Proofs.WittSubspace.Subspace2LinIndepEq
+import Proofs.WittSubspace.Subspace2IdealNormIdealPart4
+import Proofs.CombinatoricsGraph.Subspace2CombinatoricsGraph492
+import Proofs.WittSubspace.Subspace2WittSubspaceEqPart4
+import Proofs.CoreArithmetic.Subspace2LogLt4
+
+namespace Arithmetic2.Roth.Subspace2
+
+noncomputable abbrev coreArithmeticDef_2518 :=
+  wittSubspaceDef_844 coreArithmeticDef_1266 (coreArithmeticDef_2168 (kappa40 coreArithmeticDef_1266) IsFinPlaceLePred2) IsFinPlaceLePred2
+
+theorem core_arithmetic_eq_lem_17622 : IsWittSubspaceLePred78 coreArithmeticDef_2518 :=
+  witt_subspace_prop_lem_42 combinatorics_graph_eq_lem_4954 core_arithmetic_eq_lem_24218 finrank_lt_lem_6
+    witt_subspace_lt_lem_78 combinatorics_graph_eq_lem_4550 finrank_lt_lem_62 core_arithmetic_le_lem_2402
+theorem core_arithmetic_eq_lem_20364 : IsWittSubspaceExistsPred26 :=
+  witt_subspace_prop_lem_16 combinatorics_graph_eq_lem_4954 witt_subspace_lt_lem_78 combinatorics_graph_eq_lem_4550
+    finrank_lt_lem_62 core_arithmetic_le_lem_2402
+theorem core_arithmetic_eq_lem_14472 : IsComputableExistsPred182 :=
+  witt_subspace_prop_lem_776 combinatorics_graph_eq_lem_6394 witt_subspace_lt_lem_78 combinatorics_graph_eq_lem_4550
+    finrank_lt_lem_62 core_arithmetic_le_lem_2402
+
+theorem core_arithmetic_eq_lem_22282 : IsWittSubspaceLePred36 coreArithmeticDef_2518 :=
+  witt_subspace_prop_lem_308 combinatorics_graph_eq_lem_4954 core_arithmetic_eq_lem_24218 finrank_lt_lem_6
+    witt_subspace_lt_lem_184 combinatorics_graph_eq_lem_4550 finrank_lt_lem_62 core_arithmetic_le_lem_2402
+theorem core_arithmetic_eq_lem_15454 : IsWittSubspaceExistsPred308 :=
+  witt_subspace_prop_lem_388 combinatorics_graph_eq_lem_4954 witt_subspace_lt_lem_184 combinatorics_graph_eq_lem_4550
+    finrank_lt_lem_62 core_arithmetic_le_lem_2402
+theorem core_arithmetic_eq_lem_16260 : IsComputableExistsPred96 :=
+  witt_subspace_prop_lem_708 combinatorics_graph_eq_lem_6394 witt_subspace_lt_lem_184
+    combinatorics_graph_eq_lem_4550 finrank_lt_lem_62 core_arithmetic_le_lem_2402
+
+end Arithmetic2.Roth.Subspace2

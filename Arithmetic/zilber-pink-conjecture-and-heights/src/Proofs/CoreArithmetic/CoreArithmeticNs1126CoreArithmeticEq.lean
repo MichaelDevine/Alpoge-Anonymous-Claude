@@ -1,0 +1,21 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs1126MatrixEq1782
+import Proofs.CoreArithmetic.CoreArithmeticNs1126MonoEq114
+import Proofs.ConvexMeasure.CoreArithmeticNs1126MatrixEq1782
+import Proofs.CoreArithmetic.CoreArithmeticNs1126ConvexMeasureLe
+import Proofs.ConvexMeasure.CoreArithmeticNs1126LogAbsLe
+import Proofs.CoreArithmetic.CoreArithmeticNs134LogLe34
+import Proofs.CoreArithmetic.CoreArithmeticNs134CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs134CoreArithmeticLt
+import Proofs.CoreArithmetic.CoreArithmeticNs2056MatrixEq1782
+
+namespace Arithmetic2.AllDegreesForm.CoreArithmeticNs134.CoreArithmeticNs1126
+open Arithmetic2.AllDegreesForm.CoreArithmeticNs134
+
+theorem core_arithmetic_eq_lem_17556 : ConvexMeasureNs636 :=
+  convex_measure_eq_lem_7060 (core_arithmetic_eq_lem_15704 core_arithmetic_eq_lem_13796 (core_arithmetic_eq_lem_21990 core_arithmetic_eq_lem_13796) convex_measure_eq_lem_5936) CoreArithmeticNs2056.core_arithmetic_eq_lem_12714
+
+theorem core_arithmetic_eq_lem_24622 (box : IsLogLePred24) : IsLogPrimeEqZeroPred4 := log_le_lem_34 box core_arithmetic_eq_lem_17556
+
+theorem core_arithmetic_eq_lem_4586 : IsPrimeLePred14 := core_arithmetic_lt_lem_590 core_arithmetic_eq_lem_17556
+
+end Arithmetic2.AllDegreesForm.CoreArithmeticNs134.CoreArithmeticNs1126

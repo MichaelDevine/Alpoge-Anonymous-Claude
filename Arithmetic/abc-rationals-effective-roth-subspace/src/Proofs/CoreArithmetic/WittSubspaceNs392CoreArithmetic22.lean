@@ -1,0 +1,27 @@
+import Proofs.CoreArithmetic.WittSubspaceNs392CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.WittSubspaceNs392CoreArithmeticSum
+import Proofs.CoreArithmetic.WittSubspaceNs392ExpLe466
+import Proofs.CoreArithmetic.WittSubspaceNs392SumEq452
+import Proofs.CoreArithmetic.WittSubspaceNs392CoreArithmeticLtPart3
+import Proofs.WittSubspace.WittSubspaceNs392CoeffMem146
+import Proofs.WittSubspace.WittSubspaceNs392WittSubspaceEqPart3
+import Proofs.WittSubspace.WittSubspaceNs392LinearArtinGalois50
+import Proofs.WittSubspace.WittSubspaceNs392LiftWittSubspace1004Part2
+import Proofs.WittSubspace.WittSubspaceNs392WittWittExistsCoeffPart2
+import Proofs.WittSubspace.WittSubspaceNs392WittSubspaceEqPart5
+import Proofs.MatrixLinear.WittSubspaceNs392MatrixLinearMemPart2
+
+namespace Arithmetic2.WittSubspaceNs392
+
+private theorem core_arithmetic_prop_lem_22 :
+    WittSubspaceDegreeNs4 ∧ (PolynomialRingsNs1992.PolynomialRingsNs1714 → IsMvpolyPolyCardExistsPred34 4 wittSubspaceDef_748 wittMvpolyPolyDef_88) :=
+  polynomial_rings_prop_of_det_lem_2 core_arithmetic_lt_lem_820 core_arithmetic_exists_lem_520 core_arithmetic_lt_lem_144 core_arithmetic_eq_lem_8312 core_arithmetic_lt_lem_520 witt_subspace_le_lem_1050 witt_subspace_eq_lem_1044
+    prime_eq_lem_42 prime_eq_lem_112 witt_subspace_eq_lem_1132 witt_subspace_eq_lem_944 polynomial_rings_eq_lem_5310
+
+theorem core_arithmetic_eq_lem_5490 : WittSubspaceDegreeNs4 :=
+  core_arithmetic_prop_lem_22.1
+
+theorem core_arithmetic_eq_lem_21364 : PolynomialRingsNs1992.PolynomialRingsNs1714 → IsMvpolyPolyCardExistsPred34 4 wittSubspaceDef_748 wittMvpolyPolyDef_88 :=
+  core_arithmetic_prop_lem_22.2
+
+end Arithmetic2.WittSubspaceNs392

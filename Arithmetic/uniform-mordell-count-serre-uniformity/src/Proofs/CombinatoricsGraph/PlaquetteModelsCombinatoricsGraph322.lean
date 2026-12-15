@@ -1,0 +1,134 @@
+module
+
+public import Proofs.CombinatoricsGraph.PlaquetteModelsArtinGaloisExists
+public import Proofs.CoreArithmetic.PlaquetteModelsCoreArithmetic166
+public import Proofs.CoreArithmetic.PlaquetteModelsConvexMeasureNs88
+import Proofs.CombinatoricsGraph.HeightTransferCombinatoricsGraph618
+
+@[expose] public section
+
+namespace PlacedTensorLiouville.PlaquetteModels
+open Finset CombinatoricsGraphNs1028 Classical
+open TensorSpectrum (BitHypercube)
+open W (F)
+open Comp (LinearRecurrenceNs152 matrixDef_726 normDef_18 abs_le_lem_134 sum_lt_lem_102 inj_eq_lem_192 inj_sum_eq_lem_4)
+open Fintype (card)
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+noncomputable section
+variable [Val]
+
+abbrev combinatoricsGraphDef_322 (x : ℕ) := (Bool × Bool) ⊕ Fin (4 * x + 6)
+def absDef_510 {J R T W : Type} [Fintype J] (y : (J × ((Bool × Bool) ⊕ R)) × ((Bool ⊕ T) ⊕ W) → F) (c : Bool) : ℕ :=
+  #{p : J × Bool | y ((p.1, .inl (p.2, c)), .inl (.inl true)) = 1 ∧ y ((p.1, .inl (p.2, c)), .inl (.inl false)) = 1}
+
+def ArtinGaloisNs3102 (D i : ℕ) (p : TensorLiouvilleNs32) (x x' w s q C : ℕ) : Prop := ∀ (J WittSubspaceNs754 : Type) [Fintype J] [Fintype WittSubspaceNs754] (N k τ : ℕ),
+  card J ≤ N → N ≤ 2 ^ k → card WittSubspaceNs754 ≤ τ → 2 * k ≤ τ → C * (τ + 1) ≤ w →
+  ∃ PolynomialRingsNs2010 : ((J × (Bool ⊕ WittSubspaceNs754) ⊕ J × CoreArithmeticNs1946 x' w) ⊕ (J × combinatoricsGraphDef_322 x) × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w) → F) → ConvexMeasureNs1494,
+  TensorLiouvilleNs122 (C * N * (s + w)) PolynomialRingsNs2010 ∧ (∀ z, WittSubspaceNs1200 i (i + 1) (PolynomialRingsNs2010 z) ∧ norm_integral_eq_of_measurable_lem D (PolynomialRingsNs2010 z) ≤ 2 ^ (C * N * (s + w))) ∧
+  ∀ c : J × (Bool ⊕ WittSubspaceNs754) → F, convexMeasureDef_100 (fun j k => c (j, k)) →
+    ConvexMeasureNs88 D i p (2 * N) (N * (x * w)) (fun z : J × CoreArithmeticNs1946 x' w → F => propIndicator (∀ a b, IsCoreArithmeticEqPred4 (fun j k => c (j, k)) a b →
+      ∀ k, z (a, k) = z (b, k))) (fun z y => PolynomialRingsNs2010 (Sum.elim (Sum.elim c z) y) * CoreArithmeticInjNs2 y) (fun _ y => absDef_510 y) ∧
+    (∀ z y, PolynomialRingsNs2010 (Sum.elim (Sum.elim c z) y) * CoreArithmeticInjNs2 y ≠ 0 →
+      ∀ b, wt (fun r : J × Bool => y ((r.1, .inl (r.2, b)), .inl (.inl true))) ≤ 2 * absDef_510 y b) ∧
+    (∃ ρ : J × Bool × Bool → F, ∀ z y, PolynomialRingsNs2010 (Sum.elim (Sum.elim c z) y) * CoreArithmeticInjNs2 y ≠ 0 →
+      ∀ r : J × Bool × Bool, y ((r.1, .inl r.2), .inl (.inl false)) = ρ r) ∧
+    ∀ α : J × combinatoricsGraphDef_322 x → F, CutOutInWeight (fun r : J × CoreArithmeticNs1946 x' w => decide (c (r.1, .inl false) = 1))
+      (wt (fun j => c (j, .inl true)) * (x' * w / 2 + 2 * w) + N * w / q - wt α * w / 4 +
+        (x + 1) * w * wt fun r : J × Bool × Bool => α (r.1, .inl r.2))
+      fun z => ∑ y, propIndicator (∀ j, y (j, .inl (.inl true)) = α j) * (PolynomialRingsNs2010 (Sum.elim (Sum.elim c z) y) * CoreArithmeticInjNs2 y)
+
+private def polynomialRingsDef_884 (R : Type) : HeightTransfer.PolynomialRingsNs1906 (Bool ⊕ R) ≃ (Bool × Bool) ⊕ HeightTransfer.PolynomialRingsNs1906 R where
+  toFun
+    | .inl b => .inr (.inl b)
+    | .inr (s, none) => .inr (.inr (s, none))
+    | .inr (s, some (.inl b)) => .inl (s, b)
+    | .inr (s, some (.inr r)) => .inr (.inr (s, some r))
+  invFun
+    | .inl (s, b) => .inr (s, some (.inl b))
+    | .inr (.inl b) => .inl b
+    | .inr (.inr (s, o)) => .inr (s, o.map .inr)
+  left_inv := by rintro (b | ⟨s, _ | b | r⟩) <;> rfl
+  right_inv := by rintro (⟨s, b⟩ | b | ⟨s, _ | r⟩) <;> rfl
+
+private lemma combinatorics_graph_nonempty_lem_4 {WittSubspaceNs754 : Type} [Fintype WittSubspaceNs754] {x k τ C w : ℕ} (h1 : card WittSubspaceNs754 ≤ τ) (h2 : 2 * k ≤ τ)
+    (h3 : 100 * (x + 1) ≤ C) (h4 : C + 99 * τ ≤ w) :
+    Nonempty (HeightTransfer.CoreArithmeticNs1872 WittSubspaceNs754 (Fin (2 * x + 1)) (Fin (4 * x + 6)) (Fin (τ + C)) k (τ + 1) (k + 1) w) := by
+  have emb := fun (A B : Type) [Fintype A] [Fintype B] (h : card A ≤ card B) =>
+    (Function.Embedding.nonempty_of_card_le h).some
+  exact ⟨emb _ _ (by simp; omega), emb _ _ (by simp; omega), emb _ _ (by simp; omega), emb _ _ (by simp; omega),
+    emb _ _ (by simp; omega),
+    (polynomialRingsDef_884 _).trans ((Equiv.refl _).sumCongr (Fintype.equivFinOfCardEq (by simp; omega))),
+    emb _ _ (by simp; omega), fun _ _ => rfl⟩
+
+private lemma combinatorics_graph_le_lem_222 {L : Type} [Fintype L] {x k τ a C w s : ℕ} (hL : card L ≤ x * w) (h2 : 2 * k ≤ τ) (a1 : 1 ≤ a)
+    (hC : C = 10 ^ 5 * (x + 1) * a) (abelianHeightsDef_260 : C + 99 * τ ≤ w) :
+    card (combinatoricsGraphDef_322 x × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w)) + 50 * a * (k + 1 + card (HeightTransfer.MatrixLinearNs1324 (τ + 1 + 1) L) + 1) +
+      1000 * (s + card (HeightTransfer.PolynomialRingsNs1906 (Bool ⊕ Fin (2 * x + 1)) × HeightTransfer.coreArithmeticDef_2398 (Bool ⊕ Fin (2 * x + 1)) (τ + 1 + 1) w) +
+        card (HeightTransfer.CombinatoricsGraphNs720 (Bool ⊕ Fin (2 * x + 1)) k w L) + 1) ≤ C * (s + w) ∧
+    card (HeightTransfer.CombinatoricsGraphNs720 (Bool ⊕ Fin (2 * x + 1)) k w L) + 4 * s ≤ C * (s + w) := by
+  have C1 : 10 ^ 5 * (x + 1) ≤ C := hC ▸ Nat.le_mul_of_pos_right _ a1
+  have mvpoly_poly_eq_lem_1986 : card (HeightTransfer.CombinatoricsGraphNs720 (Bool ⊕ Fin (2 * x + 1)) k w L) ≤ 20 * ((x + 1) * w) := by
+    have := Nat.mul_le_mul_left x (by omega : 1 ≤ w)
+    simp; ring_nf; omega
+  have polynomial_rings_eq_lem_4406 : card (combinatoricsGraphDef_322 x × ((Bool ⊕ Fin (τ + C)) ⊕ Fin w)) ≤ 10 * (x + 1) * (3 * w) := by
+    rw [Fintype.card_prod]; gcongr <;> simp <;> omega
+  have polynomial_rings_eq_lem_3516 : card (HeightTransfer.PolynomialRingsNs1906 (Bool ⊕ Fin (2 * x + 1)) × HeightTransfer.coreArithmeticDef_2398 (Bool ⊕ Fin (2 * x + 1)) (τ + 1 + 1) w) ≤
+      10 * (x + 1) * (3 * w) := by
+    rw [Fintype.card_prod]; gcongr <;> simp <;> omega
+  have polynomial_rings_exists_lem_690 : k + 1 + card (HeightTransfer.MatrixLinearNs1324 (τ + 1 + 1) L) + 1 ≤ 2 * ((x + 1) * w) := by
+    simp; ring_nf; omega
+  have core_arithmetic_le_lem_4402 : 1 ≤ (x + 1) * w := Nat.mul_pos x.succ_pos (by omega)
+  have val_fld_2500 := Nat.mul_le_mul_left (50 * a) polynomial_rings_exists_lem_690
+  have val_fld_2352 := Nat.mul_le_mul_right ((x + 1) * w) a1
+  have h_eq_hyp_6982 := Nat.mul_le_mul_right s (by omega : 1000 ≤ C)
+  have coreArithmeticDef_306 : C * w = 10 ^ 5 * (a * ((x + 1) * w)) := by rw [hC]; ring
+  rw [mul_add C, coreArithmeticDef_306]
+  constructor <;> linarith
+
+private lemma combinatorics_graph_le_lem_538 {U n f N x x' w q : ℕ} (hq : 0 < q) (hx : x' ≤ x) (h1 : 2 * U ≤ n + 2 * f)
+    (h2 : q * (x + 3) * f ≤ N) : (U * (x' * w + 3 * w) : ℝ) ≤ n * (x' * w / 2 + 2 * w) + N * w / q := by
+  rify at h1 h2 hx
+  have a : (f * ((x + 3) * w) : ℝ) ≤ N * w / q := by
+    rw [le_div_iff₀ (by positivity)]; linarith [mul_le_mul_of_nonneg_right h2 w.cast_nonneg]
+  have b := mul_le_mul_of_nonneg_right h1 (by positivity : (0 : ℝ) ≤ x' * w + 3 * w)
+  have c := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hx w.cast_nonneg) f.cast_nonneg
+  linarith [(by positivity : (0 : ℝ) ≤ n * w)]
+
+theorem transfer (x q : ℕ) (hq : 0 < q) : ∃ C, ∀ (V : Val) (D i : ℕ) (p : TensorLiouvilleNs32) (x' w s : ℕ), x' ≤ x →
+    IsCoreArithmeticExistsPred20 D i p x x' w s → ArtinGaloisNs3102 D i p x x' w s q C := by
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = q * (x + 3) := ⟨_, rfl⟩
+  obtain ⟨M, hM⟩ : ∃ M, M = 2 * Q * Q := ⟨_, rfl⟩
+  obtain ⟨a, ha⟩ : ∃ a, a = 2 ^ HeightTransfer.combinatoricsGraphDef_22 M := ⟨_, rfl⟩
+  have a1 : 1 ≤ a := ha ▸ Nat.one_le_two_pow
+  obtain ⟨C, hC⟩ : ∃ C, C = 10 ^ 5 * (x + 1) * a := ⟨_, rfl⟩
+  refine ⟨C, fun V D i p x' w s hx ⟨A, A1, A2, MatrixLinearNs2338, MatrixLinearNs224, PolynomialRingsNs1828⟩ J WittSubspaceNs754 _ _ N k τ h1 h2 h3 h4 h5 => ?_⟩
+  have C1 : 10 ^ 5 * (x + 1) ≤ C := hC ▸ Nat.le_mul_of_pos_right _ a1
+  have abelianHeightsDef_260 : C + 99 * τ ≤ w := by nlinarith
+  have hk := h1.trans h2
+  have hn : card J < 2 ^ (k + 1) := by have := Nat.two_pow_pos k; omega
+  have hL : card (CoreArithmeticNs1946 x' w) ≤ x * w := by simpa using Nat.mul_le_mul_right w hx
+  obtain ⟨E⟩ := combinatorics_graph_nonempty_lem_4 (x := x) h3 h4 (by omega) abelianHeightsDef_260
+  obtain ⟨g₀, hg₀⟩ := hM ▸ combinatorics_graph_exists_lem_392 (J := J) Q
+  let g : ℕ → Equiv.Perm J := fun r => if h : r < M then g₀ ⟨r, h⟩ else 1
+  have hg : ∀ A B : Finset J, card J < Q * #A → card J < Q * #B → ∃ r < M, ∃ a ∈ A, g r a ∈ B := fun A B hA hB =>
+    let ⟨r, hr⟩ := hg₀ A B hA hB
+    ⟨r, r.2, by simpa [g] using hr⟩
+  have host : HeightTransfer.ConvexMeasureReductionNs D i p ((x + 1) * w) A := ⟨fun b a θ y h => (MatrixLinearNs2338 b a θ y h).1, fun b a θ y h => (MatrixLinearNs2338 b a θ y h).2,
+    MatrixLinearNs224, fun a => (PolynomialRingsNs1828 a).mono (le_of_eq (by
+      simp only [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]; ring))⟩
+  have size : ∀ m, m ≤ C * (s + w) → card J * m ≤ C * N * (s + w) := fun m hm =>
+    (Nat.mul_le_mul h1 hm).trans_eq (by ring)
+  obtain ⟨s1, s2⟩ := combinatorics_graph_le_lem_222 (s := s) hL h4 a1 hC abelianHeightsDef_260
+  refine ⟨E.PolynomialRingsNs2010 g M A, tensor_liouville_eq_lem_548 (HeightTransfer.combinatorics_graph_prop_lem_860 E g M A1 hk hn) (size _ (ha ▸ s1)), fun z =>
+    (HeightTransfer.combinatorics_graph_le_lem_3022 E g M A2 z).imp_right fun h => h.trans (pow_le_pow_right₀ one_le_two (size _ s2)), fun c core_arithmetic_eq_lem_15176 => ?_⟩
+  obtain ⟨μ, hμ⟩ := HeightTransfer.combinatorics_graph_exists_lem_270 core_arithmetic_eq_lem_15176
+  refine ⟨(HeightTransfer.combinatorics_graph_eq_lem_4908 E g M hk hn host hμ).mono (by omega) (Nat.mul_le_mul h1 hL), HeightTransfer.combinatorics_graph_le_lem_1094 E g M hk hn host hμ,
+    HeightTransfer.combinatorics_graph_eq_lem_6336 E g M hk hn host hμ, fun α => (HeightTransfer.sum_eq_lem_2454 E g M hk hn host hμ (by positivity) α).mono ?_⟩
+  have := combinatorics_graph_le_lem_538 hq hx (hμ.abs_le_lem_628 (g := g) (D := M) E.e₄ E.e₅ (HeightTransfer.combinatoricsGraphDef_88 g M c (k + 1))) (w := w)
+    (hQ ▸ (hμ.abs_sum_le_of_matrix_det_lem hg).trans h1)
+  simp only [Fintype.card_prod, Fintype.card_fin, Nat.cast_mul]
+  linarith
+
+end
+end PlacedTensorLiouville.PlaquetteModels

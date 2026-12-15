@@ -1,0 +1,13 @@
+import Proofs.LinearRecurrence.CoreArithmeticNs2522NormLePrime
+import Proofs.LinearRecurrence.CoreArithmeticNs2522LinearRecurrenceIff
+import Proofs.LinearRecurrence.CoreArithmeticNs2522LinearRecurrenceEq
+import Proofs.ArtinGalois.CoreArithmeticNs2522NormExistsDiscr
+
+namespace CoreArithmeticNs2522
+
+theorem core_arithmetic_eq_lem_12988 [Primcodable SchemesCurvesGaloisNs4.AlgebraicNumbers] (field : IsComputableEqPred28) : ComputableStruct4 :=
+  have : LinearRecurrenceNs142.LinearRecurrenceNatNs8.ComputableTypeclass := ⟨field.1, field.2⟩
+  ⟨linear_recurrence_ne_zero_of_computable_lem, abs_mem_of_computable_lem_2, artin_galois_eq_of_computable_lem_10 abs_mem_of_computable_lem_2 field,
+    LinearRecurrenceNs142.LinearRecurrenceNs24.linear_recurrence_mem_of_computable_lem_6 LinearRecurrenceNs142.artin_galois_eq_lem_8308, abs_mem_of_computable_lem_4, abs_iff_of_computable_lem⟩
+
+end CoreArithmeticNs2522

@@ -1,0 +1,25 @@
+import Proofs.CoreArithmetic.DMvpolyPolyEq
+import Proofs.LinearRecurrence.DNatDegSum
+import Proofs.MatrixLinear.DCharpolyMatrixLinearEq
+import Proofs.MatrixLinear.DCoeff44
+import Proofs.CoreArithmetic.DMvpolyPolyDeriv
+import Proofs.PolynomialRings.DDerivationMvpolyPolyDeriv
+import Proofs.LinearRecurrence.DLinearRecurrenceDvd
+import Proofs.CoreArithmetic.DCoeffEq896
+import Proofs.WittSubspace.DCarryWittMvpolyPoly
+import Proofs.WittSubspace.DMvpolyPolyDeriv
+import Proofs.CoreArithmetic.DCoreArithmeticEqPart7
+import Proofs.WittSubspace.DWeightedHomogIff
+import Proofs.WittSubspace.DWittSubspaceLe
+import Proofs.PolynomialRings.DPolynomialRingsEqPart8
+import Proofs.WittSubspace.DWittSubspaceLePart2
+
+namespace Arithmetic2.D
+
+theorem core_arithmetic_eq_lem_4200 (h_eq_hyp_32 : IsWittMvpolyPolyLtPred24) : IsWittMvpolyPolyLtPred18 :=
+  witt_subspace_prop_lem_860 core_arithmetic_eq_lem_22398 linear_recurrence_eq_lem_80 card_eq_of_disjoint_lem (matrix_linear_lt_lem_196 card_eq_of_disjoint_lem) core_arithmetic_eq_zero_lem_382 prime_eq_lem_30
+    (linear_recurrence_eq_lem_976 core_arithmetic_eq_lem_22398 (matrix_linear_lt_lem_196 card_eq_of_disjoint_lem) core_arithmetic_eq_zero_lem_382 prime_eq_lem_30) (core_arithmetic_eq_lem_858 core_arithmetic_eq_lem_22398) witt_subspace_eq_lem_434
+    (witt_subspace_eq_lem_2364 core_arithmetic_eq_lem_22398 linear_recurrence_eq_lem_80) h_eq_hyp_32 ideal_eq_lem_276 prime_eq_lem_248 witt_subspace_eq_lem_2474
+    mvpoly_poly_eq_lem_558 witt_subspace_eq_lem_1954
+
+end Arithmetic2.D

@@ -1,0 +1,23 @@
+module
+public import Proofs.CombinatoricsGraph.HeightTransferCombinatoricsGraph488
+public import Proofs.CombinatoricsGraph.HeightTransferSpecialise
+public import Proofs.PolynomialRings.HeightTransferArtinGalois3028
+public import Proofs.ArtinGalois.HeightTransferArtinGalois3028
+public import Proofs.CombinatoricsGraph.HeightTransferArtinGalois3028Part2
+public import Proofs.CombinatoricsGraph.HeightTransferArtinGalois3028
+public import Proofs.ArtinGalois.HeightTransferValuationArtinGalois3028
+public import Proofs.ArtinGalois.HeightTransferArtinGaloisLt
+public import Proofs.ArtinGalois.HeightTransferValArtinGalois3028
+public import Proofs.ArtinGalois.HeightTransferArtinGaloisEq
+public import Proofs.CoreArithmetic.HeightTransferCoreArithmeticEq
+
+@[expose] public section
+
+namespace Arithmetic2.V.MatrixLinearNs768.HeightTransfer
+
+theorem core_arithmetic_prop_lem_2446 : IsPolynomialRingsEqPred992 ∧ PolynomialRingsNs330 ∧ IsPolynomialRingsEqPred382 ∧ IsPolynomialRingsEqPred622 ∧ IsPolynomialRingsEqPred638 ∧
+    IsPolynomialRingsEqPred1530 ∧ IsPolynomialRingsEqPred464 ∧ IsPolynomialRingsEqPred126 ∧ PolynomialRingsStruct296 ∧ IsPolynomialRingsEqPred1544 ∧ IsPolynomialRingsEqPred1206 :=
+  ⟨combinatorics_graph_eq_lem_5880, polynomial_rings_eq_lem_4346, artin_galois_eq_lem_380, combinatorics_graph_eq_lem_2596, combinatorics_graph_eq_lem_1848, artin_galois_eq_lem_1548, artin_galois_eq_lem_9454,
+    artin_galois_eq_lem_5012, combinatorics_graph_exists_lem_196, artin_galois_eq_lem_6864, core_arithmetic_eq_lem_12638⟩
+
+end Arithmetic2.V.MatrixLinearNs768.HeightTransfer

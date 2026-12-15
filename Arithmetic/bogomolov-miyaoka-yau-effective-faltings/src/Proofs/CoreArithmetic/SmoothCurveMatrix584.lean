@@ -1,0 +1,17 @@
+import Proofs.CoreArithmetic.SmoothCurveHeights
+import Proofs.CoreArithmetic.SmoothCurveSubmodulePrime10
+import Proofs.SchemesCurves.SmoothCurveInfPlaceFin
+
+namespace Arithmetic2.SmoothCurve
+
+theorem matrixDef_584 : Heights := witt_subspace_lt_lem_190 core_arithmetic_eq_lem_2052 core_arithmetic_eq_lem_13530
+
+theorem core_arithmetic_eq_lem_24612 : AbelianHeightsNs508 := (submodule_eq_lem_106 core_arithmetic_eq_lem_2052 core_arithmetic_eq_lem_13530 core_arithmetic_eq_lem_16574).1
+
+theorem core_arithmetic_eq_lem_13072 : IsCoreArithmeticLePred146 := (submodule_eq_lem_106 core_arithmetic_eq_lem_2052 core_arithmetic_eq_lem_13530 core_arithmetic_eq_lem_16574).2
+
+theorem core_arithmetic_eq_lem_12702 : IsSeparableExistsPred14 := (core_arithmetic_eq_lem_17534 core_arithmetic_eq_lem_2052 core_arithmetic_eq_lem_13530).1
+
+theorem core_arithmetic_eq_lem_17024 : ArtinGaloisNs2320 ∧ AbelianHeightsStruct6 := core_arithmetic_eq_lem_21232 core_arithmetic_eq_lem_2052 core_arithmetic_eq_lem_13530
+
+end Arithmetic2.SmoothCurve

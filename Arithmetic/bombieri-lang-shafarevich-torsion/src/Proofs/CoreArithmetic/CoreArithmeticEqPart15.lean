@@ -1,0 +1,4 @@
+import Proofs.CoreArithmetic.FCoreArithmetic2408
+import Proofs.CoreArithmetic.CoreArithmeticEqPart28
+
+theorem ProjectiveVarieties.FieldCase.core_arithmetic_eq_lem_118 : ProjectiveVarieties.FieldCase.Torsion2 := (ProjectiveVarieties.F.matrix_linear_prop_lem_2180 ProjectiveVarieties.D.core_arithmetic_eq_lem_1208.witt_subspace_eq_of_mvpoly_poly_lem_350 ProjectiveVarieties.F.core_arithmetic_eq_lem_168).1 ProjectiveVarieties.SmoothCase.core_arithmetic_eq_lem_118

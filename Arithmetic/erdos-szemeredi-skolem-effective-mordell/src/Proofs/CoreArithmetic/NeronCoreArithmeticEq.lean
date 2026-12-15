@@ -1,0 +1,15 @@
+module
+public import Proofs.SchemesCurves.SchemesCurvesNs466SchemeEq30
+public import Proofs.SchemesCurves.SchemesCurvesNs466SchemesCurvesEq
+public import Proofs.SchemesCurves.SchemesCurvesNs466TensorSchemesCurves172
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic2.AbelianHeights.Neron
+
+public theorem core_arithmetic_eq_lem_15790 : SchemesCurvesNs466 :=
+  SchemesCurvesNs466.schemes_curves_mem_lem_314 SchemesCurvesNs466.schemes_curves_le_lem_464 SchemesCurvesNs466.schemes_curves_eq_lem_3138
+    (SchemesCurvesNs466.schemes_curves_eq_lem_974 SchemesCurvesNs466.matrix_linear_eq_lem_11310)
+
+end Arithmetic2.AbelianHeights.Neron

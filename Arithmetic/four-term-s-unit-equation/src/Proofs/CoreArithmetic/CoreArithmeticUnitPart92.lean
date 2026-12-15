@@ -1,0 +1,2 @@
+module
+public import Proofs.MatrixLinear.CoreArithmeticNs3310ArtinGalois1890

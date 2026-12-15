@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.ArtinGalois.MatrixLinearValNsGenArtinGaloisEq
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs1032LogCardSum
+import Proofs.CoreArithmetic.ECoreArithmeticEqPart12
+import Proofs.CoreArithmetic.MCoreArithmeticEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.M
+
+theorem core_arithmetic_eq_lem_22836 : AbelianHeightsNs446.M.MatrixLinearNs228 :=
+  AbelianHeightsNs446.M.MatrixLinearValNs.artin_galois_prop_lem_1410 AbelianHeightsNs446.E.combinatorics_graph_eq_lem_2040 AbelianHeightsNs446.E.combinatorics_graph_ne_zero_lem_244 AbelianHeightsNs446.E.core_arithmetic_eq_lem_5880 AbelianHeightsNs446.M.core_arithmetic_eq_lem_8782
+
+end AbelianHeightsNs446.M

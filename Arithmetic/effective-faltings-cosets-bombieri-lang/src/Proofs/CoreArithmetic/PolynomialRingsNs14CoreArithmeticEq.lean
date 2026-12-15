@@ -1,0 +1,17 @@
+module
+public import Proofs.ArtinGalois.PolynomialRingsNs14Subst
+public import Proofs.PolynomialRings.PolynomialRingsNs1968MatrixEq1532
+public import Proofs.MatrixLinear.PolynomialRingsNs1968MatrixLinear814
+public import Proofs.ArtinGalois.PolynomialRingsNs1968FieldArtinGaloisEq
+public import Proofs.PolynomialRings.PolynomialRingsNs1968PolynomialRingsEq
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic2.V.MatrixLinearNs768.PolynomialRingsNs14
+open Arithmetic2.Variants.PolynomialRingsNs966.PolynomialRingsNs1968
+
+theorem core_arithmetic_eq_lem_5062 : IsMvpolyPolyExistsPred24 :=
+  polynomial_rings_eq_lem_5280 matrix_eq_lem_1532 matrix_linear_eq_lem_2458 artin_galois_eq_lem_7936
+
+end Arithmetic2.V.MatrixLinearNs768.PolynomialRingsNs14

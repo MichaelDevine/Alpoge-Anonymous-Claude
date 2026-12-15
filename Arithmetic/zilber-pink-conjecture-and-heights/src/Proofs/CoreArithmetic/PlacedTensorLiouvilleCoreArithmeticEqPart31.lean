@@ -1,0 +1,21 @@
+module
+
+public import Proofs.CoreArithmetic.PlaquetteModelsFourPlaquetteInapproximablePart2
+public import Proofs.CoreArithmetic.CoreArithmeticUnitPart21
+public import Proofs.ConvexMeasure.HeightsCoprime2
+public import Proofs.CoreArithmetic.MatrixLinearNs1650CoreArithmeticEqPart4
+public import Proofs.PolynomialRings.MatrixLinearNs1650AbelianHeightsLe
+public import Proofs.ConvexMeasure.MatrixLinearNs1650PrimeConvexMeasure1186Part2
+public import Proofs.ConvexMeasure.MatrixLinearNs1650CoreArithmeticEq
+
+@[expose] public section
+
+namespace PlacedTensorLiouville
+
+theorem core_arithmetic_eq_lem_17342 (h : IsConvexMeasureExistsPred10) : IsCoprimeExistsPred4 := MatrixLinearNs1650.artin_galois_prop_lem_1100 MatrixLinearNs1650.mvpoly_poly_exists_of_ideal_prime_lem MatrixLinearNs1650.convex_measure_eq_lem_2560 (MatrixLinearNs1650.convex_measure_eq_lem_632 h)
+
+theorem core_arithmetic_eq_lem_22806 : IsCoprimeExistsPred4 :=
+  let ⟨c⟩ := PlaquetteModels.four_plaquette_inapproximable.core_arithmetic_eq_lem_14512
+  core_arithmetic_eq_lem_17342 (LiouvilleMeasureExtraction.convexMeasureDef_26 c)
+
+end PlacedTensorLiouville

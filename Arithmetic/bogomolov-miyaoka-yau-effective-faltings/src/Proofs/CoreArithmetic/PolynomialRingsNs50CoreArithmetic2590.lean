@@ -1,0 +1,70 @@
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmeticEq
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmeticLePart2
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoeffEqZero
+import Proofs.MatrixLinear.PolynomialRingsNs50CoeffEqZero
+import Proofs.CoreArithmetic.PolynomialRingsNs50IdealNeZero
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmetic3404
+import Proofs.MatrixLinear.PolynomialRingsNs50CoeffEq576
+import Proofs.PolynomialRings.PolynomialRingsNs50MvpolyPolyMem
+import Proofs.CoreArithmetic.PolynomialRingsNs50ArtinGaloisEq
+import Proofs.MatrixLinear.PolynomialRingsNs50SubmoduleMem316
+import Proofs.MatrixLinear.PolynomialRingsNs50CriterionMatrixLinearExists
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmetic3010
+import Proofs.PolynomialRings.PolynomialRingsNs50MvpolyPolyAbs
+import Proofs.CoreArithmetic.PolynomialRingsNs50MatrixLinearLe
+import Proofs.MatrixLinear.PolynomialRingsNs50MatrixLinearLe
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmeticEqPart2
+import Proofs.MatrixLinear.PolynomialRingsNs50MatrixLinearNs222
+import Proofs.MatrixLinear.PolynomialRingsNs50IdealIdeal70
+import Proofs.CoreArithmetic.PolynomialRingsNs50PolynomialRings130
+import Proofs.CoreArithmetic.PolynomialRingsNs50MatrixLinearEq
+import Proofs.WittSubspace.PolynomialRingsNs50WittSubspaceEq
+import Proofs.PolynomialRings.PolynomialRingsNs50CoeffEqZeroPart2
+import Proofs.PolynomialRings.PolynomialRingsNs50CoeffEq958
+import Proofs.PolynomialRings.PolynomialRingsNs50PolynomialRingsLe
+import Proofs.PolynomialRings.PolynomialRingsNs50CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.PolynomialRingsNs50IdealLe12
+import Proofs.PolynomialRings.PolynomialRingsNs50CoeffEqZero
+import Proofs.MatrixLinear.PolynomialRingsNs50AbstractMatrixLinearEq
+import Proofs.PolynomialRings.PolynomialRingsNs50CoreArithmeticEq
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmeticLe
+
+namespace Arithmetic2.MilnorWood.Genus.PolynomialRingsNs50
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_1160 := core_arithmetic_eq_lem_19634
+  val_fld_4804 := matrix_linear_eq_lem_4666
+  root := MatrixLinearNs1758
+  val_fld_5560 := core_arithmetic_eq_lem_20366
+  move := matrix_linear_eq_lem_2220
+  val_fld_5536 := matrix_linear_le_lem_1204
+  relation := ArtinGaloisNs1642
+  pair := polynomial_rings_eq_lem_714
+  val_fld_5332 := polynomial_rings_eq_lem_1520
+  generate := core_arithmetic_eq_lem_7772
+  val_fld_222 := core_arithmetic_exists_lem_666
+  val_fld_4310 := core_arithmetic_eq_lem_23990
+  val_fld_5328 := polynomial_rings_eq_lem_608
+  matrix_linear_ne_of_mvpoly_poly_lem := matrix_linear_eq_lem_3408
+  core_arithmetic_eq_lem_5498 := ArtinGaloisNs922
+  normalForm := combinatorics_graph_eq_lem_882
+  val_fld_5428 := core_arithmetic_eq_lem_8372
+  matrix_linear_prop_of_ideal_matrix_lem := polynomial_rings_eq_lem_5540
+  val_fld_32 := matrix_linear_exists_lem_480
+  val_fld_6004 := polynomial_rings_eq_lem_6896
+  extensions := matrix_linear_eq_lem_5238
+  model := core_arithmetic_eq_lem_21622
+  schemes_curves_exists_lem_30 := core_arithmetic_eq_lem_2452
+  matrix_linear_le_of_mvpoly_poly_lem_2 := core_arithmetic_eq_lem_17884
+  matrix_linear_mem_of_val_lem_10 := core_arithmetic_eq_lem_22668
+  val_fld_4366 := core_arithmetic_eq_lem_8286
+  core_arithmetic_eq_lem_23980 := core_arithmetic_eq_lem_11232
+  val_fld_1982 := ideal_ne_zero_lem_14
+  val_fld_6624 := polynomial_rings_eq_lem_3890
+  val_fld_3540 := witt_subspace_eq_lem_3184
+  val_fld_308 := matrix_linear_eq_lem_12024
+
+theorem card_le_lem_4 : ConvexMeasureNs20 := core_arithmetic_prop_lem_2590.top
+
+end Arithmetic2.MilnorWood.Genus.PolynomialRingsNs50

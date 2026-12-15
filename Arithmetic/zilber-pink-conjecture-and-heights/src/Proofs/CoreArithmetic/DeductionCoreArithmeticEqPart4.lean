@@ -1,0 +1,11 @@
+import Mathlib
+import Proofs.ZetaLSeries.DeductionZetaLseriesEq
+import Proofs.WittSubspace.DeductionWittSubspaceEqPart3
+import Proofs.CoreArithmetic.DeductionCoreArithmeticEqPart5
+
+namespace Deduction
+
+theorem core_arithmetic_eq_lem_8202 : InfPlaceGaloisIdealStruct :=
+  ArtinGaloisNs1706.witt_subspace_eq_lem_1136 core_arithmetic_eq_lem_24156
+
+end Deduction

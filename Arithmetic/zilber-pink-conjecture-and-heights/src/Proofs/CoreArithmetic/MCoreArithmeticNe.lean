@@ -1,0 +1,33 @@
+import Proofs.CoreArithmetic.MCoreArithmeticLe
+
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.CoreArithmeticNs3740.M
+open PureShimuraBounds PureShimuraBounds.CoreArithmeticNs3752
+variable [Sc]
+section
+variable {S : CoreArithmeticNs2664} {u v : ℕ → ℕ} {a i j : ℕ}
+theorem CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (x : AbelianHeightsNs314 S (CoreArithmeticNs3798 a) i) : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) fun _ : ℕ => a) i := AbelianHeightsNs314.deg_exists_lem_12
+theorem CoreArithmeticNs526.core_arithmetic_eq_lem_60 (x : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) u) i) (y : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) v) j) : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) fun X => u X + v X) (Nat.add 1 (Nat.add i j)) := AbelianHeightsNs314.val_fld_6308
+theorem CoreArithmeticNs526.pm (x : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) u) i) (y : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) v) j) : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) fun X => u X * v X) (Nat.add 1 (Nat.add i j)) := AbelianHeightsNs314.val_fld_1680
+theorem CoreArithmeticNs526.pp (x : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) u) i) (y : AbelianHeightsNs314 S (CoreArithmeticNs3798 a) j) : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) fun X => u X ^ a) (Nat.add 1 (Nat.add i j)) := AbelianHeightsNs314.val_fld_3476
+theorem CoreArithmeticNs526.core_arithmetic_eq_lem_16174 (x : AbelianHeightsNs314 S (MatrixLinearNs1132 (↑) u) i) : AbelianHeightsNs314 S (IsCoreArithmeticEqPred908 fun c => ∀ X, 2 ≤ X → u X ≤ X ^ c) i := AbelianHeightsNs314.val_fld_1004
+theorem CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem (a : ℕ) (h : a ≤ 16 := by decide) : AbelianHeightsNs314 S (CoreArithmeticNs3798 a) 2 := .core_arithmetic_mem_lem_1114 (T := CoreArithmeticNs3798 (16 : ℕ)) (fun _ e => h.trans e) (x := AbelianHeightsNs314.core_arithmetic_eq_lem_126)
+end
+theorem core_arithmetic_le_lem_810 (n r d c1 c2 matrix_linear_eq_lem_12938 combinatoricsGraphDef_634 : ℕ) : CoreArithmeticNs3752.WittSubspaceNs304 ((CoreArithmeticNs3798 n).core_arithmetic_eq_lem_264 ((CoreArithmeticNs3798 r).core_arithmetic_eq_lem_264 ((CoreArithmeticNs3798 d).core_arithmetic_eq_lem_264 ((CoreArithmeticNs3798 c1).core_arithmetic_eq_lem_264 ((CoreArithmeticNs3798 c2).core_arithmetic_eq_lem_264 ((CoreArithmeticNs3798 matrix_linear_eq_lem_12938).core_arithmetic_eq_lem_264 (CoreArithmeticNs3798 combinatoricsGraphDef_634))))))) 999 CoreArithmeticNs3798
+    fun c : ℕ => ∀ W : ℕ, 2 ≤ W → ((4 * (2 * ((2 * ((2 * n ^ 4 * (1 + combinatoricsGraphDef_634) ^ c1 * (16 * c1 * (W + W ^ d) ^ c2 + 2 + 16 * W) + 1) * (1 + combinatoricsGraphDef_634) ^ c1) + 1) ^ n) ^ n * W ^ combinatoricsGraphDef_634)) ^ (matrix_linear_eq_lem_12938 * 4) *
+      W ^ matrix_linear_eq_lem_12938 + 1) * r ≤ W ^ c := by
+  suffices h : ∀ R, n ≤ R → r ≤ R → d ≤ R → c1 ≤ R → c2 ≤ R → matrix_linear_eq_lem_12938 ≤ R → combinatoricsGraphDef_634 ≤ R → ∀ W : ℕ, 2 ≤ W → ((4 * (2 * ((2 * ((2 * n ^ 4 * (1 + combinatoricsGraphDef_634) ^ c1 * (16 * c1 * (W + W ^ d) ^ c2 + 2 + 16 * W) + 1) * (1 + combinatoricsGraphDef_634) ^ c1) + 1) ^ n) ^ n * W ^ combinatoricsGraphDef_634)) ^ (matrix_linear_eq_lem_12938 * 4) *
+      W ^ matrix_linear_eq_lem_12938 + 1) * r ≤ W ^ MatrixLinearNs2282 999 R from
+    .convexMeasureDef_16 ⟨_, h (n + r + d + c1 + c2 + matrix_linear_eq_lem_12938 + combinatoricsGraphDef_634) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)⟩ fun R s =>
+      ⟨_, le_refl (MatrixLinearNs2282 999 R), h R s.1 s.2.1 s.2.2.1 s.2.2.2.1 s.2.2.2.2.1 s.2.2.2.2.2.1 s.2.2.2.2.2.2⟩
+  intro R hn hr hd h1 h2 h3 h4
+  have i : AbelianHeightsNs314 (CoreArithmeticNs3798 R) (MatrixLinearNs1132 (↑) fun X : ℕ => X) 2 := AbelianHeightsNs314.val_fld_4612
+  have x : ∀ {m}, m ≤ R → AbelianHeightsNs314 (CoreArithmeticNs3798 R) (CoreArithmeticNs3798 m) 0 := fun l => ⟨fun _ e => l.trans e⟩
+  have E := CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.pm (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 16)) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (x h1))) (CoreArithmeticNs526.pp (CoreArithmeticNs526.core_arithmetic_eq_lem_60 i (CoreArithmeticNs526.pp i (x hd))) (x h2))) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 2))) (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 16)) i)
+  have q := CoreArithmeticNs526.pp (CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 1)) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (x h4))) (x h1)
+  have Y := CoreArithmeticNs526.pm (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 2)) (CoreArithmeticNs526.pp (CoreArithmeticNs526.pp (CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 2)) (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.pm (CoreArithmeticNs526.pm (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 2)) (CoreArithmeticNs526.pp (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (x hn)) (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 4))) q) E) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 1))) q))
+    (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 1))) (x hn)) (x hn))) (CoreArithmeticNs526.pp i (x h4))
+  exact (CoreArithmeticNs526.core_arithmetic_eq_lem_16174 (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_eq_lem_60 (CoreArithmeticNs526.pm (CoreArithmeticNs526.pp (CoreArithmeticNs526.pm (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 4)) Y) (@AbelianHeightsNs314.mul _ _ _ _ _ _ (x h3) (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 4))) (CoreArithmeticNs526.pp i (x h3))) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (CoreArithmeticNs526.mvpoly_poly_coeff_ne_zero_lem 1))) (CoreArithmeticNs526.core_arithmetic_ne_zero_lem_632 (x hr)))).le R le_rfl _
+    (mono_eq_lem_126 (by decide) le_rfl)
+end PureShimura.CoreArithmeticNs3740.M

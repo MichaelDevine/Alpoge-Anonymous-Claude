@@ -1,0 +1,11 @@
+import Proofs.CoreArithmetic.JMatrixLinearExists
+import Proofs.ComplexAnalytic.ArtinGaloisNs78SumExists6
+import Proofs.MatrixLinear.ArtinGaloisNs78CoreArithmetic2
+import Proofs.MatrixLinear.PolynomialRingsNs714PolyCoeffNat
+
+set_option autoImplicit false
+namespace MixedShimuraBounds.J
+open PureShimura MixedShimura MixedShimura.CoreArithmeticNs3820
+theorem sum_exists_lem_6 : ArtinGaloisNs78.IsPolyCoeffNatDegNeZeroPred8 := ArtinGaloisNs78.sum_exists_lem_6 core_arithmetic_eq_lem_3384 core_arithmetic_eq_lem_4802 (core_arithmetic_eq_lem_18998 ⟨⟩) (core_arithmetic_eq_lem_20220 ⟨⟩) (core_arithmetic_eq_lem_5666 ⟨⟩) (ArtinGaloisNs78.core_arithmetic_prop_lem_2 (PureShimuraBounds.B.PolynomialRingsNs714.artin_galois_mem_lem_454 PureShimuraBounds.B.J.core_arithmetic_eq_lem_13120))
+theorem core_arithmetic_eq_lem_14308 : IsMatrixLinearEqZeroPred18 := core_arithmetic_eq_lem_6454 sum_exists_lem_6
+end MixedShimuraBounds.J

@@ -1,0 +1,20 @@
+import Proofs.LinearRecurrence.MatrixLinearNs2646LinearRecurrenceEq
+import Proofs.WittSubspace.MatrixLinearNs2646LogLe864
+import Proofs.WittSubspace.MatrixLinearNs2646IdealIffFin
+import Proofs.WittSubspace.MatrixLinearNs2646SumLe50
+import Proofs.MatrixLinear.MatrixLinearNs2646SubmoduleInjLe
+import Proofs.MatrixLinear.MatrixLinearNs2646SubmoduleAbsLe
+import Proofs.PolynomialRings.MatrixLinearNs2646WittSubspaceEq
+import Proofs.PolynomialRings.MatrixLinearNs2646SumMemCard
+import Proofs.WittSubspace.MatrixLinearNs2646ExpNormSum
+import Proofs.MatrixLinear.MatrixLinearNs2646MatrixLinearEq
+import Proofs.AbelianHeights.MatrixLinearNs2646LogHeightEq
+
+namespace Arithmetic2.PointBounds
+open Arithmetic2.Variants.PointBounds.MatrixLinearNs2646
+
+theorem core_arithmetic_eq_lem_3118 : MatrixLinearNs2646 := fun H =>
+  witt_subspace_eq_lem_962 (witt_subspace_eq_lem_984 H linear_recurrence_eq_lem_170) linear_recurrence_eq_lem_170 matrix_linear_eq_lem_7632 (matrix_linear_eq_lem_4838 matrix_linear_eq_lem_88)
+    (witt_subspace_exists_lem_160 polynomial_rings_eq_lem_3398 polynomial_rings_eq_lem_7208 witt_subspace_eq_lem_1404 witt_subspace_eq_lem_2970)
+
+end Arithmetic2.PointBounds

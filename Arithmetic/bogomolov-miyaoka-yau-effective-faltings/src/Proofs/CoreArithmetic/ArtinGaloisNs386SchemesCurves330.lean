@@ -1,0 +1,14 @@
+import Proofs.CoreArithmetic.FieldCoreArithmetic2590
+import Proofs.ArtinGalois.ArtinGaloisNs386TensorLiouvilleEq
+import Proofs.CoreArithmetic.ArtinGaloisNs386CoreArithmetic2590
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmetic2590
+import Proofs.CoreArithmetic.WittSubspaceNs1120CoreArithmetic2590Part2
+
+namespace Arithmetic2.MilnorWood.Field.ArtinGaloisNs386
+open Genus.PolynomialRingsNs50 (card_le_lem_4)
+
+theorem schemes_curves_prop_lem_330 : IsMatrixMatrixEqPred := core_arithmetic_prop_lem_2590.top card_le_lem_4 Field.core_arithmetic_prop_lem_2590.closure (Field.core_arithmetic_prop_lem_2590.prime_abs_eq_lem Field.core_arithmetic_prop_lem_2590.closure)
+
+theorem abs_le_of_sum_lem : FinPlaceStruct16 := artin_galois_eq_lem_1704 card_le_lem_4 (Genus.WittSubspaceNs1120.core_arithmetic_prop_lem_2590.matrix_linear_dvd_of_ideal_prime_lem card_le_lem_4) schemes_curves_prop_lem_330
+
+end Arithmetic2.MilnorWood.Field.ArtinGaloisNs386

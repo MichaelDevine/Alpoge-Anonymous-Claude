@@ -1,0 +1,116 @@
+module
+public import Proofs.CoreArithmetic.ConductorCountCoreArithmeticEqPart4
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart41
+public import Proofs.WittSubspace.CorollariesIff300
+public import Proofs.AbelianHeights.CorollariesDivisibilityAbelianHeightsDvd
+public import Proofs.WittSubspace.CorollariesPrime262
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart3
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart8
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart9
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart80
+public import Proofs.AbelianHeights.CorollariesAbelianHeights452
+public import Proofs.AbelianHeights.CorollariesNormIff96
+public import Proofs.AbelianHeights.CorollariesNormLe4
+public import Proofs.AbelianHeights.CorollariesIdealZmodIff
+public import Proofs.AbelianHeights.CorollariesNormLt12
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticDvdPart5
+public import Proofs.AbelianHeights.CorollariesPrime56
+public import Proofs.AbelianHeights.CorollariesPointsPrime56
+public import Proofs.AbelianHeights.CorollariesIdealZmodIffPart2
+public import Proofs.CombinatoricsGraph.CorollariesCombinatoricsGraph374
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsNePart11
+public import Proofs.AbelianHeights.CorollariesIff350
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart79
+public import Proofs.AbelianHeights.CorollariesIdealMem234
+public import Proofs.AbelianHeights.CorollariesNormLt20
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsExistsPart7
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart6
+public import Proofs.AbelianHeights.CorollariesNormLe1020
+public import Proofs.AbelianHeights.CorollariesNormLe548
+public import Proofs.AbelianHeights.CorollariesTranslateAbelianHeightsEq
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsMemPart6
+public import Proofs.AbelianHeights.CorollariesNormLt90
+public import Proofs.AbelianHeights.CorollariesNormLt20Part2
+public import Proofs.AbelianHeights.CorollariesDivisibilityAbelianHeightsLe
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsLePart26
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart7
+public import Proofs.WittSubspace.CorollariesPadicEqPrime
+public import Proofs.AbelianHeights.CorollariesPrimeEq
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsLePart25
+public import Proofs.AbelianHeights.CorollariesDiscriminantAbelianHeightsDvd
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsExistsPart8
+public import Proofs.AbelianHeights.CorollariesZmodIff70
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart84
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsDvdPart2
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsExistsPart9
+
+@[expose] public section
+
+namespace Corollaries
+
+open Corollaries.ConductorCount
+
+theorem core_arithmetic_eq_lem_24228 : IsWittSubspaceExistsPred160 :=
+  abelian_heights_exists_lem_74 prime_eq_lem_282
+
+theorem core_arithmetic_eq_lem_17374 : IsPrimeExistsPred212 := abelian_heights_ne_zero_lem_368 core_arithmetic_eq_lem_21134
+
+theorem core_arithmetic_eq_lem_25220 : IsPadicValPrimeValNeZeroPred :=
+  witt_subspace_prop_lem_880 (abs_eq_lem_1208 abs_le_lem_920)
+    (core_arithmetic_eq_lem_19896 abs_eq_lem_1410 prime_eq_lem_184 abs_le_lem_920)
+    (fun _ => witt_subspace_prop_lem_566 abelian_heights_eq_lem_1964 abelian_heights_eq_lem_1110
+      abelian_heights_eq_lem_1408 (abelian_heights_eq_lem_1692 abs_dvd_lem_6)
+      (abelian_heights_exists_lem_44 abs_dvd_lem_6))
+    fun _ => witt_subspace_prop_lem_968 abelian_heights_eq_lem_486 abelian_heights_eq_lem_894
+      (abelian_heights_eq_lem_1348 abs_dvd_lem_6)
+
+theorem core_arithmetic_eq_lem_20156 : IsPadicValPrimeNeZeroPred4 :=
+  abelian_heights_eq_lem_430 core_arithmetic_eq_lem_14360 core_arithmetic_eq_lem_17374 core_arithmetic_eq_lem_25220
+
+theorem core_arithmetic_eq_lem_3914 : IsWittSubspaceNeZeroPred10 :=
+  (witt_subspace_eq_lem_1418 core_arithmetic_eq_lem_20156).1
+
+theorem core_arithmetic_eq_lem_1340 : IsPrimeNeZeroPred20 :=
+  (witt_subspace_eq_lem_1418 core_arithmetic_eq_lem_20156).2
+
+theorem core_arithmetic_eq_lem_734 : IsPrimeNeZeroPred4 :=
+  abelian_heights_mem_lem_126 (abelian_heights_exists_lem_178 abelian_heights_eq_lem_538)
+
+theorem core_arithmetic_eq_lem_21664 : IsPrimeEqPred12 :=
+  abelian_heights_eq_lem_1584 bij_abs_eq_lem_2 abelian_heights_eq_lem_538
+    abelian_heights_eq_lem_590
+
+theorem core_arithmetic_eq_lem_2042 : IsPrimeNormLePred := abelian_heights_eq_lem_1632 abelian_heights_eq_lem_1288
+
+theorem core_arithmetic_eq_lem_25780 : IsPrimeLePred58 := abelian_heights_ne_zero_lem_216 prime_eq_lem_46
+
+theorem core_arithmetic_eq_lem_17048 : IsWittSubspaceEqPred668 :=
+  witt_subspace_prop_lem_274 abs_eq_lem_468
+    (abelian_heights_subset_lem_2 combinatorics_graph_eq_lem_3990 abelian_heights_eq_lem_1288) abelian_heights_eq_lem_530
+    (abelian_heights_eq_lem_1346 prime_eq_lem_46)
+    (abelian_heights_dvd_lem_220 prime_eq_lem_46)
+    (abelian_heights_eq_lem_3242 core_arithmetic_eq_lem_25780 (abelian_heights_eq_lem_2436 core_arithmetic_eq_lem_25780))
+    (abelian_heights_exists_lem_180 prime_eq_lem_46 core_arithmetic_eq_lem_25780
+      (abelian_heights_eq_lem_2436 core_arithmetic_eq_lem_25780))
+
+theorem core_arithmetic_eq_lem_18430 : IsPrimeNeZeroPred38 :=
+  core_arithmetic_eq_lem_17048 core_arithmetic_eq_lem_21664 core_arithmetic_eq_lem_2042
+
+theorem core_arithmetic_eq_lem_11170 : IsWittSubspaceEqPred1456 :=
+  witt_subspace_prop_lem_770 abelian_heights_eq_lem_328 abelian_heights_eq_lem_188 fun h =>
+    abelian_heights_lt_lem_160 combinatorics_graph_eq_lem_3990 abelian_heights_eq_lem_2298
+      (abelian_heights_eq_lem_234 prime_eq_lem_46)
+      (abelian_heights_eq_lem_962 h abelian_heights_eq_lem_2298)
+
+theorem core_arithmetic_eq_lem_21082 : IsPrimeLePred2 :=
+  core_arithmetic_eq_lem_11170 core_arithmetic_eq_lem_21664 core_arithmetic_eq_lem_5030
+
+theorem core_arithmetic_eq_lem_4808 : IsPadicValPrimeCardNeZeroPred :=
+  prime_eq_lem_204 core_arithmetic_eq_lem_17374 core_arithmetic_eq_lem_25220 core_arithmetic_eq_lem_21664
+    core_arithmetic_eq_lem_18430 core_arithmetic_eq_lem_21082
+
+theorem core_arithmetic_eq_lem_1718 : IsWittSubspaceEqPred902 :=
+  ⟨prime_eq_lem_170 core_arithmetic_eq_lem_14360,
+    prime_eq_lem_92 core_arithmetic_eq_lem_734 core_arithmetic_eq_lem_21082⟩
+
+end Corollaries

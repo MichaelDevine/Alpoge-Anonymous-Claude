@@ -1,0 +1,35 @@
+module
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticLtPart3
+public import Proofs.CoreArithmetic.CorollariesAbsLe672
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticDvd
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticLtPart4
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticMem
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart10
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart2
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticLePart3
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart9
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart6
+public import Proofs.CoreArithmetic.CorollariesAbsLe1200
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart4
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem core_arithmetic_eq_lem_22664 : IsAbelianHeightsEqPred422 :=
+  core_arithmetic_prop_lem_568 core_arithmetic_lt_lem_694 core_arithmetic_ne_zero_lem_648 core_arithmetic_eq_lem_1962
+
+theorem core_arithmetic_eq_lem_4102 : IsAbelianHeightsEqPred1008 :=
+  core_arithmetic_prop_lem_3964 core_arithmetic_lt_lem_694 core_arithmetic_ne_zero_lem_244 core_arithmetic_lt_lem_794
+
+theorem core_arithmetic_eq_lem_13278 : IsAbelianHeightsEqPred788 :=
+  core_arithmetic_prop_lem_1370 core_arithmetic_lt_lem_694 core_arithmetic_ne_zero_lem_244 abelian_heights_eq_lem_238
+    core_arithmetic_eq_lem_23686 core_arithmetic_lt_lem_94
+
+theorem core_arithmetic_eq_lem_20898 : IsAbelianHeightsEqPred522 :=
+  core_arithmetic_prop_lem_3586 core_arithmetic_eq_lem_13278 core_arithmetic_eq_lem_16646
+
+theorem core_arithmetic_eq_lem_4036 : AbcStatement.IsAbelianHeightsExistsPred226 → IsPrimeSpectrumAbsExistsPred4 :=
+  core_arithmetic_prop_lem_3548 core_arithmetic_eq_lem_13278 core_arithmetic_eq_lem_4882
+
+end Corollaries

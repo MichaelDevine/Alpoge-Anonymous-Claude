@@ -1,0 +1,121 @@
+import Proofs.CoreArithmetic.TorsionPointsCoreArithmeticNs706
+import Proofs.MatrixLinear.CoreArithmeticNs2522MatrixExistsPred152
+import Proofs.MatrixLinear.MatrixLinearNs42RingMatrixDetMatrix
+import Proofs.MatrixLinear.MatrixLinearFormNsFormMatrixMatrix114
+import Proofs.CoreArithmetic.PolynomialRingsNs852MatrixEq372
+import Proofs.MatrixLinear.MatrixLinearNs2450TensorLiouville16
+import Proofs.ArtinGalois.PSumEq20
+import Proofs.MatrixLinear.ArtinGaloisNs88NormLeMatrix
+import Proofs.SchemesCurves.SchemesCurvesNs254Inj
+import Proofs.SchemesCurves.SchemesCurvesNs812MatrixEq990
+import Proofs.ArtinGalois.AlgClosureLoc10Lt128
+import Proofs.CoreArithmetic.MatrixLinearNs70SumEq4
+import Proofs.MatrixLinear.GeneralPositionBox
+import Proofs.MatrixLinear.CoreArithmeticNs2628MatrixAbsLe
+import Proofs.MatrixLinear.MatrixLinearNs2488CardEqMatrix
+import Proofs.MatrixLinear.MatrixLinearNs2002MatrixLinearEq
+import Proofs.CoreArithmetic.CoreArithmeticNs3016MatrixLinearEq
+import Proofs.MatrixLinear.MatrixLinearAlgNsAlgArtinGaloisNs2926
+import Proofs.MatrixLinear.MatrixLinearPowNsPowSumProdEq
+import Proofs.CoreArithmetic.MatrixLinearNs62ConvexMeasureMem
+import Proofs.CoreArithmetic.SchemesCurvesNs38Mono
+import Proofs.MatrixLinear.MatrixLinearNs446ArtinGaloisLe
+import Proofs.CoreArithmetic.PolynomialRingsChainNs4CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs2002Sum8
+import Proofs.CoreArithmetic.CoreArithmeticNs3050MatrixEq1550
+import Proofs.CoreArithmetic.PCoreArithmeticEqPart5
+import Proofs.CoreArithmetic.PMatrixLinear806
+import Proofs.MatrixLinear.MatrixLinearNs1666MatrixEq766
+import Proofs.SchemesCurves.ArtinGaloisNs1668MatrixEq990
+import Proofs.CoreArithmetic.CoreArithmeticNs938CoreArithmeticEq
+import Proofs.CoreArithmetic.CoreArithmeticNs28MatrixEqZero
+import Proofs.CoreArithmetic.ConvexMeasureExists
+import Proofs.MatrixLinear.MatrixLinearNs2040CoreArithmeticSum
+import Proofs.MatrixLinear.MatrixLinearNs26MatrixEqZero
+import Proofs.MatrixLinear.MatrixLinearGenNsGenNormLePred22
+import Proofs.MatrixLinear.PolynomialRingsNs6MatrixEqZero
+import Proofs.CoreArithmetic.Rel
+import Proofs.CoreArithmetic.TensorLiouvilleLe
+import Proofs.CoreArithmetic.CoreArithmeticNs930SumEq1000
+import Proofs.MatrixLinear.SubComp
+import Proofs.MatrixLinear.MatrixLinearNs1072MatrixLt62
+import Proofs.CoreArithmetic.CoreArithmeticNs3080PolynomialRings1234
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs588MatrixEq658
+import Proofs.CoreArithmetic.CoreArithmeticNs1996Lt128
+import Proofs.SchemesCurves.CoreArithmeticNs3928SchemesCurvesEq
+import Proofs.CoreArithmetic.WittSubspaceNs24MatrixEq990
+import Proofs.CoreArithmetic.CoreArithmeticNs1000Pre
+import Proofs.SchemesCurves.SchemesCurvesNs826SchemesCurves442
+import Proofs.SchemesCurves.SchemesCurvesNs434MatrixEq990
+import Proofs.CoreArithmetic.CoreArithmeticUnitPart15
+import Proofs.ArtinGalois.ProdMemMatrix
+import Proofs.CoreArithmetic.CoreArithmeticNs2398PrimeExists40
+import Proofs.CoreArithmetic.CoreArithmeticNs2548ConvexMeasureMem
+
+set_option autoImplicit false
+namespace TorsionPoints
+
+theorem core_arithmetic_eq_lem_18644 : IsPolynomialRingsExistsPred32 := P.core_arithmetic_eq_lem_5790
+theorem core_arithmetic_eq_lem_7800 : AbelianHeightsNs446 := P.matrix_linear_eq_lem_9348 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_12516 : MatrixLinearPowNs := P.matrix_linear_eq_lem_622 core_arithmetic_eq_lem_18644 core_arithmetic_eq_lem_7800
+theorem core_arithmetic_eq_lem_15992 : IsMatrixLinearEqZeroPred12 := P.matrix_linear_eventually_lem_2 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_19210 : SurjCardStruct := P.card_le_lem_14 core_arithmetic_eq_lem_18644 core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_15992
+theorem core_arithmetic_eq_lem_16190 : IsZmodIffPred2 := P.matrix_linear_eq_lem_4600 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_5244 : PolynomialRingsNs954 := P.sum_eq_lem_20 core_arithmetic_eq_lem_16190
+theorem core_arithmetic_eq_lem_16988 : IsMatrixLinearEqPred4 := P.core_arithmetic_eq_lem_12094 core_arithmetic_eq_lem_18644 core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_15992
+theorem core_arithmetic_eq_lem_16410 : IsMvpolyPolyTotDegExistsPred32 := P.mvpoly_poly_ideal_eq_zero_lem_18 core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_15992
+theorem core_arithmetic_eq_lem_18506 : IsFinrankNcardAbsLePred8 := P.tor
+theorem core_arithmetic_eq_lem_4676 : IsMatrixLinearEqPred912 := P.core_arithmetic_prop_lem_12 core_arithmetic_eq_lem_16190
+theorem core_arithmetic_eq_lem_20426 : CoreArithmeticNs3016 := P.IsAbsExistsPred156
+theorem core_arithmetic_eq_lem_21438 : MatrixStruct50 := P.matrix_linear_eq_lem_4016
+theorem core_arithmetic_eq_lem_8984 : MatrixStruct104 := P.matrix_linear_eq_lem_2562
+theorem core_arithmetic_eq_lem_9704 : IsArtinGaloisExistsPred504 := P.zmodZmodDef core_arithmetic_eq_lem_21438
+theorem core_arithmetic_eq_lem_23728 : IsCardExistsPred134 := P.ExpStruct28 core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_15992 core_arithmetic_eq_lem_8984
+theorem core_arithmetic_eq_lem_12480 : PolynomialRingsNs1888 := P.gen
+theorem core_arithmetic_eq_lem_9376 : CoreArithmeticNs938 := P.abelian_heights_le_lem_14
+theorem core_arithmetic_eq_lem_20990 : CardStruct2 := P.prime_spectrum_ideal_norm_ideal_le_lem_2 core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_9704 core_arithmetic_eq_lem_23728 core_arithmetic_eq_lem_12480 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_14614 : IsMatrixLinearEqPred1560 := P.matrix_linear_eq_lem_10600
+theorem core_arithmetic_eq_lem_20556 : IsContNormAbsExistsPred := P.nat_deg_exists_lem core_arithmetic_eq_lem_7800 core_arithmetic_eq_lem_15992 core_arithmetic_eq_lem_9704 core_arithmetic_eq_lem_8984 core_arithmetic_eq_lem_14614 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_12648 : TensorLiouvilleNs22 := P.card_le_of_mvpoly_poly_lem_20
+theorem core_arithmetic_eq_lem_768 : IsMvpolyPolySumExistsPred10 := P.matrix_linear_eq_of_mvpoly_poly_lem
+theorem core_arithmetic_eq_lem_8436 : IsArtinGaloisExistsPred522 := P.artin_galois_eq_lem_6830 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_23310 : MvpolyPolyStruct108 := P.rel
+theorem core_arithmetic_eq_lem_11032 : IsCoreArithmeticLePred84 := P.card_le_lem_176 core_arithmetic_eq_lem_23310 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_13582 : MatrixStruct20 := P.matrix_linear_iff_of_submodule_lem_24 core_arithmetic_eq_lem_15992 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_24084 : MatrixStruct88 := P.matrix_linear_eq_lem_2
+theorem core_arithmetic_eq_lem_5594 : MatrixStruct14 := P.matrix_linear_eq_lem_5466 core_arithmetic_eq_lem_9704 core_arithmetic_eq_lem_13582 core_arithmetic_eq_lem_23728 core_arithmetic_eq_lem_12480 core_arithmetic_eq_lem_24084 core_arithmetic_eq_lem_9376
+theorem core_arithmetic_eq_lem_17216 : IsMatrixLinearEqPred62 := P.matrixLinearDef_806
+theorem core_arithmetic_eq_lem_4934 : IsMatrixLinearEqPred32 := P.core_arithmetic_eq_lem_20388
+theorem core_arithmetic_eq_lem_20572 : IsMatrixLinearEqPred972 := P.core_arithmetic_eq_lem_17670 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_5824 : IsAbelianHeightsEqPred454 := P.matrix_linear_eq_zero_of_mvpoly_poly_lem_66 core_arithmetic_eq_lem_18644 (CoreArithmeticNs2720.core_arithmetic_eq_lem_11316 ⟨⟩)
+theorem core_arithmetic_eq_lem_22086 : IsPolyDiscrFinrankExistsPred2 := P.polynomialRingsDef_528
+theorem core_arithmetic_eq_lem_9676 : TensorLiouvilleNs96 := P.up
+theorem core_arithmetic_eq_lem_520 : CoreArithmeticNs1856 := P.tensor_liouville_le_lem_2
+theorem core_arithmetic_eq_lem_13360 : MatrixStruct92 := P.tendsto_eq_lem_376
+theorem core_arithmetic_eq_lem_24620 : CoreArithmeticNs3928 := P.schemes_curves_eq_lem_3722
+theorem core_arithmetic_eq_lem_4486 : IsSchemesCurvesEqPred52 := P.schemes_curves_eq_lem_968
+theorem core_arithmetic_eq_lem_4942 : IsSchemesCurvesEqPred328 := P.convexMeasureDef_20
+theorem core_arithmetic_eq_lem_9152 : IsSchemesCurvesLePred22 := P.schemes_curves_exists_lem_294
+theorem IsCombinatoricsGraphIffPred16 : CMFieldProperties := P.prod_mem_of_matrix_sum_lem
+theorem core_arithmetic_eq_lem_21044 : CombinatoricsGraphNs588 := P.combinatorics_graph_eq_lem_4596 IsCombinatoricsGraphIffPred16
+theorem core_arithmetic_eq_lem_16946 : MvpolyPolyCoeffStruct60 := P.matrixLinearDef_1116 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_21028 : IsMvpolyPolyDerivIffPred2 := P.matrix_linear_eq_of_mvpoly_poly_lem_274 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_7674 : SumStruct4 := P.matrix_linear_prop_of_mvpoly_poly_lem_16
+theorem core_arithmetic_eq_lem_22928 : IsIdealPrimeSumFrequentlyPred := P.matrix_linear_prop_lem_2132 core_arithmetic_eq_lem_18644 core_arithmetic_eq_lem_7674
+theorem core_arithmetic_eq_lem_24376 : IsSchemesCurvesEqPred294 := P.schemes_curves_eq_lem_1618 core_arithmetic_eq_lem_18644 core_arithmetic_eq_lem_7674
+theorem core_arithmetic_eq_lem_23106 : IsSchemesCurvesEqPred274 := P.schemes_curves_eq_lem_3080 core_arithmetic_eq_lem_7674
+theorem core_arithmetic_eq_lem_10148 : IsFinrankExistsPred174 := P.core_arithmetic_eq_lem_2488 core_arithmetic_eq_lem_18644
+theorem core_arithmetic_eq_lem_24266 : IsAnalyticExistsPred8 := P.convex_measure_exists_lem_240
+theorem core_arithmetic_prop_lem_3652 : MatrixLinearNs2264 := ⟨core_arithmetic_eq_lem_7800, core_arithmetic_eq_lem_12516, core_arithmetic_eq_lem_19210, core_arithmetic_eq_lem_5244, core_arithmetic_eq_lem_16988, core_arithmetic_eq_lem_16410, core_arithmetic_eq_lem_18506, core_arithmetic_eq_lem_4676, core_arithmetic_eq_lem_20426, core_arithmetic_eq_lem_20990,
+  core_arithmetic_eq_lem_20556, core_arithmetic_eq_lem_9376, core_arithmetic_eq_lem_8436, core_arithmetic_eq_lem_11032, core_arithmetic_eq_lem_13582, core_arithmetic_eq_lem_5594, core_arithmetic_eq_lem_17216, core_arithmetic_eq_lem_4934, core_arithmetic_eq_lem_20572, core_arithmetic_eq_lem_5824⟩
+theorem IsCombinatoricsGraphLtPred14 : CoreArithmeticNs706 := ⟨core_arithmetic_eq_lem_13426 core_arithmetic_prop_lem_3652, core_arithmetic_eq_lem_9376, core_arithmetic_eq_lem_12648, core_arithmetic_eq_lem_768, core_arithmetic_eq_lem_22086, core_arithmetic_eq_lem_16946, core_arithmetic_eq_lem_21028, core_arithmetic_eq_lem_22928, core_arithmetic_eq_lem_24376, core_arithmetic_eq_lem_9676, core_arithmetic_eq_lem_23106,
+  core_arithmetic_eq_lem_10148, core_arithmetic_eq_lem_520, core_arithmetic_eq_lem_24266, core_arithmetic_eq_lem_13360, core_arithmetic_eq_lem_24620, core_arithmetic_eq_lem_4486, core_arithmetic_eq_lem_4942, core_arithmetic_eq_lem_9152, core_arithmetic_eq_lem_21044⟩
+
+theorem core_arithmetic_eq_lem_1680 : IsFinrankCardExistsPred10 := finrank_abs_eq_lem IsCombinatoricsGraphLtPred14
+theorem core_arithmetic_eq_lem_6348 : IsFinrankCardExistsPred6 := finrank_abs_eq_lem_10 IsCombinatoricsGraphLtPred14
+theorem galois_finrank_exists_lem_2 : PolynomialRingsNs24 := artin_galois_prop_lem_1618 IsCombinatoricsGraphLtPred14
+theorem core_arithmetic_eq_lem_9504 (g : ℕ) : AbelianSetting.CoreArithmeticNs1458 g fun _ => True :=
+  let ⟨K, n, X, _, _, _, _, _, _, d, _⟩ := CoreArithmeticNs2522.matrix_linear_eq_lem_10984 g
+  ⟨K, n, ⟨@CategoryTheory.Grp.mk _ _ _ X.X X.grp, X.proper, X.integral⟩, d, trivial⟩
+
+end TorsionPoints

@@ -1,0 +1,23 @@
+import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEqPart37
+import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEqPart19
+import Proofs.CoreArithmetic.AbelianHeightsCoreArithmetic128
+import Proofs.CoreArithmetic.CoreArithmeticNs2522CoreArithmetic3830
+
+namespace Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_eq_lem_8344 : IsPolynomialRingsExistsPred408 :=
+  core_arithmetic_prop_lem_128 CoreArithmeticNs2522.core_arithmetic_prop_lem_3830.1 CoreArithmeticNs2522.core_arithmetic_prop_lem_3830.2.1
+
+theorem core_arithmetic_eq_lem_17288 : IsMvpolyPolyFinrankExistsPred100 :=
+  core_arithmetic_prop_lem_2424 core_arithmetic_eq_lem_23838 core_arithmetic_eq_lem_8344
+
+theorem core_arithmetic_eq_lem_7880 : IsMvpolyPolyFinrankExistsPred70 :=
+  core_arithmetic_prop_lem_1146 core_arithmetic_eq_lem_23838 core_arithmetic_eq_lem_8344
+
+theorem core_arithmetic_eq_lem_19164 : IsPrimeSpectrumIdealNormIdealExistsPred6 :=
+  core_arithmetic_prop_lem_2302 core_arithmetic_eq_lem_23838 core_arithmetic_eq_lem_8344
+
+theorem core_arithmetic_eq_lem_14916 : IsPrimeSpectrumFinrankExistsPred2 :=
+  core_arithmetic_eq_lem_12468 core_arithmetic_eq_lem_23838
+
+end Arithmetic2.AbelianHeights

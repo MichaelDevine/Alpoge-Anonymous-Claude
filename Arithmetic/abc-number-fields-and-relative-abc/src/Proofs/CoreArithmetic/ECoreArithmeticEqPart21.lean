@@ -1,0 +1,20 @@
+import Proofs.CoreArithmetic.ECoreArithmeticLePart4
+import Proofs.PolynomialRings.EConstantM
+import Proofs.CoreArithmetic.CombinatoricsGraphNs232CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.CombinatoricsGraphNs232CoreArithmeticEqPart4
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs232CombinatoricsGraphEqPart6
+import Proofs.CoreArithmetic.CombinatoricsGraphNs232CoreArithmeticEqPart5
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs232CombinatoricsGraphLePart5
+
+noncomputable section
+namespace Arithmetic2.E
+open PlacedTensorLiouville
+
+theorem core_arithmetic_eq_lem_6440 : IsCoreArithmeticEqPred1778 :=
+  ⟨CombinatoricsGraphNs232.core_arithmetic_eq_lem_7926, CombinatoricsGraphNs232.core_arithmetic_le_lem_5128, CombinatoricsGraphNs232.core_arithmetic_le_lem_1414, CombinatoricsGraphNs232.core_arithmetic_eq_lem_13700, CombinatoricsGraphNs232.core_arithmetic_le_lem_4170, CombinatoricsGraphNs232.core_arithmetic_le_lem_6444, CombinatoricsGraphNs232.core_arithmetic_ne_zero_lem_596,
+      CombinatoricsGraphNs232.combinatorics_graph_eq_lem_2742,
+    CombinatoricsGraphNs232.combinatorics_graph_eq_lem_4248, CombinatoricsGraphNs232.prime_card_exists_lem, CombinatoricsGraphNs232.combinatorics_graph_eq_lem_1764, CombinatoricsGraphNs232.log_prime_card_le_lem_8, CombinatoricsGraphNs232.combinatorics_graph_lt_lem_60,
+        CombinatoricsGraphNs232.prime_card_le_lem_8,
+    CombinatoricsGraphNs232.core_arithmetic_eq_lem_7326⟩
+
+end Arithmetic2.E

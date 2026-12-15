@@ -1,0 +1,89 @@
+module
+public import Proofs.MatrixLinear.MatrixLinearNs24MvpolyPolyMatrix
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearNe
+public import Proofs.PolynomialRings.MatrixLinearNs24DerivEqMvpoly
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEqPart2
+public import Proofs.MatrixLinear.MatrixLinearNs24IterateMatrixLinearEq
+public import Proofs.PolynomialRings.MatrixLinearNs24MvpolyPolyMvpoly
+public import Proofs.CombinatoricsGraph.MatrixLinearNs24SumMem400
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEq
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEqPart4
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEqPart3
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEqPart6
+public import Proofs.PolynomialRings.MatrixLinearNs24TotDegEq
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart2
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart5
+public import Proofs.SchemesCurves.MatrixLinearNs24SchemesCurvesEqPart2
+public import Proofs.CoreArithmetic.MatrixLinearNs24WittMvpoly4
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart3
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticMemPart3
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticNs1776
+public import Proofs.MatrixLinear.MatrixLinearNs24BijEq20
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart4
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixDetEq
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart8
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixEq908
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixDetInj
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart4
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticPrime
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEq
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart6
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticMem
+public import Proofs.PolynomialRings.MatrixLinearNs24PolynomialRingsEqPart5
+public import Proofs.MatrixLinear.MatrixLinearNs24SumEqMvpoly
+public import Proofs.PolynomialRings.MatrixLinearNs24MvpolyPolyMvpolyPart2
+public import Proofs.MatrixLinear.MatrixLinearNs24MatrixLinearEqPart3
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart2
+public import Proofs.SchemesCurves.MatrixLinearNs24SchemesCurvesEq
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs24
+
+theorem core_arithmetic_eq_lem_18928 : WittSubspaceStruct16 := core_arithmetic_eq_lem_15162 polynomial_rings_eq_lem_6794
+
+theorem core_arithmetic_eq_lem_7630 : IsPrimeExistsPred228 := matrix_linear_eq_lem_10284 core_arithmetic_eq_lem_18928
+
+theorem core_arithmetic_eq_lem_18532 : IsPrimeSumExistsPred2 := core_arithmetic_eq_lem_9870 schemes_curves_eq_lem_316
+
+theorem core_arithmetic_eq_lem_5376 : PolynomialRingsNs1744 :=
+  polynomial_rings_eq_lem_1328 (core_arithmetic_eq_lem_9326 (core_arithmetic_eq_lem_6566 core_arithmetic_eq_lem_7630) core_arithmetic_eq_lem_18532)
+    (core_arithmetic_mem_lem_1180 polynomial_rings_eq_lem_1202 core_arithmetic_eq_lem_18532)
+
+theorem convex_measure_le_lem_14 : IsMatrixLinearExistsPred6 := matrix_linear_eq_lem_8050 core_arithmetic_eq_lem_18532
+
+theorem core_arithmetic_eq_lem_20658 : IsPrimeExistsPred176 :=
+  sum_exists_lem_130 combinatorics_graph_eq_lem_1222 polynomial_rings_eq_lem_6438 schemes_curves_eq_lem_2398
+
+theorem core_arithmetic_eq_lem_3000 : IsPrimeEqZeroPred2 := core_arithmetic_eq_lem_3998 schemes_curves_eq_lem_316
+
+theorem core_arithmetic_eq_lem_17014 : IsSubmoduleMemPred10 := matrix_linear_mem_lem_2174 matrix_linear_eq_lem_12172
+
+theorem core_arithmetic_eq_lem_290 : IsPrimeEqPred :=
+  matrix_linear_eq_lem_8630 core_arithmetic_eq_lem_3000 convex_measure_le_lem_14 core_arithmetic_eq_lem_19958 core_arithmetic_eq_lem_17014
+
+theorem core_arithmetic_eq_lem_21098 : IsPrimeEqPred16 :=
+  abs_eq_lem_1358 core_arithmetic_eq_lem_3000 convex_measure_le_lem_14 core_arithmetic_eq_lem_19958 core_arithmetic_eq_lem_17014
+
+theorem core_arithmetic_eq_lem_11832 : IsMvpolyPolyPrimeEqPred14 :=
+  matrix_linear_eq_lem_6010 core_arithmetic_eq_lem_3000 core_arithmetic_eq_lem_5376 core_arithmetic_eq_lem_290 mvpoly_poly_coeff_eq_zero_lem_56
+
+theorem core_arithmetic_eq_lem_18102 : PolynomialRingsNs70 :=
+  polynomial_rings_eq_lem_1222 (core_arithmetic_eq_lem_23298 core_arithmetic_eq_lem_7630 core_arithmetic_eq_lem_3000 core_arithmetic_eq_lem_5376) core_arithmetic_eq_lem_11832
+    core_arithmetic_eq_lem_290
+
+theorem core_arithmetic_eq_lem_9616 : IsMvpolyPolyPrimeEqPred10 :=
+  inj_eq_lem_536 (prime_eq_lem_38 core_arithmetic_eq_lem_18928 polynomial_rings_eq_lem_1202) core_arithmetic_eq_lem_290
+    core_arithmetic_eq_lem_11832
+
+theorem core_arithmetic_eq_lem_11148 : IsMvpolyPolyPrimeExistsPred16 :=
+  polynomial_rings_prop_lem_986 core_arithmetic_eq_lem_18102
+    (polynomial_rings_eq_lem_6528 mvpoly_poly_matrix_le_lem_14 matrix_linear_eq_lem_3890
+      (polynomial_rings_eq_lem_4974 mvpoly_poly_coeff_eq_zero_lem_56) core_arithmetic_eq_lem_9616)
+    (polynomial_rings_eq_lem_5890 core_arithmetic_eq_lem_7630 core_arithmetic_eq_lem_21098)
+    (polynomial_rings_eq_lem_966 (matrix_linear_eq_lem_350 core_arithmetic_eq_lem_20658 matrix_eq_lem_908))
+
+theorem core_arithmetic_eq_lem_16916 : IsPrimeExistsPred174 :=
+  matrix_linear_eq_lem_5952 matrix_linear_ne_lem_92 core_arithmetic_eq_lem_11148
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs24

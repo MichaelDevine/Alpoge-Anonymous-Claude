@@ -1,0 +1,19 @@
+module
+public import Proofs.MatrixLinear.AbelianHeightsZmodIffMatrix
+public import Proofs.LinearRecurrence.AbelianHeightsLinearRecurrenceEqPart2
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEqPart56
+public import Proofs.CoreArithmetic.AbelianHeightsMatrixLinearNs106
+public import Proofs.MatrixLinear.AbelianHeightsMatrixEq298
+public import Proofs.MatrixLinear.AbelianHeightsMatrixLinearMatrixPart2
+public import Proofs.MatrixLinear.AbelianHeightsMatrixDetMatrix
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_eq_lem_11102 : IsMatrixDetExistsPred70 :=
+  matrix_det_eq_lem_352 linear_recurrence_eq_lem_910 core_arithmetic_eq_lem_5840
+    core_arithmetic_eq_lem_5802 matrix_linear_eq_lem_9216
+    matrix_eq_lem_2482 matrix_linear_eq_lem_3270
+
+end Arithmetic2.AbelianHeights

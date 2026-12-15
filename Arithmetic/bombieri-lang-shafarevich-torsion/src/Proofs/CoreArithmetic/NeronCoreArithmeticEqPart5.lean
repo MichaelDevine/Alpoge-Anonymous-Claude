@@ -1,0 +1,14 @@
+module
+public import Proofs.ArtinGalois.ArtinGaloisNs258SchemesCurvesMem
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs258CombinatoricsGraphEq
+public import Proofs.CoreArithmetic.ArtinGaloisNs258CoeffEq752
+public import Proofs.ArtinGalois.ArtinGaloisNs258MvpolyPolyExists
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.Neron
+
+public theorem core_arithmetic_eq_lem_1664 : ArtinGaloisNs258 :=
+  ArtinGaloisNs258.schemes_curves_mem_lem_314 ArtinGaloisNs258.combinatorics_graph_eq_lem_5326 ArtinGaloisNs258.coeff_eq_lem_752 ArtinGaloisNs258.mvpoly_poly_eq_lem_1554
+
+end Arithmetic2.AbelianHeights.Neron

@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.MatrixLinear.PolynomialRingsNs236MvpolyPoly182
+import Proofs.PolynomialRings.PolynomialRingsChainNsChainDerivSumEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.M
+
+theorem abelian_heights_eq_lem_1062 : AbelianHeightsNs446.M.MatrixLinearNs2616 := AbelianHeightsNs446.M.polynomial_rings_eq_lem_4100 AbelianHeightsNs446.E.matrix_linear_eq_lem_9464
+
+end AbelianHeightsNs446.M

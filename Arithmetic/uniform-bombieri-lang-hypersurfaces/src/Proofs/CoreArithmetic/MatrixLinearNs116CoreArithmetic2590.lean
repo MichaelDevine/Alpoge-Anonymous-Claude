@@ -1,0 +1,68 @@
+import Proofs.PolynomialRings.MatrixLinearNs116MvpolyPolyExists
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsEqPart3
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsEq
+import Proofs.MatrixLinear.MatrixLinearNs116MatrixLinearEq
+import Proofs.ConvexMeasure.MatrixLinearNs116SumEq1094
+import Proofs.ConvexMeasure.MatrixLinearNs116SumMem802
+import Proofs.MatrixLinear.MatrixLinearNs116MatrixLinear178
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart4
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart2
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureLt
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsEqPart4
+import Proofs.MatrixLinear.MatrixLinearNs116MatrixLinearSubset
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsEqPart2
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsLe
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart5
+import Proofs.MatrixLinear.MatrixLinearNs116DiffEventuallyMvpoly
+import Proofs.ConvexMeasure.MatrixLinearNs116Cont20
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRingsEqPart5
+import Proofs.ConvexMeasure.MatrixLinearNs116FinPlaceLog
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart6
+import Proofs.PolynomialRings.MatrixLinearNs116MvpolyPolyMem
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEq
+import Proofs.ConvexMeasure.MatrixLinearNs116LogAbsLe
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureMemPart2
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart3
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureEqPart7
+import Proofs.ConvexMeasure.MatrixLinearNs116DiffOnDiff
+import Proofs.MatrixLinear.MatrixLinearNs116CombinatoricsGraphLe
+import Proofs.PolynomialRings.MatrixLinearNs116PolynomialRings822
+import Proofs.ConvexMeasure.MatrixLinearNs116PolynomialRingsEq
+import Proofs.ConvexMeasure.MatrixLinearNs116ConvexMeasureFrequently
+
+namespace Arithmetic2.MilnorWood.MatrixLinearNs116
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  abelian_heights_eq_lem_3072 := polynomial_rings_eq_lem_3308
+  val_fld_1902 := convex_measure_le_lem_2926
+  val_fld_928 := abs_eq_lem_652
+  core_arithmetic_eq_lem_16682 := convex_measure_frequently_lem
+  val_fld_2378 := convex_measure_eq_lem_1426
+  val_fld_2658 := complex_analytic_eq_lem_834
+  val_fld_4658 := convex_measure_ne_zero_lem_88
+  core_arithmetic_eq_lem_7342 := convex_measure_eq_lem_776
+  liouville := polynomial_rings_eq_lem_5604
+  val_fld_986 := polynomial_rings_eq_lem_3606
+  val_fld_4296 := polynomial_rings_eq_lem_4716
+  val_fld_2248 := convex_measure_eq_lem_7136
+  val_fld_286 := polynomial_rings_eq_lem_3610
+  val_fld_554 := matrix_linear_eq_lem_7034
+  bernstein := polynomial_rings_eq_lem_1204
+  oscillation := convex_measure_eq_lem_3560
+  pointwise := convex_measure_eq_lem_580
+  val_fld_464 := convex_measure_eq_lem_274
+  val_fld_2340 := matrix_linear_eq_lem_5874
+  core_arithmetic_prop_lem_1492 := polynomial_rings_eq_lem_2724
+  matrixDef_888 := convex_measure_mem_lem_490
+  val_fld_4306 := polynomial_rings_eq_lem_6488
+  val_fld_1304 := convex_measure_eq_lem_5138
+  val_fld_4804 := matrix_linear_eq_lem_4666
+  val_fld_3178 := matrix_linear_eq_lem_7280
+  mvpoly_poly_exists_lem_94 := convex_measure_eq_lem_3820
+  val_fld_4994 := polynomial_rings_eq_lem_3482
+  val_fld_3714 := convex_measure_lt_lem_332
+  val_fld_448 := convex_measure_eq_lem_3196
+  val_fld_3106 := convex_measure_eq_lem_5648
+  val_fld_1246 := matrix_linear_eq_lem_4688
+
+end Arithmetic2.MilnorWood.MatrixLinearNs116

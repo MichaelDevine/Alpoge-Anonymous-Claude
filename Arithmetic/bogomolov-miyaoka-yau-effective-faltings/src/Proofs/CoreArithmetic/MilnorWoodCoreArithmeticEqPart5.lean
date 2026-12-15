@@ -1,0 +1,12 @@
+import Proofs.CoreArithmetic.PolynomialRingsNs966CoreArithmetic658
+import Proofs.CoreArithmetic.MilnorWoodCoreArithmeticEq
+import Proofs.CoreArithmetic.PolynomialRingsNs966AbsExistsPred4
+import Proofs.CoreArithmetic.PolynomialRingsNs966CoreArithmetic2590
+import Proofs.CoreArithmetic.PolynomialRingsNs1842CoreArithmetic2590
+
+namespace Arithmetic2.MilnorWood
+
+theorem core_arithmetic_eq_lem_58 : CoreArithmeticNs120 :=
+  (PolynomialRingsNs966.core_arithmetic_prop_lem_658 PolynomialRingsNs966.core_arithmetic_prop_lem_2590 PolynomialRingsNs966.IsAbsExistsPred4 core_arithmetic_eq_lem_2752).1 PolynomialRingsNs1842.core_arithmetic_eq_lem_21492
+
+end Arithmetic2.MilnorWood

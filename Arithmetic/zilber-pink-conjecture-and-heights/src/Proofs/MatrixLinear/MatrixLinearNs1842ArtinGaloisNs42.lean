@@ -1,0 +1,103 @@
+import Proofs.ComplexAnalytic.ComplexAnalyticNs108AbelianHeightsNs314
+set_option autoImplicit false
+noncomputable section
+namespace OptimalSubvarieties.MatrixLinearNs1842
+open Matrix Complex Filter Topology Metric MatrixLinearNs2372 MatrixLinearNs2372.ComplexAnalyticNs108
+open MatrixLinearNs2372.MatrixLinearNs1428 (PolynomialRingsNs1822 complexAnalyticDef_90 sym mvpolyPolySuppDef_10 ArtinGaloisNs2080 complexAnalyticDef_36 IsAbsExistsPred380 complexAnalyticDef_30 complexAnalyticDef_136 TensorLiouvilleUltraNs WittSubspaceNs134 IsAbsEqPred26 AnalyticMvpolyPolyStruct MatrixLinearNs4)
+open MvPolynomial (eval)
+
+def ArtinGaloisNs42 {ι E : Type} [Norm E] (B : ι → ℝ) (f : ι → E) : Prop := ∃ c : ℕ, ∀ i, ‖f i‖ ≤ B i ^ c
+def PolynomialRingsRingNs {ι m n E : Type} [Norm E] (B : ι → ℝ) (F : ι → Matrix m n E) : Prop := ∀ p q, ArtinGaloisNs42 B fun i => F i p q
+section
+variable {ι E E' m n l k : Type} {B : ι → ℝ} [NormedRing E] [NormedRing E'] {f f' : ι → E}
+theorem ArtinGaloisNs42.core_arithmetic_le_lem_78 {f' : ι → E'} (h : ArtinGaloisNs42 B f) (e : ∀ i, ‖f' i‖ ≤ ‖f i‖) : ArtinGaloisNs42 B f' :=
+  let ⟨c, h⟩ := h; ⟨c, fun i => (e i).trans (h i)⟩
+theorem ArtinGaloisNs42.self (h : ∀ i, ‖f i‖ ≤ B i) : ArtinGaloisNs42 B f := ⟨1, fun i => by simpa using h i⟩
+theorem ArtinGaloisNs42.mul (h : ArtinGaloisNs42 B f) (h' : ArtinGaloisNs42 B f') : ArtinGaloisNs42 B fun i => f i * f' i :=
+  let ⟨c, h⟩ := h; let ⟨c', h'⟩ := h'
+  ⟨c + c', fun i => (norm_mul_le _ _).trans (by
+    rw [pow_add]; exact mul_le_mul (h i) (h' i) (norm_nonneg _) ((norm_nonneg _).trans (h i)))⟩
+theorem PolynomialRingsRingNs.congr {F F' : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) (e : ∀ i, F' i = F i) : PolynomialRingsRingNs B F' := by rwa [funext e]
+theorem PolynomialRingsRingNs.mvpoly_poly_eq_lem_14 {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) : PolynomialRingsRingNs B fun i => -F i := fun p q =>
+  (h p q).core_arithmetic_le_lem_78 fun _ => (norm_neg _).le
+theorem PolynomialRingsRingNs.mvpoly_poly_eq_lem_4 {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) : PolynomialRingsRingNs B fun i => (F i)ᵀ := fun p q => h q p
+theorem PolynomialRingsRingNs.sub' {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) (a : l → m) (b : k → n) : PolynomialRingsRingNs B fun i => (F i).submatrix a b :=
+  fun _ _ => h _ _
+theorem PolynomialRingsRingNs.map {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) {φ : E → E'} (e : ∀ x, ‖φ x‖ ≤ ‖x‖) : PolynomialRingsRingNs B fun i => (F i).map φ :=
+  fun p q => (h p q).core_arithmetic_le_lem_78 fun _ => e _
+theorem PolynomialRingsRingNs.disjointDef {F₁ : ι → Matrix m n E} {F₂ : ι → Matrix m k E} {F₃ : ι → Matrix l n E} {F₄ : ι → Matrix l k E}
+    (h₁ : PolynomialRingsRingNs B F₁) (h₂ : PolynomialRingsRingNs B F₂) (h₃ : PolynomialRingsRingNs B F₃) (h₄ : PolynomialRingsRingNs B F₄) : PolynomialRingsRingNs B fun i => fromBlocks (F₁ i) (F₂ i) (F₃ i) (F₄ i) := by
+  rintro (p | p) (q | q)
+  exacts [h₁ p q, h₂ p q, h₃ p q, h₄ p q]
+theorem PolynomialRingsRingNs.det_ne_zero_of_lin_indep_lem {F₁ : ι → Matrix m n E} {F₂ : ι → Matrix m k E} (h₁ : PolynomialRingsRingNs B F₁) (h₂ : PolynomialRingsRingNs B F₂) :
+    PolynomialRingsRingNs B fun i => fromCols (F₁ i) (F₂ i) := by
+  rintro p (q | q)
+  exacts [h₁ p q, h₂ p q]
+variable (hB : ∀ i, 2 ≤ B i)
+include hB
+theorem ArtinGaloisNs42.const (x : E) : ArtinGaloisNs42 B fun _ => x :=
+  let ⟨c, h⟩ := pow_unbounded_of_one_lt ‖x‖ (one_lt_two (α := ℝ))
+  ⟨c, fun i => h.le.trans (pow_le_pow_left₀ zero_le_two (hB i) c)⟩
+theorem ArtinGaloisNs42.add (h : ArtinGaloisNs42 B f) (h' : ArtinGaloisNs42 B f') : ArtinGaloisNs42 B fun i => f i + f' i := by
+  obtain ⟨c, h⟩ := h
+  obtain ⟨c', h'⟩ := h'
+  refine ⟨c + c' + 1, fun i => (norm_add_le _ _).trans ?_⟩
+  have mvpoly_poly_eq_lem_1986 : 1 ≤ B i := one_le_two.trans (hB i)
+  have a1 := (h i).trans (pow_le_pow_right₀ mvpoly_poly_eq_lem_1986 (Nat.le_add_right c c'))
+  have a2 := (h' i).trans (pow_le_pow_right₀ mvpoly_poly_eq_lem_1986 (Nat.le_add_left c' c))
+  rw [pow_succ]
+  nlinarith [hB i, (norm_nonneg _).trans a1]
+theorem ArtinGaloisNs42.pow (h : ArtinGaloisNs42 B f) (c : ℕ) : ArtinGaloisNs42 B fun i => f i ^ c := by
+  induction c with
+  | zero => simpa using ArtinGaloisNs42.const hB (1 : E)
+  | succ c ih => simpa only [pow_succ] using ih.mul h
+theorem ArtinGaloisNs42.core_arithmetic_prop_lem_8 (s : Finset m) {F : m → ι → E} (h : ∀ a, ArtinGaloisNs42 B (F a)) : ArtinGaloisNs42 B fun i => ∑ a ∈ s, F a i := by
+  induction s using Finset.cons_induction with
+  | empty => simpa using ArtinGaloisNs42.const hB (0 : E)
+  | cons a s ha ih => simpa only [Finset.sum_cons] using ArtinGaloisNs42.add hB (h a) ih
+theorem PolynomialRingsRingNs.const (A : Matrix m n E) : PolynomialRingsRingNs B fun _ => A := fun _ _ => ArtinGaloisNs42.const hB _
+theorem PolynomialRingsRingNs.add {F F' : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) (h' : PolynomialRingsRingNs B F') : PolynomialRingsRingNs B fun i => F i + F' i := fun p q =>
+  ArtinGaloisNs42.add hB (h p q) (h' p q)
+theorem PolynomialRingsRingNs.core_arithmetic_prop_lem_12 {F F' : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) (h' : PolynomialRingsRingNs B F') : PolynomialRingsRingNs B fun i => F i - F' i :=
+  (PolynomialRingsRingNs.add hB h h'.mvpoly_poly_eq_lem_14).congr fun _ => sub_eq_add_neg _ _
+theorem PolynomialRingsRingNs.smul (x : E) {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) : PolynomialRingsRingNs B fun i => x • F i := fun p q =>
+  (ArtinGaloisNs42.const hB x).mul (h p q)
+theorem PolynomialRingsRingNs.mul [Fintype n] {F : ι → Matrix m n E} {F' : ι → Matrix n k E} (h : PolynomialRingsRingNs B F) (h' : PolynomialRingsRingNs B F') :
+    PolynomialRingsRingNs B fun i => F i * F' i := fun p q =>
+  ArtinGaloisNs42.core_arithmetic_prop_lem_8 hB Finset.univ (F := fun a i => F i p a * F' i a q) fun a => (h p a).mul (h' a q)
+theorem PolynomialRingsRingNs.IsMvpolyPolyCardExistsPred10 [Fintype m] [Fintype n] {F : ι → Matrix m n E} (h : PolynomialRingsRingNs B F) : ∃ c : ℕ, ∀ i, AbelianHeightsNs314 (B i ^ c) (F i) := by
+  choose c hc using h
+  exact ⟨∑ x : m × n, c x.1 x.2, fun i p q => (hc p q i).trans (pow_le_pow_right₀ (one_le_two.trans (hB i))
+    (Finset.single_le_sum (f := fun x : m × n => c x.1 x.2) (fun _ _ => Nat.zero_le _) (Finset.mem_univ (p, q))))⟩
+end
+
+theorem matrix_abs_le_of_sum_lem {n : Type} [Fintype n] [DecidableEq n] {Q : Matrix n n ℝ} (hQ : Q.PosDef) {K : ℝ} (hK : 0 ≤ K)
+    (h : ∀ x a, x a ^ 2 ≤ K * (x ⬝ᵥ Q *ᵥ x)) : AbelianHeightsNs314 K Q⁻¹ := by
+  intro a j
+  have e : (fun a => Q⁻¹ a j) ⬝ᵥ Q *ᵥ (fun a => Q⁻¹ a j) = Q⁻¹ j j := by
+    have : (Q *ᵥ fun a => Q⁻¹ a j) = Pi.single j 1 := by
+      funext b
+      have := congrFun (congrFun (mul_nonsing_inv Q ((isUnit_iff_isUnit_det _).1 hQ.isUnit)) b) j
+      rw [Pi.single_apply, ← one_apply, ← this]; rfl
+    rw [this, dotProduct_single, mul_one]
+  have h1 := h (fun a => Q⁻¹ a j) a
+  have h2 := h (fun a => Q⁻¹ a j) j
+  rw [e] at h1 h2
+  have h3 : Q⁻¹ j j ≤ K := by
+    by_contra hc
+    push Not at hc
+    nlinarith
+  exact abs_le_of_sq_le_sq (by nlinarith) hK
+
+theorem combinatorics_graph_le_lem_38 {n : Type} [Fintype n] {Q : Matrix n n ℝ} {M t : ℝ} (hQ : AbelianHeightsNs314 M Q) {x : n → ℝ} (h : ∀ a, x a ^ 2 ≤ t) :
+    x ⬝ᵥ Q *ᵥ x ≤ Fintype.card n * (Fintype.card n * (M * t)) := by
+  rw [← nsmul_eq_mul, ← nsmul_eq_mul]
+  refine Finset.sum_le_card_nsmul _ _ _ fun a _ => ?_
+  rw [mulVec, dotProduct, Finset.mul_sum]
+  refine Finset.sum_le_card_nsmul _ _ _ fun b _ => ?_
+  have h1 : |x a * x b| ≤ t := abs_le.2 ⟨by nlinarith [h a, h b, sq_nonneg (x a + x b)],
+    by nlinarith [h a, h b, sq_nonneg (x a - x b)]⟩
+  calc x a * (Q a b * x b) = Q a b * (x a * x b) := by ring
+    _ ≤ |Q a b| * |x a * x b| := by rw [← abs_mul]; exact le_abs_self _
+    _ ≤ M * t := mul_le_mul (hQ a b) h1 (abs_nonneg _) ((norm_nonneg _).trans (hQ a b))
+end OptimalSubvarieties.MatrixLinearNs1842

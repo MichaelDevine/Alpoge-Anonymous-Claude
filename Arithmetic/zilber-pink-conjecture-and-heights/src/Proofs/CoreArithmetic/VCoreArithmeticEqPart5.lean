@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.AbelianHeights.AbelianHeightsNs342AbsLe816
+import Proofs.AbelianHeights.AbelianHeightsNs342NormLe910
+import Proofs.WittSubspace.WittSubspaceBasicNsBasicAbelianHeightsEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.V
+
+theorem core_arithmetic_eq_lem_19360 : AbelianHeightsNs446.V.LogHeightFinrankLogStruct6 := AbelianHeightsNs446.V.WittSubspaceBasicNs.witt_subspace_lt_lem_92 AbelianHeightsNs446.C.abelian_heights_ne_zero_lem_62 AbelianHeightsNs446.C.norm_eq_zero_lem_30
+
+end AbelianHeightsNs446.V

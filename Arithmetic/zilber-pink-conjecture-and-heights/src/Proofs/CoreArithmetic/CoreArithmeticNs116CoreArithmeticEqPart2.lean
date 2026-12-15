@@ -1,0 +1,38 @@
+import Mathlib
+import Proofs.CoreArithmetic.CoreArithmeticNs116CoreArithmetic3652Part2
+import Proofs.CoreArithmetic.MatrixLinearNs610NormLeSum
+import Proofs.ArtinGalois.ArtinGaloisNs1842CoreArithmeticLe
+import Proofs.MatrixLinear.MatrixLinearNs610LogLe
+import Proofs.CoreArithmetic.CoreArithmeticNs116CoreArithmeticEqPart5
+import Proofs.PolynomialRings.ArtinGaloisNs1714PolynomialRingsEq
+import Proofs.PolynomialRings.ArtinGaloisNs1714CombinatoricsGraphEq
+import Proofs.ArtinGalois.ASubmoduleMatrixMatrix
+import Proofs.PolynomialRings.ArtinGaloisNs1714CoreArithmeticEq
+import Proofs.ArtinGalois.CArtinGaloisMem
+import Proofs.PolynomialRings.CMvpolyPolySupp
+import Proofs.MatrixLinear.ArtinGaloisNs1714AbelianHeightsEq
+import Proofs.PolynomialRings.ArtinGaloisNs1714PolynomialRings964
+import Proofs.MatrixLinear.ArtinGaloisNs1714PolynomialRingsNs712
+import Proofs.ArtinGalois.ArtinGaloisNs1714IdealExistsMvpoly
+import Proofs.ArtinGalois.ArtinGaloisNs1714Lift
+import Proofs.PolynomialRings.PolynomialRingsNs1164EuclidDerivEq
+import Proofs.ArtinGalois.ArtinGaloisNs2774FinrankNatDeg
+import Proofs.ArtinGalois.GArtinGaloisLe
+import Proofs.MatrixLinear.GIrredStruct2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace ArtinGaloisNs1714.CoreArithmeticNs116
+
+theorem core_arithmetic_eq_lem_10164 (wz : IsCardExistsPred80 → MvpolyPolyAnalyticStruct4 → IsPolynomialRingsEqPred1598 → IsMvpolyPolyIffPred12 → IsDisjointCardExistsPred) : MatrixLinearNs2264 :=
+  ⟨ArtinGaloisNs688, SchemesCurvesNs494, artin_galois_eq_lem_8124, artin_galois_eq_lem_10192, artin_galois_exists_lem_484, artin_galois_eq_lem_1832, artin_galois_eq_lem_3858, artin_galois_eq_lem_5350, core_arithmetic_eq_lem_12058, polynomial_rings_eq_lem_6718, wz,
+    C.artin_galois_eq_lem_7174 C.polynomial_rings_eq_lem_644, mvpoly_poly_coeff_exists_lem_8, matrix_linear_eq_lem_10106, polynomial_rings_eq_lem_5680, core_arithmetic_eq_lem_5578, matrix_linear_eq_lem_9912, polynomial_rings_eq_lem_2784, matrix_linear_eq_lem_940, artin_galois_eq_lem_3884,
+    abs_eq_lem_1368, artin_galois_eq_lem_7466, artin_galois_eq_lem_2192, polynomial_rings_eq_lem_3236, artin_galois_eq_lem_2078, matrix_linear_prop_lem_2282, artin_galois_eq_lem_2386⟩
+
+theorem core_arithmetic_eq_lem_19996 (l : MatrixLinearNs2264) : IsMvpolyPolyIdealExistsPred54 ∧ ArtinGaloisNs444 ∧ IsMvpolyPolyIdealLePred14 :=
+  have h := MatrixLinearNs2726.CoreArithmeticNs116.core_arithmetic_prop_lem_3652
+  ⟨(matrix_linear_prop_lem_2180 l).1, (matrix_linear_prop_lem_2180 l).2 h.alg h.reg (h.hyp h.alg (h.artin_galois_exists_lem_670 h.alg (h.step h.alg h.exit h.lan)) h.det h.reg)
+    MatrixLinearNs610.K.CoreArithmeticNs116.matrix_linear_eq_lem_7202 MatrixLinearNs610.matrix_det_eq_lem_294 (MatrixLinearNs610.artin_galois_eq_lem_522 (MatrixLinearNs610.core_arithmetic_lt_lem_876 TensorLiouvilleNs66.Z.zeta_lseries_eq_lem_44))⟩
+
+end ArtinGaloisNs1714.CoreArithmeticNs116

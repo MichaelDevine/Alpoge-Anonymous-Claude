@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.ArtinGalois.AbelianHeightsNs202ArtinGaloisEq
+import Proofs.AbelianHeights.AbelianHeightsNs60AbelianHeightsEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.G
+
+theorem core_arithmetic_eq_lem_25512 : PolynomialRingsNs360.G.IsArtinGaloisEqPred1162 :=
+  PolynomialRingsNs360.G.artin_galois_eq_lem_1386 PolynomialRingsNs360.G.card_eq_lem_362
+
+end PolynomialRingsNs360.G

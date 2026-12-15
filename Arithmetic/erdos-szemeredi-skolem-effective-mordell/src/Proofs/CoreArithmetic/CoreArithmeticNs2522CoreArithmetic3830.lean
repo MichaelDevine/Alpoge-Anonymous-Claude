@@ -1,0 +1,16 @@
+import Proofs.PolynomialRings.CoreArithmeticNs2522ContEq170
+import Proofs.MatrixLinear.CoreArithmeticNs2522MatrixLinearEqPart2
+import Proofs.PolynomialRings.CoreArithmeticNs2522PolynomialRingsEqPart7
+import Proofs.PolynomialRings.CoreArithmeticNs2522PolynomialRingsEqPart8
+import Proofs.PolynomialRings.CoreArithmeticNs2522Shift
+
+namespace CoreArithmeticNs2522
+
+open Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_prop_lem_3830 : IsMvpolyPolyMatrixExistsPred56 ∧ IsMvpolyPolyWeightedHomogExistsPred28 ∧ IsMvpolyPolyWeightedHomogExistsPred6 ∧ IsMvpolyPolyFinrankExistsPred114 ∧
+    IsMatrixExistsPred10 ∧ IsMatrixExistsPred238 ∧ IsPolynomialRingsExistsPred380 ∧ IsMatrixLinearExistsPred394 :=
+  ⟨polynomial_rings_eq_lem_5276, cont_eq_lem_170, matrix_linear_eq_lem_11532, mvpoly_poly_finrank_exists_lem_6, core_arithmetic_eq_lem_11458,
+    core_arithmetic_eq_lem_19734, polynomial_rings_eq_lem_2050, polynomial_rings_eq_lem_1484⟩
+
+end CoreArithmeticNs2522

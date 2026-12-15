@@ -1,0 +1,15 @@
+import Proofs.CoreArithmetic.CombinatoricsGraphNsPolynomialRingsEq
+import Proofs.MatrixLinear.CombinatoricsGraphNsMatrixLinearLe
+import Proofs.MatrixLinear.CombinatoricsGraphNsFirst
+import Proofs.CoreArithmetic.CombinatoricsGraphNsAbsEq10
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNsAbsEq10
+import Proofs.MatrixLinear.CombinatoricsGraphNsAbelianHeightsLe
+import Proofs.MatrixLinear.CombinatoricsGraphNsAbsEq10
+import Proofs.MatrixLinear.CombinatoricsGraphNsTensorLiouvilleIff
+
+namespace Arithmetic2.Parshin.CombinatoricsGraphNs
+
+theorem core_arithmetic_eq_lem_14532 : MatrixLinearStruct324 :=
+  polynomial_rings_eq_lem_56 index MatrixLinearNs72 first MatrixLinearNs108 MatrixLinearNs2798 CombinatoricsGraphNs350 MatrixLinearNs1598
+
+end Arithmetic2.Parshin.CombinatoricsGraphNs

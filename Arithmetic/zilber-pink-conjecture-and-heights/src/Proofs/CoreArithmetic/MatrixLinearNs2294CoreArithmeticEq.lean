@@ -1,0 +1,16 @@
+import Proofs.MatrixLinear.MatrixLinearNs2294MatrixLinearNs1644
+import Proofs.ArtinGalois.CoreArithmeticNs3352PolyIffInj
+import Proofs.PolynomialRings.ArtinGaloisNs1838PolynomialRingsEq
+set_option synthInstance.maxSize 9999
+set_option exponentiation.threshold 999
+set_option linter.all false
+variable [PureShimuraBounds.CoreArithmeticNs3352.MvpolyPolyStruct20]
+set_option autoImplicit false
+noncomputable section
+namespace PureShimura.ArtinGaloisNs1838.MatrixLinearNs2294
+open Matrix PureShimura.L PureShimura.MatrixLinearNs1452 PureShimura.LT.A CoreArithmeticNs1734
+open PolynomialRingsNs1684 (ArtinGaloisNs1828)
+open MatrixLinearNs2 (complex_analytic_eq_lem_4 artin_galois_eq_lem_1714)
+open CoreArithmeticNs3762 (coeff_deg_sum_mem_lem mvpoly_poly_eq_lem_4)
+def IsCoreArithmeticEqPred946 : Prop := IsNcardAbsExistsPred22 → IsMatrixLinearEqPred828 → MatrixLinearNs2598 → IsPolynomialRingsExistsPred332
+end PureShimura.ArtinGaloisNs1838.MatrixLinearNs2294

@@ -1,0 +1,9 @@
+import Proofs.PolynomialRings.PolynomialRingsNs1816MvpolyPolyComputable
+set_option autoImplicit false
+
+namespace UniformPoints2.ArtinGaloisNs2382
+
+theorem matrix_linear_eq_lem_14106 (rel : UniformPoints2.MvpolyPolyStruct108) (core_arithmetic_eq_lem_11002 : UniformPoints2.IsLinIndepSumLePred) (artin_galois_eq_lem_608 : UniformPoints2.IsPolynomialRingsEqPred940) (matrixLinearDef_1116 : UniformBounds.MvpolyPolyCoeffStruct60) (val_exists_lem_172 : UniformBounds.IsCardValIffPred) (wd : SmoothHypersurfaces.EffectiveForm.MvpolyPolyCardStruct76) : UniformPoints2.IsPolynomialRingsExistsPred314 :=
+  PolynomialRingsNs1816.matrix_linear_eq_lem_14106 rel core_arithmetic_eq_lem_11002 artin_galois_eq_lem_608 matrixLinearDef_1116 val_exists_lem_172 wd
+
+end UniformPoints2.ArtinGaloisNs2382

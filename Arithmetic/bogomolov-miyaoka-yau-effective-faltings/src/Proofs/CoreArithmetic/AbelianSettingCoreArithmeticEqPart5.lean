@@ -1,0 +1,24 @@
+import Proofs.CoreArithmetic.LogCotangentCoreArithmetic2290
+import Proofs.PolynomialRings.LogCotangentCoreArithmeticEq
+import Proofs.PolynomialRings.LogCotangentPolynomialRingsLt
+import Proofs.MatrixLinear.LogCotangentMvpolyPolyExists
+import Proofs.PolynomialRings.LogCotangentPolynomialRingsEqPart13
+import Proofs.CoreArithmetic.AbelianSettingCoreArithmeticEqPart3
+import Proofs.SchemesCurves.AbelianSettingSpecOver
+import Proofs.SchemesCurves.AbelianSettingSchemesCurvesEqPart2
+import Proofs.SchemesCurves.AbelianSettingSchemesCurvesIff
+import Proofs.SchemesCurves.AbelianSettingMatrixLinearNe
+
+namespace AbelianSetting
+
+open Corollaries.LogCotangent
+
+theorem core_arithmetic_eq_lem_24372 : AbelianSetting.IsClosedIffPred :=
+  schemes_curves_eq_lem_3520 core_arithmetic_eq_lem_8948 schemes_curves_eq_lem_958 mvpoly_poly_eq_lem_598 (polynomial_rings_eq_lem_3988 core_arithmetic_eq_lem_5376 polynomial_rings_eq_lem_2242 matrix_linear_eq_lem_11612)
+    Arithmetic2.CoreArithmeticNs1306.LogCotangent.core_arithmetic_eq_lem_22224
+
+theorem core_arithmetic_eq_lem_6412 : AbelianSetting.IsClosedExistsPred :=
+  schemes_curves_eq_lem_1616 schemes_curves_eq_lem_958 mvpoly_poly_eq_lem_598 (polynomial_rings_eq_lem_3988 core_arithmetic_eq_lem_5376 polynomial_rings_eq_lem_2242 matrix_linear_eq_lem_11612)
+    Arithmetic2.CoreArithmeticNs1306.LogCotangent.artin_galois_prop_lem_1718
+
+end AbelianSetting

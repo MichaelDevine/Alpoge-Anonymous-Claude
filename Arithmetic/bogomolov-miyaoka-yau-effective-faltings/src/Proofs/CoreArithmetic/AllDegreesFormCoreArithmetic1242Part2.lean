@@ -1,0 +1,60 @@
+import Proofs.CoreArithmetic.AllDegreesFormCoreArithmeticStruct184Part2
+import Proofs.WittSubspace.AllDegreesFormWittSubspaceLePart2
+import Proofs.WittSubspace.AllDegreesFormDualInfPlaceLe
+import Proofs.WittSubspace.AllDegreesFormFinrankLt42
+import Proofs.MatrixLinear.AllDegreesFormLinIndepFinrank
+import Proofs.WittSubspace.AllDegreesFormInfPlace6
+import Proofs.CoreArithmetic.AllDegreesFormAbsLe968
+import Proofs.MatrixLinear.AllDegreesFormMatrixLinearLe
+import Proofs.CoreArithmetic.AllDegreesFormIdealMem160
+import Proofs.WittSubspace.AllDegreesFormLemmasInfPlaceLog
+import Proofs.CombinatoricsGraph.AllDegreesFormCombinatoricsDisjoint
+import Proofs.WittSubspace.AllDegreesFormWittSubspaceInf
+import Proofs.CoreArithmetic.AllDegreesFormCoreArithmeticEqPart6
+import Proofs.CoreArithmetic.AllDegreesFormCoreArithmeticLePart2
+import Proofs.PolynomialRings.AllDegreesFormPolynomialRingsEq
+import Proofs.CombinatoricsGraph.AllDegreesFormCombinatoricsGraphEqPart3
+import Proofs.MatrixLinear.AllDegreesFormFinrankAbsLe
+import Proofs.PolynomialRings.AllDegreesFormMvpolyPolySum
+import Proofs.PolynomialRings.AllDegreesFormCardSumMem
+import Proofs.WittSubspace.AllDegreesFormDualFinrank4
+import Proofs.PolynomialRings.AllDegreesFormCoeffEqMvpoly
+import Proofs.PolynomialRings.AllDegreesFormMvpolyPoly206
+import Proofs.MatrixLinear.AllDegreesFormIdealEq244
+import Proofs.MatrixLinear.AllDegreesFormIdealExistsPrime
+import Proofs.MatrixLinear.AllDegreesFormExpansionMatrixLinearExpansion
+import Proofs.WittSubspace.AllDegreesFormFieldDiscrAbsLe
+import Proofs.PolynomialRings.AllDegreesFormMainWittSubspaceEq
+import Proofs.PolynomialRings.AllDegreesFormPolynomialRingsLe
+import Proofs.MatrixLinear.AllDegreesFormCoreArithmeticNs3010Part2
+import Proofs.WittSubspace.AllDegreesFormProdMem200
+import Proofs.PolynomialRings.AllDegreesFormBoundsDiscrAbsLe
+
+namespace Arithmetic2.AllDegreesForm
+
+theorem core_arithmetic_prop_lem_1242 : CoreArithmeticStruct184 where
+  code := finrank_le_lem_158
+  derivAbsDef_16 := witt_subspace_eq_lem_3396 witt_subspace_eq_lem_3082 matrix_linear_eq_lem_2046 witt_subspace_eq_lem_250 core_arithmetic_eq_lem_16660 (matrix_linear_exists_lem_302 finrank_lt_lem_58)
+  denominator := witt_subspace_eq_lem_156
+  finite := combinatorics_graph_eq_lem_4624
+  infinite := witt_subspace_eq_lem_2408
+  kernel := core_arithmetic_eq_lem_19294
+  mvpolyPolyDef_368 := core_arithmetic_eq_lem_9400
+  core_arithmetic_eq_lem_8050 := polynomial_rings_eq_lem_3240
+  extend := combinatorics_graph_le_lem_172
+  value := matrix_linear_eq_lem_1946
+  generators := polynomial_rings_eq_lem_5268
+  sumDef_50 := polynomial_rings_eq_lem_4732 exp_eq_lem_126 polynomial_rings_eq_lem_1932 polynomial_rings_eq_lem_5908
+  maximal := matrix_linear_eq_lem_13046
+  val_fld_206 := mvpoly_poly_eq_lem_210
+  power := abs_mem_lem_218
+  symbol := witt_subspace_eq_lem_530
+  val_fld_1068 := mvpoly_poly_coeff_eq_zero_lem
+  mvpoly_poly_ideal_eq_zero_lem_10 := polynomial_rings_eq_lem_5160
+  matrix_linear_eq_lem_10358 := matrix_linear_eq_lem_3636
+  presentation := witt_subspace_eq_lem_1856
+  data := witt_subspace_eq_lem_1320
+
+theorem core_arithmetic_eq_lem_16804 : CoreArithmeticStruct464 := core_arithmetic_eq_lem_20066 core_arithmetic_prop_lem_1242
+
+end Arithmetic2.AllDegreesForm

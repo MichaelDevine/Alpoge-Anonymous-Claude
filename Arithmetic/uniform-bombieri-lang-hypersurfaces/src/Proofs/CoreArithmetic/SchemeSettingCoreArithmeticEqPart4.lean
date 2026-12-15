@@ -1,0 +1,30 @@
+module
+public import Proofs.ArtinGalois.SchemeSettingArtinGalois2824
+public import Proofs.SchemesCurves.SchemeSettingAttributeMvpolyPoly1100
+public import Proofs.SchemesCurves.SchemeSettingAttributeSchemesCurvesPoly
+public import Proofs.SchemesCurves.SchemeSettingMvpolyPoly1204
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart3
+public import Proofs.SchemesCurves.SchemeSettingIdealProdExists
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart7
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurves1274
+public import Proofs.AbelianHeights.SchemeSettingMvpolyPolyEq
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart5
+public import Proofs.SchemesCurves.SchemeSettingSchemesCurvesEqPart12
+public import Proofs.SchemesCurves.SchemeSettingMvpolyPolyEq
+public import Proofs.SchemesCurves.SchemeSettingPolyEq324
+public import Proofs.AbelianHeights.SchemeSettingAttributeLogHeightEq
+public import Proofs.ArtinGalois.SchemeSettingAttributePrimeSpectrumAbs
+
+@[expose] public section
+
+namespace Arithmetic2.V.SchemeSetting
+
+theorem core_arithmetic_eq_lem_8950 : IsArtinGaloisEqPred114 :=
+  artin_galois_prop_lem_158 schemes_curves_eq_lem_1216 abs_eq_lem_1558
+    schemes_curves_eq_lem_2084 schemes_curves_eq_lem_1788
+    schemes_curves_exists_lem_244 schemes_curves_ne_zero_lem_172
+    schemes_curves_eq_lem_4036 abelian_heights_ne_zero_lem_134 schemes_curves_eq_lem_3016
+    schemes_curves_ne_zero_lem_124 schemes_curves_eq_zero_lem_22 schemes_curves_eq_lem_3988
+    log_height_eq_lem_50 artin_galois_ne_zero_lem_72
+
+end Arithmetic2.V.SchemeSetting

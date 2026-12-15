@@ -1,0 +1,173 @@
+module
+
+public import Proofs.CoreArithmetic.LiouvilleMeasureExtractiCoreArithmeticEq
+
+@[expose] public section
+
+open Finset
+noncomputable section
+namespace PlacedTensorLiouville.LiouvilleMeasureExtraction
+open Flat (PolynomialRingsNs1990)
+variable {A B C M Q ι ι' P : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype M] [Fintype Q] [DecidableEq Q]
+  [Fintype ι] [Fintype ι'] [Fintype P] (F : Flat) {G R : ℝ}
+
+theorem CoreArithmeticNs3752.log_exp_card_le_lem_12 (a : CoreArithmeticNs3752) (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlaneR2) (hR : 0 ≤ R)
+    (hq : ∀ p, dist (q p) (a.y v₀) ≤ R) (hG : 0 < G) :
+    (a.IsTensorLiouvillePropPred4 v₀ c q).ex F G ≤ a.ex F G * Real.exp (Real.pi * R * Real.log (Fintype.card M) / G) := by
+  rcases isEmpty_or_nonempty M with hM | ⟨⟨m₀⟩⟩
+  · rw [CoreArithmeticNs3752.core_arithmetic_eq_zero_lem_72 F G (funext fun z => hM.elim (c (z (Sum.inl v₀))))]
+    exact mul_nonneg (CoreArithmeticNs3752.exp_ne_zero_lem_4 F G a) (Real.exp_pos _).le
+  have h := CoreArithmeticNs3752.log_exp_card_le_lem_8 F a {v₀} (Function.update (β := fun v => a.X v → M) (fun _ _ => m₀) v₀ c)
+    (fun x _ u hu v core_arithmetic_eq_lem_15176 => by rw [mem_singleton.1 hu, mem_singleton.1 core_arithmetic_eq_lem_15176]) (mem_singleton_self v₀) q hG
+  rw [Function.update_self] at h
+  have h₁ : PolynomialRingsNs1990 (Sum.elim (fun v : ({v₀} : Finset a.V) => a.y v) q) ≤ Real.pi * R := by
+    refine (convex_measure_le_lem_110 _ (fun _ => a.y v₀) hR ?_).trans_eq (by rw [convex_measure_eq_zero_lem_996, zero_add])
+    rintro (⟨v, core_arithmetic_eq_lem_15176⟩ | p)
+    · simpa [mem_singleton.1 core_arithmetic_eq_lem_15176] using hR
+    · exact hq p
+  have h₂ := convex_measure_le_lem_3032 fun v : ({v₀} : Finset a.V) => a.y v
+  have h₃ := CoreArithmeticNs3752.exp_ne_zero_lem_4 F G a
+  have h₄ := Real.log_natCast_nonneg (Fintype.card M)
+  refine h.trans ?_
+  gcongr
+  linarith
+
+def TensorLiouvilleTellNs.convexMeasureDef_462 (e : TensorLiouvilleTellNs A) (π : C → A) (c : C → M) (q : Q → EuclideanPlaneR2) : TensorLiouvilleTellNs C where
+  L := e.L ⊕ Q
+  X := Sum.rec e.X fun _ => M
+  prop_fld_1054 := Sum.rec e.prop_fld_1054 fun _ => inferInstance
+  T γ z := polynomial_rings_prop_of_mvpoly_poly_lem_412 (∀ p, z (.inr p) = c γ) * e.T (π γ) fun l => z (.inl l)
+  d := Sum.elim e.d q
+  wt := Sum.rec e.wt fun _ _ => 0
+  polynomial_rings_lt_lem_158 := e.polynomial_rings_lt_lem_158
+
+omit [Fintype A] [Fintype C] in
+theorem TensorLiouvilleTellNs.core_arithmetic_eq_lem_20164 (e : TensorLiouvilleTellNs A) (π : C → A) (c : C → M) (q : Q → EuclideanPlaneR2) (z) :
+    (e.convexMeasureDef_462 π c q).witt_subspace_eq_lem_40 z = e.witt_subspace_eq_lem_40 fun l => z (.inl l) := by
+  refine congrArg (· + e.polynomial_rings_lt_lem_158) ((Fintype.sum_sum_type fun l => (e.convexMeasureDef_462 π c q).wt l (z l)).trans ?_)
+  exact (congrArg _ sum_const_zero).trans (add_zero _)
+
+theorem CoreArithmeticNs3752.sum_eq_lem_1594 (a : CoreArithmeticNs3752) (v₀ : a.V) (c : a.X v₀ → M) (q : Q → EuclideanPlaneR2) (z) :
+    (a.IsTensorLiouvillePropPred4 v₀ c q).witt_subspace_eq_lem_40 z = a.witt_subspace_eq_lem_40 fun v => z (.inl v) := by
+  refine congrArg (· + a.polynomial_rings_lt_lem_158) ((Fintype.sum_sum_type fun l => (a.IsTensorLiouvillePropPred4 v₀ c q).wt l (z l)).trans ?_)
+  exact (congrArg _ sum_const_zero).trans (add_zero _)
+
+omit [Fintype A] in
+private theorem core_arithmetic_eq_lem_23014 (s : ℝ) (t : TensorLiouvilleTellNs B) (e : TensorLiouvilleTellNs A) (π : C → A) (c : C → M) (q : Q → EuclideanPlaneR2) {q₀ : Q}
+    (h₀ : q q₀ = 0) (k : B → C → ℚ) : (core_arithmetic_eq_of_matrix_zmod_lem s t (e.convexMeasureDef_462 π c q) k).TensorLiouvilleNs146
+      ((core_arithmetic_eq_of_matrix_zmod_lem s t (e.convexMeasureDef_462 π c fun _ : Unit => 0) k).IsTensorLiouvillePropPred4 (M := M) (.inr (.inr ())) (fun x => x) q) := by
+  refine CoreArithmeticNs3752.TensorLiouvilleNs146.tensor_liouville_prop_of_prod_lem (Sum.elim (Sum.map id (Sum.map id fun _ => q₀)) fun p => .inr (.inr p)) ?_ (fun _ _ => 1)
+    (fun | .inl (.inl _) => id | .inl (.inr (.inl _)) => id | .inl (.inr (.inr _)) => id | .inr _ => id)
+    (fun z => ?_) fun z _ => ?_
+  · rintro ((l | l | l) | p)
+    exacts [rfl, rfl, h₀.symm, rfl]
+  · rw [prod_const_one, one_mul]
+    refine Eq.symm ((core_arithmetic_lt_lem_154 _).trans ((mul_sum ..).trans (sum_congr rfl fun β _ => (mul_sum ..).trans
+      (sum_congr rfl fun γ _ => (mul_left_comm ..).trans (congrArg _ ((mul_assoc ..).symm.trans ?_))))))
+    refine congrArg (· * _) ((prod_lt_lem_8 _ _).symm.trans (congrArg polynomial_rings_prop_of_mvpoly_poly_lem_412 (propext ?_)))
+    exact ⟨fun h p => (h.1 p).trans (h.2 ()), fun h => ⟨fun p => (h p).trans (h q₀).symm, fun _ => h q₀⟩⟩
+  · refine ((core_arithmetic_eq_lem_524 ..).trans (Eq.symm ((CoreArithmeticNs3752.sum_eq_lem_1594 ..).trans ((core_arithmetic_eq_lem_524 ..).trans ?_)))).le
+    exact congrArg₂ (· + ·) rfl ((TensorLiouvilleTellNs.core_arithmetic_eq_lem_20164 ..).trans (TensorLiouvilleTellNs.core_arithmetic_eq_lem_20164 e π c q fun l => z (.inr l)).symm)
+
+omit [Fintype A] in
+theorem log_exp_le_of_norm_lem_14 (s : ℝ) (t : TensorLiouvilleTellNs B) (e : TensorLiouvilleTellNs A) (π : C → A) (c : C → M) (q : Q → EuclideanPlaneR2) {q₀ : Q} (h₀ : q q₀ = 0)
+    (k : B → C → ℚ) (hR : 0 ≤ R) (hq : ∀ p, ‖q p‖ ≤ R) (hG : 0 < G) : (core_arithmetic_eq_of_matrix_zmod_lem s t (e.convexMeasureDef_462 π c q) k).ex F G ≤
+      (core_arithmetic_eq_of_matrix_zmod_lem s t (e.convexMeasureDef_462 π c fun _ : Unit => 0) k).ex F G *
+        Real.exp (Real.pi * R * Real.log (Fintype.card M) / G) :=
+  ((core_arithmetic_eq_lem_23014 s t e π c q h₀ k).combinatorics_graph_le_lem_722 F hG).trans
+    (CoreArithmeticNs3752.log_exp_card_le_lem_12 F (M := M) (core_arithmetic_eq_of_matrix_zmod_lem s t (e.convexMeasureDef_462 π c fun _ : Unit => 0) k) (.inr (.inr ())) (fun x => x) q hR
+      (fun p => (dist_zero_right _).trans_le (hq p)) hG)
+
+omit [Fintype A] in
+open Classical in
+theorem TensorLiouvilleTellNs.core_arithmetic_eq_lem_13866 (a : ι → TensorLiouvilleTellNs A) (f : P → ι) :
+    (core_arithmetic_eq_lem_17920 fun p => a (f p)).Loc ((core_arithmetic_eq_lem_17920 a).convexMeasureDef_462 (Prod.map f id) Prod.fst (core_arithmetic_eq_lem_17920 a).d) := by
+  let n (p : P) (y : ∀ l, (a (f p)).X l) : ∀ l, ((core_arithmetic_eq_lem_17920 a).convexMeasureDef_462 (Prod.map f id) Prod.fst (core_arithmetic_eq_lem_17920 a).d).X l :=
+    Sum.rec (IsCoreArithmeticEqPred10 a (f p) y) fun _ => p
+  let φ (x : ∀ l, ((core_arithmetic_eq_lem_17920 a).convexMeasureDef_462 (Prod.map f id) Prod.fst (core_arithmetic_eq_lem_17920 a).d).X l) : ∀ o, (core_arithmetic_eq_lem_17920 fun p => a (f p)).X o :=
+    Option.rec (x (.inr none)) fun q =>
+      if x (.inr (some ⟨f q.1, q.2⟩)) = q.1 then x (.inl (some ⟨f q.1, q.2⟩)) else none
+  have hφ (p y) : φ (n p y) = IsCoreArithmeticEqPred10 (fun p => a (f p)) p y := (core_arithmetic_iff_lem_484 _).2
+    ⟨rfl, fun j l hj => ite_eq_right hj.symm, fun l => (ite_eq_left rfl).trans (core_arithmetic_eq_lem_18616 y l)⟩
+  refine Loc.polynomial_rings_prop_of_matrix_lem (fun ω => n ω.1) (fun ω => (a (f ω.1)).T ω.2) (fun ω x => ?_)
+    (core_arithmetic_mem_lem_1082 (core_arithmetic_eq_lem_17920 fun p => a (f p)).d (fun o x x' => x o = φ x' o) (fun o _ _ x x' h h' => ?_)
+      fun _ _ => funext_iff) (fun ω x => by simp only [hφ, sum_eq_lem_436]) fun ω x y _ h => ?_
+  · refine (congrArg _ (sum_eq_lem_436 ..)).trans ((mul_sum ..).trans (sum_congr rfl fun y _ => (mul_assoc ..).symm.trans ?_))
+    refine congrArg (· * _) ((prod_lt_lem_8 _ _).symm.trans (congrArg polynomial_rings_prop_of_mvpoly_poly_lem_412 (propext ⟨fun h => funext ?_, ?_⟩)))
+    · rintro (l | l)
+      exacts [congrFun h.2 l, h.1 l]
+    · rintro rfl
+      exact ⟨fun _ => rfl, rfl⟩
+  · have e : φ x o = φ x' o := by
+      rcases o with _ | q
+      · exact h' (.inr none) rfl
+      · exact congrArg₂ (fun (p : P) (c : Option _) => if p = q.1 then c else none)
+          (h' (.inr (some ⟨f q.1, q.2⟩)) rfl) (h' (.inl (some ⟨f q.1, q.2⟩)) rfl)
+    simp only [e, h o rfl]
+  · obtain rfl := (core_arithmetic_iff_lem_216.1 h).trans (hφ _ _)
+    exact ((sum_eq_lem_628 (a := fun p => a (f p)) y).trans ((core_arithmetic_eq_lem_20164 ..).trans (sum_eq_lem_628 y)).symm).le
+
+omit [Fintype B] in
+theorem TensorLiouvilleTellNs.core_arithmetic_eq_lem_908 (a : ι → TensorLiouvilleTellNs A) (f : P → ι) (c : P → ℚ) (k : B → ι × A → ℚ) :
+    (((core_arithmetic_eq_lem_17920 a).convexMeasureDef_462 (Prod.map f id) Prod.fst fun _ : Unit => 0).matrix_linear_prop_of_mvpoly_poly_lem_16 fun β α => c α.1 * k β (Prod.map f id α)).Loc
+      ((core_arithmetic_eq_lem_17920 a).matrix_linear_prop_of_mvpoly_poly_lem_16 k) := by
+  refine Loc.core_arithmetic_prop_lem_3004 (fun x l => x (.inl l)) (fun l _ _ h => h (.inl l) rfl)
+    (fun x => c (x (.inr ())) * polynomial_rings_prop_of_mvpoly_poly_lem_412 (x (.inl none) = f (x (.inr ()))))
+    (CoreArithmeticClosureNs2.convex_measure_mem_lem_12 (z := 0) fun _ _ _ _ h _ => by rw [h (.inr ()) rfl, h (.inl none) rfl]) (fun β x => ?_)
+    fun _ x _ => (core_arithmetic_eq_lem_20164 (core_arithmetic_eq_lem_17920 a) (Prod.map f id) Prod.fst (fun _ : Unit => 0) x).le
+  refine Eq.trans ?_ (congrArg _ (sum_eq_lem_1104 a (k β) _).symm)
+  refine (Fintype.sum_prod_type _).trans ((Fintype.sum_eq_single (α := P) (x (.inr ())) fun p hp => ?_).trans ?_)
+  · exact sum_eq_zero fun ω _ => mul_eq_zero_of_right _ (mul_eq_zero_of_left (core_arithmetic_iff_lem_722 fun h => hp (h ()).symm) _)
+  refine (sum_congr rfl fun ω _ => ?_).trans (mul_sum ..).symm
+  refine (congrArg _ ((congrArg (· * _) (core_arithmetic_eq_zero_lem_854 fun _ => rfl)).trans (one_mul _))).trans ?_
+  by_cases h : x (.inl none) = f (x (.inr ()))
+  · rw [core_arithmetic_eq_zero_lem_854 h, mul_one, mul_assoc, h]
+    rfl
+  · rw [core_arithmetic_iff_lem_722 h, mul_zero, zero_mul]
+    exact mul_eq_zero_of_right _ (core_arithmetic_eq_zero_lem_554 h)
+
+theorem log_exp_le_of_norm_lem_4 (s : ℝ) (t : TensorLiouvilleTellNs B) (a : ι → TensorLiouvilleTellNs A) (f : P → ι) (c : P → ℚ) (k : B → ι × A → ℚ) (hR : 0 ≤ R)
+    (ha : ∀ i l, ‖(a i).d l‖ ≤ R) (hG : 0 < G) :
+    (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 fun p => a (f p)) fun β α => c α.1 * k β (Prod.map f id α)).ex F G ≤
+      (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a) k).ex F G * Real.exp (Real.pi * R * Real.log (Fintype.card P) / G) := by
+  refine ((core_arithmetic_prop_lem_3928 (TensorLiouvilleTellNs.Loc.core_arithmetic_eq_lem_114 t) (TensorLiouvilleTellNs.core_arithmetic_eq_lem_13866 a f) _).IsAbsExistsPred156.combinatorics_graph_le_lem_722 F hG).trans
+    ((log_exp_le_of_norm_lem_14 F s t _ _ _ (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a).d (q₀ := none) rfl _ hR ?_ hG).trans (mul_le_mul_of_nonneg_right
+      ((core_arithmetic_prop_lem_880 t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_908 a f c k)).IsAbsExistsPred156.combinatorics_graph_le_lem_722 F hG) (Real.exp_pos _).le))
+  rintro (_ | ⟨i, l⟩)
+  · exact norm_zero.trans_le hR
+  · exact ha i l
+
+theorem log_exp_le_of_norm_lem_2 (s : ℝ) (t : TensorLiouvilleTellNs B) (a : ι → TensorLiouvilleTellNs A) (a' : ι' → TensorLiouvilleTellNs A) (q : ι → ι' → ℚ)
+    (h : ∀ i i', q i i' ≠ 0 → (a' i').TensorLiouvilleNs146 (a i)) (k : B → ι × A → ℚ) (hR : 0 ≤ R) (ha : ∀ i l, ‖(a i).d l‖ ≤ R)
+    (hG : 0 < G) : (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a') fun β α => ∑ i, k β (i, α.2) * q i α.1).ex F G ≤
+      (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a) k).ex F G * Real.exp (Real.pi * R * Real.log (Fintype.card (ι × ι')) / G) := by
+  classical
+  let P := {p : ι × ι' // q p.1 p.2 ≠ 0}
+  let k' : B → P × A → ℚ := fun β α => q α.1.1.1 α.1.1.2 * k β (α.1.1.1, α.2)
+  have e : (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a') fun β α => ∑ i, k β (i, α.2) * q i α.1) =
+      core_arithmetic_eq_of_matrix_zmod_lem s t ((TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a').tensorLiouvilleDef_10 (Prod.map (fun p : P => p.1.2) id)) k' := by
+    refine (core_arithmetic_eq_of_sum_lem_50 s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a') id _ fun f => sum_congr rfl fun β _ => ?_).symm
+    have hP (g : ι × ι' → ℚ) : ∑ p : P, q p.1.1 p.1.2 * g p.1 = ∑ p : ι × ι', q p.1 p.2 * g p := by
+      rw [← sum_subtype (univ.filter fun p : ι × ι' => q p.1 p.2 ≠ 0) (by simp) fun p => q p.1 p.2 * g p]
+      exact sum_filter_of_ne fun _ _ => left_ne_zero_of_mul
+    calc _ = ∑ p : P, q p.1.1 p.1.2 * ∑ ω, k β (p.1.1, ω) * f β (p.1.2, ω) := by
+          simp only [Fintype.sum_prod_type, mul_sum, k', mul_assoc, Prod.map, id]
+      _ = _ := by
+          rw [hP fun p => ∑ ω, k β (p.1, ω) * f β (p.2, ω), Fintype.sum_prod_type_right, Fintype.sum_prod_type]
+          refine sum_congr rfl fun i' _ => ?_
+          simp only [mul_sum, sum_mul]
+          exact sum_comm.trans (sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring)
+  have h₁ := (core_arithmetic_prop_lem_3928 (s := s) (TensorLiouvilleTellNs.Loc.core_arithmetic_eq_lem_114 t) (TensorLiouvilleTellNs.core_arithmetic_eq_lem_3086 a' fun p : P => p.1.2) k').IsAbsExistsPred156
+  have h₂ := core_arithmetic_prop_lem_730 (s := s) (Relation.ReflTransGen.refl (a := t)) (TensorLiouvilleTellNs.core_arithmetic_eq_lem_24836 fun p : P => h _ _ p.2) k'
+  have h₃ := log_exp_le_of_norm_lem_4 F s t a (fun p : P => p.1.1) (fun p => q p.1.1 p.1.2) k hR ha hG
+  have h₄ : Real.log (Fintype.card P) ≤ Real.log (Fintype.card (ι × ι')) := by
+    rcases (Fintype.card P).eq_zero_or_pos with h0 | h0
+    · rw [h0, Nat.cast_zero, Real.log_zero]
+      exact Real.log_natCast_nonneg _
+    · exact Real.log_le_log (Nat.cast_pos.2 h0) (Nat.cast_le.2 (Fintype.card_subtype_le _))
+  have h₅ := CoreArithmeticNs3752.exp_ne_zero_lem_4 F G (core_arithmetic_eq_of_matrix_zmod_lem s t (TensorLiouvilleTellNs.core_arithmetic_eq_lem_17920 a) k)
+  rw [e]
+  refine ((h₁.trans h₂).combinatorics_graph_le_lem_722 F hG).trans (h₃.trans ?_)
+  gcongr
+
+end PlacedTensorLiouville.LiouvilleMeasureExtraction

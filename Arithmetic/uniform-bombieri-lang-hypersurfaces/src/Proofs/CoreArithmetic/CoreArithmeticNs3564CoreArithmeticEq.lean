@@ -1,0 +1,24 @@
+module
+public import Proofs.CoreArithmetic.ArtinGaloisNs1506CoreArithmeticNe
+public import Proofs.AbelianHeights.ArtinGaloisNs1506AbelianHeightsEq
+public import Proofs.AbelianHeights.ArtinGaloisNs1506MvpolyPolyDeriv
+public import Proofs.PolynomialRings.ArtinGaloisNs1506CoeffSumMem
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs1506TotDegSum
+public import Proofs.PolynomialRings.ArtinGaloisNs1506AbelianHeightsEq
+public import Proofs.ArtinGalois.ArtinGaloisNs1506GaloisEq14
+public import Proofs.ArtinGalois.ArtinGaloisNs1506DerivAbsZmod
+public import Proofs.CoreArithmetic.ArtinGaloisNs1506LogLe1140
+public import Proofs.AbelianHeights.ArtinGaloisNs1506SuppCoeffMem
+public import Proofs.CoreArithmetic.ArtinGaloisNs1506CoreArithmetic3492
+
+@[expose] public section
+
+namespace Corollaries.CoreArithmeticNs3564
+
+open ArtinGaloisNs1506 in
+theorem core_arithmetic_eq_lem_22102 : IsAbelianHeightsEqPred674 :=
+  core_arithmetic_prop_lem_3492 core_arithmetic_eq_lem_18772 matrix_zmod_eq_lem_6 abelian_heights_eq_lem_288
+    polynomial_rings_eq_lem_1638 combinatorics_graph_eq_lem_5306 polynomial_rings_eq_lem_7392 artin_galois_eq_lem_4786
+    artin_galois_eq_lem_7042 core_arithmetic_eq_lem_4220 abelian_heights_eq_lem_1034
+
+end Corollaries.CoreArithmeticNs3564

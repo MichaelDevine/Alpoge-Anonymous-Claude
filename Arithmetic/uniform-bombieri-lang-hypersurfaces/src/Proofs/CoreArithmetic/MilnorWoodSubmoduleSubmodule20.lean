@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.MilnorWoodWittSubspaceEq
+import Proofs.CoreArithmetic.MatrixLinearNs110SubmoduleSubmodule20
+
+namespace Arithmetic2.MilnorWood
+
+theorem submoduleSubmoduleDef_20 : PolynomialRingsNs1216 := MatrixLinearNs110.submoduleSubmoduleDef_20 witt_subspace_eq_of_mvpoly_poly_lem_350 core_arithmetic_eq_lem_19542 positivity
+
+end Arithmetic2.MilnorWood

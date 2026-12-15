@@ -1,0 +1,18 @@
+import Proofs.WittSubspace.PolynomialRingsNs70DegEqMvpoly
+import Proofs.PolynomialRings.PolynomialRingsNs70SuppMvpolyPoly
+import Proofs.AbelianHeights.PolynomialRingsNs70AbelianHeights594
+import Proofs.AbelianHeights.PolynomialRingsNs70AbelianHeightsEq
+import Proofs.CoreArithmetic.PolynomialRingsNs70CoreArithmeticLe
+import Proofs.MatrixLinear.PolynomialRingsNs70Empty
+import Proofs.PolynomialRings.PolynomialRingsNs70ConvexMeasureLe
+import Proofs.PolynomialRings.PolynomialRingsNs70PolynomialRingsLe
+import Proofs.AbelianHeights.PolynomialRingsNs70DiscrAbsLe
+
+namespace Arithmetic2.AbelianHeightsStateNs
+open PolynomialRingsNs70
+
+theorem core_arithmetic_eq_lem_17548 : IsAbelianHeightsEqPred666 := fun dual vertical relation simple matrix_linear_dvd_of_ideal_prime_lem fibre val_fld_32 =>
+  abelian_heights_eq_lem_2504 dual vertical matrix_linear_dvd_of_ideal_prime_lem fibre val_fld_32 card_supp_le_lem_2 polynomial_rings_eq_lem_108 log_height_abs_eq_lem_2 (abelian_heights_eq_lem_2210 log_height_abs_eq_lem_2)
+    core_arithmetic_le_lem_840 matrix_linear_eq_lem_6614 (polynomial_rings_eq_lem_532 relation (polynomial_rings_eq_lem_610 relation simple))
+
+end Arithmetic2.AbelianHeightsStateNs

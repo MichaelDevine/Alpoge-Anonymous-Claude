@@ -1,0 +1,25 @@
+import Proofs.CoreArithmetic.MilnorWoodSubmoduleSubmodule20
+import Proofs.ConvexMeasure.PolynomialRingsNs966MatrixLinearEq
+import Proofs.CoreArithmetic.PolynomialRingsNs966MatrixLinearEq
+import Proofs.PolynomialRings.PolynomialRingsNs966ValuesPolynomialRingsEq
+import Proofs.ArtinGalois.PolynomialRingsNs966PointsArtinGaloisNonempty
+
+namespace Arithmetic2.MilnorWood
+open MatrixLinearNs110 PolynomialRingsNs966
+
+theorem core_arithmetic_eq_lem_2752 : InjValStruct :=
+  have h := core_arithmetic_prop_lem_1492
+  have deriv_sum_eq_of_coeff_lem := schemes_curves_eq_lem_180
+  have common := convex_measure_eq_lem_2838 witt_subspace_eq_of_mvpoly_poly_lem_350
+  have MatrixLinearNs2798 := polynomial_rings_eq_lem_6970 h.IsMvpolyPolyAbsEventuallyPred complex_analytic_eq_lem_46
+  have proj := matrix_linear_mem_lem_2498 witt_subspace_eq_of_mvpoly_poly_lem_350 common
+  have primeDef_50 := norm_exists_lem_114 convex_measure_eq_lem_2794 common mvpoly_poly_eq_lem_84
+    (polynomial_rings_eq_lem_2002 (schemes_curves_eq_lem_3558 deriv_sum_eq_of_coeff_lem) mvpoly_poly_eq_lem_84) core_arithmetic_exists_lem_60 polynomial_rings_eq_lem_3218 proj
+  artin_galois_eq_lem_652 deriv_sum_eq_of_coeff_lem (abs_exists_lem_302 h.mvpoly_poly_exists_lem_94 deriv_sum_eq_of_coeff_lem (artin_galois_eq_lem_5082 h.val_fld_3556) schemes_curves_eq_lem_1828
+      (ArtinGaloisNs1102 schemes_curves_eq_lem_1828) ideal_abs_ne_zero_lem) (SchemesCurvesNs476 deriv_sum_eq_of_coeff_lem schemes_curves_eq_lem_1828 schemes_curves_eq_lem_196) MatrixLinearNs208
+    matrix_linear_mem_lem_1456 (polynomial_rings_eq_lem_3618 witt_subspace_eq_of_mvpoly_poly_lem_350 h.cover complex_analytic_eq_lem_46 MatrixLinearNs2798 (polynomial_rings_eq_lem_5818 complex_analytic_eq_lem_46 MatrixLinearNs2798)
+      (polynomial_rings_eq_lem_4822 h.bounded complex_analytic_eq_lem_46) (matrix_linear_eq_lem_650 h.abelian_heights_le_lem_190 h.artin_galois_ne_lem_98 complex_analytic_eq_lem_46))
+    proj primeDef_50 core_arithmetic_eq_lem_25520 (polynomial_rings_eq_lem_324 witt_subspace_eq_of_mvpoly_poly_lem_350 (matrix_linear_eq_lem_590 witt_subspace_eq_of_mvpoly_poly_lem_350) primeDef_50 core_arithmetic_eq_lem_25520)
+    (core_arithmetic_eq_lem_24258 witt_subspace_eq_of_mvpoly_poly_lem_350 (convex_measure_eq_lem_1336 witt_subspace_eq_of_mvpoly_poly_lem_350 core_arithmetic_eq_lem_19542 common)) (core_arithmetic_eq_lem witt_subspace_eq_of_mvpoly_poly_lem_350 core_arithmetic_eq_lem_19542) positivity
+
+end Arithmetic2.MilnorWood

@@ -1,0 +1,18 @@
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmetic764
+import Proofs.ComplexAnalytic.ProjectiveVarietiesMvpolyPolyIdeal
+import Proofs.PolynomialRings.ProjectiveVarietiesCoreArithmeticEq
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart12
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart13
+import Proofs.PolynomialRings.ProjectiveVarietiesPolynomialRingsEqPart11
+import Proofs.CoreArithmetic.SmoothHypersurfacesCoreArithmetic2436
+
+namespace ProjectiveVarieties
+
+theorem core_arithmetic_prop_lem_590 : CoreArithmeticStruct84 := ⟨core_arithmetic_eq_lem_4056, polynomial_rings_eq_lem_6318, polynomial_rings_eq_lem_5444, polynomial_rings_eq_lem_4502⟩
+
+theorem core_arithmetic_eq_lem_136 {a b : ℕ} (ha : 0 < a) (hm : MatrixLinearNs206 a b) : (ArtinGaloisNs1736 a b ∧ Szpiro a b) ∧ IsMvpolyPolyIdealExistsPred154 a b :=
+  complex_analytic_prop_lem_44 ha hm SmoothHypersurfaces.core_arithmetic_prop_lem_2436 SmoothHypersurfaces.core_arithmetic_prop_lem_590 SmoothHypersurfaces.core_arithmetic_eq_lem_19960
+    (Arithmetic2.Hyperbolic.core_arithmetic_prop_lem_2590.val_fld_2710 SmoothHypersurfaces.core_arithmetic_eq_lem_19960.val_fld_860 SmoothHypersurfaces.core_arithmetic_eq_lem_19960.IsMvpolyPolyAbsEventuallyPred)
+    (SmoothHypersurfaces.CoreArithmeticNs3214.core_arithmetic_eq_lem_18732 SmoothHypersurfaces.CoreArithmeticNs3214.core_arithmetic_eq_lem_22030) core_arithmetic_prop_lem_764 core_arithmetic_prop_lem_2436 core_arithmetic_prop_lem_3072 core_arithmetic_prop_lem_590
+
+end ProjectiveVarieties

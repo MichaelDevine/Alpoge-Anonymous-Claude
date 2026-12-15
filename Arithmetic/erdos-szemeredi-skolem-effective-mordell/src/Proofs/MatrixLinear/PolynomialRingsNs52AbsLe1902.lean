@@ -1,0 +1,381 @@
+import Proofs.WittSubspace.PolynomialRingsNs52PolynomialRingsNs1084
+import Proofs.MatrixLinear.WittSubspaceLawsNs8LawsMatrixLinear706
+import Proofs.WittSubspace.WittSubspaceNs60WittSubspaceLePart2
+
+noncomputable section
+namespace Arithmetic2.V.EffectiveForm.PolynomialRingsNs52
+open NumberField Module Arithmetic2.V.WittSubspaceNs60 Arithmetic2.V.WittSubspaceNs60.WittSubspaceLawsNs8
+open Arithmetic2.WittSubspaceNs70 (logHeightFinrankDef_2 discrLogAbsDef_6)
+open Fintype (card)
+
+private theorem abs_le_lem_1902 {G : ℕ → ℕ} (hG : CoreArithmeticNs3170 G) (j x : ℕ) : x ≤ G^[j] x := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    rw [Function.iterate_succ_apply']
+    have h1 : G^[j] x ≤ (G^[j] x + 2) ^ (G^[j] x + 2) :=
+      (Nat.le_add_right _ 2).trans (Nat.lt_pow_self (by omega)).le
+    exact ih.trans (h1.trans (hG.2 _))
+
+private theorem matrix_linear_le_lem_2014 {G G' : ℕ → ℕ} (h : Lift G G') (n : ℕ) :
+    81 * (n + 1) ^ 4 ≤ G' n := by
+  have hG := h.1
+  have h1 : (n + 2) ^ 2 ≤ G n :=
+    (Nat.pow_le_pow_right (by omega) (by omega)).trans (hG.2 n)
+  have h2 : 3 * (n + 1) ≤ G n + 2 := by nlinarith
+  have h3 : (G n + 2) ^ 4 ≤ G (G n) :=
+    (Nat.pow_le_pow_right (by omega) (by nlinarith)).trans (hG.2 (G n))
+  have h4 : G (G n) ≤ G^[99] n := by
+    rw [show 99 = 97 + 2 from rfl, Function.iterate_add_apply]
+    exact abs_le_lem_1902 hG 97 _
+  calc 81 * (n + 1) ^ 4 = (3 * (n + 1)) ^ 4 := by ring
+    _ ≤ (G n + 2) ^ 4 := Nat.pow_le_pow_left h2 4
+    _ ≤ G' n := h3.trans (h4.trans (h.2 n))
+
+private theorem combinatorics_graph_le_of_finrank_lem_6 (d : ℕ) (F : Type) [Field F] [NumberField F]
+    (hd : finrank ℚ F = d) (x : 𝓞 F) (m : ℤ) (hm : m ≠ 0) :
+    ∃ y : 𝓞 F, (m : 𝓞 F) ∣ x - y ∧
+      logHeightFinrankDef_2 y ≤ artinGaloisDef m + (2 * (d : ℝ) * (primitiveElementConstant d : ℝ) + d) * discrLogAbsDef_6 F := by
+  have witt_subspace_eq_of_mvpoly_poly_lem_350 := finrank_lt_lem_84
+  obtain ⟨θ, f, Δ, co, hT⟩ := witt_subspace_le_lem_752 F d hd
+  have hD : 1 ≤ discrLogAbsDef_6 F := discr_abs_le_lem_18 witt_subspace_eq_of_mvpoly_poly_lem_350
+  have hK : logHeightFinrankDef_2 θ ≤ (primitiveElementConstant d : ℝ) * discrLogAbsDef_6 F := hT.hθ
+  have hΔ : artinGaloisDef Δ ≤ (primitiveElementConstant d : ℝ) * discrLogAbsDef_6 F := hT.prop_fld_2086
+  have h_ne_zero_hyp_1882 : Δ * m ≠ 0 := mul_ne_zero hT.ne hm
+  set q : Fin d → ℤ := fun a => co x a / (Δ * m) with hq
+  set y : 𝓞 F := x - (m : 𝓞 F) * ∑ a : Fin d, q a • θ ^ (a : ℕ) with hy
+  refine ⟨y, ⟨∑ a : Fin d, q a • θ ^ (a : ℕ), by rw [hy]; ring⟩, ?_⟩
+  have key : y * (Δ : 𝓞 F) = ∑ a : Fin d, (co x a % (Δ * m)) • θ ^ (a : ℕ) := by
+    have e1 : ∑ a : Fin d, (co x a % (Δ * m)) • θ ^ (a : ℕ) =
+        ∑ a : Fin d, co x a • θ ^ (a : ℕ) -
+          ∑ a : Fin d, (Δ * m * q a) • θ ^ (a : ℕ) := by
+      rw [← Finset.sum_sub_distrib]
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      rw [← sub_smul, Int.emod_def]
+    have e2 : ∑ a : Fin d, (Δ * m * q a) • θ ^ (a : ℕ) =
+        (Δ : 𝓞 F) * ((m : 𝓞 F) * ∑ a : Fin d, q a • θ ^ (a : ℕ)) := by
+      rw [Finset.mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl (fun a _ => ?_)
+      simp only [zsmul_eq_mul]
+      push_cast
+      ring
+    rw [e1, ← hT.coord x, e2, hy]
+    ring
+  have h_le_hyp_10234 : (Δ : 𝓞 F) ≠ 0 := Int.cast_ne_zero.mpr hT.ne
+  have h1 := finrank_le_lem_92 witt_subspace_eq_of_mvpoly_poly_lem_350 y h_le_hyp_10234
+  rw [hd, combinatorics_graph_eq_lem_2140 witt_subspace_eq_of_mvpoly_poly_lem_350] at h1
+  have h_abs_hyp_36 : ∀ a ∈ (Finset.univ : Finset (Fin d)),
+      logHeightFinrankDef_2 ((co x a % (Δ * m)) • θ ^ (a : ℕ)) ≤ artinGaloisDef Δ + artinGaloisDef m + d * logHeightFinrankDef_2 θ := by
+    intro a _
+    have r1 := witt_subspace_le_lem_138 witt_subspace_eq_of_mvpoly_poly_lem_350 (co x a % (Δ * m)) (θ ^ (a : ℕ))
+    have r2 : artinGaloisDef (co x a % (Δ * m)) ≤ artinGaloisDef (Δ * m) := by
+      apply log_abs_le_lem_16
+      have hn := Int.emod_nonneg (co x a) h_ne_zero_hyp_1882
+      have hl := Int.emod_lt (co x a) h_ne_zero_hyp_1882
+      have : |co x a % (Δ * m)| ≤ |Δ * m| := by
+        rw [abs_of_nonneg hn, ← Int.natCast_natAbs]; exact hl.le
+      exact_mod_cast this
+    have matrix_linear_le_lem_238 := log_abs_le_lem_66 Δ m
+    have matrix_linear_le_lem_1950 := abs_le_lem_486 witt_subspace_eq_of_mvpoly_poly_lem_350 θ a
+    have val_fld_864 : (a : ℝ) * logHeightFinrankDef_2 θ ≤ d * logHeightFinrankDef_2 θ :=
+      mul_le_mul_of_nonneg_right (by exact_mod_cast a.isLt.le) (log_height_ne_zero_lem_4 witt_subspace_eq_of_mvpoly_poly_lem_350 θ)
+    linarith
+  have hB : 0 ≤ artinGaloisDef Δ + artinGaloisDef m + d * logHeightFinrankDef_2 θ := by
+    have := log_le_lem_1324 Δ; have := log_le_lem_1324 m
+    have := mul_nonneg (Nat.cast_nonneg d : (0 : ℝ) ≤ d) (log_height_ne_zero_lem_4 witt_subspace_eq_of_mvpoly_poly_lem_350 θ)
+    linarith
+  have h2 := card_sum_le_lem_26 witt_subspace_eq_of_mvpoly_poly_lem_350 Finset.univ _ hB h_abs_hyp_36
+  rw [← key, Finset.card_univ, Fintype.card_fin] at h2
+  have core_arithmetic_eq_lem_3242 : ((d : ℝ) - 1) * artinGaloisDef Δ ≤ d * artinGaloisDef Δ := by nlinarith [log_le_lem_1324 Δ]
+  have h_det_mem_hyp : (d : ℝ) * artinGaloisDef Δ ≤ d * ((primitiveElementConstant d : ℝ) * discrLogAbsDef_6 F) :=
+    mul_le_mul_of_nonneg_left hΔ (Nat.cast_nonneg d)
+  have h_le_hyp_10174 : (d : ℝ) * logHeightFinrankDef_2 θ ≤ d * ((primitiveElementConstant d : ℝ) * discrLogAbsDef_6 F) :=
+    mul_le_mul_of_nonneg_left hK (Nat.cast_nonneg d)
+  have h_le_hyp_12744 : (d : ℝ) ≤ d * discrLogAbsDef_6 F := le_mul_of_one_le_right (Nat.cast_nonneg d) hD
+  nlinarith
+
+private theorem combinatorics_graph_le_lem_428 (d : ℕ) :
+    2 * (d : ℝ) * (primitiveElementConstant d : ℝ) + d ≤ 81 * ((d : ℝ) + 1) ^ 4 := by
+  simp only [primitiveElementConstant]
+  push_cast
+  have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  nlinarith [pow_nonneg hd 2, pow_nonneg hd 3, pow_nonneg hd 4]
+
+private theorem matrix_linear_eq_lem_12518 {G G' : ℕ → ℕ} (h : Lift G G') : FinrankStruct148 G' := by
+  intro F _ _ x m hm
+  obtain ⟨y, hy, hle⟩ := combinatorics_graph_le_of_finrank_lem_6 _ F rfl x m hm
+  refine ⟨y, hy, hle.trans ?_⟩
+  have hD : 0 ≤ discrLogAbsDef_6 F := zero_le_one.trans (discr_abs_le_lem_18 finrank_lt_lem_84)
+  have h1 := combinatorics_graph_le_lem_428 (finrank ℚ F)
+  have h2 : (81 * ((finrank ℚ F : ℝ) + 1) ^ 4) ≤ G' (finrank ℚ F) := by
+    exact_mod_cast matrix_linear_le_lem_2014 h (finrank ℚ F)
+  gcongr
+  exact h1.trans h2
+
+private theorem matrix_linear_le_lem_1292 (d k : ℕ) :
+    ((d : ℝ) + 1) * (primitiveElementConstant d : ℝ) + 2 * d + (k * d : ℕ) + 2 + d * (primitiveElementConstant d : ℝ) + 3 * (k * d : ℕ) +
+      2 * d + max (2 * (d : ℝ) * (primitiveElementConstant d : ℝ) + d) 0 + 3 ≤ 81 * (((d + k : ℕ) : ℝ) + 1) ^ 4 := by
+  have hd : (0 : ℝ) ≤ d := Nat.cast_nonneg d
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  rw [max_eq_left (by positivity)]
+  simp only [primitiveElementConstant]
+  push_cast
+  have h1 : ((d : ℝ) + 1) ^ 4 + 4 * ((d : ℝ) + 1) ^ 3 * k ≤ ((d : ℝ) + k + 1) ^ 4 := by
+    nlinarith [pow_nonneg hk 2, pow_nonneg hk 3, pow_nonneg hk 4, mul_nonneg hd hk,
+      mul_nonneg (pow_nonneg hd 2) hk, mul_nonneg (pow_nonneg hd 2) (pow_nonneg hk 2),
+      mul_nonneg hd (pow_nonneg hk 2), mul_nonneg hd (pow_nonneg hk 3)]
+  nlinarith [pow_nonneg hd 2, pow_nonneg hd 3, pow_nonneg hd 4, mul_nonneg hd hk,
+    mul_nonneg (pow_nonneg hd 2) hk, mul_nonneg (pow_nonneg hd 3) hk]
+
+private theorem finrank_matrix_log_exists_lem (indep : WittSubspaceWeightNs10.Core.MatrixDetCardStruct) (d : ℕ)
+    (μ : Type) [Fintype μ] [DecidableEq μ] : ∃ C : ℝ, C ≤ 81 * (((d + card μ : ℕ) : ℝ) + 1) ^ 4 ∧
+    ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ (y : μ → 𝓞 F) (w : ℕ) (L Y : ℝ),
+    0 ≤ L → (∀ i, logHeightFinrankDef_2 (y i) ≤ Y) → L + Y + C * discrLogAbsDef_6 F ≤ Real.log w →
+    (∀ c : μ → 𝓞 F, (∀ i, logHeightFinrankDef_2 (c i) ≤ L) → ∑ i, c i * y i = 0 → c = 0) →
+      ∃ (t : μ → 𝓞 F) (v : μ → μ → 𝓞 F),
+        (Matrix.of fun b i => t b * y i + (w : 𝓞 F) * v b i).det ≠ 0 ∧
+        ∀ b i, logHeightFinrankDef_2 (t b * y i + (w : 𝓞 F) * v b i) ≤ Real.log w - L / 2 + C * discrLogAbsDef_6 F ∧
+          logHeightFinrankDef_2 (t b) ≤ 2 * Real.log w ∧ logHeightFinrankDef_2 (v b i) ≤ 2 * Real.log w := by
+  classical
+  have witt_subspace_eq_of_mvpoly_poly_lem_350 := finrank_lt_lem_84
+  set ArtinGaloisNs842 : ℝ := 2 * (d : ℝ) * (primitiveElementConstant d : ℝ) + d with h_step_hyp_29712
+  set M : ℕ := Fintype.card (μ × Fin d) with hM
+  set K : ℝ := (primitiveElementConstant d : ℝ) with hK
+  set C1 : ℝ := (d + 1) * K + 2 * d + M + 2 with val_fld_5610
+  set h_step_hyp_5560 : ℝ := max ArtinGaloisNs842 0 with h_step_hyp_3890
+  refine ⟨C1 + d * K + 3 * M + 2 * d + h_step_hyp_5560 + 3, ?_, ?_⟩
+  · have hMk : M = card μ * d := by rw [hM, Fintype.card_prod, Fintype.card_fin]
+    rw [val_fld_5610, hMk]
+    exact matrix_linear_le_lem_1292 d (card            μ)
+  intro F _ _ hd y w L Y hL hY hw hrel
+  set C : ℝ := C1 + d * K + 3 * M + 2 * d + h_step_hyp_5560 + 3 with hC
+  set D : ℝ := discrLogAbsDef_6 F with h_step_hyp_8568
+  have hD : 1 ≤ D := discr_abs_le_lem_18 witt_subspace_eq_of_mvpoly_poly_lem_350
+  have hK0 : 0 ≤ K := Nat.cast_nonneg _
+  have prop_fld_1538 : (0 : ℝ) ≤ M := Nat.cast_nonneg _
+  have core_arithmetic_exists_lem_828 : (0 : ℝ) ≤ d := Nat.cast_nonneg _
+  have h_le_hyp_13376 : 0 ≤ h_step_hyp_5560 := le_max_right _ _
+  have h_le_hyp_4646 : ArtinGaloisNs842 ≤ h_step_hyp_5560 := le_max_left _ _
+  have h_le_hyp_13714 : (d + 1) * K * D + (2 * d + M + 2) ≤ C1 * D := by
+    have := mul_le_mul_of_nonneg_left hD (show (0 : ℝ) ≤ 2 * d + M + 2 by positivity)
+    rw [val_fld_5610]
+    nlinarith [mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ d + 1 by positivity) hK0)
+      (show (0 : ℝ) ≤ D - 1 by linarith)]
+  have h_le_hyp_12362 : 0 ≤ C1 * D := by
+    have := mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ d + 1 by positivity) hK0)
+      (show (0 : ℝ) ≤ D by linarith)
+    linarith
+  have h_step_hyp_17312 : C * D = C1 * D + d * K * D + 3 * M * D + 2 * d * D + h_step_hyp_5560 * D + 3 * D := by
+    rw [hC]; ring
+  have h_step_hyp_43588 : (M : ℝ) ≤ M * D := le_mul_of_one_le_right prop_fld_1538 hD
+  have h_le_hyp_12744 : (d : ℝ) ≤ d * D := le_mul_of_one_le_right core_arithmetic_exists_lem_828 hD
+  have h_le_hyp_1746 : 0 ≤ d * K * D := mul_nonneg (mul_nonneg core_arithmetic_exists_lem_828 hK0) (by linarith)
+  have h_le_hyp_7138 : ArtinGaloisNs842 * D ≤ h_step_hyp_5560 * D := mul_le_mul_of_nonneg_right h_le_hyp_4646 (by linarith)
+  have h_le_hyp_4156 : 0 ≤ h_step_hyp_5560 * D := mul_nonneg h_le_hyp_13376 (by linarith)
+  rcases isEmpty_or_nonempty μ with hμ | ⟨⟨i0⟩⟩
+  · refine ⟨fun _ => 0, fun _ _ => 0, ?_, fun b => isEmptyElim b⟩
+    rw [Matrix.det_isEmpty]
+    exact one_ne_zero
+  have h_mem_hyp_2608 : 0 ≤ Y := (log_height_ne_zero_lem_4 witt_subspace_eq_of_mvpoly_poly_lem_350 (y i0)).trans (hY i0)
+  have hw1 : 1 ≤ w := by
+    rcases Nat.eq_zero_or_pos w with h | h
+    · exfalso
+      rw [h, Nat.cast_zero, Real.log_zero] at hw
+      linarith
+    · exact h
+  have h_step_hyp_28538 : (1 : ℝ) ≤ w := by exact_mod_cast hw1
+  have h_exp_hyp_116 : Real.exp (Real.log w) = w := Real.exp_log (by linarith)
+  have hw0 : (w : 𝓞 F) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
+  have h_log_height_eq_hyp_10 : logHeightFinrankDef_2 (w : 𝓞 F) = Real.log w := by
+    have := combinatorics_graph_eq_lem_2140 witt_subspace_eq_of_mvpoly_poly_lem_350 (F := F) (w : ℤ)
+    rwa [Int.cast_natCast, log_abs_eq_lem_2 hw1] at this
+  have h_log_le_hyp_998 : 0 ≤ Real.log w := Real.log_nonneg h_step_hyp_28538
+  set B : ℕ := ⌊Real.exp (L - C1 * D)⌋₊ with h_step_hyp_21066
+  rcases Nat.eq_zero_or_pos B with hB0 | h_lt_hyp_1470
+  ·
+    have h_ne_zero_hyp_538 : L < C1 * D := by
+      have h1 := Nat.floor_eq_zero.mp hB0
+      have h2 : L - C1 * D < 0 := Real.exp_lt_exp.mp (by rw [Real.exp_zero]; exact h1)
+      linarith
+    refine ⟨fun _ => 0, fun b i => if b = i then 1 else 0, ?_, ?_⟩
+    · have hdiag :
+          (Matrix.of fun b i => (0 : 𝓞 F) * y i + (w : 𝓞 F) * (if b = i then 1 else 0)) =
+          Matrix.diagonal (fun _ => (w : 𝓞 F)) := by
+        ext b i
+        by_cases matrix_linear_eq_lem_7622 : b = i
+        · simp [matrix_linear_eq_lem_7622]
+        · simp [matrix_linear_eq_lem_7622]
+      simp only
+      rw [hdiag, Matrix.det_diagonal, Finset.prod_const]
+      exact pow_ne_zero _ hw0
+    · intro b i
+      simp only
+      refine ⟨?_, ?_, ?_⟩
+      · by_cases matrix_linear_eq_lem_7622 : b = i
+        · rw [ite_eq_left matrix_linear_eq_lem_7622, zero_mul, zero_add, mul_one, h_log_height_eq_hyp_10]
+          linarith
+        · rw [ite_eq_right matrix_linear_eq_lem_7622, zero_mul, zero_add, mul_zero, log_height_eq_zero_lem_14 witt_subspace_eq_of_mvpoly_poly_lem_350]
+          linarith
+      · rw [log_height_eq_zero_lem_14 witt_subspace_eq_of_mvpoly_poly_lem_350]
+        linarith
+      · by_cases matrix_linear_eq_lem_7622 : b = i
+        · rw [ite_eq_left matrix_linear_eq_lem_7622, witt_subspace_eq_zero_lem_246 witt_subspace_eq_of_mvpoly_poly_lem_350]
+          linarith
+        · rw [ite_eq_right matrix_linear_eq_lem_7622, log_height_eq_zero_lem_14 witt_subspace_eq_of_mvpoly_poly_lem_350]
+          linarith
+  have hB1 : 1 ≤ B := h_lt_hyp_1470
+  have h_discr_finrank_eq_hyp_2 : (1 : ℝ) ≤ B := by exact_mod_cast hB1
+  have h_eq_hyp_8844 : (B : ℝ) ≤ Real.exp (L - C1 * D) := Nat.floor_le (Real.exp_pos _).le
+  have h_exp_hyp_22 : Real.exp (L - C1 * D) < B + 1 := Nat.lt_floor_add_one _
+  have h_log_le_hyp_1030 : Real.log B ≤ L - C1 * D := (Real.log_le_iff_le_exp (by linarith)).mpr h_eq_hyp_8844
+  obtain ⟨θ, f, Δ, co, hT⟩ := witt_subspace_le_lem_752 F d hd
+  have hθ : logHeightFinrankDef_2 θ ≤ K * D := hT.hθ
+  have h_ne_zero_hyp_2022 := log_height_ne_zero_lem_4 witt_subspace_eq_of_mvpoly_poly_lem_350 θ
+  have hind := MatrixLinearNs2584.lin_indep_eq_lem_12 d θ hT.indep
+  have h_step_hyp_47216 : Real.log B + (d + 1) * primitiveElementConstant d * discrLogAbsDef_6 F + 2 * d ≤ L := by
+    have : Real.log B + (d + 1) * K * D + 2 * d ≤ L := by linarith
+    exact this
+  have hsize :
+      (Fintype.card (μ × Fin d) : ℝ) * B * Real.exp (Y + (d + 1) * primitiveElementConstant d * discrLogAbsDef_6 F) < w := by
+    have h1 : (M : ℝ) ≤ Real.exp M := by linarith [Real.add_one_le_exp (M : ℝ)]
+    have h2 : (M : ℝ) * B ≤ Real.exp M * Real.exp (L - C1 * D) :=
+      mul_le_mul h1 h_eq_hyp_8844 (by linarith) (Real.exp_pos _).le
+    have h3 : (M : ℝ) + (L - C1 * D) + (Y + (d + 1) * K * D) < Real.log w := by linarith
+    calc (Fintype.card (μ × Fin d) : ℝ) * B * Real.exp (Y + (d + 1) * primitiveElementConstant d * discrLogAbsDef_6 F)
+        = (M : ℝ) * B * Real.exp (Y + (d + 1) * K * D) := rfl
+      _ ≤ Real.exp M * Real.exp (L - C1 * D) * Real.exp (Y + (d + 1) * K * D) :=
+          mul_le_mul_of_nonneg_right h2 (Real.exp_pos _).le
+      _ = Real.exp (M + (L - C1 * D) + (Y + (d + 1) * K * D)) := by
+          rw [← Real.exp_add, ← Real.exp_add]
+      _ < Real.exp (Real.log w) := Real.exp_lt_exp.mpr h3
+      _ = w := h_exp_hyp_116
+  have h_eq_hyp_6396 := matrix_linear_prop_of_log_exp_lem witt_subspace_eq_of_mvpoly_poly_lem_350 hT y w B hB1 hY hsize h_step_hyp_47216 hrel
+  have hU : ∀ m : μ × Fin d → ℤ,
+      (w : ℤ) • m ∈ (IsMatrixLinearIffPred66 y w).comap (matrixLinearDef_706 (d := d) θ) := by
+    intro m
+    rw [AddSubgroup.mem_comap, matrix_linear_eq_lem_7488]
+    refine ⟨0, matrixLinearDef_706 θ m, fun i => ?_⟩
+    rw [zero_mul, zero_add, matrix_linear_prop_of_sum_lem_104, matrix_linear_prop_of_sum_lem_104, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun a _ => ?_)
+    rw [Pi.smul_apply, smul_eq_mul, zsmul_eq_mul, zsmul_eq_mul]
+    push_cast
+    ring
+  obtain ⟨v, h_mem_hyp_4258, diff_det_eq_of_matrix_lem_6, h_step_hyp_9184⟩ :=
+    indep (μ × Fin d) ((IsMatrixLinearIffPred66 y w).comap (matrixLinearDef_706 (d := d) θ)) w B
+    (by omega) (by omega) hU h_eq_hyp_6396
+  rw [← hM] at h_step_hyp_9184
+  obtain ⟨e, he⟩ := matrix_det_ne_zero_of_sum_lem_12 hind hd v diff_det_eq_of_matrix_lem_6
+  have h_exists_hyp_354 : ∀ k : μ, ∃ t : 𝓞 F, ∃ u : μ → 𝓞 F,
+      ∀ i, t * y i + (w : 𝓞 F) * u i = matrixLinearDef_706 θ (v (e k)) i := by
+    intro k
+    have := h_mem_hyp_4258 (e k)
+    rwa [AddSubgroup.mem_comap, matrix_linear_eq_lem_7488] at this
+  choose P U hP using h_exists_hyp_354
+  have hres : ∀ k : μ, ∃ t : 𝓞 F,
+      ((w : ℤ) : 𝓞 F) ∣ P k - t ∧ logHeightFinrankDef_2 t ≤ artinGaloisDef (w : ℤ) + ArtinGaloisNs842 * D :=
+    fun k => combinatorics_graph_le_of_finrank_lem_6 d F hd (P k) (w : ℤ) (by exact_mod_cast (by omega : w ≠ 0))
+  choose T h_step_hyp_21222 h_step_hyp_48750 using hres
+  choose Q hQ using h_step_hyp_21222
+  have hentry : ∀ k i,
+      T k * y i + (w : 𝓞 F) * (U k i + Q k * y i) = matrixLinearDef_706 θ (v (e k)) i := by
+    intro k i
+    have h1 := hP k i
+    have h2 := hQ k
+    rw [Int.cast_natCast] at h2
+    rw [← h1]
+    linear_combination (-(y i)) * h2
+  have h_le_hyp_5604 : ∀ k p, |(v (e k) p : ℝ)| ≤ Real.exp (Real.log w + 2 * M + (C1 * D - L) / 2) := by
+    intro k p
+    refine (h_step_hyp_9184 (e k) p).trans ?_
+    set z : ℝ := M + (C1 * D - L) / 2 with hz
+    have hsq : Real.sqrt ((M : ℝ) / B) ≤ Real.exp z := by
+      rw [← Real.sqrt_sq (Real.exp_pos z).le]
+      apply Real.sqrt_le_sqrt
+      have e1 : Real.exp z ^ 2 = Real.exp (2 * M) * Real.exp (C1 * D - L) := by
+        rw [sq, ← Real.exp_add, ← Real.exp_add]
+        congr 1
+        rw [hz]
+        ring
+      have e2 : Real.exp (L - C1 * D) * Real.exp (C1 * D - L) = 1 := by
+        rw [← Real.exp_add]
+        simp
+      have matrix_linear_eq_lem_9940 : 2 * (M : ℝ) + 1 ≤ Real.exp (2 * M) := by
+        linarith [Real.add_one_le_exp (2 * (M : ℝ))]
+      have hu := Real.exp_pos (C1 * D - L)
+      have h5 : 1 ≤ 2 * B * Real.exp (C1 * D - L) := by
+        have h_le_hyp_14014 : Real.exp (L - C1 * D) ≤ 2 * B := by linarith
+        have h_eq_hyp_8202 := mul_le_mul_of_nonneg_right h_le_hyp_14014 hu.le
+        linarith
+      rw [e1, div_le_iff₀ (by linarith)]
+      have core_arithmetic_eq_lem_23628 : (M : ℝ) ≤ M * (2 * B * Real.exp (C1 * D - L)) := le_mul_of_one_le_right prop_fld_1538 h5
+      have h_dvd_hyp_98 : 0 ≤ Real.exp (C1 * D - L) * B := by positivity
+      have h7 : (2 * M + 1) * (Real.exp (C1 * D - L) * B) ≤
+          Real.exp (2 * M) * (Real.exp (C1 * D - L) * B) :=
+        mul_le_mul_of_nonneg_right matrix_linear_eq_lem_9940 h_dvd_hyp_98
+      have matrix_linear_eq_lem_662 : (2 * (M : ℝ) + 1) * (Real.exp (C1 * D - L) * B) =
+          M * (2 * B * Real.exp (C1 * D - L)) + Real.exp (C1 * D - L) * B := by ring
+      have matrix_linear_eq_lem_8308 : Real.exp (2 * M) * Real.exp (C1 * D - L) * B =
+          Real.exp (2 * M) * (Real.exp (C1 * D - L) * B) := by ring
+      rw [matrix_linear_eq_lem_8308]
+      linarith
+    have h1 : (M : ℝ) + 1 ≤ Real.exp M := Real.add_one_le_exp _
+    have h2 : ((M : ℝ) + 1) * Real.sqrt ((M : ℝ) / B) ≤ Real.exp M * Real.exp z :=
+      mul_le_mul h1 hsq (Real.sqrt_nonneg _) (Real.exp_pos _).le
+    calc (w : ℝ) * (((M : ℝ) + 1) * Real.sqrt ((M : ℝ) / B))
+        ≤ Real.exp (Real.log w) * (Real.exp M * Real.exp z) := by
+          rw [h_exp_hyp_116]
+          exact mul_le_mul_of_nonneg_left h2 (by linarith)
+      _ = Real.exp (Real.log w + 2 * M + (C1 * D - L) / 2) := by
+          rw [← Real.exp_add, ← Real.exp_add]
+          congr 1
+          rw [hz]
+          ring
+  have h_step_hyp_50100 : ∀ k i, logHeightFinrankDef_2 (matrixLinearDef_706 θ (v (e k)) i) ≤ Real.log w - L / 2 + (C - 1) * D := by
+    intro k i
+    have h_step_hyp_4904 : 0 ≤ Real.log w + 2 * M + (C1 * D - L) / 2 := by linarith
+    have h1 := matrix_linear_le_of_exp_abs_lem witt_subspace_eq_of_mvpoly_poly_lem_350 θ (v (e k)) i h_step_hyp_4904 (fun a => h_le_hyp_5604 k (i, a))
+    have h2 : (d : ℝ) * logHeightFinrankDef_2 θ ≤ d * (K * D) := mul_le_mul_of_nonneg_left hθ core_arithmetic_exists_lem_828
+    have h3 : (C - 1) * D = C * D - D := by ring
+    linarith
+  refine ⟨T, fun k i => U k i + Q k * y i, ?_, ?_⟩
+  · have h_eq_hyp_8270 : (Matrix.of fun k i => T k * y i + (w : 𝓞 F) * (U k i + Q k * y i)) =
+        Matrix.of fun k i => matrixLinearDef_706 θ (v (e k)) i := by
+      exact Matrix.ext fun k i => hentry k i
+    rw [h_eq_hyp_8270]
+    exact he
+  · intro k i
+    have val_fld_5822 : logHeightFinrankDef_2 (T k) ≤ Real.log w + ArtinGaloisNs842 * D := by
+      have := h_step_hyp_48750 k
+      rwa [log_abs_eq_lem_2 hw1] at this
+    have h_step_hyp_5276 : logHeightFinrankDef_2 (T k * y i) ≤ Real.log w + ArtinGaloisNs842 * D + Y := by
+      linarith [polynomial_rings_le_lem_316 witt_subspace_eq_of_mvpoly_poly_lem_350 (T k) (y i), hY i]
+    refine ⟨?_, ?_, ?_⟩
+    · rw [hentry]
+      have := h_step_hyp_50100 k i
+      have h3 : (C - 1) * D = C * D - D := by ring
+      linarith
+    · linarith
+    · have hmul := matrix_linear_le_lem_1440 witt_subspace_eq_of_mvpoly_poly_lem_350 hw1 (U k i + Q k * y i)
+      have hsub : (w : 𝓞 F) * (U k i + Q k * y i) = matrixLinearDef_706 θ (v (e k)) i + -(T k * y i) := by
+        rw [← hentry]
+        ring
+      have h1 := witt_subspace_le_lem_850 witt_subspace_eq_of_mvpoly_poly_lem_350 (matrixLinearDef_706 θ (v (e k)) i) (-(T k * y i))
+      rw [combinatorics_graph_eq_lem_1380 witt_subspace_eq_of_mvpoly_poly_lem_350] at h1
+      have h2 := h_step_hyp_50100 k i
+      have h3 : (C - 1) * D = C * D - D := by ring
+      have h4 : max (logHeightFinrankDef_2 (matrixLinearDef_706 θ (v (e k)) i)) (logHeightFinrankDef_2 (T k * y i)) ≤
+          max (Real.log w - L / 2 + (C - 1) * D) (Real.log w + ArtinGaloisNs842 * D + Y) := max_le_max h2 h_step_hyp_5276
+      rw [hsub] at hmul
+      have h5 : max (Real.log w - L / 2 + (C - 1) * D) (Real.log w + ArtinGaloisNs842 * D + Y) + 1 ≤
+          2 * Real.log w := by
+        rcases max_cases (Real.log w - L / 2 + (C - 1) * D) (Real.log w + ArtinGaloisNs842 * D + Y) with
+          ⟨h, _⟩ | ⟨h, _⟩ <;>
+          rw [h] <;> linarith
+      linarith
+
+theorem matrix_linear_eq_lem_722 : IsWittSubspaceEqPred916 := fun indep _ _ h =>
+  ⟨matrix_linear_eq_lem_12518 h, fun d μ _ _ => by
+    obtain ⟨C, hC, hP⟩ := finrank_matrix_log_exists_lem indep d μ
+    exact ⟨C, hC.trans (by exact_mod_cast matrix_linear_le_lem_2014 h _), hP⟩⟩
+
+end Arithmetic2.V.EffectiveForm.PolynomialRingsNs52

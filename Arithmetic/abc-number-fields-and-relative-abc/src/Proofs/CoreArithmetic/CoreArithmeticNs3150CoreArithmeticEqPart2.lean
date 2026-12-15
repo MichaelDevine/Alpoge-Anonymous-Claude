@@ -1,0 +1,16 @@
+import Proofs.WittSubspace.DRingConvexMeasureNs1494
+import Proofs.WittSubspace.DCarryWittMvpolyPolyPart2
+import Proofs.WittSubspace.DDefsArtinGaloisNs1316
+import Proofs.WittSubspace.WittSubspaceNs372PrimeEqPred54
+import Proofs.WittSubspace.FAuxFinPlaceIdealPart2
+import Proofs.CombinatoricsGraph.FNormLe1184Part2
+import Proofs.PolynomialRings.PolynomialRingsNs1256HP2
+import Proofs.CoreArithmetic.CoreArithmeticNs190CoreArithmeticEqPart11
+import Proofs.CoreArithmetic.CoreArithmeticNs190ComputableEq276Part2
+import Proofs.CoreArithmetic.AllDegreesFormFinrankLog14Part2
+
+namespace Arithmetic2.Variants.CoreArithmeticNs3150
+
+def IsCoreArithmeticEqPred2852 : Prop := AllDegreesForm.IsCoreArithmeticEqPred2564
+
+end Arithmetic2.Variants.CoreArithmeticNs3150

@@ -1,0 +1,51 @@
+module
+public import Proofs.PolynomialRings.AbelianHeightsMvpolyPolyPred84
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRingsNs838
+public import Proofs.CombinatoricsGraph.AbelianHeightsMvpolyPolyStruct124
+public import Proofs.PolynomialRings.AbelianHeightsTotDegLePart2
+public import Proofs.MatrixLinear.AbelianHeightsDerivTotDeg
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEq
+public import Proofs.PolynomialRings.AbelianHeightsSuppCoeffMvpoly
+public import Proofs.MatrixLinear.AbelianHeightsMatrixLinearExistsPart2
+public import Proofs.PolynomialRings.AbelianHeightsMvpolyPolyEqPart3
+public import Proofs.ArtinGalois.AbelianHeightsArtinGalois3010
+public import Proofs.CoreArithmetic.AbelianHeightsArtinGalois432
+public import Proofs.ArtinGalois.AbelianHeightsMvpolyPoly946
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRingsEqPart17
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRingsEqPart14
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRingsEqPart23
+public import Proofs.PolynomialRings.AbelianHeightsIdealNeZero
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRings638
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmetic2410
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_prop_lem_3620 :
+    MvpolyPolyTotDegStruct22 polynomialRingsDef_918 polynomialRingsDef_102 :=
+  core_arithmetic_prop_lem_324 supp_coeff_tot_deg_mem_lem polynomial_rings_lt_lem_4
+    mvpoly_poly_ne_zero_lem_66 polynomial_rings_eq_lem_1428
+
+theorem core_arithmetic_eq_lem_12154 : IsComputableExistsPred226 :=
+  core_arithmetic_prop_lem_3510 supp_coeff_tot_deg_mem_lem polynomial_rings_lt_lem_4
+    mvpoly_poly_ne_zero_lem_66 polynomial_rings_eq_lem_1428
+
+theorem core_arithmetic_eq_lem_16716 :
+    PrimeStruct84 (polynomialRingsDef_720 polynomialRingsDef_918)
+      (polynomialRingsDef_484 polynomialRingsDef_918 polynomialRingsDef_102) (fun _ _ => 0) :=
+  core_arithmetic_eq_lem_3250 supp_coeff_tot_deg_mem_lem polynomial_rings_lt_lem_4
+    mvpoly_poly_ne_zero_lem_66 polynomial_rings_eq_lem_1428 matrix_linear_eq_lem_4810
+
+theorem core_arithmetic_eq_lem_24210 : IsComputableExistsPred168 :=
+  core_arithmetic_prop_lem_728 supp_coeff_tot_deg_mem_lem polynomial_rings_lt_lem_4
+    mvpoly_poly_ne_zero_lem_66 polynomial_rings_eq_lem_1428 matrix_linear_eq_lem_4810
+
+theorem core_arithmetic_eq_lem_19754 : IsPolynomialRingsExistsPred168 :=
+  core_arithmetic_prop_lem_2410 polynomial_rings_eq_lem_538 polynomial_rings_eq_lem_1232
+    matrix_linear_eq_lem_6522 mvpoly_poly_eq_lem_714 artin_galois_eq_lem_8374
+    nat_deg_exists_lem_6 artin_galois_eq_lem_3622 supp_coeff_tot_deg_mem_lem
+    polynomial_rings_lt_lem_4 polynomial_rings_eq_lem_4516 polynomial_rings_eq_lem_6550
+    polynomial_rings_eq_lem_3792 polynomial_rings_eq_lem_3472
+
+end Arithmetic2.AbelianHeights

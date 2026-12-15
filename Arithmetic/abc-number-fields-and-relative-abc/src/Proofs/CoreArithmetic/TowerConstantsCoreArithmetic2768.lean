@@ -1,0 +1,59 @@
+import Proofs.CoreArithmetic.Arithmetic2CardLePred122Part2
+import Proofs.CoreArithmetic.GCoreArithmeticEqPart9
+import Proofs.ConvexMeasure.GFiniteConvexMeasureMemPart3
+import Proofs.ConvexMeasure.GPrimePrimeZmodStructPart2
+import Proofs.CoreArithmetic.GModWittSubspaceNs122Part3
+import Proofs.ConvexMeasure.MatrixLinearNs1650CombinatoricsGraphNs34
+import Proofs.CoreArithmetic.GAbs300Part2
+import Proofs.ConvexMeasure.MatrixLinearNs1650ConvexMeasure238
+import Proofs.ConvexMeasure.HeightsCardEventually6
+import Proofs.ConvexMeasure.HeightsMeasurableEq70
+import Proofs.PolynomialRings.ConstantTuplePolynomialRings454
+import Proofs.MatrixLinear.ConstantTupleAbs420Part2
+import Proofs.MatrixLinear.ConstantTupleFinrankLeSubmodule
+import Proofs.WittSubspace.WittSubspaceNs1048RingConvexMeasureLt
+import Proofs.PolynomialRings.ConstantTupleMvpolyPolyNePart2
+import Proofs.CoreArithmetic.ConstantTupleCoreArithmeticEqPart3
+import Proofs.MatrixLinear.ConstantTupleSubmodulePrime4
+import Proofs.MatrixLinear.ConstantTupleMatrixLinearMemPart2
+import Proofs.MatrixLinear.PolynomialRingsNs940PointMatrixLinearMem
+import Proofs.MatrixLinear.ConstantTupleMatrixLinear1070Part2
+import Proofs.WittSubspace.ConstantTuplePrimeCoeffLt
+import Proofs.WittSubspace.ConstantTupleGenWittSubspaceWittPart2
+import Proofs.MatrixLinear.ConstantTupleChainMatrixLinearEqPart2
+import Proofs.WittSubspace.WittSubspaceNs738WittEq70
+import Proofs.PolynomialRings.Arithmetic2MvpolyPolySupp
+import Proofs.WittSubspace.Arithmetic2WittPrime26Part2
+import Proofs.WittSubspace.WittSubspaceNs1048IdealEq354
+import Proofs.WittSubspace.WittSubspaceNs882WittSubspace22
+import Proofs.CoreArithmetic.Arithmetic2SchemesCurvesEq
+import Proofs.PolynomialRings.Arithmetic2HouseSchemesCurvesEq
+import Proofs.WittSubspace.FLogNormPart2
+import Proofs.PolynomialRings.WittSubspaceNs70PolyPolynomialRingsPolyPart2
+import Proofs.CombinatoricsGraph.FNormLe1184Part2
+import Proofs.WittSubspace.FAuxFinPlaceIdealPart2
+import Proofs.PolynomialRings.FPolynomialRingsNePart2
+import Proofs.CoreArithmetic.FIdealNormIdeal
+import Proofs.PolynomialRings.AMatrixLinear134
+import Proofs.PolynomialRings.AMvpolyPoly726
+import Proofs.WittSubspace.WittSubspaceNs372PrimeEqPred54
+import Proofs.WittSubspace.WittSubspaceNs372RingMatrixLinearExpansion
+import Proofs.PolynomialRings.AArtinGaloisStruct12
+import Proofs.PolynomialRings.AGenSuppSumMem
+import Proofs.PolynomialRings.PolynomialRingsNs940MvpolyPolyExists
+import Proofs.MatrixLinear.AMatrixLinearLePart3
+import Proofs.CoreArithmetic.ConstantFamilyCoreArithmeticEq
+import Proofs.PolynomialRings.EConstantM
+import Proofs.CoreArithmetic.CoreArithmeticNs3364CoreArithmeticLePart24
+import Proofs.CoreArithmetic.CoreArithmeticNs3278
+import Proofs.CoreArithmetic.CoreArithmeticNs3364CoreArithmetic3032Part2
+import Proofs.CoreArithmetic.CoreArithmeticNs156CoreArithmetic2210Part3
+import Proofs.PolynomialRings.Arithmetic2MvpolyPolyCard
+
+namespace Arithmetic2.TowerConstants
+open E WittSubspaceNs70
+
+def coreArithmeticDef_2768 (F : ℕ → ℕ → ℕ) (a k : ℕ) : ℕ :=
+  (10 ^ 4 * k ^ 8 * (F (6 * a ^ 2) (1000 * k ^ 8) + 1)) ^ 2
+
+end Arithmetic2.TowerConstants

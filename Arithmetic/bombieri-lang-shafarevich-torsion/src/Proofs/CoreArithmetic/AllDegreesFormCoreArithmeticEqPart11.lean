@@ -1,0 +1,14 @@
+import Proofs.CoreArithmetic.Frames2CoreArithmetic1418
+import Proofs.WittSubspace.WittSubspaceNs702AbsEq532
+import Proofs.WittSubspace.WittSubspaceNs702FramesWittSubspace538
+import Proofs.WittSubspace.Frames2WittSubspaceEqPart2
+import Proofs.WittSubspace.Frames2WittCoeffEq808
+import Proofs.CoreArithmetic.Frames2SumLeMatrix
+
+namespace Arithmetic2.AllDegreesForm
+open WittSubspaceNs702 WittSubspaceNs702.Frames2
+
+theorem core_arithmetic_eq_lem_1026 : IsWittSubspaceEqPred32 :=
+  core_arithmetic_prop_lem_1418 abs_eq_lem_532 witt_subspace_exists_lem_102 witt_subspace_eq_zero_lem_42 witt_subspace_eq_lem_2910 core_arithmetic_eq_lem_658
+
+end Arithmetic2.AllDegreesForm

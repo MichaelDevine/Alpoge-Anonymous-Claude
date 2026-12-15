@@ -1,0 +1,33 @@
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticLePart5
+import Proofs.CoreArithmetic.MatrixLinearNs1664ExpLe378
+import Proofs.PolynomialRings.MatrixLinearNs1664PrimeTotDegLe
+import Proofs.CoreArithmetic.MatrixLinearNs1664LogLe1618
+import Proofs.WittSubspace.MatrixLinearNs1664PolynomialRings672
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticLe
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticLePart3
+import Proofs.MatrixLinear.MatrixLinearNs1664MatrixLinearMem
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticEq
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticLePart2
+import Proofs.WittSubspace.MatrixLinearNs1664WittSubspaceEqPart2
+import Proofs.WittSubspace.MatrixLinearNs1664MvpolyPolyTot
+import Proofs.CoreArithmetic.MatrixLinearNs1664CoreArithmeticLePart4
+import Proofs.MatrixLinear.MatrixLinearNs1664LemmasMatrixLinearMem
+import Proofs.WittSubspace.MatrixLinearNs1664WittSubspaceEq
+import Proofs.PolynomialRings.MatrixLinearNs1664PolynomialRingsEq
+import Proofs.PolynomialRings.MatrixLinearNs1664MatrixLinearLe
+import Proofs.MatrixLinear.MatrixLinearNs1664MatrixLinearEq
+
+namespace Arithmetic2
+open MatrixLinearNs1664
+
+theorem MatrixLinearNs1664.core_arithmetic_eq_lem_20224 (j : ℕ) (hj : 2 ≤ j) : IsLogCoprimeLePred2 j (abelianHeightsDef_622 coreArithmeticDef_2280 j) :=
+  core_arithmetic_eq_lem_688 core_arithmetic_eq_lem_24642 core_arithmetic_eq_lem_288 (matrix_linear_eq_lem_6944 WittSubspaceNs392.core_arithmetic_eq_lem_5490 PolynomialRingsNs1992.elim)
+    (witt_subspace_eq_lem_1380 polynomial_rings_le_lem_1620 (polynomial_rings_eq_lem_7254 core_arithmetic_eq_lem_14082)
+      (matrix_linear_le_lem_1214 witt_subspace_eq_lem_1610 (witt_subspace_eq_lem_1622 witt_subspace_eq_lem_1610 (witt_subspace_eq_lem_2168 witt_subspace_eq_lem_448 polynomial_rings_eq_lem_284))))
+    _ core_arithmetic_le_lem_4150 j hj
+
+theorem core_arithmetic_eq_lem_16352 : AbcStatement.IsCoreArithmeticEqPred820 := (core_arithmetic_prop_lem_3978 core_arithmetic_eq_lem_20224 IsCardLePred44 computable_eq_lem_584 core_arithmetic_lt_lem_258).1
+
+theorem core_arithmetic_eq_lem_5828 : AbcStatement.IsLogCoprimeLePred6 := (core_arithmetic_prop_lem_3978 core_arithmetic_eq_lem_20224 IsCardLePred44 computable_eq_lem_584 core_arithmetic_lt_lem_258).2
+
+end Arithmetic2

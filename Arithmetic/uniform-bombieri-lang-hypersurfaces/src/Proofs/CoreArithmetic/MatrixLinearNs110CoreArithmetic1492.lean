@@ -1,0 +1,29 @@
+import Proofs.CoreArithmetic.MatrixLinearNs110CoreArithmeticEqPart3
+import Proofs.SchemesCurves.Log2SchemesCurvesIff
+import Proofs.SchemesCurves.Log2PolynomialRingsAbs
+import Proofs.SchemesCurves.Log2SchemesCurvesScheme
+import Proofs.SchemesCurves.MatrixLinearNs414IdealMem196
+import Proofs.CoreArithmetic.HyperbolicCoreArithmetic3774
+import Proofs.PolynomialRings.HyperbolicPolynomialRingsEqPart2
+import Proofs.PolynomialRings.HyperbolicPolynomialRingsNs628
+import Proofs.PolynomialRings.HyperbolicPolynomialRingsLePart2
+import Proofs.PolynomialRings.HyperbolicSumLe16
+import Proofs.CombinatoricsGraph.HyperbolicMvpolyPolyCoeffPart2
+import Proofs.ComplexAnalytic.HyperbolicAnalyticDiffOn
+import Proofs.PolynomialRings.PolynomialRingsNs1936AbelianHeights36
+import Proofs.CoreArithmetic.HyperbolicCoreArithmeticEqPart6
+
+namespace Arithmetic2.MilnorWood.MatrixLinearNs110
+open Hyperbolic
+
+theorem core_arithmetic_prop_lem_1492 : Algebraic2 where
+  val_fld_3556 := Log2.schemes_curves_eq_lem_2974 Log2.polynomial_rings_prop_of_abs_lem_12 Log2.schemes_curves_eq_lem_520 schemes_curves_eq_lem_1868
+    (Log2.schemes_curves_eq_lem_128 core_arithmetic_eq_lem_6474)
+  mvpoly_poly_exists_lem_94 := polynomial_rings_eq_lem_6748
+  cover := polynomial_rings_eq_lem_3178
+  IsMvpolyPolyAbsEventuallyPred := ArtinGaloisNs1302
+  bounded := polynomial_rings_eq_lem_3194 ArtinGaloisNs1302
+  abelian_heights_le_lem_190 := combinatorics_graph_eq_lem_6016 complex_analytic_eq_lem_178 ArtinGaloisNs1302
+  artin_galois_ne_lem_98 := core_arithmetic_eq_lem_6402 polynomial_rings_eq_lem_4134
+
+end Arithmetic2.MilnorWood.MatrixLinearNs110

@@ -1,0 +1,27 @@
+module
+public import Proofs.PolynomialRings.AbelianHeightsPolynomialRings690
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmeticEqPart5
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmetic1926
+public import Proofs.MatrixLinear.AbelianHeightsPolyDegEq
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEqPart3
+public import Proofs.CoreArithmetic.PolynomialRingsNs28CoreArithmeticEq
+public import Proofs.CoreArithmetic.MatrixLinearNs8CoreArithmeticEqPart2
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart5
+public import Proofs.CoreArithmetic.AbelianHeightsCoreArithmetic1468
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights
+
+theorem core_arithmetic_eq_lem_18724 : IsWittSubspaceExistsPred302 :=
+  core_arithmetic_prop_lem_1276 PolynomialRingsNs28.matrix_eq_lem_2376 PolynomialRingsNs28.core_arithmetic_eq_lem_10800 PolynomialRingsNs28.core_arithmetic_eq_lem_21122
+    PolynomialRingsNs28.core_arithmetic_eq_lem_13842 core_arithmetic_eq_lem_23646 core_arithmetic_eq_lem_13570
+
+theorem core_arithmetic_eq_lem_18758 : IsAbelianHeightsExistsPred128 := matrix_linear_eq_lem_1452 core_arithmetic_eq_lem_13570
+
+theorem core_arithmetic_eq_lem_16252 : IsWittSubspaceExistsPred146 :=
+  core_arithmetic_prop_lem_1468 Cone.IsMvpolyPolyWeightedHomogExistsPred
+    (polynomial_rings_exists_lem_26 core_arithmetic_eq_lem_18724 core_arithmetic_eq_lem_13570 CoreArithmeticNs758.core_arithmetic_eq_lem_14642 MatrixLinearNs8.core_arithmetic_eq_lem_12470)
+    MatrixLinearNs24.core_arithmetic_eq_lem_2924
+
+end Arithmetic2.AbelianHeights

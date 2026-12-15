@@ -1,0 +1,7 @@
+import Proofs.MatrixLinear.AllDegreesFormMatrixLinearCard
+
+namespace Arithmetic2.AllDegreesForm.CMFieldProperties
+
+theorem core_arithmetic_eq_lem_17358 : Arithmetic2.AllDegreesForm.IsWittSubspaceEqPred148 := Arithmetic2.AllDegreesForm.matrix_linear_eq_lem_7232
+
+end Arithmetic2.AllDegreesForm.CMFieldProperties

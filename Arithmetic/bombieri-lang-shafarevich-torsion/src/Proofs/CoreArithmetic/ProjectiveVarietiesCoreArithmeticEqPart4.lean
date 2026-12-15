@@ -1,0 +1,7 @@
+import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
+import Proofs.WittSubspace.SchemesCurvesNs650MvpolyPolyEq
+
+set_option autoImplicit false
+namespace ProjectiveVarieties
+theorem core_arithmetic_eq_lem_14268 : IsCoeffEqPred10 := SchemesCurvesNs650.all
+end ProjectiveVarieties

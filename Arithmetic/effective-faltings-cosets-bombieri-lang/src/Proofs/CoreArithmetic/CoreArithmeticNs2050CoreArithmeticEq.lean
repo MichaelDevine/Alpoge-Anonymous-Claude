@@ -1,0 +1,94 @@
+import Proofs.CoreArithmetic.ExplicitConstantsFormIntegerConstant
+import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs242CoreArithmetic2240
+
+namespace Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs2050
+
+open Corollaries
+
+theorem core_arithmetic_eq_lem_7230 : IsAbsNePred14 (abelianHeightsDef_24 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_14904 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_16950 : IsAbsNePred22 (abelianHeightsDef_698 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_9466 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_1852 : IsAbsNeZeroPred68 (abelianHeightsDef_658 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_8034 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_10868 : IsAbsNeZeroPred8 (abelianHeightsDef_658 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_11166 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_12720 : IsAbelianHeightsNeZeroPred46 (abelianHeightsDef_478 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_2348 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_11050 : IsAbelianHeightsNeZeroPred86 (abelianHeightsDef_330 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_19752 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem matrixSumDef : IsNormNeZeroPred20 (abelianHeightsDef_248 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_4344 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_eq_lem_8404 : IsProdNeZeroPred2 (abelianHeightsDef_774 ExplicitConstantsForm.integerConstant) :=
+  core_arithmetic_eq_lem_6612 _ ExplicitConstantsForm.core_arithmetic_eq_lem_4678
+
+theorem core_arithmetic_prop_lem_1122 :
+    IsDiscrFinrankAbsNeZeroPred10 (abelianHeightsDef_796 ExplicitConstantsForm.coreArithmeticDef_1928) ∧ IsDiscrFinrankAbsNeZeroPred4 (abelianHeightsDef_796 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  core_arithmetic_eq_lem_6378 _ ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_3156 :
+    IsDiscrFinrankAbsNeZeroPred (abelianHeightsDef_796 ExplicitConstantsForm.coreArithmeticDef_1928) ∧ IsDiscrFinrankAbsNeZeroPred8 (abelianHeightsDef_392 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  core_arithmetic_eq_lem_12994 _ ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_eq_lem_4566 : IsPrimeSpectrumIdealNormIdealNeZeroPred2 (abelianHeightsDef_520 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  core_arithmetic_eq_lem_1116 _ ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_1380 :
+    SzpiroFieldSharpWith (szpiroFieldSharpConst ExplicitConstantsForm.sharpConstant) ∧
+      JInvariantHeightFieldSharpWith (szpiroFieldSharpConst ExplicitConstantsForm.sharpConstant) :=
+  core_arithmetic_eq_lem_17478 _ ExplicitConstantsForm.core_arithmetic_eq_lem_22906
+
+theorem core_arithmetic_prop_lem_2458 :
+    GeneralisedSzpiroFieldSharpWith (szpiroFieldSharpConst ExplicitConstantsForm.sharpConstant) ∧
+      IsDiscrFinrankAbsNeZeroPred2 (abelianHeightsDef_710 ExplicitConstantsForm.sharpConstant) :=
+  core_arithmetic_eq_lem_14964 _ ExplicitConstantsForm.core_arithmetic_eq_lem_22906
+
+theorem core_arithmetic_prop_lem_2860 :
+    CoreArithmeticNs242.IsCoreArithmeticEqPred2990 (CoreArithmeticNs242.coreArithmeticDef_2240 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_14548 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_1314 :
+    CoreArithmeticNs242.IsCoreArithmeticEqPred1934 (CoreArithmeticNs242.coreArithmeticDef_2912 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_5610 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_796 :
+    CoreArithmeticNs242.IsCoreArithmeticEqPred1084 (CoreArithmeticNs242.coreArithmeticDef_2560 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_13690 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_1002 :
+    CoreArithmeticNs242.IsCoreArithmeticLePred228 (CoreArithmeticNs242.coreArithmeticDef_1998 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_prop_lem_430 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_2090 :
+    CoreArithmeticNs242.IsAbsLePred122 (CoreArithmeticNs242.coreArithmeticDef_316 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_prop_lem_3502 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_2442 :
+    CoreArithmeticNs242.IsCoreArithmeticEqPred524 (CoreArithmeticNs242.coreArithmeticDef_386 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_13222 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_130 :
+    CoreArithmeticNs242.IsCoreArithmeticLePred348 (CoreArithmeticNs242.IsSumLePred52 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.combinatorics_graph_prop_lem_1460 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_1290 :
+    CoreArithmeticNs242.IsCoprimeNcardCoeffLePred (CoreArithmeticNs242.coreArithmeticDef_720 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_14144 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_3958 :
+    CoreArithmeticNs242.IsCoreArithmeticLePred210 (CoreArithmeticNs242.coreArithmeticDef_1036 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_eq_lem_22162 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+theorem core_arithmetic_prop_lem_2718 :
+    CoreArithmeticNs242.IsCoreArithmeticEqPred246 (CoreArithmeticNs242.coreArithmeticDef_2046 ExplicitConstantsForm.coreArithmeticDef_1928) :=
+  CoreArithmeticNs242.core_arithmetic_prop_lem_1458 ExplicitConstantsForm.core_arithmetic_eq_lem_9692
+
+end Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs2050

@@ -1,0 +1,12 @@
+import Proofs.CoreArithmetic.DeductionWittSubspaceEq
+import Proofs.CoreArithmetic.CombinatoricsGraphNs618DegEq32
+
+namespace PlacedTensorLiouville.CombinatoricsGraphNs618
+end PlacedTensorLiouville.CombinatoricsGraphNs618
+open PlacedTensorLiouville.CombinatoricsGraphNs618
+
+namespace Deduction.TensorLiouvilleTellNs
+
+theorem core_arithmetic_eq_lem_24742 : Deduction.MatrixLinearNs104 := Deduction.core_arithmetic_eq_lem_21642 AnalyticZeroFree.all_number_fields_zero_free_above_half
+
+end Deduction.TensorLiouvilleTellNs

@@ -1,0 +1,17 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs3490CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.ConvexMeasureNs1152ConvexMeasureLt
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticEqPart3
+import Proofs.CoreArithmetic.CoreArithmeticNs808CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticEqPart4
+import Proofs.MatrixLinear.AllDegreesFormMatrixLinearLePart2
+import Proofs.CoreArithmetic.CoreArithmeticNs3626CoreArithmeticEqPart3
+
+namespace Arithmetic2.AllDegreesForm.CMFieldProperties
+
+theorem core_arithmetic_prop_lem_1030 :
+    IsPrimeExistsPred44 ∧ ConvexMeasureLiftNs ∧ IsMatrixPrimeZmodEqPred2 ∧ IsPrimeZmodEventuallyPred ∧ IsWittSubspaceEqPred148 ∧ IsWittSubspaceEqPred894 ∧
+      IsPolynomialRingsEqPred548 :=
+  ⟨CoreArithmeticNs3490.core_arithmetic_eq_lem_10008, ConvexMeasureNs1152.convex_measure_lt_lem_132, core_arithmetic_eq_lem_23816, CoreArithmeticNs808.core_arithmetic_eq_lem_6738, core_arithmetic_eq_lem_17358,
+    matrix_linear_eq_lem_8918, CoreArithmeticNs3626.core_arithmetic_eq_lem_2428⟩
+
+end Arithmetic2.AllDegreesForm.CMFieldProperties

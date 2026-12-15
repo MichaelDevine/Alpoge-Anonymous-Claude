@@ -1,0 +1,19 @@
+import Mathlib
+import Proofs.AbelianHeights.AbelianHeightsNs446AffineHeight
+import Proofs.AbelianHeights.AbelianHeightsNs446AbelianHeights78
+import Proofs.CoreArithmetic.FMvpolyPolySurj
+import Proofs.CoreArithmetic.CoreArithmeticNs3310CoreArithmeticEqPart4
+import Proofs.CoreArithmetic.CoreArithmeticNs3310CoreArithmeticEqPart3
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.CoreArithmeticNs3310
+
+theorem core_arithmetic_eq_lem_21326 : AbelianHeightsNs446.IsFinrankLogLePred4 := core_arithmetic_eq_lem_13452 AbelianHeightsNs446.F.mvpoly_poly_surj_iff_lem
+
+theorem core_arithmetic_eq_lem_14466 : AbelianHeightsNs446.IsFinrankLePred68 := core_arithmetic_eq_lem_18036 AbelianHeightsNs446.F.mvpoly_poly_surj_iff_lem
+
+theorem core_arithmetic_eq_lem_7836 : AbelianHeightsNs446.IsFinrankLePred34 := AbelianHeightsNs446.abelian_heights_eq_lem_836 core_arithmetic_eq_lem_14466 core_arithmetic_eq_lem_9402
+
+end AbelianHeightsNs446.CoreArithmeticNs3310

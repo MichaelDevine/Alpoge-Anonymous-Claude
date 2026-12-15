@@ -1,0 +1,27 @@
+import Proofs.PolynomialRings.AMatrixLinearLe
+import Proofs.MatrixLinear.AMvpolyPoly726
+import Proofs.CoreArithmetic.ACoreArithmeticExists
+import Proofs.ArtinGalois.ACoeffEqMvpoly
+import Proofs.WittSubspace.ACopyWittSubspaceEq
+import Proofs.WittSubspace.AWittSubspaceEqPart2
+import Proofs.WittSubspace.AMainWittEq70
+import Proofs.WittSubspace.AWittSubspaceEq
+import Proofs.WittSubspace.ADegWittSubspaceEq
+import Proofs.PolynomialRings.APolynomialRingsEq
+import Proofs.PolynomialRings.APolynomialRingsNe
+import Proofs.WittSubspace.AGenSuppSumMem
+import Proofs.PolynomialRings.ATotDegLe
+import Proofs.MatrixLinear.AAlgCoeffProdEq
+import Proofs.MatrixLinear.AGenSubmoduleLe110
+import Proofs.MatrixLinear.AMatrixLinearLe
+import Proofs.PolynomialRings.ASumProdMem
+
+namespace Arithmetic2.A
+
+theorem core_arithmetic_eq_lem_21770 : Arithmetic2.WittSubspaceNs70.MvpolyPolyPrimeStruct16 :=
+  polynomial_rings_prop_lem_1740 core_arithmetic_exists_lem_996 artin_galois_eq_lem_1132 witt_subspace_eq_lem_2094 witt_subspace_eq_lem_1460
+    (matrix_linear_prop_lem_2184 artin_galois_eq_lem_1132 witt_subspace_eq_lem_2134 witt_subspace_lt_lem_32 witt_subspace_eq_lem_2162 witt_subspace_eq_lem_1460 polynomial_rings_eq_lem_276
+      polynomial_rings_ne_zero_lem_318)
+    matrix_linear_eq_lem_1334 IsWittSubspaceLtPred matrix_linear_eq_lem_9406 matrix_linear_exists_lem_922 matrix_linear_eq_lem_13152 polynomial_rings_le_lem_1232
+
+end Arithmetic2.A

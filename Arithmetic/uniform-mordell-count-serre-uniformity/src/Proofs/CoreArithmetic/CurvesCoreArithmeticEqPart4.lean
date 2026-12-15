@@ -1,0 +1,15 @@
+module
+public import Proofs.ArtinGalois.CoreArithmeticNs3454LinIndepEq
+public import Proofs.ArtinGalois.CoreArithmeticNs3454FinrankNatDeg
+public import Proofs.ArtinGalois.CoreArithmeticNs3454ConstantsMvpolyPoly
+public import Proofs.CoreArithmetic.CoreArithmeticNs3454FractionsCoreArithmetic858
+
+@[expose] public section
+
+namespace Corollaries.Curves
+
+theorem core_arithmetic_eq_lem_2902 : Corollaries.Curves.LinIndepStruct14 :=
+  Arithmetic2.CoreArithmeticNs3454.artin_galois_eq_lem_9906 Arithmetic2.CoreArithmeticNs3454.artin_galois_eq_lem_2612 Arithmetic2.CoreArithmeticNs3454.artin_galois_eq_lem_4816
+    Arithmetic2.CoreArithmeticNs3454.core_arithmetic_eq_lem_1462
+
+end Corollaries.Curves

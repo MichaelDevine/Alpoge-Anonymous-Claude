@@ -1,0 +1,51 @@
+import Proofs.CoreArithmetic.SmoothCurvePolyFinrankProd
+import Proofs.AbelianHeights.SmoothCurveFinPlaceAbs
+
+noncomputable section
+namespace Arithmetic2.SmoothCurve
+open MilnorWood Module NumberField Polynomial
+
+theorem core_arithmetic_prop_lem_2756 {G G' : ℕ → ℕ} (fin : AbelianHeightsStruct172) (IsCombinatoricsGraphIffPred16 : SeparableNatDegStruct2) (le : ∀ s, G' s ≤ G s)
+    (lines : ∀ s : ℕ, ∀ n ≤ s, LineHeightWith n s (1 + 1 / (s + 1)) (1 + 1 / (s + 1)) (G s))
+    (primeDef_50 : ∀ s g n : ℕ, 0 < g → g + n ≤ s → FinrankStruct24 g n s (1 / (s + 1)) (G' s)) : DiscMordell G := by
+  intro s F _ _ P deg sum
+  have one : (1 : ℝ) ≤ finrank ℚ F := by exact_mod_cast finrank_pos
+  have key (B : ℕ) (hB : B ≤ G s) : bound (fin F P).toFinset (1 + 1 / (s + 1)) (1 + 1 / (s + 1)) B ≤
+      finrank ℚ F * ((1 + 1 / (s + 1)) * P.conductor_2 + G s) := by
+    rw [(finrank_eq_lem_336 (fin F P) _ _).2, mul_add (finrank ℚ F : ℝ)]
+    exact add_le_add le_rfl ((Nat.cast_le.2 hB).trans (le_mul_of_one_le_left (Nat.cast_nonneg _) one))
+  have good := (finrank_eq_lem_336 (fin F P) 0 0).1
+  refine ⟨fun E _ _ _ u f n α hu hf => ?_, fun j I pos hj hI => ?_⟩
+  · have card : n = P.degree_2 := by
+      rw [← (((IsCombinatoricsGraphIffPred16 F).1 P).2 u f hu).2, ← natDegree_map (algebraMap F E), hf, natDegree_finsetProd_X_sub_C_eq_card]
+      simp
+    have := (div_le_iff₀' (Nat.cast_pos.2 finrank_pos)).1
+      ((lines s n (by omega) F E P u f α _ deg hu hf good).trans (key _ le_rfl))
+    rwa [← mul_assoc, ← Nat.cast_mul, mul_comm (finrank F E), finrank_mul_finrank] at this
+  · obtain ⟨E, _, _, _, χ, μ, ν, h₁, h₂, h₃, h₄, h₅, h₆⟩ := primeDef_50 s _ _ pos sum F P j I _ deg rfl rfl hj hI good
+    exact ⟨E, _, ‹_›, _, χ, μ, ν, h₁, h₂, h₃, h₄, h₅,
+      h₆.trans (mul_le_mul_of_nonneg_left (key _ (le s)) (Nat.cast_nonneg _))⟩
+
+theorem core_arithmetic_eq_lem_24906 {G : ℕ → ℕ} (abelian_heights_prop_of_ideal_prime_lem_4 : IsCoreArithmeticLePred448) (matrix_linear_eq_lem_10600 : DiscMordell G) : SharpMordellWith G := by
+  rintro γ n hn hyp h ⟨Φ, ν, ν', s, r, k, c, core_arithmetic_eq_lem_17060, -, hk, val_exists_of_deriv_coeff_lem, all⟩
+  obtain ⟨c', hc⟩ := abelian_heights_prop_of_ideal_prime_lem_4 γ (n - 1) (by omega) Φ ν ν' s r k core_arithmetic_eq_lem_17060 hk val_exists_of_deriv_coeff_lem
+  refine ⟨c + c', fun d F _ _ deg le P gen card => ?_⟩
+  obtain ⟨w, hw, sum_ne_zero_of_abs_lem⟩ := all F P gen card
+  linarith [(abs_le.1 sum_ne_zero_of_abs_lem).2, hc F P w gen hw _ (matrix_linear_eq_lem_10600 d F P deg (by omega))]
+
+theorem core_arithmetic_le_lem_3312 {G : ℕ → ℕ} (h : ∀ b, b < G b) (b : ℕ) : G b ≤ V.EffectiveForm.jump G b := by
+  have le (n b : ℕ) : b ≤ G^[n] b := Function.id_le_iterate_of_id_le (fun b => (h b).le) n b
+  have pos : 0 < G^[99] b := ((Nat.zero_le b).trans_lt (h b)).trans_le (le 98 (G b))
+  obtain ⟨n, hn⟩ := Nat.exists_eq_add_one.2 pos
+  rw [V.EffectiveForm.jump, hn]
+  exact le n (G b)
+
+theorem core_arithmetic_le_lem_3188 (n b : ℕ) : nestedBound n b ≤ nestedBound (n + 1) b := by
+  have succ (n : ℕ) : nestedBound (n + 1) = V.EffectiveForm.jump (nestedBound n) := Function.iterate_succ_apply' _ _ _
+  have lt (n : ℕ) : ∀ b, b < nestedBound n b := by
+    induction n with
+    | zero => exact fun b => (Nat.le_add_right b 5).trans_lt (lt_ack_right _ _)
+    | succ n ih => exact fun b => succ n ▸ (ih b).trans_le (core_arithmetic_le_lem_3312 ih b)
+  exact succ n ▸ core_arithmetic_le_lem_3312 (lt n) b
+
+end Arithmetic2.SmoothCurve

@@ -1,0 +1,25 @@
+import Proofs.CoreArithmetic.WittSubspaceNs138DiscrLogAbs
+import Proofs.CoreArithmetic.AbelianHeightsNs338CoreArithmeticEqPart3
+import Proofs.WittSubspace.AbelianHeightsNs338WittSubspaceEq
+import Proofs.WittSubspace.AbelianHeightsNs338IdealNeZero
+import Proofs.AbelianHeights.AbelianHeightsNs338AbelianHeights492
+import Proofs.CoreArithmetic.AbcStatementSharpInequalityAllPart2
+import Proofs.PolynomialRings.WittSubspaceNs940PolynomialRingsLe
+import Proofs.PolynomialRings.WittSubspaceNs940PolynomialRingsEq
+import Proofs.CombinatoricsGraph.WittSubspaceNs940CombinatoricsGraphLe
+import Proofs.PolynomialRings.WittSubspaceNs940InjEq554
+
+namespace ExplicitBounds.PolynomialRingsNs1930.AbelianHeightsNs338
+open PolynomialRingsNs1930.WittSubspaceNs138
+
+theorem core_arithmetic_eq_lem_6200 (model : IsWittSubspaceEqPred100) : CoreArithmeticStruct30 :=
+  ⟨polynomial_rings_eq_lem_1288, polynomial_rings_eq_lem_7356, witt_subspace_eq_lem_3242, card_le_lem_790, model, abelian_heights_eq_lem_2256⟩
+
+theorem core_arithmetic_eq_lem_14656 : WittSubspaceNs940.ArtinGaloisConstantsNs2 WittSubspaceNs940.ArtinGaloisConstantsNs2.IsArtinGaloisLePred164 :=
+    fun _ _ _ _ _ _ S hd hX hdb hrel =>
+  WittSubspaceNs940.ArtinGaloisConstantsNs2.artin_galois_nonempty_lem_22 WittSubspaceNs940.polynomial_rings_lt_lem_240 WittSubspaceNs940.combinatorics_graph_eq_lem_1352
+      WittSubspaceNs940.polynomial_rings_eq_lem_4200 WittSubspaceNs940.core_arithmetic_le_lem_694 WittSubspaceNs940.nat_deg_eq_lem_72
+    (WittSubspaceNs940.combinatorics_graph_eq_lem_4220 WittSubspaceNs940.combinatorics_graph_eq_lem_1352 (WittSubspaceNs940.norm_le_lem_780
+        WittSubspaceNs940.polynomial_rings_eq_lem_4200)) (fun _ => le_rfl) S hd hX hdb hrel
+
+end ExplicitBounds.PolynomialRingsNs1930.AbelianHeightsNs338

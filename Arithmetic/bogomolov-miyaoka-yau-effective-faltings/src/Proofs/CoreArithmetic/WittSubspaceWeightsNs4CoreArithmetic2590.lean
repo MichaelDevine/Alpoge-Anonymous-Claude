@@ -1,0 +1,28 @@
+import Proofs.WittSubspace.WittSubspaceWeightsNs4CoreArithmeticEq
+import Proofs.CoreArithmetic.WittSubspaceWeightsNs4NormNeZero
+import Proofs.MatrixLinear.WittSubspaceWeightsNs4MatrixLinearEq
+import Proofs.WittSubspace.WittSubspaceWeightsNs4WittSubspace572
+import Proofs.WittSubspace.WittSubspaceWeightsNs4LogExpLt
+import Proofs.WittSubspace.WittSubspaceWeightsNs4WittSubspace284
+import Proofs.ConvexMeasure.WittSubspaceWeightsNs4MvpolyPolyMvpoly
+import Proofs.ConvexMeasure.WittSubspaceWeightsNs4NormLeAnalytic
+import Proofs.WittSubspace.WittSubspaceWeightsNs4InfiniteWittSubspaceIff
+import Proofs.MatrixLinear.WittSubspaceWeightsNs4MatrixLinear54
+import Proofs.CoreArithmetic.WittSubspaceWeightsNs4NormLe414
+
+namespace Arithmetic2.MilnorWood.WittSubspaceWeightsNs4
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_5642 := witt_subspace_eq_lem_3162
+  convergent := core_arithmetic_eq_lem_9478
+  val_fld_708 := core_arithmetic_eq_lem_3124
+  artin_galois_eq_lem_4804 := convex_measure_eq_lem_1908
+  card_le_lem_860 := MatrixLinearNs858
+  pull := matrix_linear_eq_lem_7854
+  val_fld_4884 := matrix_linear_eq_lem_3620
+  val_fld_1380 := convex_measure_eq_lem_1144
+  baseChange := witt_subspace_eq_lem_246
+  core_arithmetic_eq_lem_4318 := core_arithmetic_eq_lem_9324
+  val_fld_3428 := witt_subspace_eq_lem_3058
+
+end Arithmetic2.MilnorWood.WittSubspaceWeightsNs4

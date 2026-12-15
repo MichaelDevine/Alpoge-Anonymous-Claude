@@ -1,0 +1,10 @@
+module
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart60
+public import Proofs.ArtinGalois.CorollariesWittSubspaceEq
+
+namespace Corollaries
+
+public theorem core_arithmetic_eq_lem_2576 : PrimeSpectrumFinrankPrimeStruct14 :=
+  abelian_heights_eq_lem_1018 artin_galois_eq_lem_6280
+
+end Corollaries

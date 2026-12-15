@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.AbelianHeights.AbelianHeightsNs342AbsLe816
+import Proofs.CoreArithmetic.ArtinGaloisNs2648CoreArithmeticEq
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.C
+
+theorem core_arithmetic_eq_lem_13020 : AbelianHeightsNs446.C.IsValNeZeroPred10 := AbelianHeightsNs446.C.ArtinGaloisNs2648.core_arithmetic_eq_lem_13960 AbelianHeightsNs446.C.abelian_heights_ne_zero_lem_62
+theorem core_arithmetic_eq_lem_16198 : AbelianHeightsNs446.C.IsValNeZeroPred16 := AbelianHeightsNs446.C.ArtinGaloisNs2648.core_arithmetic_eq_lem_19304 AbelianHeightsNs446.C.abelian_heights_ne_zero_lem_62
+theorem core_arithmetic_eq_lem_7492 : AbelianHeightsNs446.C.IsValNeZeroPred8 := AbelianHeightsNs446.C.ArtinGaloisNs2648.core_arithmetic_eq_lem_8350 AbelianHeightsNs446.C.abelian_heights_ne_zero_lem_62
+
+end AbelianHeightsNs446.C

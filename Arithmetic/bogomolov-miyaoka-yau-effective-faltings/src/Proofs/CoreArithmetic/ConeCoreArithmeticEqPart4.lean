@@ -1,0 +1,62 @@
+import Proofs.CoreArithmetic.MilnorWoodSubmoduleSubmodule20
+import Proofs.CoreArithmetic.MilnorWoodCoreArithmeticEqPart6
+import Proofs.CoreArithmetic.CoreCoreArithmetic2590
+import Proofs.CoreArithmetic.WittSubspaceNs138CoreArithmetic2590
+import Proofs.MatrixLinear.PolynomialRingsNs50MatrixLinearLe
+import Proofs.ArtinGalois.ConePrime108
+import Proofs.ArtinGalois.ConeArtinGaloisEqPart2
+import Proofs.ArtinGalois.ConeArtinGalois2922
+import Proofs.MatrixLinear.ConeMatrixLinearEqPart3
+import Proofs.CoreArithmetic.ConeCoreArithmeticEqPart3
+import Proofs.MatrixLinear.ConeMatrixLinearEq
+import Proofs.PolynomialRings.ConeExpEq46
+import Proofs.CoreArithmetic.ConeCoreArithmeticExists
+import Proofs.ConvexMeasure.ConeMatrixLinearEq
+import Proofs.ConvexMeasure.ConeConvexMeasureNcard
+import Proofs.CoreArithmetic.ConeAlgebraCoreArithmeticLe
+import Proofs.CoreArithmetic.ConeDiscPolynomialRingsEq
+import Proofs.MatrixLinear.ConeWeightsSubmoduleEq404
+import Proofs.PolynomialRings.ConeValuesPolynomialRingsEqPart2
+import Proofs.ArtinGalois.ConePointsArtinGaloisNonempty
+import Proofs.ArtinGalois.ConeIff186
+import Proofs.ArtinGalois.ConeArtinGaloisEq
+import Proofs.PolynomialRings.ConeProdLe154
+import Proofs.PolynomialRings.ConePolynomialRingsEqPart2
+import Proofs.CoreArithmetic.ConeCoreArithmeticEq
+import Proofs.PolynomialRings.ConePolynomialRingsEqPart4
+import Proofs.ArtinGalois.ConeArtinGaloisLt
+
+namespace Arithmetic2.MilnorWood.Cone
+open MatrixLinearNs110
+
+theorem core_arithmetic_eq_lem_136 : PolynomialRingsStruct232 :=
+  have h := core_arithmetic_prop_lem_1492
+  have deriv_sum_eq_of_coeff_lem := schemes_curves_eq_lem_180
+  have common := convex_measure_eq_lem_2838 witt_subspace_eq_of_mvpoly_poly_lem_350
+  have MatrixLinearNs2798 := polynomial_rings_eq_lem_6970 h.IsMvpolyPolyAbsEventuallyPred complex_analytic_eq_lem_46
+  have proj := matrix_linear_mem_lem_2498 witt_subspace_eq_of_mvpoly_poly_lem_350 common
+  have levels := WittSubspaceNs138.core_arithmetic_prop_lem_22 witt_subspace_eq_of_mvpoly_poly_lem_350
+  ⟨witt_subspace_eq_of_mvpoly_poly_lem_350, core_arithmetic_eq_lem_19542, h.val_fld_3556, h.mvpoly_poly_exists_lem_94, deriv_sum_eq_of_coeff_lem, schemes_curves_eq_lem_1828, ArtinGaloisNs1102 schemes_curves_eq_lem_1828, ideal_abs_ne_zero_lem,
+    schemes_curves_eq_lem_196, SchemesCurvesNs476 deriv_sum_eq_of_coeff_lem schemes_curves_eq_lem_1828 schemes_curves_eq_lem_196, MatrixLinearNs208,
+    polynomial_rings_eq_lem_3618 witt_subspace_eq_of_mvpoly_poly_lem_350 h.cover complex_analytic_eq_lem_46 MatrixLinearNs2798 (polynomial_rings_eq_lem_5818 complex_analytic_eq_lem_46 MatrixLinearNs2798)
+      (polynomial_rings_eq_lem_4822 h.bounded complex_analytic_eq_lem_46) (matrix_linear_eq_lem_650 h.abelian_heights_le_lem_190 h.artin_galois_ne_lem_98 complex_analytic_eq_lem_46),
+    proj, norm_exists_lem_114 convex_measure_eq_lem_2794 common mvpoly_poly_eq_lem_84
+      (polynomial_rings_eq_lem_2002 (schemes_curves_eq_lem_3558 deriv_sum_eq_of_coeff_lem) mvpoly_poly_eq_lem_84) core_arithmetic_exists_lem_60 polynomial_rings_eq_lem_3218 proj,
+    core_arithmetic_eq_lem_25520, common,
+    convex_measure_eq_lem_3574 witt_subspace_eq_of_mvpoly_poly_lem_350 (mvpoly_poly_norm_ne_zero_lem witt_subspace_eq_of_mvpoly_poly_lem_350.core_arithmetic_eq_lem_13762.coreArithmeticDef_1122 witt_subspace_eq_of_mvpoly_poly_lem_350.val_fld_2378 convex_measure_eq_lem_2794),
+    convex_measure_eq_lem_6350 witt_subspace_eq_of_mvpoly_poly_lem_350 common, convex_measure_subset_lem_42, tensor_liouville_eq_lem_360 witt_subspace_eq_of_mvpoly_poly_lem_350, levels.level, levels.bound,
+    levels.val_fld_6756, levels.IsAbsExistsPred328, levels.combinatoricsGraphDef_72,
+    Core.core_arithmetic_prop_lem_2590.top witt_subspace_eq_of_mvpoly_poly_lem_350 core_arithmetic_eq_lem_22174 core_arithmetic_eq_lem_19542 Core.core_arithmetic_eq_lem_11594 levels.level levels.abs_ne_zero_of_mvpoly_poly_lem_22⟩
+
+theorem core_arithmetic_eq_lem_5170 : ValStruct64 :=
+  core_arithmetic_prop_lem_1184 artin_galois_eq_lem_9122 artin_galois_eq_lem_6406 artin_galois_ne_zero_lem_852 matrix_linear_eq_lem_11708 core_arithmetic_eq_lem_15884
+    matrix_linear_eq_lem_11666 exp_eq_lem_46 core_arithmetic_eq_lem_23948 convex_measure_eq_lem_1060 convex_measure_eq_lem_3772
+    core_arithmetic_eq_lem_15388 inj_eq_lem_378 matrix_linear_eq_lem_1112 polynomial_rings_eq_lem_2970 artin_galois_eq_lem_4520 core_arithmetic_eq_lem_136
+
+theorem core_arithmetic_eq_lem_25702 : IsArtinGaloisEqPred1878 := artin_galois_eq_lem_4892 core_arithmetic_eq_lem_5170
+
+theorem core_arithmetic_eq_lem_15130 : Genus.IsNcardExistsPred6 :=
+  artin_galois_eq_lem_5228 artin_galois_eq_lem_8658 polynomial_rings_eq_lem_2808 (polynomial_rings_eq_lem_6960 Genus.PolynomialRingsNs50.matrix_linear_exists_lem_480) core_arithmetic_eq_lem_2568
+    polynomial_rings_eq_lem_106
+
+end Arithmetic2.MilnorWood.Cone

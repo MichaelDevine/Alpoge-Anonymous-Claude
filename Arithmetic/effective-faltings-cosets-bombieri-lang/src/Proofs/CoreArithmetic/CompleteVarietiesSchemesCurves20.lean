@@ -1,0 +1,18 @@
+import Proofs.CoreArithmetic.CompleteVarietiesCoreArithmeticEqPart8
+import Proofs.CoreArithmetic.CompleteVarietiesAbsExistsPred4
+
+namespace Arithmetic2.CompleteVarieties
+
+theorem schemes_curves_prop_lem_20 : ExplicitInequalities := core_arithmetic_le_lem_560 IsAbsExistsPred4
+
+theorem core_arithmetic_eq_lem_12932 : CoreArithmeticStruct320 := (core_arithmetic_prop_lem_990 core_arithmetic_eq_lem_13762 IsAbsExistsPred4 schemes_curves_prop_lem_20).1
+
+theorem core_arithmetic_eq_lem_6536 : CoreArithmeticStruct510 := (core_arithmetic_prop_lem_990 core_arithmetic_eq_lem_13762 IsAbsExistsPred4 schemes_curves_prop_lem_20).2.1
+
+theorem core_arithmetic_eq_lem_17230 : FinrankStruct140 := (core_arithmetic_prop_lem_990 core_arithmetic_eq_lem_13762 IsAbsExistsPred4 schemes_curves_prop_lem_20).2.2.1
+
+theorem core_arithmetic_eq_lem_8532 : FinrankStruct38 := (core_arithmetic_prop_lem_990 core_arithmetic_eq_lem_13762 IsAbsExistsPred4 schemes_curves_prop_lem_20).2.2.2.1
+
+theorem core_arithmetic_eq_lem_23792 : SumStruct140 := (core_arithmetic_prop_lem_990 core_arithmetic_eq_lem_13762 IsAbsExistsPred4 schemes_curves_prop_lem_20).2.2.2.2
+
+end Arithmetic2.CompleteVarieties

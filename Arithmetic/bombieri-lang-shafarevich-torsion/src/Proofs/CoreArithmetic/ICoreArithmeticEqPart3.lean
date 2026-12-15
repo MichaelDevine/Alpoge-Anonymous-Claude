@@ -1,0 +1,18 @@
+import Mathlib
+import Proofs.MatrixLinear.IMatrixLinearEq
+import Proofs.PolynomialRings.ConvexMeasureNs502PolynomialRingsEq
+import Proofs.MatrixLinear.ConvexMeasureNs502MatrixLinearEq
+import Proofs.CoreArithmetic.ICoreArithmeticEq
+import Proofs.MatrixLinear.IMatrixLinear1064
+import Proofs.MatrixLinear.IMatrixLinearLt
+import Proofs.CoreArithmetic.ICoreArithmeticEqPart2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.I
+
+theorem core_arithmetic_eq_lem_7798 : PolynomialRingsNs360.I.MatrixLinearNs1428 :=
+  PolynomialRingsNs360.I.matrix_linear_prop_lem_558 PolynomialRingsNs360.I.polynomial_rings_eq_lem_1172 PolynomialRingsNs360.I.matrix_linear_eq_lem_7050 PolynomialRingsNs360.I.core_arithmetic_eq_lem_17432 PolynomialRingsNs360.I.matrix_linear_eq_lem_13546 PolynomialRingsNs360.I.matrix_linear_eq_lem_2132 PolynomialRingsNs360.I.matrix_eq_lem_2406 PolynomialRingsNs360.I.matrix_linear_eq_lem_10704 PolynomialRingsNs360.I.core_arithmetic_eq_lem_21874
+
+end PolynomialRingsNs360.I

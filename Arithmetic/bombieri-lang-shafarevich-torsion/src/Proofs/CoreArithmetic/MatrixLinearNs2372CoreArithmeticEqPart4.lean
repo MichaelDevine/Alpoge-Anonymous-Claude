@@ -1,0 +1,15 @@
+import Proofs.MatrixLinear.MatrixLinearNs2372MatrixLinearEqPart10
+import Proofs.MatrixLinear.MatrixLinearNs2372AbsLeMatrix
+import Proofs.MatrixLinear.MatrixLinearNs2372CardAbsEq
+import Proofs.MatrixLinear.MatrixLinearNs2372TensorLiouville4
+import Proofs.MatrixLinear.MatrixLinearNs2372WittSubspace798
+import Proofs.MatrixLinear.MatrixLinearNs2372AbstractSubmoduleMem200
+
+set_option autoImplicit false
+namespace MatrixLinearNs2372
+
+theorem core_arithmetic_eq_lem_24072 : CoreArithmeticNs1418.IsAbelianHeightsLePred70 := matrix_linear_eq_lem_13904 matrix_linear_eq_lem_7998 matrix_linear_eq_lem_1458
+theorem core_arithmetic_eq_lem_740 : MatrixCardStruct6 ∧ MatrixCardStruct22 ∧ IsAbsExistsPred98 ∧ SubmoduleMatrixCardStruct8 ∧ IsPolynomialRingsExistsPred150 ∧ IsSubmoduleAbsExistsPred40 ∧ CoreArithmeticNs1418.IsAbelianHeightsLePred70 :=
+  ⟨tensor_liouville_eq_lem_382, combinatorics_graph_eq_lem_832, combinatorics_graph_eq_lem_3918, matrix_linear_eq_lem_5724, abs_eq_lem_650, card_abs_eq_lem_30 matrix_linear_eq_lem_7998 artin_galois_eq_lem_5302 matrix_linear_eq_lem_1458, core_arithmetic_eq_lem_24072⟩
+
+end MatrixLinearNs2372

@@ -1,0 +1,13 @@
+import Proofs.CoreArithmetic.JCardLeMvpoly
+import Proofs.CombinatoricsGraph.ProjectiveVarietiesMvpolyPolyEq
+
+set_option autoImplicit false
+
+namespace ArtinGaloisNs298.J
+open MatrixLinearNs2372 CoreArithmeticNs1846
+
+theorem primeSpectrumIdealPrimeDef : IsMvpolyPolyExistsPred220 :=
+  ProjectiveVarieties.primeSpectrumIdealPrimeDef CoreArithmeticNs1418.abs_exists_lem CoreArithmeticNs1418.J.core_arithmetic_eq_lem_22106 (core_arithmetic_eq_lem_5050 ⟨⟩) (core_arithmetic_eq_lem_7944 ⟨⟩) (core_arithmetic_eq_lem_12406 ⟨⟩) CoreArithmeticNs1418.C.core_arithmetic_eq_lem_10858 matrix_linear_prop_lem_590 linear_recurrence_iff_lem_14.alg core_arithmetic_le_lem_4776 card_le_of_mvpoly_poly_lem_20
+    (core_arithmetic_prop_lem_672 card_le_of_mvpoly_poly_lem_20)
+
+end ArtinGaloisNs298.J

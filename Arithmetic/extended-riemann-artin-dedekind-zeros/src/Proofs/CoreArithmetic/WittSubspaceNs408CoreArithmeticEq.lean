@@ -1,0 +1,18 @@
+module
+
+public import Proofs.CoreArithmetic.Frames2CoreArithmetic110Part2
+public import Proofs.WittSubspace.Frames2WittSubspaceMatrixPart4
+public import Proofs.WittSubspace.Frames2WittEq150Part2
+public import Proofs.MatrixLinear.Frames2MatrixEq2752Part2
+public import Proofs.WittSubspace.Frames2WittTeichmullerMatrixPart6
+public import Proofs.MatrixLinear.Frames2MatrixSum36Part2
+
+@[expose] public section
+
+namespace ArtinDedekindLSeries.WittSubspaceNs408
+
+theorem core_arithmetic_eq_lem_5098 : IsWittSubspaceEqPred1508 :=
+  WittSubspaceNs702.Frames2.core_arithmetic_prop_lem_110 WittSubspaceNs702.Frames2.witt_subspace_eq_lem_3064 WittSubspaceNs702.Frames2.witt_subspace_eq_lem_926
+    WittSubspaceNs702.Frames2.matrix_det_sum_eq_lem_12 WittSubspaceNs702.Frames2.witt_subspace_eq_lem_3524 WittSubspaceNs702.Frames2.matrix_linear_eq_lem_12258
+
+end ArtinDedekindLSeries.WittSubspaceNs408

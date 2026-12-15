@@ -1,0 +1,13 @@
+import Mathlib
+import Proofs.CombinatoricsGraph.CombinatoricsGraphNs906MatrixLinearEq
+import Proofs.CoreArithmetic.CoreArithmeticNs892SumLt90
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.H
+
+theorem core_arithmetic_eq_lem_23758 : PolynomialRingsNs360.H.PolynomialRingsNs1640 :=
+  PolynomialRingsNs360.H.combinatorics_graph_eq_lem_1832 PolynomialRingsNs360.H.core_arithmetic_eq_lem_16408
+
+end PolynomialRingsNs360.H

@@ -1,0 +1,22 @@
+module
+public import Proofs.CoreArithmetic.PolynomialRingsNs14CoreArithmeticEq
+public import Proofs.PolynomialRings.PolynomialRingsNs14PolynomialRingsEq
+public import Proofs.CoreArithmetic.PolynomialRingsNs14CoreArithmeticEqPart2
+public import Proofs.AbelianHeights.PolynomialRingsNs14CoreArithmeticLe
+public import Proofs.MatrixLinear.PolynomialRingsNs14MatrixLinear1592
+public import Proofs.AbelianHeights.PolynomialRingsNs14MvpolyPolyMvpoly
+public import Proofs.MatrixLinear.PolynomialRingsNs14DerivEqMvpoly
+public import Proofs.PolynomialRings.PolynomialRingsNs14WittSubspaceMvpoly
+public import Proofs.AbelianHeights.PolynomialRingsNs14WittSubspaceMvpoly
+public import Proofs.PolynomialRings.PolynomialRingsNs14ArtinGaloisStruct12
+
+@[expose] public section
+
+namespace Arithmetic2.V.MatrixLinearNs768.PolynomialRingsNs14
+
+theorem core_arithmetic_prop_lem_1358 : IsMvpolyPolyExistsPred24 ∧ PolynomialRingsNs1760 ∧ IsArtinGaloisEqPred600 ∧ IsArtinGaloisEqPred1090 ∧ MatrixLinearNs214 ∧ AbelianHeightsNs124 ∧
+    MatrixLinearNs716 ∧ IsArtinGaloisEqPred98 ∧ IsArtinGaloisEqPred382 ∧ PolynomialRingsNs404 :=
+  ⟨core_arithmetic_eq_lem_5062, polynomial_rings_eq_lem_2628, core_arithmetic_eq_lem_13860, mvpoly_poly_abs_eq_zero_lem_18, matrix_linear_eq_lem_7794, abelian_heights_eq_lem_2942, matrix_linear_eq_lem_8544,
+    polynomial_rings_eq_lem_980, core_arithmetic_eq_lem_20432, polynomial_rings_eq_lem_6236⟩
+
+end Arithmetic2.V.MatrixLinearNs768.PolynomialRingsNs14

@@ -1,0 +1,98 @@
+module
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearNs2852
+public import Proofs.CoreArithmetic.MatrixLinearNs24CoreArithmeticEqPart6
+public import Proofs.CoreArithmetic.MatrixLinearNs8CoreArithmeticEqPart2
+public import Proofs.SchemesCurves.CoreArithmeticNs758SchemesCurvesEqPart5
+public import Proofs.MatrixLinear.CoreArithmeticNs758TransportMatrixLinearEq
+public import Proofs.CoreArithmetic.CoreArithmeticNs758InjEq552
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticExists
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEq
+public import Proofs.PolynomialRings.CoreArithmeticNs758PolynomialRingsSurj
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearEqPart4
+public import Proofs.MatrixLinear.CoreArithmeticNs758SubmoduleMvpolyPoly
+public import Proofs.PolynomialRings.CoreArithmeticNs758PolynomialRingsEq
+public import Proofs.MatrixLinear.CoreArithmeticNs758MvpolyPoly1076
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearEqPart3
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticExistsPart2
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticMem
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEqPart5
+public import Proofs.SchemesCurves.CoreArithmeticNs758SchemesCurvesEq
+public import Proofs.PolynomialRings.CoreArithmeticNs758MvpolyPolyEq
+public import Proofs.MatrixLinear.CoreArithmeticNs758SchemesCurvesLe
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearExists
+public import Proofs.SchemesCurves.CoreArithmeticNs758SchemesCurvesEqPart2
+public import Proofs.MatrixLinear.CoreArithmeticNs758SumEq2324
+public import Proofs.CoreArithmetic.CoreArithmeticNs758SchemesCurvesEq
+public import Proofs.SchemesCurves.CoreArithmeticNs758SchemesCurvesEqPart4
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearMem
+public import Proofs.MatrixLinear.CoreArithmeticNs758SubmoduleIffPred22
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinear136
+public import Proofs.PolynomialRings.CoreArithmeticNs758PolynomialRingsLe
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmetic276
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearEq
+public import Proofs.MatrixLinear.CoreArithmeticNs758Ideal236
+public import Proofs.SchemesCurves.CoreArithmeticNs758SchemesCurvesEqPart3
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearIff
+public import Proofs.MatrixLinear.CoreArithmeticNs758SumEq112
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEqPart6
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinear908
+public import Proofs.CoreArithmetic.CoreArithmeticNs758ProdEq194
+public import Proofs.CoreArithmetic.CoreArithmeticNs758InclusionCoreArithmeticMem
+public import Proofs.MatrixLinear.CoreArithmeticNs758SubmoduleLe130
+public import Proofs.MatrixLinear.CoreArithmeticNs758MatrixLinearEqPart2
+public import Proofs.CoreArithmetic.CoreArithmeticNs758MatrixDetEq
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEqPart4
+public import Proofs.CoreArithmetic.CoreArithmeticNs758CoreArithmeticEqPart2
+public import Proofs.MatrixLinear.CoreArithmeticNs758SubmoduleLe130Part2
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.CoreArithmeticNs758
+
+open MatrixLinearNs24
+
+theorem core_arithmetic_eq_lem_17146 : IsPolynomialRingsEqPred600 := core_arithmetic_eq_lem_14400 core_arithmetic_eq_lem_17268
+
+theorem core_arithmetic_eq_lem_6476 : MatrixLinearStruct308 :=
+  polynomial_rings_eq_lem_2926 core_arithmetic_ne_zero_lem_334 core_arithmetic_eq_lem_17146 schemes_curves_eq_lem_1024
+    mvpoly_poly_eq_lem_1418 matrix_linear_eq_lem_13810 matrix_linear_eq_lem_5690 schemes_curves_eq_lem_2300
+    matrix_linear_eq_lem_2846
+
+theorem core_arithmetic_eq_lem_16888 : IsInjNeZeroPred10 :=
+  polynomial_rings_prop_lem_38 inj_eq_lem_552 core_arithmetic_eq_lem_19916 core_arithmetic_eq_lem_6882
+    (polynomial_rings_eq_lem_6182 polynomial_rings_eq_lem_7160 matrix_linear_eq_lem_8466 matrix_linear_eq_lem_8854)
+    matrix_linear_eq_lem_9526 matrix_linear_eq_lem_7290 matrix_linear_eq_lem_12006 matrix_linear_eq_lem_6246
+
+theorem core_arithmetic_eq_lem_4164 : MatrixLinearStruct76 :=
+  core_arithmetic_eq_lem_9918 deriv_sum_eq_lem_52
+
+theorem core_arithmetic_eq_lem_4084 : InjStruct22 :=
+  matrix_linear_prop_lem_742 core_arithmetic_ne_zero_lem_334 core_arithmetic_eq_lem_6476
+    (core_arithmetic_eq_lem_10952 core_arithmetic_ne_zero_lem_334 core_arithmetic_eq_lem_17146) core_arithmetic_eq_lem_16888
+    (schemes_curves_eq_lem_260 inj_eq_lem_550 schemes_curves_eq_lem_450 matrix_linear_eq_lem_10186
+      core_arithmetic_eq_lem_17922)
+    matrix_linear_eq_lem_10546 (matrix_linear_mem_lem_884 core_arithmetic_eq_lem_4164)
+
+theorem core_arithmetic_eq_lem_14642 : Arithmetic2.AbelianHeights.MatrixLinearStruct20 :=
+  matrix_linear_prop_lem_1994 core_arithmetic_ne_zero_lem_334 core_arithmetic_eq_lem_4084
+    (core_arithmetic_eq_lem_2098 deriv_sum_eq_lem_52 schemes_curves_eq_lem_3832 inj_eq_lem_550)
+    (matrix_linear_eq_lem_1996 deriv_sum_eq_lem_52)
+    (matrix_linear_eq_lem_9336 deriv_sum_eq_lem_52) inj_eq_lem_174
+    (core_arithmetic_eq_lem_25332 matrix_eq_lem_1790 schemes_curves_eq_lem_3832)
+    (matrix_linear_exists_lem_224 matrix_eq_lem_1790) (matrix_linear_eq_lem_7840 core_arithmetic_ne_zero_lem_334)
+    (matrix_linear_eq_lem_8540 (matrix_linear_eq_lem_7840 core_arithmetic_ne_zero_lem_334))
+    (matrix_linear_eq_lem_10022 deriv_sum_eq_lem_52)
+    (core_arithmetic_eq_lem_4020 core_arithmetic_eq_lem_4164 core_arithmetic_eq_lem_6882)
+    (polynomial_rings_prop_lem_1888 core_arithmetic_eq_lem_10228 matrix_linear_eq_lem_8730 inj_eq_lem_550) matrix_eq_lem_1790
+
+theorem core_arithmetic_exists_lem_1110 : IsCoreArithmeticExistsPred188 := schemes_curves_eq_lem_1390 MatrixLinearNs8.core_arithmetic_eq_lem_12470
+
+theorem core_arithmetic_exists_lem_548 (k : Type) [Field k] :
+    ∃ (F : MatrixLinearNs1642 ℤ (RatFunc ℚ) 0) (ρ : F.MatrixLinearNs112 k),
+      Nonempty (MatrixLinearNs2852 ρ 1 (FractionRing ρ.Red)) := by
+  obtain ⟨F, i, E, h, hρ⟩ := core_arithmetic_exists_lem_1110
+  obtain ⟨ρ⟩ := hρ k
+  exact ⟨F, ρ, core_arithmetic_eq_lem_4084 _ _ _ F k ρ i E 1 _ (AlgHom.id _ _) Function.injective_id
+    (h ▸ dvd_rfl) (by simp)⟩
+
+end Arithmetic2.AbelianHeights.CoreArithmeticNs758

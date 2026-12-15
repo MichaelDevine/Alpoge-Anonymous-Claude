@@ -1,0 +1,76 @@
+module
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart8
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart4
+public import Proofs.MatrixLinear.CorollariesMatrixLinear86
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureEqPart2
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureEq
+public import Proofs.ConvexMeasure.CorollariesConvexMeasure862
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureEqPart3
+public import Proofs.CombinatoricsGraph.CorollariesCombinatoricsGraphLePart2
+public import Proofs.AbelianHeights.CorollariesNormLe94
+public import Proofs.AbelianHeights.CorollariesCoreArithmeticLt
+public import Proofs.AbelianHeights.CorollariesAbelianHeights470
+public import Proofs.AbelianHeights.CorollariesAbsEq876
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsLt
+public import Proofs.AbelianHeights.CorollariesValuationIdealEq160
+public import Proofs.MatrixLinear.CorollariesAbsNeZeroPart2
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart5
+public import Proofs.AbelianHeights.CorollariesNormLe808Part2
+public import Proofs.AbelianHeights.CorollariesLocalEq60Part6
+public import Proofs.AbelianHeights.CorollariesLocalEq60Part9
+public import Proofs.AbelianHeights.CorollariesAbsLt442Part2
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureLePart5
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsEqPart78
+public import Proofs.AbelianHeights.CorollariesNormLePred38Part2
+public import Proofs.ZetaLSeries.CorollariesZetaLseriesEqPart3
+public import Proofs.ComplexAnalytic.CorollariesComplexAnalyticEqPart7
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart11
+public import Proofs.AbelianHeights.CorollariesLe128Part4
+public import Proofs.AbelianHeights.CorollariesLocalEq60Part5
+public import Proofs.AbelianHeights.CorollariesLocalEq60Part10
+public import Proofs.AbelianHeights.CorollariesLocalEq450Part2
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem core_arithmetic_eq_lem_21300 : IsAbelianHeightsNeZeroPred2 :=
+  core_arithmetic_eq_lem_19000 convex_measure_eq_lem_174 convex_measure_lt_lem_344
+
+theorem core_arithmetic_eq_lem_23698 : IsAbelianHeightsLePred80 :=
+  core_arithmetic_prop_lem_396 abelian_heights_exists_lem_160 abelian_heights_eq_lem_968 matrix_linear_eq_lem_4932
+
+theorem core_arithmetic_eq_lem_25346 : IsAbelianHeightsEqPred18 :=
+  core_arithmetic_prop_lem_2926 convex_measure_eq_lem_174 convex_measure_lt_lem_344 cont_eq_lem_318
+    abelian_heights_eq_lem_758 abelian_heights_exists_lem_160 abelian_heights_eq_lem_968 abs_le_lem_2254
+    core_arithmetic_eq_lem_13278 abelian_heights_eq_lem_276
+
+theorem core_arithmetic_eq_lem_18714 : IsAbelianHeightsEqPred86 :=
+  core_arithmetic_prop_lem_2200 convex_measure_eq_lem_174 convex_measure_lt_lem_344 finrank_lt_lem_108
+    abelian_heights_eq_lem_2600 abelian_heights_exists_lem_32 abelian_heights_eq_lem_2426 prime_spectrum_eq_lem_20
+    abelian_heights_eq_lem_1602 abelian_heights_lt_lem_120 abelian_heights_eq_lem_1800
+
+theorem core_arithmetic_eq_lem_10848 : IsAbelianHeightsEqPred224 :=
+  core_arithmetic_prop_lem_108 convex_measure_eq_lem_174 convex_measure_lt_lem_344 finrank_lt_lem_108
+    abelian_heights_eq_lem_2600 abelian_heights_exists_lem_32 abelian_heights_eq_lem_2426 prime_spectrum_eq_lem_20
+    abelian_heights_eq_lem_1602 abelian_heights_lt_lem_120 abelian_heights_eq_lem_1800
+
+theorem core_arithmetic_eq_lem_914 : IsAbelianHeightsNeZeroPred80 :=
+  core_arithmetic_prop_lem_2394 convex_measure_eq_lem_174 convex_measure_lt_lem_344 core_arithmetic_lt_lem_694
+    core_arithmetic_ne_zero_lem_244 abelian_heights_eq_lem_238 core_arithmetic_eq_lem_23686 abelian_heights_eq_lem_2124
+
+theorem core_arithmetic_iff_lem_730 : IsAbelianHeightsEqPred364 :=
+  core_arithmetic_prop_lem_354 convex_measure_eq_lem_174 convex_measure_lt_lem_344 convex_measure_eq_lem_1082
+    abelian_heights_eq_lem_1974 coprime_eq_lem_4 core_arithmetic_eq_lem_23134
+
+theorem core_arithmetic_iff_lem_40 : AbcStatement.IsAbelianHeightsExistsPred226 ↔ IsAbelianHeightsExistsPred222 :=
+  core_arithmetic_iff_lem_696 core_arithmetic_eq_lem_25346 core_arithmetic_iff_lem_730
+
+theorem core_arithmetic_eq_lem_21032 : IsAbelianHeightsEqPred280 :=
+  core_arithmetic_prop_lem_3860 deriv_eq_lem_500 matrix_linear_eq_zero_lem_140
+
+theorem core_arithmetic_eq_lem_4858 : IsAbelianHeightsExistsPred268 :=
+  core_arithmetic_prop_lem_1020 convex_measure_eq_lem_174 convex_measure_lt_lem_344 convex_measure_eq_lem_1082
+    abelian_heights_eq_lem_1732
+
+end Corollaries

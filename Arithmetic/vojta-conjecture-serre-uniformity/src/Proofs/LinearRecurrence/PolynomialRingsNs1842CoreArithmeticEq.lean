@@ -1,0 +1,76 @@
+import Proofs.LinearRecurrence.PolynomialRingsNs1842PolynomialRingsStruct232
+import Proofs.PolynomialRings.DivisorialModelsPolynomialRingsExists
+import Proofs.PolynomialRings.DivisorialModelsMvpolyPolySupp
+import Proofs.PolynomialRings.DivisorialModelsArtinGalois1596
+import Proofs.PolynomialRings.DivisorialModelsCoreArithmetic32
+import Proofs.PolynomialRings.DivisorialModelsCoeffIffMvpoly
+import Proofs.PolynomialRings.DivisorialModelsMvpolyPolyEq
+import Proofs.PolynomialRings.DivisorialModelsPolynomialRingsNs1616
+import Proofs.PolynomialRings.DivisorialModelsPolynomialRings76
+import Proofs.PolynomialRings.DivisorialModelsPolynomialRingsEqPart2
+import Proofs.PolynomialRings.DivisorialModelsPolynomialRingsEqPart3
+import Proofs.MatrixLinear.DivisorialModelsMatrixLinearEq
+import Proofs.CoreArithmetic.PolynomialRingsNs858CoreArithmeticExists
+import Proofs.PolynomialRings.PolynomialRingsNs858MatrixLinear2582
+import Proofs.ArtinGalois.PolynomialRingsNs858ArtinGaloisInj
+import Proofs.PolynomialRings.CoreArithmeticNs2554CoeffMem
+import Proofs.PolynomialRings.PolynomialRingsComapNsComapPolynomialRings422
+import Proofs.ArtinGalois.CoreArithmeticNs2554ArtinGaloisEq
+import Proofs.LinearRecurrence.PolynomialRingsNs10PolyMatrixCoeff
+import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolySuppPart5
+import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolySuppPart4
+import Proofs.CombinatoricsGraph.PolynomialRingsNs10MvpolyPolySupp
+import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolyLePart2
+import Proofs.PolynomialRings.MatrixLinearNs2526FractionsPrime250
+import Proofs.PolynomialRings.SchemeSettingPolynomialRingsEqPart4
+import Proofs.SchemesCurves.SchemeSettingMvpolyPoly370
+import Proofs.MatrixLinear.SchemeSettingSchemesCurvesEqPart2
+import Proofs.WittSubspace.WittSubspaceNs1084PrimeSpectrumFin
+import Proofs.ArtinGalois.CoreArithmeticNs144ArtinGalois418
+import Proofs.CombinatoricsGraph.CoreArithmeticNs144CoeffLe42
+import Proofs.SchemesCurves.CoreArithmeticNs144SchemesCurvesEq
+import Proofs.CombinatoricsGraph.CoreArithmeticNs144LemmasCoeffLt4
+import Proofs.CoreArithmetic.CoreArithmeticNs144DerivEqMvpoly
+import Proofs.CoreArithmetic.SharpFormCoreArithmeticEqPart5
+
+namespace Arithmetic2.PolynomialRingsNs1842
+open AbcStatement Arithmetic2.V Arithmetic2.V.EffectiveForm Arithmetic2.V.SchemeSetting Arithmetic2.V.SharpForm Arithmetic2.CompleteVarieties
+
+theorem core_arithmetic_eq_lem_136 : PolynomialRingsStruct232 where
+  sizes := DivisorialModels.polynomial_rings_eq_lem_6174
+  val_fld_3950 := DivisorialModels.polynomial_rings_eq_lem_4522
+  fraction := DivisorialModels.polynomial_rings_eq_lem_2732
+  coreArithmeticDef_992 := DivisorialModels.MatrixLinearCompleteNs
+  descend := DivisorialModels.core_arithmetic_eq_lem_18366
+  val_fld_1906 := DivisorialModels.polynomial_rings_eq_lem_5880
+  discr_log_prime_le_lem := DivisorialModels.polynomial_rings_eq_lem_3114 DivisorialModels.polynomial_rings_eq_lem_6174 DivisorialModels.polynomial_rings_eq_lem_2732 DivisorialModels.MatrixLinearCompleteNs
+    (DivisorialModels.polynomial_rings_eq_lem_6558 (CoreArithmeticNs144.nat_deg_abs_exists_lem_4 CoreArithmeticNs144.core_arithmetic_eq_lem_23980 CoreArithmeticNs144.val_eq_lem_372 CoreArithmeticNs144.IsNormExistsPred96)
+      CoreArithmeticNs144.schemes_curves_eq_lem_698) DivisorialModels.inj_eq_lem_232
+  val_fld_3738 := DivisorialModels.polynomial_rings_eq_lem_6784
+  val_fld_5574 := DivisorialModels.matrix_linear_eq_lem_7576
+  prop_fld_1896 := PolynomialRingsNs858.artin_galois_eq_lem_5698 (PolynomialRingsNs858.polynomial_rings_eq_lem_3222 MatrixLinearNs2526.mvpoly_poly_inj_eq_lem_32 PolynomialRingsNs858.core_arithmetic_ne_zero_lem_302)
+  val_fld_6606 := CoreArithmeticNs2554.artin_galois_eq_lem_4026 MatrixLinearNs2526.mvpoly_poly_inj_eq_lem_32 PolynomialRingsNs858.core_arithmetic_ne_zero_lem_302 CoreArithmeticNs2554.polynomial_rings_eq_lem_1748
+  base := CoreArithmeticNs2554.polynomial_rings_eq_lem_520
+  closure := CoreArithmeticNs144.schemes_curves_eq_lem_698
+  card_le_lem_860 := core_arithmetic_eq_lem_10670.card_le_lem_860
+  count := WittSubspaceNs1084.log_eq_lem_46
+  trdeg := polynomial_rings_eq_lem_482
+  basis := schemes_curves_eq_lem_2386
+  evaluation := matrix_linear_eq_lem_9578
+  basic := PolynomialRingsNs10.polynomial_rings_eq_lem_2866
+  monic := PolynomialRingsNs10.polynomial_rings_eq_lem_970
+  charpoly := PolynomialRingsNs10.combinatorics_graph_eq_lem_4006
+  val_fld_6030 := PolynomialRingsNs10.mvpoly_poly_nat_deg_eq_zero_lem
+  val_fld_1946 := PolynomialRingsNs10.polynomial_rings_ne_zero_lem_510
+  coreArithmeticDef_1626 := core_arithmetic_eq_lem_17088.core_arithmetic_eq_lem_16344
+  root := core_arithmetic_eq_lem_17088.root 0 _ _ ⟨(core_arithmetic_eq_lem_17088.core_arithmetic_eq_lem_16344 0).1, fun _ => le_rfl⟩
+  height := core_arithmetic_eq_lem_17088.quot 0 _ _ ⟨(core_arithmetic_eq_lem_17088.core_arithmetic_eq_lem_16344 0).1, fun _ => le_rfl⟩
+  sized := core_arithmetic_eq_lem_14920.sized
+  reg := core_arithmetic_eq_lem_14920.reg
+  regular := polynomial_rings_eq_lem_5986 core_arithmetic_eq_lem_14920.reg core_arithmetic_eq_lem_14920.dependent
+  transfer := witt_subspace_eq_lem_986 core_arithmetic_eq_lem_10670.card_le_lem_860 core_arithmetic_eq_lem_14920.reg core_arithmetic_eq_lem_14920.mvpolyPolyDef_636
+
+theorem linear_recurrence_eq_lem_972 : LogHeightDiscrFinrankStruct12 (fun n β d => wittSubspaceDef_220 (n + d) β) fun n β d L => L + wittSubspaceDef_220 (n + d) β :=
+  abelian_heights_eq_lem_2066 core_arithmetic_eq_lem_10670.card_le_lem_860 core_arithmetic_eq_lem_14920.reg core_arithmetic_eq_lem_14920.linear core_arithmetic_eq_lem_14920.dependent _ _ core_arithmetic_eq_lem_23336
+
+end Arithmetic2.PolynomialRingsNs1842

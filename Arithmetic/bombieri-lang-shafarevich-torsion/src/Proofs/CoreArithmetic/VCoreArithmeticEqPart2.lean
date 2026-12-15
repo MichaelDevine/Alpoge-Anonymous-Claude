@@ -1,0 +1,21 @@
+import Mathlib
+import Proofs.AbelianHeights.AbelianHeightsLogDerivNsLogDerivInjNeZero
+import Proofs.AbelianHeights.AbelianHeightsValNs2ValAbelianHeightsEq
+import Proofs.LinearRecurrence.LinearRecurrenceNs170DerivEq98
+import Proofs.AbelianHeights.AbelianHeightsNs80CoeffNatDeg
+import Proofs.PolynomialRings.CoreArithmeticNs3510PolynomialRingsNe
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AbelianHeightsNs446.V
+
+theorem core_arithmetic_eq_lem_956 : AbelianHeightsNs446.V.MatrixLinearNs848 := AbelianHeightsNs446.V.AbelianHeightsNs80.abelian_heights_eq_lem_268 AbelianHeightsNs446.V.abelian_heights_eq_lem_2340
+
+theorem core_arithmetic_eq_lem_3390 : AbelianHeightsNs446.V.IsAbelianHeightsNeZeroPred20 := AbelianHeightsNs446.V.AbelianHeightsNs80.abelian_heights_ne_zero_lem_12 AbelianHeightsNs446.V.abelian_heights_eq_lem_2340
+
+theorem core_arithmetic_eq_lem_22216 : AbelianHeightsNs446.V.CoreArithmeticNs3086 := AbelianHeightsNs446.V.AbelianHeightsNs80.abelian_heights_eq_lem_2056 AbelianHeightsNs446.V.abelian_heights_eq_lem_2598 AbelianHeightsNs446.V.abelian_heights_eq_lem_2340 AbelianHeightsNs446.V.coprime_exists_lem_28
+
+theorem core_arithmetic_eq_lem_18842 : AbelianHeightsNs446.V.IsMvpolyPolyNeZeroPred48 := AbelianHeightsNs446.V.CoreArithmeticNs3510.polynomial_rings_ne_zero_lem_458 AbelianHeightsNs446.V.abelian_heights_lt_lem_6 core_arithmetic_eq_lem_956
+
+end AbelianHeightsNs446.V

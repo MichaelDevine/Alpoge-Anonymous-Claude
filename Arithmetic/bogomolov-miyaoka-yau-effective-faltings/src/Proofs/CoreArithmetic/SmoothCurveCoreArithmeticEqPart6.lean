@@ -1,0 +1,24 @@
+import Proofs.WittSubspace.MatrixLinearNs110WittSubspaceIff
+import Proofs.CoreArithmetic.SmoothCurveSubmodulePrime10
+import Proofs.ArtinGalois.SchemesCurvesNs12MvpolyPolyStruct6
+import Proofs.CoreArithmetic.SchemesCurvesNs12Matrix20
+import Proofs.ArtinGalois.SchemesCurvesNs12InjProdExists
+import Proofs.SchemesCurves.SchemesCurvesNs12SchemesCurvesExists
+
+namespace Arithmetic2.SmoothCurve
+
+theorem core_arithmetic_eq_lem_136 : PolynomialRingsStruct232 := core_arithmetic_prop_lem_216.core_arithmetic_eq_lem_136 (core_arithmetic_prop_lem_2590.before core_arithmetic_eq_lem_15968)
+
+theorem core_arithmetic_eq_lem_1570 : AbelianHeightsStateNs.CoreArithmeticStruct36 := AbelianHeightsStateNs.core_arithmetic_eq_lem_1570 submodulePrimeDef_10 core_arithmetic_eq_lem_136 MilnorWood.MatrixLinearNs110.WittSubspaceNs592
+
+theorem coreArithmeticDef_1770 : SchemesCurvesStruct204 :=
+  SchemesCurvesNs12.schemes_curves_eq_lem_1112 core_arithmetic_eq_lem_1570 (ArtinGaloisNs1872 core_arithmetic_eq_lem_136 (ArtinGaloisNs182 core_arithmetic_eq_lem_136))
+
+theorem core_arithmetic_eq_lem_4318 : FinrankStruct100 :=
+  SchemesCurvesNs12.core_arithmetic_eq_lem_6246 core_arithmetic_eq_lem_1570 (ArtinGaloisNs1872 core_arithmetic_eq_lem_136 (ArtinGaloisNs182 core_arithmetic_eq_lem_136))
+
+theorem core_arithmetic_eq_lem_22954 : IsSchemesCurvesExistsPred158 := SchemesCurvesNs12.artin_galois_ne_lem_8 core_arithmetic_eq_lem_1570
+
+theorem core_arithmetic_eq_lem_9536 : IsSchemesCurvesExistsPred106 := SchemesCurvesNs12.artin_galois_eq_lem_2714 core_arithmetic_eq_lem_1570 coreArithmeticDef_1770
+
+end Arithmetic2.SmoothCurve

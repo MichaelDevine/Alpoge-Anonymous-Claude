@@ -1,0 +1,25 @@
+import Proofs.ConvexMeasure.WittSubspaceNs334ConvexMeasureIffPart2
+import Proofs.WittSubspace.WittSubspaceNs334SumPrime2
+import Proofs.WittSubspace.WittSubspaceNs334ConvexMeasureEqPart2
+import Proofs.WittSubspace.WittSubspaceNs334PrimeEqZero
+import Proofs.WittSubspace.CoreArithmeticNs134CoreArithmeticNe
+import Proofs.WittSubspace.WittSubspaceNs334MatrixEq1346Part2
+import Proofs.WittSubspace.WittSubspaceNs334WittSubspaceEqPart3
+import Proofs.WittSubspace.CoreArithmeticNs134WittSubspaceEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs2226CoreArithmeticEqPart4
+
+namespace Arithmetic2.AllDegreesForm.CoreArithmeticNs134.WittSubspaceNs334
+
+theorem core_arithmetic_eq_lem_4828 : CombinatoricsGraphNs806 :=
+  combinatorics_graph_eq_lem_2332 (log_sum_le_lem_204 (core_arithmetic_eq_lem_25426 CoreArithmeticNs2226.core_arithmetic_eq_lem_4458) core_arithmetic_eq_lem_17786) CoreArithmeticNs2226.core_arithmetic_eq_lem_624
+      integrable_mem_lem_2
+
+theorem core_arithmetic_eq_lem_21086 : IsLogSumLePred4 :=
+  witt_subspace_eq_lem_3276 (witt_subspace_eq_lem_826 (witt_subspace_eq_lem_1364 (witt_subspace_eq_lem_3530 CoreArithmeticNs2226.core_arithmetic_eq_lem_4458) witt_subspace_eq_lem_1322)
+    (core_arithmetic_eq_lem_13858 CoreArithmeticNs2226.core_arithmetic_eq_lem_4458) integrable_mem_lem_2) CoreArithmeticNs2226.core_arithmetic_eq_lem_624
+
+theorem core_arithmetic_eq_lem_24604 : IsPrimeSumExistsPred4 := witt_subspace_lt_lem_108 core_arithmetic_eq_lem_4828 (convex_measure_eq_lem_556 matrix_det_ne_zero_lem_72)
+
+theorem core_arithmetic_eq_lem_5914 : IsPrimeSumExistsPred := core_arithmetic_eq_lem_586 core_arithmetic_eq_lem_4828 (core_arithmetic_eq_lem_15298 matrix_eq_lem_892)
+
+end Arithmetic2.AllDegreesForm.CoreArithmeticNs134.WittSubspaceNs334

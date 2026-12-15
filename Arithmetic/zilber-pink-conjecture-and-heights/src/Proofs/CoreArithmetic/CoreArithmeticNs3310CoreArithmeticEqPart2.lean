@@ -1,0 +1,16 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs1418CoreArithmeticEq
+import Proofs.CoreArithmetic.YNcardEq
+import Proofs.CoreArithmetic.XCoreArithmeticEqPart3
+
+set_option autoImplicit false
+namespace CoreArithmeticNs1418.CoreArithmeticNs3310
+open MatrixLinearNs2372 CoreArithmeticNs2720
+
+theorem core_arithmetic_eq_lem_226 : CoreArithmeticNs1418.PolynomialRingsNs966 := CoreArithmeticNs1418.core_arithmetic_eq_lem_226
+theorem core_arithmetic_eq_lem_19382 : X.IsCoreArithmeticLtPred14 := X.core_arithmetic_eq_lem_16530 core_arithmetic_eq_lem_11114 CoreArithmeticNs1418.core_arithmetic_eq_lem_226
+theorem core_arithmetic_eq_lem_25732 : Y.PolynomialRingsNs966 := Y.core_arithmetic_eq_lem_226 core_arithmetic_eq_lem_2178 CoreArithmeticNs1418.core_arithmetic_eq_lem_226
+theorem galois_finrank_exists_lem_2 : Y.PolynomialRingsNs24 :=
+  Y.artin_galois_prop_lem_1618 abs_exists_lem J.core_arithmetic_iff_lem_596 core_arithmetic_eq_lem_2178 core_arithmetic_eq_lem_24072 (MatrixLinearNs1854.matrix_linear_eq_lem_9222 J.core_arithmetic_eq_lem_22106 card_eq_lem_134) (IsCombinatoricsGraphLtPred14.eqn (core_arithmetic_eq_lem_21038 ⟨⟩) IsCombinatoricsGraphLtPred14.cut) J.core_arithmetic_eq_lem_4152
+    (MatrixLinearNs1854.matrix_linear_eq_lem_12960 J.core_arithmetic_eq_lem_22106)
+
+end CoreArithmeticNs1418.CoreArithmeticNs3310

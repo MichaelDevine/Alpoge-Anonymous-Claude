@@ -1,0 +1,27 @@
+import Proofs.CoreArithmetic.FCoreArithmeticLe
+import Proofs.CombinatoricsGraph.FNormLe1184
+import Proofs.WittSubspace.FFinrankLe244
+import Proofs.WittSubspace.FAuxFinPlaceIdeal
+import Proofs.AbelianHeights.FPrimeSpectrumLog
+import Proofs.PolynomialRings.FPolynomialRingsNe
+import Proofs.ArtinGalois.FNormLe208
+import Proofs.AbelianHeights.FFinrankLt104
+import Proofs.WittSubspace.FLtPrimeSpectrum
+import Proofs.CoreArithmetic.FNormLe506
+import Proofs.PolynomialRings.FPolynomialRingsEq
+import Proofs.CoreArithmetic.FLogLe374
+import Proofs.WittSubspace.FWittSubspaceEq
+import Proofs.WittSubspace.FDiscrAbsLe
+import Proofs.WittSubspace.FIdealNormIdeal
+import Proofs.WittSubspace.FAuxLogLe1634
+import Proofs.CoreArithmetic.FFinrankLe98
+import Proofs.CoreArithmetic.FAbsLe1850
+import Proofs.CoreArithmetic.FLogAbsNe
+
+namespace Arithmetic2.F
+
+theorem core_arithmetic_eq_lem_20340 : Arithmetic2.WittSubspaceNs70.IsFinrankLePred54 wittSubspaceDef_370 :=
+  core_arithmetic_prop_lem_2368 combinatorics_graph_eq_lem_1352 finrank_le_lem_244 finrank_lt_lem_66 abelian_heights_eq_lem_2666 core_arithmetic_eq_lem_14082 artin_galois_eq_lem_1140 finrank_lt_lem_104 finrank_lt_lem_74 core_arithmetic_exists_lem_1070 polynomial_rings_eq_lem_1304 core_arithmetic_ne_zero_lem_788 witt_subspace_eq_lem_808
+    finrank_lt_lem_18 ArtinGaloisNs1546 finrank_lt_lem_116 finrank_le_lem_98 core_arithmetic_eq_lem_21444 core_arithmetic_le_lem_2498
+
+end Arithmetic2.F

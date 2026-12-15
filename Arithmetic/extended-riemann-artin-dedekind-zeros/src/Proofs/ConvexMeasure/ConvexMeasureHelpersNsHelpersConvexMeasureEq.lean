@@ -1,0 +1,186 @@
+module
+
+public import Proofs.ConvexMeasure.FilterConvexMeasureNs1330
+public import Proofs.ConvexMeasure.ArtinDedekindLSeriesOneTensorLiouville10
+public import Proofs.ConvexMeasure.ArtinDedekindLSeriesPointsInj72
+public import Proofs.ConvexMeasure.MatrixLinearNs370ConvexMeasureIffPart4
+public import Proofs.ConvexMeasure.Chain2ConeIdealNormIdealPart3
+public import Proofs.ConvexMeasure.MatrixLinearNs370ExactAbsIff70Part4
+public import Proofs.ConvexMeasure.LiftShadowLogEq14Part2
+public import Proofs.ConvexMeasure.MatrixLinearNs370ConvexMeasureExistsPart16
+public import Proofs.ConvexMeasure.MatrixLinearNs370ConvexMeasureEqPart42
+
+@[expose] public section
+
+open MeasureTheory
+open scoped NNReal BigOperators
+
+noncomputable section
+
+namespace ArtinDedekindLSeries.ConvexMeasureHelpersNs
+
+open ArtinDedekindLSeries.Filter AnalyticZeroFree PlacedTensorLiouville PlacedTensorLiouville.MatrixLinearNs370 CoreArithmeticNs3666 ArtinDedekindLSeries.ConvexMeasureNs188
+
+section Helpers
+
+variable {w : AnalyticZeroFree.CombinatoricsGraphNs232}
+
+lemma convex_measure_eq_zero_lem_122 (p : w.A.M.F) : norm_integral_eq_of_measurable_lem p = dist p 0 := by
+  rw [← convex_measure_le_lem_3588 (0 : w.A.M.F) p, convex_measure_eq_lem_2438, dist_comm]
+
+lemma convex_measure_eq_zero_lem_286 : H (IsPrimeLePred116 (∅ : Finset CombinatoricsGraphNs16)) = 0 := by
+  unfold H
+  have hs : ∀ c : ((n : ↥(∅ : Finset CombinatoricsGraphNs16)) → Fin (ConvexMeasureTypeclass.size (n : CombinatoricsGraphNs16))),
+      (card_abs_prod_le_lem fun ω => IsPrimeLePred116 (∅ : Finset CombinatoricsGraphNs16) ω = c) = 1 := by
+    intro c
+    have : (fun ω => IsPrimeLePred116 (∅ : Finset CombinatoricsGraphNs16) ω = c) = fun _ => True :=
+      funext fun ω => propext ⟨fun _ => trivial, fun _ => Subsingleton.elim _ _⟩
+    rw [this]
+    simp [card_abs_prod_le_lem]
+  simp [hs]
+
+lemma log_card_le_lem_100 {Γ : Type} (Z : towerBound → Γ) : ConvexMeasureConeNs2 Z (0 : w.A.M.F) := PlacedTensorLiouville.MatrixLinearNs370.Chain2.zmod_eventually_lem_12 Z
+
+lemma convex_measure_eq_zero_lem_914 (θ : ℝ≥0) : norm_integral_eq_of_measurable_lem (core_arithmetic_prop_lem_2 w.A.toConvexMeasureNs210 θ (0 : w.A.M.F)) = 0 := by
+  have hB : (WittSubspaceNs122.core_arithmetic_le_lem_6 (∅ : Finset CombinatoricsGraphNs16)).Is (IsPrimeLePred116 (∅ : Finset CombinatoricsGraphNs16)) := by
+    rw [CombinatoricsGraphNs104.convex_measure_iff_lem_158]
+    ext a b
+    unfold PlacedTensorLiouville.coreArithmeticDef_826
+    exact Iff.rfl
+  rw [abs_le_lem_1736 hB (log_card_le_lem_100 _) θ]
+  have hneg : norm_integral_eq_of_measurable_lem (convexMeasureDef_424 w.A.toConvexMeasureNs210 (∅ : Finset CombinatoricsGraphNs16)) = 0 := by
+    have h2 := (convex_measure_eq_lem_1878 (W := w.A.toConvexMeasureNs210) (∅ : Finset CombinatoricsGraphNs16)).2
+    rw [convex_measure_eq_zero_lem_286] at h2
+    exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2
+  have hB' : WittSubspaceNs122.mvpoly_poly_eq_lem_14 w.A.toConvexMeasureNs210 (WittSubspaceNs122.core_arithmetic_le_lem_6 (∅ : Finset CombinatoricsGraphNs16)) = convexMeasureDef_424 w.A.toConvexMeasureNs210 ∅ := by
+    simp [WittSubspaceNs122.mvpoly_poly_eq_lem_14, WittSubspaceNs122.core_arithmetic_le_lem_6]
+  refine le_antisymm ?_ (convex_measure_eq_zero_lem_728 _)
+  calc norm_integral_eq_of_measurable_lem (absDef_484 (IsPrimeLePred116 ∅) (0 ⊞₂ θ • WittSubspaceNs122.mvpoly_poly_eq_lem_14 w.A.toConvexMeasureNs210 (WittSubspaceNs122.core_arithmetic_le_lem_6 ∅)))
+      ≤ norm_integral_eq_of_measurable_lem (0 ⊞₂ θ • WittSubspaceNs122.mvpoly_poly_eq_lem_14 w.A.toConvexMeasureNs210 (WittSubspaceNs122.core_arithmetic_le_lem_6 (∅ : Finset CombinatoricsGraphNs16))) := Lift.convex_measure_le_lem_3418 _ _
+    _ ≤ norm_integral_eq_of_measurable_lem (0 : w.A.M.F) + norm_integral_eq_of_measurable_lem (θ • WittSubspaceNs122.mvpoly_poly_eq_lem_14 w.A.toConvexMeasureNs210 (WittSubspaceNs122.core_arithmetic_le_lem_6 (∅ : Finset CombinatoricsGraphNs16))) :=
+        PlacedTensorLiouville.MatrixLinearNs370.Chain2.convex_measure_le_lem_1508 _ _
+    _ = 0 := by rw [convex_measure_iff_lem_362, convex_measure_eq_lem_6884, hB', hneg]; simp
+
+lemma convex_measure_le_lem_4114 (θ : ℝ≥0) {Γ : Type} {Z : towerBound → Γ} (IsConvexMeasureExistsPred82 : Loc Z) {u : w.A.M.F} (hu : ConvexMeasureConeNs2 Z u) :
+    norm_integral_eq_of_measurable_lem (core_arithmetic_prop_lem_2 w.A.toConvexMeasureNs210 θ u) ≤ norm_integral_eq_of_measurable_lem u := by
+  have h1 := convex_measure_le_lem_2350 (W := w.A.toConvexMeasureNs210) (hu.convex_measure_eq_lem_7594 IsConvexMeasureExistsPred82) ((log_card_le_lem_100 (w := w) Z).convex_measure_eq_lem_7594 IsConvexMeasureExistsPred82) θ
+  have h2 := dist_triangle (core_arithmetic_prop_lem_2 w.A.toConvexMeasureNs210 θ u) (core_arithmetic_prop_lem_2 w.A.toConvexMeasureNs210 θ 0) 0
+  rw [convex_measure_eq_zero_lem_122, convex_measure_eq_zero_lem_122]
+  rw [← convex_measure_eq_zero_lem_122 (core_arithmetic_prop_lem_2 w.A.toConvexMeasureNs210 θ 0), convex_measure_eq_zero_lem_914] at h2
+  rw [← convex_measure_eq_zero_lem_122 u] at h1 ⊢
+  linarith
+
+lemma convex_measure_le_lem_108 (R : ℝ) (hR : 0 ≤ R) : ConvexMeasureExactNs (0 : w.A.M.F) R := by
+  refine ⟨?_, ?_⟩
+  · simp [FilteredRingGrading.convex_measure_ne_zero_lem_168, show -R ≤ 0 by linarith]
+  · intro a ha
+    simp [FilteredRingGrading.convex_measure_ne_zero_lem_168, show ¬ a ≤ 0 by intro h; linarith]
+
+lemma abs_le_lem_798 : PolynomialRingsNs52.IsInjNeZeroPred (![0, 1, 2] : Fin 3 → ℤ) (1, 0) :=
+  ⟨by decide, fun v => by simp⟩
+
+lemma abs_sum_eq_zero_lem_6 {σ : Type} (s : Finset σ) : core_arithmetic_prop_lem_1546 s (fun _ => (0 : w.A.M.F)) = 0 := by
+  unfold core_arithmetic_prop_lem_1546
+  induction s.toList with
+  | nil => rfl
+  | cons a l ih => rw [List.map_cons, List.foldr_cons, ih, convex_measure_eq_lem_2438]
+
+lemma sum_le_lem_1362 {σ : Type} (s : Finset σ) (u : σ → w.A.M.F) :
+    norm_integral_eq_of_measurable_lem (core_arithmetic_prop_lem_1546 s u) ≤ ∑ i ∈ s, norm_integral_eq_of_measurable_lem (u i) := by
+  have h := sum_le_lem_206 s u (fun _ => (0 : w.A.M.F))
+  rw [abs_sum_eq_zero_lem_6] at h
+  rw [convex_measure_eq_zero_lem_122]
+  simpa [← convex_measure_eq_zero_lem_122] using h
+
+lemma convex_measure_le_lem_3208 {Γ : Type} [Fintype Γ] {ϖ : ℝ≥0} (hϖ : 0 < ϖ) (R : ℕ) (z : Node2 → ConvexMeasureNs1988 w Γ)
+    {F : ℝ} (hz : ∀ v (X : towerBound → Γ), MatrixLinearNs1134 X → norm_integral_eq_of_measurable_lem ((z v).Y X) ≤ F) (X : towerBound → Γ) (hX : MatrixLinearNs1134 X) :
+    norm_integral_eq_of_measurable_lem ((convexMeasureDef_876 ϖ R z).Y X) ≤ 3 * ((4 * F + 2 / ϖ) + 22 / ϖ) := by
+  have h1 : PolynomialRingsNs52.MatrixLinearExpansionNs (PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R fun i => ConvexMeasureNs1988.smul (mvpolyPolyDef_574 (injAbsDef_2 i)) (z (injAbsDef_2 i)))
+      (PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R fun _ => PolynomialRingsNs52.mvpoly_poly_eq_lem_20) (4 * F + 2 / ϖ) := by
+    refine PolynomialRingsNs52.MatrixLinearExpansionNs.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 abs_le_lem_798 (by norm_num) hϖ R (fun i Y hY => ?_)
+    show dist (mvpolyPolyDef_574 (injAbsDef_2 i) • (z (injAbsDef_2 i)).Y Y) 0 ≤ 4 * F
+    rw [← convex_measure_eq_zero_lem_122, convex_measure_eq_lem_6884]
+    have hc : (mvpolyPolyDef_574 (injAbsDef_2 i) : ℝ) ≤ 4 := by
+      fin_cases i <;> simp [mvpolyPolyDef_574, injAbsDef_2] <;> norm_num
+    have hF := hz (injAbsDef_2 i) Y hY
+    have h0 := convex_measure_eq_zero_lem_728 ((z (injAbsDef_2 i)).Y Y)
+    nlinarith [NNReal.coe_nonneg (mvpolyPolyDef_574 (injAbsDef_2 i))]
+  have h2 : PolynomialRingsNs52.MatrixLinearExpansionNs (PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R fun _ => (PolynomialRingsNs52.mvpoly_poly_eq_lem_20 : ConvexMeasureNs1988 w Γ)) PolynomialRingsNs52.mvpoly_poly_eq_lem_20
+      (2 * 0 + 22 / ϖ) := by
+    refine PolynomialRingsNs52.convex_measure_eq_of_inj_lem_52 inj_eq_lem_582 abs_le_lem_798 (by norm_num) hϖ PolynomialRingsNs52.mvpoly_poly_eq_lem_20 (fun Y hY => ?_)
+    exact ⟨0, convex_measure_le_lem_108 _ (by positivity), by simp [PolynomialRingsNs52.mvpoly_poly_eq_lem_20]⟩
+  have e1 := h1 X hX
+  have e2 := h2 X hX
+  show norm_integral_eq_of_measurable_lem ((3 : ℝ≥0) • (PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R _).Y X) ≤ _
+  rw [convex_measure_eq_lem_6884, convex_measure_eq_zero_lem_122]
+  have matrix_linear_eq_lem_9940 := dist_triangle ((PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R fun i => ConvexMeasureNs1988.smul (mvpolyPolyDef_574 (injAbsDef_2 i)) (z (injAbsDef_2 i))).Y X)
+    ((PolynomialRingsNs52.polynomial_rings_mem_of_has_deriv_deriv_lem inj_eq_lem_582 (1, 0) ϖ R fun _ => (PolynomialRingsNs52.mvpoly_poly_eq_lem_20 : ConvexMeasureNs1988 w Γ)).Y X) 0
+  have : (PolynomialRingsNs52.mvpoly_poly_eq_lem_20 : ConvexMeasureNs1988 w Γ).Y X = 0 := rfl
+  rw [this] at e2
+  push_cast
+  linarith
+
+lemma convex_measure_eq_lem_1718 {Γ Δ : Type} {X : towerBound → Γ} (hX : Loc X) (f : Γ → Δ) : Loc (fun o => f (X o)) := by
+  obtain ⟨I, hI⟩ := hX
+  exact ⟨I, fun a b h => congrArg f (hI h)⟩
+
+lemma convex_measure_prop_lem_1314 {Γ Φ : Type} [Fintype Γ] {m : ℕ} (v : Node2) (T : Γ → Φ × Fin (m + 1) → ℤ)
+    (X : towerBound → Γ) (hX : MatrixLinearNs1134 X) :
+    norm_integral_eq_of_measurable_lem ((convexMeasureDef_10 (w := w) m v T).Y X) ≤ m * √(Real.log (Fintype.card Γ)) := by
+  show norm_integral_eq_of_measurable_lem (core_arithmetic_prop_lem_1546 (Finset.range m) fun i => IsMvpolyPolyIdealEqZeroPred12 w.A.toConvexMeasureNs210 fun o => IsConvexMeasureLePred98 v i (T (X o))) ≤ _
+  refine (sum_le_lem_1362 _ _).trans ?_
+  have hi : ∀ i, norm_integral_eq_of_measurable_lem (IsMvpolyPolyIdealEqZeroPred12 w.A.toConvexMeasureNs210 fun o => IsConvexMeasureLePred98 v i (T (X o))) ≤ √(Real.log (Fintype.card Γ)) := by
+    intro i
+    have hl := convex_measure_eq_lem_1718 hX.1 (fun x => IsConvexMeasureLePred98 v i (T x))
+    rw [← Real.sqrt_sq (convex_measure_eq_zero_lem_728 _), convex_measure_eq_lem_5852 hl]
+    apply Real.sqrt_le_sqrt
+    rw [← MatrixLinearNs1134.H hX]
+    exact log_card_sum_le_lem_82 hX.1 (fun a b h => by simp [h])
+  calc ∑ i ∈ Finset.range m, norm_integral_eq_of_measurable_lem (IsMvpolyPolyIdealEqZeroPred12 w.A.toConvexMeasureNs210 fun o => IsConvexMeasureLePred98 v i (T (X o)))
+      ≤ ∑ _i ∈ Finset.range m, √(Real.log (Fintype.card Γ)) := Finset.sum_le_sum fun i _ => hi i
+    _ = m * √(Real.log (Fintype.card Γ)) := by simp
+
+lemma card_le_of_inj_abs_lem {κ m N : ℕ} [NeZero N] (𝓔 : Finset (MatrixLinearNs1586 κ m → ℤ)) (hinj : Function.Injective (convexMeasureDef_790 𝓔 N))
+    {IsMatrixLinearNePred4 : ℝ} (h_abs_hyp_42 : ∀ x α, |(convexMeasureDef_790 𝓔 N x α : ℝ)| ≤ IsMatrixLinearNePred4) (h0 : 0 ≤ IsMatrixLinearNePred4) :
+    (Fintype.card (MatrixLinearNs2330 𝓔 N) : ℝ) ≤ (2 * IsMatrixLinearNePred4 + 1) ^ (κ * (m + 1)) := by
+  set M : ℤ := ⌊IsMatrixLinearNePred4⌋ with hM
+  have hmem : ∀ x α, convexMeasureDef_790 𝓔 N x α ∈ Finset.Icc (-M) M := by
+    intro x α
+    have h := abs_le.mp (h_abs_hyp_42 x α)
+    rw [Finset.mem_Icc]
+    constructor
+    · have : -(convexMeasureDef_790 𝓔 N x α) ≤ M := Int.le_floor.mpr (by push_cast; linarith)
+      linarith
+    · exact Int.le_floor.mpr h.2
+  let f : MatrixLinearNs2330 𝓔 N → (MatrixLinearNs1586 κ m → ↥(Finset.Icc (-M) M)) := fun x α => ⟨convexMeasureDef_790 𝓔 N x α, hmem x α⟩
+  have hf : Function.Injective f := by
+    intro x y hxy
+    apply hinj
+    funext α
+    have := congrFun hxy α
+    simpa [f] using congrArg Subtype.val this
+  have hc := Fintype.card_le_of_injective f hf
+  rw [Fintype.card_fun, Fintype.card_coe, Int.card_Icc] at hc
+  have prop_fld_1538 : 0 ≤ M := Int.floor_nonneg.mpr h0
+  have h_lt_hyp_276 : (M : ℝ) ≤ IsMatrixLinearNePred4 := Int.floor_le IsMatrixLinearNePred4
+  have hcard : Fintype.card (MatrixLinearNs1586 κ m) = κ * (m + 1) := by simp [MatrixLinearNs1586]
+  rw [hcard] at hc
+  calc (Fintype.card (MatrixLinearNs2330 𝓔 N) : ℝ) ≤ (((M + 1 - -M).toNat ^ (κ * (m + 1)) : ℕ) : ℝ) := by exact_mod_cast hc
+    _ = ((2 * M + 1 : ℤ) : ℝ) ^ (κ * (m + 1)) := by
+        push_cast
+        congr 1
+        have : (M + 1 - -M).toNat = ((2 * M + 1 : ℤ)).toNat := by ring_nf
+        rw [this]
+        have h2 : (0 : ℤ) ≤ 2 * M + 1 := by omega
+        rw [show (((2 * M + 1).toNat : ℕ) : ℝ) = (((2 * M + 1).toNat : ℤ) : ℝ) by norm_cast,
+          Int.toNat_of_nonneg h2]
+        push_cast
+        ring
+    _ ≤ (2 * IsMatrixLinearNePred4 + 1) ^ (κ * (m + 1)) := by
+        have h_le_hyp_13140 : (0 : ℝ) ≤ M := by exact_mod_cast prop_fld_1538
+        apply pow_le_pow_left₀ (by push_cast; linarith)
+        push_cast; linarith
+
+end Helpers
+
+end ArtinDedekindLSeries.ConvexMeasureHelpersNs

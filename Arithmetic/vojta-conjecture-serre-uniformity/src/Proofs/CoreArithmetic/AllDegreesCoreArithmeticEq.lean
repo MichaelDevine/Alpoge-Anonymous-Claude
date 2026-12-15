@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.AllDegreesPolynomialRingsLe
+import Proofs.CoreArithmetic.AllDegreesCoreArithmeticLe
+
+namespace Arithmetic2.IntegralPoints.AllDegrees
+
+theorem core_arithmetic_eq_lem_14214 : Mordell := core_arithmetic_eq_lem_21830 log_eq_lem_78
+
+end Arithmetic2.IntegralPoints.AllDegrees

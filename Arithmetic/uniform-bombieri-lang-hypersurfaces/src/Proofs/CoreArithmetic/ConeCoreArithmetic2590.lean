@@ -1,0 +1,66 @@
+import Proofs.MatrixLinear.ConeMatrixLinearEqPart2
+import Proofs.CoreArithmetic.ConeCoreArithmeticEqPart7
+import Proofs.CoreArithmetic.ConeCoreArithmeticEqPart6
+import Proofs.ArtinGalois.ConeArtinGaloisExists
+import Proofs.MatrixLinear.ConeMatrixLinear432
+import Proofs.PolynomialRings.ConePolynomialRingsEq
+import Proofs.PolynomialRings.ConePolynomialRingsLePart2
+import Proofs.PolynomialRings.ConeArtinGalois3028
+import Proofs.PolynomialRings.ConeTotDegLe
+import Proofs.CombinatoricsGraph.ConeCombinatoricsGraphInj
+import Proofs.MatrixLinear.ConeMvpolyPoly16
+import Proofs.ArtinGalois.ConeArtinGalois3028
+import Proofs.MatrixLinear.ConeArtinGalois3028
+import Proofs.MatrixLinear.ConeWittSubspaceMvpoly
+import Proofs.MatrixLinear.ConeArtinGalois3028Part2
+import Proofs.MatrixLinear.ConeArtinGalois3028Part3
+import Proofs.MatrixLinear.ConeArtinGalois576
+import Proofs.PolynomialRings.ConePolynomialRings714
+import Proofs.PolynomialRings.ConePolynomialRingsEqPart3
+import Proofs.PolynomialRings.ConeExistsSum4
+import Proofs.PolynomialRings.ConePolyEqMvpoly
+import Proofs.MatrixLinear.ConeTensorLiouvilleEq
+import Proofs.ArtinGalois.ConeArtinGaloisMem
+import Proofs.ArtinGalois.ConePolyEq22
+import Proofs.PolynomialRings.ConeSchemesCurvesEq
+import Proofs.MatrixLinear.ConeMvpolyPolyEqPart2
+import Proofs.ArtinGalois.ConeNormIff6
+import Proofs.ArtinGalois.ConeMvpolyPolyPrime
+import Proofs.ArtinGalois.ConeValuesArtinGalois384
+import Proofs.ArtinGalois.ConeArtinGaloisEqPart3
+import Proofs.PolynomialRings.ConeValuesPolynomialRingsEq
+import Proofs.PolynomialRings.ConeNormsPolynomialRingsEq
+import Proofs.ArtinGalois.ConeAlgebraProdEq148
+import Proofs.ArtinGalois.ConeArtinGaloisEqPart4
+import Proofs.ArtinGalois.ConeRestrictionWittSubspaceMvpoly
+import Proofs.ArtinGalois.ConeMvpolyPolyLe
+import Proofs.ArtinGalois.ConeAbelianHeights178
+import Proofs.WittSubspace.ConeArtinGaloisLe
+import Proofs.ArtinGalois.ConeIntegersFinPlaceIdeal
+import Proofs.WittSubspace.ConeArtinGaloisEq
+import Proofs.PolynomialRings.ConeCoreArithmeticEq
+import Proofs.PolynomialRings.ConeArtinGaloisLe
+import Proofs.ArtinGalois.ConeArtinGaloisIff
+import Proofs.MatrixLinear.ConeSumEqZero
+import Proofs.PolynomialRings.ConePolynomialRingsLe
+import Proofs.ArtinGalois.ConeWittSubspaceMvpoly
+import Proofs.CoreArithmetic.ConeArtinGalois3028
+import Proofs.ArtinGalois.ConeWittSubspace302
+import Proofs.WittSubspace.ConeValuesPolynomialRingsEq
+import Proofs.WittSubspace.ConeWittSubspaceMvpoly
+import Proofs.PolynomialRings.ConeArtinGaloisLt
+
+namespace Arithmetic2.MilnorWood.Cone
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 :=
+  ⟨ArtinGaloisNs3066, MatrixLinearNs194, polynomial_rings_eq_lem_4052, PolynomialRingsNs1648, PolynomialRingsNs1870, PolynomialRingsNs1588,
+    CombinatoricsGraphNs780, MatrixLinearNs1778, ArtinGaloisNs1982, MatrixLinearNs1198, MatrixLinearNs2230, MatrixLinearNs2342,
+    MatrixLinearNs2702, MatrixLinearNs2474, PolynomialRingsNs1222, polynomial_rings_eq_lem_5898, PolynomialRingsNs1098, PolynomialRingsNs890,
+    MatrixLinearNs864, ArtinGaloisNs966, ArtinGaloisNs2594, PolynomialRingsNs420, MatrixLinearNs500, ArtinGaloisNs1856,
+    SchemesCurvesNs806, artin_galois_eq_lem_7792, artin_galois_eq_lem_4398, PolynomialRingsPolyNs2, polynomial_rings_eq_lem_5054, artin_galois_eq_lem_6620,
+    artin_galois_eq_lem_5862, artin_galois_eq_lem_2286, artin_galois_eq_lem_10066, artin_galois_eq_lem_5318, witt_subspace_eq_lem_3054, artin_galois_eq_lem_3666,
+    witt_subspace_eq_lem_2862, mvpoly_poly_eq_lem_594, polynomial_rings_eq_lem_7450, artin_galois_eq_lem_4082, matrix_linear_eq_lem_6960,
+    polynomial_rings_eq_lem_4964, artin_galois_eq_lem_388, core_arithmetic_eq_lem_7598, artin_galois_eq_lem_4644, witt_subspace_eq_lem_1284,
+    witt_subspace_eq_lem_818, polynomial_rings_eq_lem_5506, matrix_linear_eq_lem_7328, core_arithmetic_eq_lem_8872, core_arithmetic_eq_lem_23700⟩
+
+end Arithmetic2.MilnorWood.Cone

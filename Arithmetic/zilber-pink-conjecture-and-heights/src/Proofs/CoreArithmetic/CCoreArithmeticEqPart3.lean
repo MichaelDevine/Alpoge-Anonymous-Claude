@@ -1,0 +1,27 @@
+import Proofs.ComplexAnalytic.CComplexAnalyticEq
+import Proofs.MatrixLinear.ConvexMeasureNs2090MatrixLinearIff
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart7
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart9
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ContMatrixAbs
+import Proofs.CoreArithmetic.MatrixLinearNs1428Cont8
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmetic2416
+import Proofs.CoreArithmetic.MatrixLinearNs1428AbsProdEq
+import Proofs.PolynomialRings.ArtinGaloisNs1714PolynomialRingsEq
+import Proofs.PolynomialRings.ArtinGaloisNs1714TotDegEq
+import Proofs.MatrixLinear.ArtinGaloisNs1714MatrixLinearMem
+import Proofs.MatrixLinear.ArtinGaloisNs1714AbelianHeightsEq
+import Proofs.PolynomialRings.ArtinGaloisNs1714PolynomialRings964
+
+set_option autoImplicit false
+namespace CoreArithmeticNs1418.C
+
+theorem core_arithmetic_eq_lem_8550 : ArtinGaloisNs1714.IsCardLePred72 :=
+  have h := MatrixLinearNs2726.CoreArithmeticNs116.core_arithmetic_prop_lem_3652
+  ArtinGaloisNs1714.core_arithmetic_eq_lem_5578 h.alg (ArtinGaloisNs1714.matrix_linear_eq_lem_10106 h.alg h.reg) (ArtinGaloisNs1714.polynomial_rings_eq_lem_5680 h.alg
+    (h.hyp h.alg (h.artin_galois_exists_lem_670 h.alg (h.step h.alg h.exit h.lan)) h.det h.reg) (ArtinGaloisNs1714.mvpoly_poly_coeff_exists_lem_8 ArtinGaloisNs1714.ArtinGaloisNs688 ArtinGaloisNs1714.SchemesCurvesNs494))
+
+theorem core_arithmetic_eq_lem_5578 : TensorLiouvilleNs22 :=
+  complex_analytic_eq_lem_220 ConvexMeasureNs2090.matrix_linear_eq_lem_9220 core_arithmetic_eq_lem_8550 (MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_318 (MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_3310 MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_5818))
+    (MatrixLinearNs2372.MatrixLinearNs1428.abs_eq_lem_268 MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_8370 MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_2860 MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_mem_lem_374)
+
+end CoreArithmeticNs1418.C

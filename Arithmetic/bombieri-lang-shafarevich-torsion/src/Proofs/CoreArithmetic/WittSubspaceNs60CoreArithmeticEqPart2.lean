@@ -1,0 +1,27 @@
+module
+public import Proofs.WittSubspace.WittSubspaceNs50WittSubspaceNe
+public import Proofs.WittSubspace.WittSubspaceNs50FinPlaceLog
+public import Proofs.WittSubspace.WittSubspaceNs50AbsNeZero
+public import Proofs.WittSubspace.WittSubspaceNs50FinPlaceIdeal
+public import Proofs.WittSubspace.WittSubspaceNs50Ideal40
+public import Proofs.WittSubspace.WittSubspaceNs50CardSumLe
+public import Proofs.WittSubspace.WittSubspaceNs50InfPlaceFinrank
+public import Proofs.WittSubspace.WittSubspaceNs50LogLe1218
+public import Proofs.CombinatoricsGraph.WittSubspaceNs50CardSumLe
+public import Proofs.WittSubspace.WittSubspaceNs50WittSubspaceLe
+public import Proofs.WittSubspace.WittSubspaceNs50CombinatoricsGraphLe
+
+@[expose] public section
+
+noncomputable section
+namespace Arithmetic2.V.WittSubspaceNs60
+
+theorem core_arithmetic_eq_lem_17794 : IsWittSubspaceEqPred1332 :=
+  Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_prop_lem_80 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_eq_lem_1144 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.submodule_log_abs_eq_lem
+    Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.fin_place_eq_lem_38 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.log_height_eq_lem_8
+    Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_eq_lem_546 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.card_eq_lem_660
+    Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.card_eq_lem_104 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_eq_lem_2978
+    Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.combinatorics_graph_eq_lem_2176 Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_eq_lem_2290
+    Arithmetic2.Variants.WittSubspaceNs612.WittSubspaceNs50.witt_subspace_eq_lem_2174
+
+end Arithmetic2.V.WittSubspaceNs60

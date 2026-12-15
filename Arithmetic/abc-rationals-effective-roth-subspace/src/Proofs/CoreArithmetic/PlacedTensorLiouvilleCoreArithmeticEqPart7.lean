@@ -1,0 +1,16 @@
+module
+
+public import Proofs.CoreArithmetic.PlacedTensorLiouvilleCardNormAbs
+public import Proofs.CoreArithmetic.PlacedTensorLiouvilleExpLe274
+public import Proofs.ConvexMeasure.PlacedTensorLiouvilleConvexMeasureEqPart5
+
+@[expose] public section
+
+open Finset Filter Topology
+
+namespace PlacedTensorLiouville
+
+theorem FourPlaquetteInapproximable.core_arithmetic_eq_lem_14512 (h : FourPlaquetteInapproximable) : Nonempty MinimalFlatLiouvilleBundle :=
+  AdmitsFlatTensorRealization.core_arithmetic_eq_lem_14512 h.core_arithmetic_eq_lem_12732.CombinatoricsGraphNs350
+
+end PlacedTensorLiouville

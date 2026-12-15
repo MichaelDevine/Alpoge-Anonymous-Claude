@@ -1,0 +1,36 @@
+import Proofs.WittSubspace.ExplicitInequalitiesWittSubspaceExists
+
+noncomputable section
+namespace Arithmetic2.AllDegreesForm.WittSubspaceNs612.ExplicitInequalities
+open Arithmetic2.V Arithmetic2.AllDegreesForm NumberField
+
+namespace CoreArithmeticNs2410
+
+theorem core_arithmetic_prop_lem_346 {F : Type} [Field F] [NumberField F] {ι κ : Type} [Fintype ι] [Fintype κ] {n s k Q Q₁ : ℕ}
+    {J : ℝ} (h : IsWittSubspaceNeZeroPred20 F ι κ n s k Q J) (hQ : Q ≤ Q₁) : IsWittSubspaceNeZeroPred20 F ι κ n s k Q₁ J := by
+  intro z ρ u g τ γ M h1 h2 h3 h4 h5
+  refine h z ρ u g τ γ M h1 (fun i => ⟨⟨(h2 i).1.1, fun a => ?_⟩, (h2 i).2⟩) h3 h4 h5
+  exact (mul_le_mul_of_nonneg_right (Nat.cast_le.2 hQ) (WittSubspaceNs70.log_height_ne_zero_lem_4 _)).trans ((h2 i).1.2 a)
+
+theorem core_arithmetic_le_lem_2838 (B : ℕ → ℕ) : EffectiveForm.CoreArithmeticNs3170 (baseBound B) := by
+  refine ⟨fun a b hab => ?_, fun b => Nat.le_add_right _ _⟩
+  unfold baseBound
+  refine Nat.add_le_add ?_ (Finset.sum_le_sum_of_subset (Finset.range_mono (by omega)))
+  exact (Nat.pow_le_pow_left (by omega) _).trans (Nat.pow_le_pow_right (by omega) (by omega))
+
+theorem core_arithmetic_le_lem_1568 (B : ℕ → ℕ) (k : ℕ) : B k ≤ baseBound B k := by
+  unfold baseBound
+  exact (Finset.single_le_sum (f := B) (fun _ _ => Nat.zero_le _) (Finset.self_mem_range_succ k)).trans
+    (Nat.le_add_left _ _)
+
+end CoreArithmeticNs2410
+
+open CoreArithmeticNs2410 in
+theorem core_arithmetic_le_lem_3196 : CoreArithmeticNs2410 := by
+  intro hL B hB
+  refine ⟨core_arithmetic_le_lem_2838 B, ?_⟩
+  intro F _ _ ι κ _ _ n s k J h1 h2 h3 h4 h5 matrix_eq_zero_lem_168
+  have hk := core_arithmetic_le_lem_1568 B k
+  exact core_arithmetic_prop_lem_346 (hB F ι κ n s k J h1 h2 h3 h4 h5 (((hL F).2.1 _ _ hk).trans matrix_eq_zero_lem_168)) hk
+
+end Arithmetic2.AllDegreesForm.WittSubspaceNs612.ExplicitInequalities

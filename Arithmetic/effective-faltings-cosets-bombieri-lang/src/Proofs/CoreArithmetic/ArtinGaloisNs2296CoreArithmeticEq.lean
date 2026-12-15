@@ -1,0 +1,91 @@
+module
+public import Proofs.LinearRecurrence.ArtinGaloisNs2296DerivCoeffLe
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296MvpolyPolySupp
+public import Proofs.LinearRecurrence.ArtinGaloisNs2296Separable18
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296PolynomialRings372Part2
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MvpolyPolyEqPart2
+public import Proofs.LinearRecurrence.ArtinGaloisNs2296PrimeNeZero
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296PolynomialRings372
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296NatDegAbs
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296CoreArithmeticLe
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296ComputableEq380
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296CombinatoricsGraphLePart2
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296CombinatoricsGraphLe
+public import Proofs.LinearRecurrence.ArtinGaloisNs2296LinearRecurrenceIff
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296CoreArithmetic1230
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296DerivDvd10
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296AbsLe1962
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296AbsLe1304
+public import Proofs.ZetaLSeries.ArtinGaloisNs2296CardEq28
+public import Proofs.PolynomialRings.ArtinGaloisNs2296TotDegLe
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MvpolyPolySum
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296CombinatoricsGraphMvpoly
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MatrixLinearExists
+public import Proofs.PolynomialRings.ArtinGaloisNs2296AbsZmodLe
+public import Proofs.PolynomialRings.ArtinGaloisNs2296AbsSumLe
+public import Proofs.PolynomialRings.ArtinGaloisNs2296PolynomialRingsExists
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MvpolyPolyEq
+public import Proofs.PolynomialRings.ArtinGaloisNs2296TotDegLePart2
+public import Proofs.PolynomialRings.ArtinGaloisNs2296PolyEqMvpoly
+public import Proofs.WittSubspace.ArtinGaloisNs2296CoeffAbsProd
+public import Proofs.AbelianHeights.ArtinGaloisNs2296CoeffNatDeg
+public import Proofs.ArtinGalois.ArtinGaloisNs2296NormLeCoeff
+public import Proofs.AbelianHeights.ArtinGaloisNs2296CardNatDeg
+public import Proofs.CombinatoricsGraph.ArtinGaloisNs2296CombinatoricsGraphLePart3
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MvpolyPolyDvd
+public import Proofs.PolynomialRings.ArtinGaloisNs2296PolynomialRingsEq
+public import Proofs.PolynomialRings.ArtinGaloisNs2296PolynomialRingsEqPart3
+public import Proofs.PolynomialRings.ArtinGaloisNs2296MvpolyPolyDvdPart2
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296Abs98
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296CoreArithmetic2306
+public import Proofs.AbelianHeights.ArtinGaloisNs2296MvpolyPolyPrime
+public import Proofs.PolynomialRings.ArtinGaloisNs2296IdealLeIdeal
+public import Proofs.PolynomialRings.ArtinGaloisNs2296PolynomialRingsEqPart2
+public import Proofs.CoreArithmetic.ArtinGaloisNs2296CoreArithmeticIff
+
+@[expose] public section
+
+namespace Corollaries.ArtinGaloisNs2296
+
+theorem core_arithmetic_eq_lem_14424 : IsLinearRecurrenceEqPred74 :=
+  core_arithmetic_prop_lem_1230 linear_recurrence_ne_zero_lem_24 prime_eq_lem_54
+    (core_arithmetic_eq_lem_4988 prime_eq_lem_54) core_arithmetic_eq_lem_22126
+    nat_deg_eq_lem_184 linear_recurrence_eq_lem_516 linear_recurrence_ne_zero_lem_28
+    core_arithmetic_eq_lem_23768 polynomial_rings_eq_lem_4288 combinatorics_graph_eq_lem_3134
+    core_arithmetic_eq_lem_5160
+
+theorem core_arithmetic_eq_lem_24208 : IsPrimeSeparableCoeffExistsPred2 :=
+  core_arithmetic_prop_lem_1180 linear_recurrence_ne_zero_lem_24 prime_eq_lem_54
+    core_arithmetic_eq_lem_2882
+
+theorem core_arithmetic_eq_lem_22188 : IsLinearRecurrenceEqPred30 :=
+  core_arithmetic_prop_lem_3236 core_arithmetic_eq_lem_14424
+    core_arithmetic_eq_lem_24208 combinatorics_graph_eq_lem_1524
+
+theorem core_arithmetic_eq_lem_6874 : IsLinearRecurrenceEqPred12 :=
+  core_arithmetic_prop_lem_2906 core_arithmetic_eq_lem_14424
+    prime_prod_mem_lem_2 separable_eq_lem_22
+
+theorem core_arithmetic_eq_lem_4330 : IsLinearRecurrenceEqPred176 :=
+  core_arithmetic_prop_lem_3944 core_arithmetic_eq_lem_6874
+    combinatorics_graph_eq_lem_4420
+
+theorem core_arithmetic_eq_lem_14250 : IsComputableEqPred94 :=
+  computable_eq_lem_492
+
+theorem core_arithmetic_eq_lem_15328 : IsArtinGaloisEqPred244 :=
+  core_arithmetic_prop_lem_582 mvpoly_poly_supp_le_lem_54 coeff_eq_lem_62
+    combinatorics_graph_eq_lem_3884 mvpoly_poly_abs_eq_lem_24 polynomial_rings_eq_lem_2548
+    polynomial_rings_exists_lem_194 polynomial_rings_eq_lem_352
+    polynomial_rings_eq_lem_568 witt_subspace_eq_lem_1882 coeff_eq_lem_620
+    artin_galois_lt_lem_342 abelian_heights_eq_lem_402 combinatorics_graph_eq_lem_1788
+    (core_arithmetic_eq_lem_4988 prime_eq_lem_54) core_arithmetic_eq_lem_22126
+    abelian_heights_eq_lem_1000 polynomial_rings_eq_lem_684 polynomial_rings_eq_lem_6040
+    polynomial_rings_eq_lem_2772 polynomial_rings_ne_zero_lem_128 polynomial_rings_eq_lem_3214
+    polynomial_rings_eq_lem_1964 prime_mem_lem_2 core_arithmetic_eq_lem_22366
+    polynomial_rings_eq_lem_7250
+
+theorem core_arithmetic_eq_lem_17766 : IsComputableEqPred90 :=
+  computable_eq_lem_914
+
+end Corollaries.ArtinGaloisNs2296

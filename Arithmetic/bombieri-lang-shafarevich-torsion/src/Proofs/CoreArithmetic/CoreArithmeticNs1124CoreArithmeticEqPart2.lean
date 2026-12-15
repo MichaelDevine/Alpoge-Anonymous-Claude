@@ -1,0 +1,7 @@
+import Proofs.PolynomialRings.UniformPoints2PolynomialRingsNs2010
+import Proofs.LinearRecurrence.CoreArithmeticNs1124LinearRecurrenceEventually
+
+set_option autoImplicit false
+namespace UniformPoints2.CoreArithmeticNs1124
+theorem core_arithmetic_eq_lem_6828 : UniformPoints2.IsComputableExistsPred164 := linear_recurrence_eventually_of_computable_lem
+end UniformPoints2.CoreArithmeticNs1124

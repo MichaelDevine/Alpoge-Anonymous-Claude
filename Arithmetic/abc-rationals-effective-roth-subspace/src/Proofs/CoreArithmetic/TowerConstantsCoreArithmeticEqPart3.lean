@@ -1,0 +1,11 @@
+import Proofs.CoreArithmetic.TowerConstantsComputableEq592
+import Proofs.CoreArithmetic.AbelianHeightsNs338CoreArithmeticLe
+
+namespace ExplicitBounds.CountingFieldsBounds.TowerConstants
+
+theorem core_arithmetic_eq_lem_10144 : CountingFieldsBounds.AllCountsWith towerConst := core_arithmetic_prop_lem_2908
+    PolynomialRingsNs1930.AbelianHeightsNs338.core_arithmetic_eq_lem_22456
+
+theorem core_arithmetic_eq_lem_23748 : CountsFiveExponentials := core_arithmetic_eq_lem_13830 PolynomialRingsNs1930.AbelianHeightsNs338.core_arithmetic_eq_lem_22456
+
+end ExplicitBounds.CountingFieldsBounds.TowerConstants

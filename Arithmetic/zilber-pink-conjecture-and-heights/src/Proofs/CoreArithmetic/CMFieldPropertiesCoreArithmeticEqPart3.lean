@@ -1,0 +1,13 @@
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticEqPart2
+import Proofs.WittSubspace.CMFieldPropertiesMatrixEq398
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticLe
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticEqPart5
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmetic6
+import Proofs.CoreArithmetic.CMFieldPropertiesCoreArithmeticEq
+
+namespace Arithmetic2.AllDegreesForm.CMFieldProperties
+
+theorem core_arithmetic_eq_lem_23816 : IsMatrixPrimeZmodEqPred2 :=
+  core_arithmetic_eq_lem_2494 (core_arithmetic_eq_lem_20310 witt_subspace_eq_lem_694 (core_arithmetic_le_lem_5870 core_arithmetic_eventually_lem_124)) (core_arithmetic_eq_lem_25504 witt_subspace_eq_lem_694)
+
+end Arithmetic2.AllDegreesForm.CMFieldProperties

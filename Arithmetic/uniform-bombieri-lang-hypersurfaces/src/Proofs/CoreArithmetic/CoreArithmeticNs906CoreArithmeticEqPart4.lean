@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs906CoreArithmeticEqPart6
+import Proofs.PolynomialRings.YPolynomialRingsDiscr
+import Proofs.CoreArithmetic.ProjectiveHeightsCoreArithmeticEq
+set_option autoImplicit false
+namespace UniformPoints2.CoreArithmeticNs906
+theorem core_arithmetic_eq_lem_2230 : UniformPoints2.Y.IsCoreArithmeticEqPred1014 := UniformPoints2.PolynomialRingsNs1548.Y.polynomial_rings_exists_lem_736 UniformBounds.Top.core_arithmetic_eq_lem_806 UniformBounds.Top.core_arithmetic_eq_lem_3032 UniformBounds.Top.core_arithmetic_eq_lem_5000
+theorem points_2 : UniformPoints2.PointBounds.Uniform2 ∧ UniformPoints2.PointBounds.Lang ∧ UniformPoints2.PointBounds.Count2 := artin_galois_prop_lem_214 (core_arithmetic_eq_lem_2230 core_arithmetic_eq_lem_7808 Arithmetic2.ProjectiveHeights.artinGaloisDef_40)
+end UniformPoints2.CoreArithmeticNs906

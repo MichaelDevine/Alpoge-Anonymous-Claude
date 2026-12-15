@@ -1,0 +1,15 @@
+import Mathlib
+import Proofs.MatrixLinear.MatrixLinearNs1378CoreArithmeticNs180
+import Proofs.MatrixLinear.MatrixLinearNs2352PolyDiscrCoeff
+import Proofs.MatrixLinear.AbelianHeightsNs220RiemannZetaNe
+import Proofs.CoreArithmetic.CoreArithmeticNs3272DiscrDiffOn
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.J
+
+theorem core_arithmetic_eq_lem_928 : PolynomialRingsNs360.J.IsMatrixEqPred72 :=
+  ⟨PolynomialRingsNs360.J.matrix_linear_eq_lem_2860, PolynomialRingsNs360.J.matrix_linear_mem_lem_374, PolynomialRingsNs360.J.matrix_linear_eq_lem_11888, PolynomialRingsNs360.J.matrix_linear_eq_lem_7002, PolynomialRingsNs360.J.matrix_linear_eq_lem_7202⟩
+
+end PolynomialRingsNs360.J

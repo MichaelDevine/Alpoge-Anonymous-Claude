@@ -1,0 +1,36 @@
+module
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticLtPart26
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticLtPart27
+public import Proofs.ConvexMeasure.CorollariesTotientConvexMeasureLe
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsLtPart11
+public import Proofs.AbelianHeights.CorollariesCoreArithmeticLe
+public import Proofs.AbelianHeights.CorollariesAbelianHeightsNePart10
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureEqPart8
+public import Proofs.ConvexMeasure.CorollariesConvexMeasureEqPart6
+public import Proofs.CoreArithmetic.CorollariesExpLe622Part2
+public import Proofs.MatrixLinear.CorollariesPairingCardLe812
+public import Proofs.CombinatoricsGraph.CorollariesCardLePrime
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem core_arithmetic_eq_lem_916 : IsAbelianHeightsExistsPred32 := abelian_heights_eq_lem_196 core_arithmetic_eq_lem_19868 convex_measure_le_lem_4184
+
+theorem core_arithmetic_eq_lem_16532 : IsNormAbsLePred10 := convex_measure_eq_lem_4224 convex_measure_le_lem_4184
+
+theorem core_arithmetic_eq_lem_22970 : IsAbelianHeightsExistsPred146 := abelian_heights_eq_lem_2326 core_arithmetic_eq_lem_916 abelian_heights_eq_lem_2194
+
+theorem core_arithmetic_eq_lem_5890 : IsCardNeZeroPred20 := matrix_linear_prop_lem_1914 convex_measure_le_lem_1192 core_arithmetic_eq_lem_16532 core_arithmetic_eq_lem_20294
+
+theorem core_arithmetic_eq_lem_3028 : IsAbsIffPred44 :=
+  combinatorics_graph_prop_lem_248 convex_measure_le_lem_1192 core_arithmetic_eq_lem_16532 core_arithmetic_eq_lem_20294
+
+theorem core_arithmetic_prop_lem_2176 :
+    IsInjAbsLePred ∧ IsAbelianHeightsExistsPred98 ∧ IsAbelianHeightsLePred14 ∧ IsAbelianHeightsExistsPred32 ∧ IsAbelianHeightsNeZeroPred92 ∧ IsAbelianHeightsExistsPred146 ∧ IsNormLePred8 ∧
+      IsNormAbsLePred10 ∧ IsDiffNormAbsNeZeroPred ∧ IsCardNeZeroPred20 ∧ IsAbsIffPred44 :=
+  ⟨core_arithmetic_le_lem_196, core_arithmetic_eq_lem_19868, convex_measure_le_lem_4184, core_arithmetic_eq_lem_916, abelian_heights_eq_lem_2194,
+    core_arithmetic_eq_lem_22970, convex_measure_le_lem_1192, core_arithmetic_eq_lem_16532, core_arithmetic_eq_lem_20294, core_arithmetic_eq_lem_5890,
+    core_arithmetic_eq_lem_3028⟩
+
+end Corollaries

@@ -1,0 +1,17 @@
+module
+public import Proofs.SchemesCurves.MatrixLinearNs1212SchemesCurves1310
+public import Proofs.MatrixLinear.MatrixLinearNs1212MatrixLinearEq
+public import Proofs.MatrixLinear.MatrixLinearNs1212MatrixLinear716
+public import Proofs.MatrixLinear.MatrixLinearNs1212PolynomialRingsIdeal
+public import Proofs.AbelianHeights.MatrixLinearNs1212IdealMem256
+public import Proofs.MatrixLinear.MatrixLinearNs1212MatrixLinearEqPart2
+
+@[expose] public section
+
+namespace Arithmetic2.AbelianHeights.Neron
+
+public theorem core_arithmetic_eq_lem_19230 : MatrixLinearNs1212 :=
+  MatrixLinearNs1212.schemes_curves_prop_lem_1310 MatrixLinearNs1212.matrix_linear_eq_lem_6344 MatrixLinearNs1212.matrix_linear_eq_lem_2594 MatrixLinearNs1212.matrix_linear_eq_lem_770
+    MatrixLinearNs1212.ideal_mem_lem_256 MatrixLinearNs1212.matrix_linear_eq_lem_5790
+
+end Arithmetic2.AbelianHeights.Neron

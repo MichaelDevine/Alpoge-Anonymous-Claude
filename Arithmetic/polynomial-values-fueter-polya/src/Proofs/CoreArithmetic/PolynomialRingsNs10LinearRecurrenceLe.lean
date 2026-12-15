@@ -1,0 +1,16 @@
+module
+public import Proofs.LinearRecurrence.PolynomialRingsNs10MvpolyPolySuppPart2
+public import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolySuppPart5
+public import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolyLePart2
+public import Proofs.CombinatoricsGraph.PolynomialRingsNs10MvpolyPolySupp
+public import Proofs.LinearRecurrence.PolynomialRingsNs10PolyMatrixCoeff
+public import Proofs.PolynomialRings.PolynomialRingsNs10MvpolyPolySuppPart4
+
+@[expose] public section
+
+namespace Arithmetic2.V.EffectiveForm.PolynomialRingsNs10
+
+theorem linear_recurrence_le_lem_52 : IsArtinGaloisEqPred1264 :=
+  linear_recurrence_eq_lem_348 polynomial_rings_eq_lem_2866 polynomial_rings_eq_lem_970 combinatorics_graph_eq_lem_4006 mvpoly_poly_nat_deg_eq_zero_lem polynomial_rings_ne_zero_lem_510
+
+end Arithmetic2.V.EffectiveForm.PolynomialRingsNs10

@@ -1,0 +1,8 @@
+import Proofs.SchemesCurves.SchemesCurvesNs906MvpolyPolyIdeal
+import Proofs.SchemesCurves.SchemesCurvesNs906SchemesCurvesEq
+
+namespace Arithmetic2.AbelianHeights.CoreArithmeticNs2408
+
+theorem core_arithmetic_eq_lem_24970 : SchemesCurvesNs906 := SchemesCurvesNs906.schemes_curves_mem_lem_314 SchemesCurvesNs906.points_2 SchemesCurvesNs906.combinatorics_graph_exists_lem_4
+
+end Arithmetic2.AbelianHeights.CoreArithmeticNs2408

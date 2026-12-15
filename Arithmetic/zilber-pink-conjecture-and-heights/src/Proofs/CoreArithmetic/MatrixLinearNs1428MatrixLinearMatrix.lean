@@ -1,0 +1,188 @@
+import Mathlib
+import Proofs.CoreArithmetic.MatrixLinearNs1428PolynomialRingsEq
+import Proofs.CoreArithmetic.MatrixLinearNs1428Mono
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart6
+import Proofs.ComplexAnalytic.MatrixLinearNs1428Field
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart11
+import Proofs.ComplexAnalytic.MatrixLinearNs1428Congr
+import Proofs.ComplexAnalytic.HComplexAnalyticDet
+import Proofs.PolynomialRings.MatrixLinearNs1428PolynomialRingsEventually
+import Proofs.PolynomialRings.MatrixLinearNs1428MvpolyPolyMvpoly
+import Proofs.CoreArithmetic.MatrixLinearNs1428DerivEq454
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearMem
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmeticEqPart4
+import Proofs.MatrixLinear.MatrixLinearNs1428Submodule82
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart13
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart3
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinear1358
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart5
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearIff
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmeticEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MatrixSumEq
+import Proofs.CoreArithmetic.MatrixLinearNs1428DerivSumEq
+import Proofs.MatrixLinear.MatrixLinearNs1428ClosureMatrixLinearClosure
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart10
+import Proofs.ComplexAnalytic.MatrixLinearNs1428SumEqMatrix
+import Proofs.CoreArithmetic.MatrixLinearNs1428MatrixEq838
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinear346
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEq
+import Proofs.PolynomialRings.MatrixLinearNs1428PolyDerivNe
+import Proofs.PolynomialRings.MatrixLinearNs1428NormEqZero
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart3
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalytic60
+import Proofs.MatrixLinear.MatrixLinearNs1428Matrix736
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart14
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart7
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart9
+import Proofs.CoreArithmetic.MatrixLinearNs1428MvpolyPolyMvpoly
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ContMatrixAbs
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MatrixLe80
+import Proofs.MatrixLinear.MatrixLinearNs1428ComplexAnalyticEq
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart2
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmeticExists
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticLe
+import Proofs.MatrixLinear.MatrixLinearNs1428InjMatrix18
+import Proofs.MatrixLinear.MatrixLinearNs1428CalculusMvpolyPolyEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticLePart2
+import Proofs.ComplexAnalytic.MatrixLinearNs1428AbsExistsPred90
+import Proofs.PolynomialRings.MatrixLinearNs1428MvpolyPolyExists
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixSumEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ContEqMvpoly
+import Proofs.PolynomialRings.MatrixLinearNs1428ShiftMvpolyPoly996
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MvpolyPolyEqPart3
+import Proofs.PolynomialRings.MatrixLinearNs1428PolynomialRingsSurj
+import Proofs.PolynomialRings.MatrixLinearNs1428MvpolyPolyExistsPart2
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MvpolyPolyEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart6
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MvpolyPolyEqPart2
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart5
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MvpolyPolyAnalytic
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ClosureMatrixEqPred36
+import Proofs.MatrixLinear.MatrixLinearNs1428DetEqMatrix
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart4
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart2
+import Proofs.ComplexAnalytic.MatrixLinearNs1428AbsEq432
+import Proofs.MatrixLinear.MatrixLinearNs1428MvpolyPolyEq
+import Proofs.CoreArithmetic.MatrixLinearNs1428ComplexAnalytic122
+import Proofs.PolynomialRings.MatrixLinearNs1428MvpolyPolyEqPart3
+import Proofs.PolynomialRings.MatrixLinearNs1428MvpolyPolyEq
+import Proofs.MatrixLinear.MatrixLinearNs1428SubmoduleMatrixIff
+import Proofs.CoreArithmetic.MatrixLinearNs1428Cont8
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmetic2416
+import Proofs.CoreArithmetic.MatrixLinearNs1428AbsProdEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart7
+import Proofs.CombinatoricsGraph.MatrixLinearNs1428CombinatoricsGraphEqPart2
+import Proofs.MatrixLinear.MatrixLinearNs1428AbsLeMatrix
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.MatrixLinearNs1428CoreArithmeticEqPart3
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart12
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart8
+import Proofs.CombinatoricsGraph.MatrixLinearNs1428CombinatoricsGraphEq
+import Proofs.ComplexAnalytic.MatrixLinearNs1428CardEq664
+import Proofs.MatrixLinear.MatrixLinearNs1428AbsEq972
+import Proofs.PolynomialRings.RPolynomialRingsNot
+import Proofs.PolynomialRings.RMvpolyPolyEq
+set_option autoImplicit false
+set_option linter.deprecated false
+noncomputable section
+namespace OptimalSubvarieties.MatrixLinearNs1428
+open Matrix Complex Filter Topology Metric MatrixLinearNs2372 MatrixLinearNs2372.MatrixLinearNs1428
+attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
+theorem matrix_linear_prop_of_matrix_lem : MatrixLinearNs2372.MatrixLinearNs1428.Core where
+  u1 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_8370
+  core_arithmetic_eq_lem_20322 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_13004
+  mvpolyPolyDef_950 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_2860
+  core_arithmetic_eq_lem_9840 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_mem_lem_374
+  complex_analytic_mem_lem_50 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_9796
+  prop_fld_68 := MatrixLinearNs2372.MatrixLinearNs1428.abs_eq_lem_268
+  prop_fld_1064 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_388
+  matrix_det_le_of_cont_lem := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_8296
+  hsum := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_566
+  core_arithmetic_le_lem_2092 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_6940
+  linear_recurrence_eq_lem_486 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_eventually_lem_4
+  val_fld_560 := MatrixLinearNs2372.MatrixLinearNs1428.combinatorics_graph_eq_lem_2508
+  linear_recurrence_eq_lem_500 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_23526
+  val_fld_2502 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_mem_lem_420
+  linear_recurrence_eq_lem_320 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_496
+  c0 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_eq_lem_1542
+  val_fld_2152 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_eq_lem_1252
+  val_fld_6290 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_eq_lem_7362
+  val_fld_1714 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_ne_zero_lem_50
+  val_fld_1340 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_688
+  c1 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_538
+  val_fld_4472 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_ne_zero_lem_158
+  val_fld_4870 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_948
+  core_arithmetic_eq_lem_7086 := MatrixLinearNs2372.MatrixLinearNs1428.H.complex_analytic_eq_lem_606
+  val_fld_3594 := MatrixLinearNs2372.MatrixLinearNs1428.H.complex_analytic_eq_lem_910
+  complex_analytic_eq_lem_944 := MatrixLinearNs2372.MatrixLinearNs1428.H.complex_analytic_eq_lem_596
+  analytic_eq_lem_38 := MatrixLinearNs2372.MatrixLinearNs1428.H.complex_analytic_eq_lem_842
+  val_fld_6520 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_12512
+  val_fld_6444 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_5974
+  val_fld_4228 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_384
+  val_fld_5036 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_exists_lem_102
+  val_fld_1522 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_exists_lem_30
+  val_fld_236 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_11882
+  val_fld_5704 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_subset_lem_72
+  val_fld_3308 := MatrixLinearNs2372.MatrixLinearNs1428.submodule_sum_exists_lem_4
+  val_fld_2452 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_4048
+  val_fld_6094 := MatrixLinearNs2372.MatrixLinearNs1428.submodule_eq_lem_18
+  a3 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_1338
+  val_fld_3018 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_8362
+  val_fld_5562 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_9322
+  polynomial_rings_le_lem_1056 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_13370
+  n0 := MatrixLinearNs2372.MatrixLinearNs1428.R.mvpoly_poly_eq_lem_2294
+  n1 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_21844
+  val_fld_1828 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_eq_lem_288
+  val_fld_1404 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_1002
+  val_fld_4862 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_eq_lem_2252
+  val_fld_6506 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_ne_zero_lem_124
+  polynomial_rings_le_lem_1608 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_454
+  polynomial_rings_le_lem_1756 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_390
+  val_fld_2420 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_738
+  val_fld_6470 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_278
+  val_fld_2770 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_958
+  val_fld_6070 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_66
+  matrix_linear_eq_lem_4104 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_14342
+  val_fld_70 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_7454
+  val_fld_2510 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_11880
+  val_fld_6240 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_7908
+  mvpoly_poly_eq_lem_1986 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_828
+  polynomial_rings_eq_lem_4406 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_468
+  val_fld_4210 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_19600
+  val_fld_5112 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_16516
+  t1 := MatrixLinearNs2372.MatrixLinearNs1428.submodule_eq_lem_210
+  t2 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_7254
+  matrix_linear_le_lem_2088 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_950
+theorem convexMeasureDef_26 : MatrixLinearNs2372.MatrixLinearNs1428.ArtinGaloisNs80 where
+  val_fld_114 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_5818
+  val_fld_3414 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_3310
+  val_fld_3542 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_318
+  val_fld_2598 := MatrixLinearNs2372.MatrixLinearNs1428.complex_analytic_eq_lem_710
+  val_fld_78 := MatrixLinearNs2372.MatrixLinearNs1428.combinatorics_graph_eq_lem_986
+  val_fld_878 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_5346
+  val_fld_3160 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_20048
+  val_fld_6122 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_17576
+  val_fld_1732 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_9514
+  val_fld_2680 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_2172
+  val_fld_4528 := MatrixLinearNs2372.MatrixLinearNs1428.combinatorics_graph_eq_lem_5008
+  abelian_heights_eq_lem_2914 := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_eq_lem_1354
+  log_sum_prod_exists_lem := MatrixLinearNs2372.MatrixLinearNs1428.card_eq_lem_144
+  full := MatrixLinearNs2372.MatrixLinearNs1428.matrix_linear_mem_lem_944
+  val_fld_1970 := MatrixLinearNs2372.MatrixLinearNs1428.abs_eq_lem_432
+  f1 := MatrixLinearNs2372.MatrixLinearNs1428.mvpoly_poly_eq_lem_402
+  f2 := MatrixLinearNs2372.MatrixLinearNs1428.R.mvpoly_poly_surj_iff_lem
+  linear_recurrence_eq_lem_228 := MatrixLinearNs2372.MatrixLinearNs1428.core_arithmetic_eq_lem_25352
+  linear_recurrence_eq_lem_360 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_ne_zero_lem_72
+  linear_recurrence_iff_lem_14 := MatrixLinearNs2372.MatrixLinearNs1428.polynomial_rings_eq_lem_3848
+
+theorem core_arithmetic_eq_lem_16232 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → OptimalSubvarieties.IsDiffOnDiffMatrixLePred := fun G l k b => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).1.val_fld_6392
+theorem core_arithmetic_eq_lem_22080 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → OptimalSubvarieties.IsDiffOnDiffMatrixLePred → OptimalSubvarieties.IsTensorLiouvilleExistsPred50 := fun G l k b _ => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).1.val_fld_2280
+theorem core_arithmetic_eq_lem_6150 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → OptimalSubvarieties.IsDiffOnDiffMatrixLePred → OptimalSubvarieties.IsTensorLiouvilleExistsPred50 → OptimalSubvarieties.IsTensorLiouvilleExistsPred4 := fun G l k b _ _ => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).1.val_fld_3236
+theorem core_arithmetic_eq_lem_3466 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → OptimalSubvarieties.IsDiffOnDiffMatrixLePred → OptimalSubvarieties.IsTensorLiouvilleExistsPred50 → OptimalSubvarieties.IsTensorLiouvilleExistsPred4 → OptimalSubvarieties.IsMatrixLinearExistsPred96 :=
+  fun G l k b _ _ _ => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).1.val_fld_422
+theorem core_arithmetic_eq_lem_18412 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → IsMvpolyPolyExistsPred42 := fun G l k b => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).2.1
+theorem core_arithmetic_eq_lem_22506 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → IsComplexAnalyticLePred2 := fun G l k b => (linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26 G l k b).2.2.1
+theorem core_arithmetic_eq_lem_1060 : PolynomialRingsStruct232 → coreArithmeticDef_1042 → CoreArithmeticStruct312 → IsFinrankExistsPred178 → CoreArithmeticNs1604 ∧ IsMvpolyPolyExistsPred42 ∧ IsComplexAnalyticLePred2 ∧ IsArtinGaloisExistsPred578 := linear_recurrence_eq_zero_of_submodule_matrix_lem_2 matrix_linear_prop_of_matrix_lem convexMeasureDef_26
+
+end OptimalSubvarieties.MatrixLinearNs1428

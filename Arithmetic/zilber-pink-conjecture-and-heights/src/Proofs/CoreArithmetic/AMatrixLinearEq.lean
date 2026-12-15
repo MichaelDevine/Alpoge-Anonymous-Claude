@@ -1,0 +1,22 @@
+import Proofs.ComplexAnalytic.ASchemesCurvesEq
+import Proofs.ComplexAnalytic.ATensorLiouvilleStruct26
+import Proofs.CoreArithmetic.PCoreArithmeticEqPart8
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart7
+import Proofs.MatrixLinear.MatrixLinearNs1428MatrixLinearEqPart9
+import Proofs.CoreArithmetic.MatrixLinearNs1428MvpolyPolyMvpoly
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ContMatrixAbs
+import Proofs.ComplexAnalytic.MatrixLinearNs1428MatrixLe80
+import Proofs.ComplexAnalytic.MatrixLinearNs1428ComplexAnalyticEqPart9
+import Proofs.MatrixLinear.MatrixLinearNs816ComplexAnalyticEq
+
+set_option autoImplicit false
+namespace MixedShimura.A
+open MatrixLinearNs2372.MatrixLinearNs1428
+theorem matrix_linear_eq_lem_8048 (x : CoreArithmeticStruct38) : IsAnalyticDetDerivLePred :=
+  have prop_fld_68 := abs_eq_lem_268 matrix_linear_eq_lem_8370 matrix_linear_eq_lem_2860 matrix_linear_mem_lem_374
+  ⟨matrix_linear_eq_lem_2860, core_arithmetic_eq_lem_9796 matrix_linear_eq_lem_8370, prop_fld_68, OptimalSubvarieties.MatrixLinearNs1428.MatrixLinearNs816.matrix_linear_mem_lem_2118 matrix_linear_eq_lem_8370 matrix_linear_eq_lem_2860 prop_fld_68 (complex_analytic_eq_lem_388 matrix_linear_eq_lem_8370 matrix_linear_eq_lem_2860 prop_fld_68),
+    OptimalSubvarieties.MatrixLinearNs1428.complex_analytic_mem_lem_88 matrix_linear_eq_lem_2860 matrix_linear_mem_lem_374 prop_fld_68 core_arithmetic_mem_lem_420, PureShimura.CombinatoricsGraphNs1064.P.core_arithmetic_eq_lem_5556 x.cone x.ch x.aut x.hc x.norm_exists_lem_134 x.lv⟩
+theorem core_arithmetic_eq_lem_2928 (a : CoreArithmeticStruct268) (x : CoreArithmeticStruct38) : IsWittSubspaceExistsPred196 := complex_analytic_eq_lem_214 a x (matrix_linear_eq_lem_8048 x)
+theorem core_arithmetic_eq_lem_4748 (a : CoreArithmeticStruct268) (x : CoreArithmeticStruct38) (atlas : OptimalSubvarieties.MatrixLinearNs1428.IsComplexAnalyticExistsPred46) (en : OptimalSubvarieties.MatrixLinearNs1428.IsPolynomialRingsEqPred1350) (l1 : IsFinrankIffPred4) (core_arithmetic_le_lem_1308 : IsAnalyticEventuallyPred) (core_arithmetic_le_lem_2090 : IsComplexAnalyticIffPred4) : IsArtinGaloisExistsPred542 :=
+  complex_analytic_eq_lem_888 a x (matrix_linear_eq_lem_8048 x) atlas en l1 core_arithmetic_le_lem_1308 core_arithmetic_le_lem_2090 (core_arithmetic_eq_lem_2928 a x)
+end MixedShimura.A

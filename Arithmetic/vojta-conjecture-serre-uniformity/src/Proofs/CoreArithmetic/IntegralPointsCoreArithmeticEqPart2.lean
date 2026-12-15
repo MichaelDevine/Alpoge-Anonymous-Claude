@@ -1,0 +1,18 @@
+import Proofs.CoreArithmetic.IntegralPointsCoreArithmeticEqPart3
+import Proofs.WittSubspace.IntegralPointsSumEqZero
+import Proofs.WittSubspace.IntegralPointsMvpolyPolyMatrix
+import Proofs.WittSubspace.IntegralPointsWeightedHomogEq
+import Proofs.WittSubspace.IntegralPointsLinearRecurrenceNat
+import Proofs.WittSubspace.IntegralPointsMvpolyPolyMvpoly
+import Proofs.WittSubspace.IntegralPointsWeightedHomogEqPart2
+import Proofs.MatrixLinear.IntegralPointsMatrixLinearEq
+import Proofs.WittSubspace.IntegralPointsCoeffEqWitt
+import Proofs.WittSubspace.IntegralPointsPolynomialRingsLe
+
+namespace Arithmetic2.IntegralPoints
+
+theorem core_arithmetic_eq_lem_774 : IsWittMvpolyPolyLtPred18 :=
+  witt_subspace_le_lem_644 core_arithmetic_eq_lem_16510 core_arithmetic_eq_lem_20400 ArtinGaloisNs676 witt_subspace_eq_lem_3254 witt_subspace_le_lem_734 witt_subspace_eq_lem_3134 witt_subspace_ne_zero_lem_122
+    witt_subspace_eq_lem_460 matrix_linear_eq_lem_7062 ArtinGaloisNs566
+
+end Arithmetic2.IntegralPoints

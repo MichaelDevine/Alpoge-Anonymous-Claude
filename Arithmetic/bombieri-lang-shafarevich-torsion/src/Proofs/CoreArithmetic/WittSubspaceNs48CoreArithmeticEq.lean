@@ -1,0 +1,18 @@
+module
+public import Proofs.WittSubspace.WittSubspaceNs48WeightsMvpolyPoly1098
+public import Proofs.WittSubspace.WittSubspaceNs48WittIff
+public import Proofs.WittSubspace.WittSubspaceNs48WittSubspaceEqPart2
+public import Proofs.WittSubspace.WittSubspaceNs48WittSubspaceEq
+public import Proofs.WittSubspace.WittSubspaceNs48MainWittSubspaceEq
+public import Proofs.WittSubspace.AffineWittSubspace952
+public import Proofs.WittSubspace.WittSubspaceNs48DegreeWittSubspaceMem
+
+@[expose] public section
+
+namespace Arithmetic2.V.WittSubspaceNs48
+
+theorem core_arithmetic_eq_lem_8670 (core_arithmetic_eq_lem_14920 : Arithmetic2.WittSubspaceWeightNs10.WittSubspaceNs42.PolynomialRingsNs54) : WittMvpolyPolyStruct24 :=
+  witt_subspace_prop_lem_304 core_arithmetic_eq_lem_14920 witt_subspace_eq_lem_26 WittSubspaceNs704.nat_deg_eq_lem_72 witt_subspace_eq_lem_3210 witt_subspace_eq_lem_3244 witt_subspace_eq_lem_606 witt_subspace_eq_lem_198
+    witt_subspace_eq_lem_2416
+
+end Arithmetic2.V.WittSubspaceNs48

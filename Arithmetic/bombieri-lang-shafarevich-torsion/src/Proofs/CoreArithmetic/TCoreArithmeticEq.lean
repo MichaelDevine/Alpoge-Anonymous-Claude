@@ -1,0 +1,8 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs2986CoreArithmeticEqPart3
+import Proofs.CoreArithmetic.DCoreArithmetic3168
+import Proofs.CoreArithmetic.CoreArithmeticEqPart15
+
+namespace CoreArithmeticNs2986.T
+theorem core_arithmetic_eq_lem_2354 : ProjectiveVarieties.CoreArithmeticNs3902.Torsion2 := ProjectiveVarieties.CoreArithmeticNs3902.core_arithmetic_eq_lem_118
+theorem core_arithmetic_eq_lem_21222 : ProjectiveVarieties.FieldCase.Torsion2 := ProjectiveVarieties.FieldCase.core_arithmetic_eq_lem_118
+end CoreArithmeticNs2986.T

@@ -1,0 +1,9 @@
+import Proofs.SchemesCurves.CoreArithmeticNs2522SchemesCurves954
+import Proofs.AbelianHeights.CoreArithmeticNs2522LogHeightExistsPart2
+import Proofs.SchemesCurves.CoreArithmeticNs2522SchemesCurvesExistsPart5
+
+namespace CoreArithmeticNs2522
+
+theorem core_arithmetic_eq_lem_18880 : IsAbelianHeightsExistsPred62 ∧ IsAbelianHeightsExistsPred4 ∧ IsAbelianHeightsExistsPred280 := ⟨schemes_curves_ne_zero_lem_156, abelian_heights_eq_lem_2732, schemes_curves_dvd_lem_18⟩
+
+end CoreArithmeticNs2522

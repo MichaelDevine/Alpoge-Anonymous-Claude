@@ -1,0 +1,13 @@
+import Proofs.CoreArithmetic.WittSubspaceNs2PolynomialRingsEq
+import Proofs.WittSubspace.WittSubspaceNs2Matrix2
+import Proofs.WittSubspace.WittSubspaceNs2WittSubspaceEqPart3
+import Proofs.CoreArithmetic.WittSubspaceNs2AbelianHeightsLePart2
+import Proofs.MatrixLinear.WittSubspaceNs2Comp
+import Proofs.CoreArithmetic.WittSubspaceNs2AbelianHeightsLe
+
+namespace Arithmetic2.Parshin.WittSubspaceNs2
+
+theorem IsAbsExistsPred108 : WittSubspaceNs188 → WittSubspaceStruct314 → IsContMatrixAbsExistsPred2 → Core → IsDerivSumExistsPred4 → (SchemesCurvesGaloisNs → IsAbelianHeightsExistsPred270) ∧ (IsMvpolyPolyExistsPred216 → IsFinPlaceFinrankExistsPred16) :=
+  polynomial_rings_eq_lem_56 card_lt_lem_56 witt_subspace_eq_lem_1670 matrix_linear_eq_lem_10296 core_arithmetic_eq_lem_6242 core_arithmetic_eq_lem_20558
+
+end Arithmetic2.Parshin.WittSubspaceNs2

@@ -1,0 +1,20 @@
+import Proofs.ArtinGalois.CoreArithmeticInjNsArtinGaloisLe
+import Proofs.MatrixLinear.GSubmoduleExists102
+import Proofs.ArtinGalois.ArtinGaloisNs678ArtinGalois1638
+import Proofs.ArtinGalois.ArtinGaloisNs678ArtinGaloisEqPart2
+set_option autoImplicit false
+namespace OptimalSubvarieties.MatrixLinearNs1842
+open MatrixLinearNs2372
+
+theorem artin_galois_eq_lem_8760 (ArtinGaloisNs516 : PolynomialRingsStruct232) (l : coreArithmeticDef_1042) (F : G.MatrixLinearNs718) (core_arithmetic_le_lem_1308 : ArtinGaloisNs1838) (core_arithmetic_le_lem_2090 : ConvexMeasureNs386) (core_arithmetic_le_lem_6338 : MatrixLinearNs992) (val_fld_3436 : MatrixLinearNs2856) (red : N.IsAbelianHeightsExistsPred208) (h_step_hyp_16924 : MatrixLinearNs1428.IsComplexAnalyticEqPred162)
+    (core_arithmetic_eq_lem_7086 : MatrixLinearNs1428.MatrixZmodStruct) (aut : MatrixLinearNs2372.F.IsArtinGaloisExistsPred448) (h0 : CardStruct) (mvpoly_poly_eq_lem_1986 : WittSubspaceNs1172) (coreArithmeticDef_2492 : ConvexMeasureNs1604) (wt : CoreArithmeticNs3752) (IsMatrixSumEqPred2 : IsArtinGaloisLtPred8) (artin_galois_eq_lem_6502 : IsArtinGaloisExistsPred458) (matrix_linear_le_lem_378 : IsFinrankLtPred2) (sep : IsMvpolyPolyEqPred38)
+    (polynomial_rings_eq_lem_4332 : IsArtinGaloisExistsPred150) (lim : IsArtinGaloisExistsPred322) (core_arithmetic_eq_lem_12530 : IsPrimeValLtPred2) (act : IsArtinGaloisExistsPred200) (loc : IsValNeZeroPred2) (core_arithmetic_eq_lem_4800 : IsValNormNeZeroPred) (linear_recurrence_eq_lem_486 : IsValMemPred2) (linear_recurrence_eq_lem_500 : IsPrimeCoprimeValExistsPred) (fr : ComplexAnalyticNs108.IsMvpolyPolyFinrankIffPred2)
+    (p1 : ComplexAnalyticNs108.PolynomialRingsStruct390) (p2 : ComplexAnalyticNs108.IsMvpolyPolyValIffPred4) (sh : ComplexAnalyticNs108.NcardStruct14) (un : ComplexAnalyticNs108.DisjointNcardStruct) (st : CurveReduction.PolynomialRingsStruct424) (val_iff_lem_160 : ComplexAnalyticNs108.IsValExistsPred78) (polynomial_rings_eq_lem_1228 : ComplexAnalyticNs108.IsFinrankLogAbsExistsPred) (val_exists_lem_92 : ComplexAnalyticNs108.IsArtinGaloisExistsPred68)
+    (artin_galois_le_of_submodule_sum_lem : ComplexAnalyticNs108.IsMatrixLinearExistsPred168) (s2 : CurveReduction.IsMvpolyPolyAbsExistsPred50) (matrixDef_332 : CurveReduction.IsMvpolyPolyFinrankExistsPred52) (rel : ComplexAnalyticNs108.IsMvpolyPolyExistsPred238) (mvpoly_poly_ideal_eq_zero_lem_18 : ComplexAnalyticNs108.IsPrimeExistsPred194)
+    (matrix_linear_eq_lem_11546 : SubmoduleCardAbsStruct) (ms : IsAbsExistsPred32) (matrix_linear_eq_lem_3648 : IsSubmoduleAbsIffPred2) (gp : PrimeCardAbsStruct) (submoduleDef_184 : IsMvpolyPolyCardExistsPred16) (e1 : IsSubmoduleExistsPred20) : IsArtinGaloisLePred60 ∧ IsArtinGaloisExistsPred204 ∧ IsArtinGaloisExistsPred54 :=
+  have c := K.artin_galois_prop_lem_188 s2 matrixDef_332 st rel (ArtinGaloisNs678.artin_galois_prop_lem_1638 h_step_hyp_16924 l.val_fld_366 core_arithmetic_eq_lem_7086
+    (G.matrix_linear_eq_lem_14110 F core_arithmetic_le_lem_1308 artin_galois_le_of_submodule_sum_lem gp e1 (G.matrix_linear_exists_lem_502 F core_arithmetic_le_lem_2090 core_arithmetic_le_lem_6338 val_fld_3436 red l.val_fld_4914 ms matrix_linear_eq_lem_3648 matrix_linear_eq_lem_11546) submoduleDef_184) (K.artin_galois_eq_lem_4462 IsMatrixSumEqPred2 CoreArithmeticInjNs.mvpoly_poly_eq_lem_4 artin_galois_eq_lem_6502 aut)
+    sep polynomial_rings_eq_lem_4332 lim core_arithmetic_eq_lem_12530 act fr p1 p2 sh un) (K.artin_galois_eq_lem_10086 IsMatrixSumEqPred2 artin_galois_eq_lem_6502 aut) loc val_iff_lem_160 polynomial_rings_eq_lem_1228 core_arithmetic_eq_lem_4800 wt mvpoly_poly_ideal_eq_zero_lem_18
+  ⟨ArtinGaloisNs678.artin_galois_eq_lem_4934 ArtinGaloisNs516 l h0 c linear_recurrence_eq_lem_486 artin_galois_eq_lem_6502 matrix_linear_le_lem_378 val_exists_lem_92 wt coreArithmeticDef_2492, ArtinGaloisNs678.artin_galois_eq_lem_3172 ArtinGaloisNs516 l coreArithmeticDef_2492 c linear_recurrence_eq_lem_500 wt mvpoly_poly_eq_lem_1986, G.matrix_linear_eq_lem_3392 F core_arithmetic_le_lem_2090 l.val_fld_4914⟩
+
+end OptimalSubvarieties.MatrixLinearNs1842

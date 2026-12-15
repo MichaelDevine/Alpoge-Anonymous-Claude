@@ -1,0 +1,27 @@
+module
+public import Proofs.MatrixLinear.MatrixLinearNs2526MatrixLinearEq
+public import Proofs.SchemesCurves.MatrixLinearNs2526MvpolyPolyEq
+public import Proofs.ArtinGalois.MatrixLinearNs2526ArtinGalois394
+public import Proofs.CoreArithmetic.MatrixLinearNs2526LocalCoreArithmeticEq
+public import Proofs.PolynomialRings.MatrixLinearNs2526PolynomialRingsExists
+public import Proofs.PolynomialRings.MatrixLinearNs2526FractionsPrime250
+public import Proofs.MatrixLinear.MatrixLinearNs2526DerivExistsMvpoly
+public import Proofs.MatrixLinear.MatrixLinearNs2526Matrix186
+public import Proofs.MatrixLinear.MatrixLinearNs2526DetNeZero
+public import Proofs.MatrixLinear.MatrixLinearNs2526FieldMatrixLinearIff
+public import Proofs.PolynomialRings.MatrixLinearNs2526SumLe1204
+public import Proofs.ArtinGalois.MatrixLinearNs2526SubmoduleMem304
+
+@[expose] public section
+
+namespace Arithmetic2.V.MatrixLinearNs2526
+
+theorem core_arithmetic_eq_lem_23710 : PolynomialRingsStruct414 :=
+  polynomial_rings_prop_lem_1610 mvpoly_poly_eq_lem_608 artin_galois_eq_lem_1400 core_arithmetic_ne_zero_lem_464 matrix_linear_eq_lem_6808 mvpoly_poly_inj_eq_lem_32 matrix_eq_lem_2840 polynomial_rings_eq_lem_3634
+    matrix_linear_eq_lem_4424 det_ne_zero_lem_18 matrix_linear_eq_lem_7638 artin_galois_eq_lem_10450
+
+theorem core_arithmetic_eq_lem_3742 : AbelianHeightsStruct214 := matrix_linear_eq_lem_4364 mvpoly_poly_eq_lem_608
+
+theorem core_arithmetic_eq_lem_308 : Arithmetic2.V.CoreArithmeticNs220 := matrix_linear_eq_lem_4834 core_arithmetic_eq_lem_23710
+
+end Arithmetic2.V.MatrixLinearNs2526

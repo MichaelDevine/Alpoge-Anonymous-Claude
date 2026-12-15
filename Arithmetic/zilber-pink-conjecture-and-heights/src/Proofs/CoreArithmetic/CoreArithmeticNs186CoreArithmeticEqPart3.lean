@@ -1,0 +1,21 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs186MatrixLinearLe
+
+set_option autoImplicit false
+namespace PureShimuraBounds.Z.CoreArithmeticNs186
+open PureShimura PureShimura.Z
+variable (o : CoreArithmeticNs14)
+include o
+theorem core_arithmetic_eq_of_matrix_lem_476 : CoreArithmeticNs2850 := ConvexMeasureSitesNs.core_arithmetic_eq_of_matrix_lem_476 o.cn o.matrix_linear_le_lem_368 o.a2 PureShimura.Z.A.matrix_linear_eq_lem_6230 (ConvexMeasureSitesNs.galois_mem_lem_4 o.hk o.pc)
+theorem artin_galois_exists_lem_806 : IsArtinGaloisExistsPred554 := MatrixLinearNs2644.core_arithmetic_eq_lem_17752 o.artinGaloisDef_260
+theorem artin_galois_le_of_submodule_sum_lem : IsCoreArithmeticExistsPred242 := MatrixLinearNs2644.artin_galois_le_of_submodule_sum_lem o.p1 o.p2
+theorem core_arithmetic_eq_lem_18510 : IsComplexAnalyticEqPred54 := PolynomialRingsNs1496.core_arithmetic_eq_lem_18510 o.p1 o.p2 o.core_arithmetic_ne_zero_lem_70
+theorem core_arithmetic_eq_lem_18274 : IsPolynomialRingsIffPred30 := PolynomialRingsNs1496.core_arithmetic_eq_lem_18274 o.p1 o.p2 o.core_arithmetic_ne_zero_lem_70 (artin_galois_le_of_submodule_sum_lem o)
+theorem core_arithmetic_lt_lem_330 : MvpolyPolyTotDegStruct32 := PolynomialRingsNs804.core_arithmetic_lt_lem_330 o.a2 o.p1 o.p2
+theorem matrix_linear_prop_of_prime_lem_14 : IsValNeZeroPred6 := PolynomialRingsNs1040.matrix_linear_prop_of_prime_lem_14 (ConvexMeasureSitesNs.deriv_eq_of_has_deriv_lem o.cn o.matrix_linear_le_lem_368 PureShimura.Z.A.den PureShimura.Z.A.euclid_norm_eq_lem_8)
+theorem complex_analytic_prop_of_mvpoly_poly_lem_14 : IsComplexAnalyticEventuallyPred10 := have i := PureShimuraBounds.K.PolynomialRingsNs1070.polyIdealPrimeDef K.CoreArithmeticNs186.core_arithmetic_eq_lem_19180 K.CoreArithmeticNs186.polynomialRingsDef_528 K.CoreArithmeticNs186.artin_galois_ne_zero_of_mvpoly_poly_lem_36 K.CoreArithmeticNs186.core_arithmetic_eq_lem_8224 K.CoreArithmeticNs186.polynomial_rings_eq_lem_1386
+  have y := PolynomialRingsNs804.polynomial_rings_le_lem_306 i o.f1 o.a2 o.p1 o.core_arithmetic_ne_zero_lem_70
+  AbelianHeightsNs190.polynomial_rings_eq_lem_5122 o.h0 o.f1 o.p1 o.core_arithmetic_ne_zero_lem_70 o.matrixMatrixDef_250 PolynomialRingsNs882.core_arithmetic_eq_lem_4152 (core_arithmetic_eq_lem_18510 o) (artin_galois_le_of_submodule_sum_lem o) (PolynomialRingsNs898.polynomial_rings_eq_lem_1626 o.artinGaloisDef_260 o.a2 o.f1 o.p1)
+    (PolynomialRingsNs842.polynomial_rings_eq_lem_3938 o.f1 (MatrixLinearNs434.polynomial_rings_eq_lem_3196 y i K.CoreArithmeticNs186.core_arithmetic_eq_lem_19180 K.CoreArithmeticNs186.core_arithmetic_eq_lem_8224) y) PolynomialRingsNs804.exp_abs_eq_lem (PolynomialRingsNs804.matrix_linear_eq_zero_lem_982 o.p1 o.core_arithmetic_ne_zero_lem_70)
+theorem sum_eq_lem_52 : IsNormExistsPred52 := CoreArithmeticNs226.sum_eq_lem_52 o.finrankDef_12 o.cn (CoreArithmeticNs3500.polynomial_rings_eq_lem_184 (PureShimura.Z.CoreArithmeticNs186.core_arithmetic_eq_lem_7348 o.cn o.matrix_linear_le_lem_368 o.coreArithmeticDef_1672) o.cn) (ConvexMeasureSitesNs.artin_galois_eq_lem_6632 o.finrankDef_12 o.ci)
+  (ComplexAnalyticNs86.complex_analytic_eq_lem_536 o.t1 L.core_arithmetic_eq_lem_4782 L.core_arithmetic_mem_lem_478 o.artin_galois_iff_lem_284 o.matrix_linear_eq_lem_818 o.matrixDef_332) (core_arithmetic_eq_of_matrix_lem_476 o) ComplexAnalyticNs78.pow ComplexAnalyticNs78.core_arithmetic_eq_lem_20522 ComplexAnalyticNs78.core_arithmetic_eq_lem_2194 (ComplexAnalyticNs152.matrix_linear_eq_lem_6404 o.cn) ComplexAnalyticNs52.complex_analytic_le_lem_42
+end PureShimuraBounds.Z.CoreArithmeticNs186

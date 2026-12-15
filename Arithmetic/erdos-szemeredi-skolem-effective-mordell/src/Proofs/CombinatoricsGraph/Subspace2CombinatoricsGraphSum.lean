@@ -1,0 +1,125 @@
+module
+public import Proofs.WittSubspace.Subspace2AbsStruct102
+
+@[expose] public section
+
+namespace Arithmetic2.Roth.Subspace2
+
+private theorem combinatorics_graph_prop_of_sum_lem_48 {R ι : Type} [AddCommGroup R] [Fintype ι]
+    [DecidableEq ι] (y : ι → R) (hsum : ∑ i, y i = 0) (coeff_ne_zero_of_val_lem : ∃ i, y i ≠ 0) :
+    ∃ I : Finset ι, IsCardSumNeZeroPred y I := by
+  classical
+  set S : Finset ι := Finset.univ.filter (fun i => y i ≠ 0) with hS
+  have h_log_sum_mem_hyp_26 : ∑ i ∈ S, y i = 0 := by
+    rw [hS, Finset.sum_filter_ne_zero]
+    exact hsum
+  have h_nonempty_hyp_44 : S.Nonempty := by
+    obtain ⟨i, hi⟩ := coeff_ne_zero_of_val_lem
+    exact ⟨i, by simp [hS, hi]⟩
+  set C : Finset (Finset ι) :=
+    S.powerset.filter (fun J => J.Nonempty ∧ ∑ i ∈ J, y i = 0) with hC
+  have h_ne_hyp_66 : C.Nonempty := ⟨S, by simp [hC, h_nonempty_hyp_44, h_log_sum_mem_hyp_26]⟩
+  obtain ⟨I, h_le_hyp_2146, h_step_hyp_22080⟩ := C.exists_min_image Finset.card h_ne_hyp_66
+  simp only [hC, Finset.mem_filter, Finset.mem_powerset] at h_le_hyp_2146
+  obtain ⟨hIS, h_nonempty_hyp_8, h_sum_hyp_322⟩ := h_le_hyp_2146
+  have hnz : ∀ i ∈ I, y i ≠ 0 := fun i hi => by
+    have := hIS hi
+    simpa [hS] using this
+  refine ⟨I, ?_, hnz, h_sum_hyp_322, ?_⟩
+  · by_contra hlt
+    push Not at hlt
+    obtain ⟨i, rfl⟩ : ∃ i, I = {i} := Finset.card_eq_one.mp (by
+      have := h_nonempty_hyp_8.card_pos
+      omega)
+    exact hnz i (Finset.mem_singleton_self i) (by simpa using h_sum_hyp_322)
+  · intro J hJI h_ideal_ne_zero_hyp h_sum_mem_hyp_164
+    have hJC : J ∈ C := by
+      simp only [hC, Finset.mem_filter, Finset.mem_powerset]
+      exact ⟨hJI.subset.trans hIS, h_ideal_ne_zero_hyp, h_sum_mem_hyp_164⟩
+    have h1 := h_step_hyp_22080 J hJC
+    have h2 := Finset.card_lt_card hJI
+    omega
+
+private theorem combinatorics_graph_prop_lem_1056 {R ι : Type} [AddCommGroup R] {y z : ι → R}
+    {I : Finset ι} (h : ∀ i ∈ I, y i = z i) (hy : IsCardSumNeZeroPred y I) :
+    IsCardSumNeZeroPred z I := by
+  obtain ⟨hcard, hnz, hsum, artin_galois_exists_of_submodule_matrix_lem⟩ := hy
+  refine ⟨hcard, fun i hi => ?_, ?_, fun J matrix_eq_zero_lem_168 h_ideal_ne_zero_hyp => ?_⟩
+  · rw [← h i hi]
+    exact hnz i hi
+  · rw [← Finset.sum_congr rfl h]
+    exact hsum
+  · rw [← Finset.sum_congr rfl fun i hi => h i (matrix_eq_zero_lem_168.subset hi)]
+    exact artin_galois_exists_of_submodule_matrix_lem J matrix_eq_zero_lem_168 h_ideal_ne_zero_hyp
+
+private theorem disjoint_exists_of_card_sum_lem {R ι : Type} [AddCommGroup R] [DecidableEq R] [Fintype ι]
+    [DecidableEq ι] (n : ℕ) :
+    ∀ y : ι → R, (Finset.univ.filter (fun i => y i ≠ 0)).card = n → ∑ i, y i = 0 →
+      ∃ P : Finset (Finset ι), (∀ I ∈ P, IsCardSumNeZeroPred y I) ∧
+        (∀ I ∈ P, ∀ J ∈ P, I ≠ J → Disjoint I J) ∧ ∀ i, y i ≠ 0 → ∃ I ∈ P, i ∈ I := by
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro y hcard hsum
+  by_cases coeff_ne_zero_of_val_lem : ∃ i, y i ≠ 0
+  swap
+  · push Not at coeff_ne_zero_of_val_lem
+    exact ⟨∅, by simp, by simp, fun i hi => absurd (coeff_ne_zero_of_val_lem i) hi⟩
+  obtain ⟨I, hI⟩ := combinatorics_graph_prop_of_sum_lem_48 y hsum coeff_ne_zero_of_val_lem
+  have h_step_hyp_20092 := hI.1
+  have h_eq_hyp_6832 := hI.2.1
+  have h_sum_hyp_322 := hI.2.2.1
+  set y' : ι → R := fun i => if i ∈ I then 0 else y i with hy'
+  have hsplit : ∀ i, y i = y' i + if i ∈ I then y i else 0 := by
+    intro i
+    by_cases hi : i ∈ I <;> simp [hy', hi]
+  have hsum' : ∑ i, y' i = 0 := by
+    have h1 : ∑ i, y i = ∑ i, y' i + ∑ i ∈ I, y i := by
+      rw [Finset.sum_congr rfl fun i _ => hsplit i, Finset.sum_add_distrib, Finset.sum_ite_mem,
+        Finset.univ_inter]
+    rw [h1, h_sum_hyp_322, add_zero] at hsum
+    exact hsum
+  have hlt : (Finset.univ.filter (fun i => y' i ≠ 0)).card < n := by
+    rw [← hcard]
+    apply Finset.card_lt_card
+    rw [Finset.ssubset_iff_of_subset]
+    · obtain ⟨j, hj⟩ : I.Nonempty := Finset.card_pos.mp (by omega)
+      exact ⟨j, by simp [h_eq_hyp_6832 j hj], by simp [hy', hj]⟩
+    · intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi ⊢
+      by_cases h : i ∈ I
+      · simp [hy', h] at hi
+      · simpa [hy', h] using hi
+  obtain ⟨P', h_step_hyp_27200, h_step_hyp_18726, h_step_hyp_32034⟩ := ih _ hlt y' rfl hsum'
+  have hout : ∀ J ∈ P', ∀ j ∈ J, j ∉ I := by
+    intro J matrix_eq_zero_lem_168 j hj h_le_hyp_2860
+    exact (h_step_hyp_27200 J matrix_eq_zero_lem_168).2.1 j hj (by simp [hy', h_le_hyp_2860])
+  have h_step_hyp_48690 : ∀ J ∈ P', ∀ j ∈ J, y' j = y j := by
+    intro J matrix_eq_zero_lem_168 j hj
+    simp [hy', hout J matrix_eq_zero_lem_168 j hj]
+  refine ⟨insert I P', ?_, ?_, ?_⟩
+  · intro J matrix_eq_zero_lem_168
+    rcases Finset.mem_insert.mp matrix_eq_zero_lem_168 with matrix_eq_zero_lem_168 | matrix_eq_zero_lem_168
+    · rw [matrix_eq_zero_lem_168]
+      exact hI
+    · exact combinatorics_graph_prop_lem_1056 (h_step_hyp_48690 J matrix_eq_zero_lem_168) (h_step_hyp_27200 J matrix_eq_zero_lem_168)
+  · intro A hA B hB hAB
+    rcases Finset.mem_insert.mp hA with hA | hA <;> rcases Finset.mem_insert.mp hB with hB | hB
+    · exact absurd (hA.trans hB.symm) hAB
+    · rw [hA]
+      exact Finset.disjoint_left.mpr fun j h_le_hyp_2860 h_val_hyp_168 => hout B hB j h_val_hyp_168 h_le_hyp_2860
+    · rw [hB]
+      exact Finset.disjoint_left.mpr fun j h_inj_hyp_84 h_le_hyp_2860 => hout A hA j h_inj_hyp_84 h_le_hyp_2860
+    · exact h_step_hyp_18726 A hA B hB hAB
+  · intro i hi
+    by_cases h_mem_hyp_3908 : i ∈ I
+    · exact ⟨I, Finset.mem_insert_self I P', h_mem_hyp_3908⟩
+    · obtain ⟨J, matrix_eq_zero_lem_168, h_step_hyp_1844⟩ := h_step_hyp_32034 i (by simp [hy', h_mem_hyp_3908, hi])
+      exact ⟨J, Finset.mem_insert_of_mem matrix_eq_zero_lem_168, h_step_hyp_1844⟩
+
+theorem combinatorics_graph_eq_lem_4268 : DisjointSumStruct := by
+  unfold DisjointSumStruct
+  intro R _ ι _ _ y hsum
+  classical
+  exact disjoint_exists_of_card_sum_lem _ y rfl hsum
+
+end Arithmetic2.Roth.Subspace2

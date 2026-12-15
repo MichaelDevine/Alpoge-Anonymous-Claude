@@ -1,0 +1,23 @@
+import Proofs.CombinatoricsGraph.PolynomialRingsNs34SumMem108Part2
+import Proofs.MatrixLinear.PolynomialRingsNs34MatrixEq2436Part2
+import Proofs.WittSubspace.PolynomialRingsNs34WittSubspaceEqPart2
+import Proofs.WittSubspace.PolynomialRingsNs34SumLePrimePart2
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticEqPart5
+import Proofs.ConvexMeasure.PolynomialRingsNs34ConvexMeasureEqPart2
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticLePart3
+import Proofs.CoreArithmetic.PolynomialRingsNs34SumMem446Part2
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticLePart4
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticEqPart4
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticEqPart7
+import Proofs.CoreArithmetic.PolynomialRingsNs34CoreArithmeticEqPart6
+
+namespace Arithmetic2.E.PolynomialRingsNs34
+
+theorem witt_subspace_eq_of_mvpoly_poly_lem_350 : CoreArithmeticNs96 :=
+  core_arithmetic_prop_lem_3954 combinatorics_graph_eq_lem_2510 matrix_eq_lem_2436 witt_subspace_eq_lem_2566 witt_subspace_eq_lem_146
+      core_arithmetic_eq_lem_14496
+    log_le_lem_1220 log_le_lem_728 core_arithmetic_eq_lem_21916 core_arithmetic_eq_lem_6500 core_arithmetic_eq_lem_18832 core_arithmetic_eq_lem_5722
+        core_arithmetic_eq_lem_4124
+    core_arithmetic_lt_lem_760
+
+end Arithmetic2.E.PolynomialRingsNs34

@@ -1,0 +1,13 @@
+/.lake/
+/build/
+/lake-packages/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.ir
+*.trace
+*.hash
+*.ltar
+*.lock
+*.log

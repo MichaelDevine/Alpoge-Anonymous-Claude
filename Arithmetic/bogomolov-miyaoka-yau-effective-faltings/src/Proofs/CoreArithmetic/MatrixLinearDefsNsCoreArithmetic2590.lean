@@ -1,0 +1,33 @@
+import Proofs.MatrixLinear.WittSubspaceWeightsNs4MatrixLinear54
+import Proofs.WittSubspace.WittSubspaceWeightsNs4WittSubspace284
+import Proofs.CoreArithmetic.WittSubspaceWeightsNs4NormNeZero
+import Proofs.CoreArithmetic.WittSubspaceWeightsNs4NormLe414
+import Proofs.ConvexMeasure.WittSubspaceWeightsNs4NormLeAnalytic
+import Proofs.WittSubspace.WittSubspaceWeightsNs4InfiniteWittSubspaceIff
+import Proofs.CoreArithmetic.PolynomialRingsNs50CoreArithmetic2590
+import Proofs.CoreArithmetic.MatrixLinearDefsNsCoreArithmeticEqPart2
+import Proofs.MatrixLinear.MatrixLinearDefsNsMatrixLinearEq
+import Proofs.MatrixLinear.MatrixLinearDefsNsCoeffEqZero
+import Proofs.ConvexMeasure.MatrixLinearDefsNsMvpolyPolyMvpoly
+import Proofs.WittSubspace.MatrixLinearDefsNsCoreArithmeticEq
+import Proofs.WittSubspace.MatrixLinearDefsNsLogExpLt
+import Proofs.CoreArithmetic.MatrixLinearDefsNsCoreArithmetic640
+import Proofs.CoreArithmetic.MatrixLinearDefsNsCoreArithmeticEq
+
+namespace Arithmetic2.MilnorWood.CoreArithmeticNs2162.MatrixLinearDefsNs
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_6438 := core_arithmetic_eq_lem_12280
+  clear := PolynomialRingsNs1588
+  val_fld_3754 := matrix_linear_eq_lem_9682
+  val_fld_3930 := inf_place_norm_eq_lem_2
+  val_fld_158 := witt_subspace_eq_lem_744
+  val_fld_714 := witt_subspace_eq_lem_2782
+  val_fld_624 := core_arithmetic_eq_lem_4850
+  val_fld_4830 := core_arithmetic_eq_lem_18706
+
+theorem core_arithmetic_prop_lem_22 : IsWittSubspaceLtPred14 ∧ IsWittSubspaceEqPred626 :=
+  core_arithmetic_prop_lem_2590.top Genus.PolynomialRingsNs50.card_le_lem_4 (WittSubspaceWeightsNs4.matrix_linear_eq_lem_7854 Genus.PolynomialRingsNs50.card_le_lem_4) WittSubspaceWeightsNs4.witt_subspace_eq_lem_3162 WittSubspaceWeightsNs4.core_arithmetic_eq_lem_9478
+    WittSubspaceWeightsNs4.core_arithmetic_eq_lem_3124 WittSubspaceWeightsNs4.convex_measure_eq_lem_1908 WittSubspaceWeightsNs4.MatrixLinearNs858
+
+end Arithmetic2.MilnorWood.CoreArithmeticNs2162.MatrixLinearDefsNs

@@ -1,0 +1,20 @@
+module
+public import Proofs.PolynomialRings.PolynomialRingsNs1946Clear
+public import Proofs.ArtinGalois.PolynomialRingsNs1946ArtinGaloisEq
+public import Proofs.PolynomialRings.PolynomialRingsBezoutNs2PolynomialRingsEq
+public import Proofs.ArtinGalois.ArtinGaloisNs54ArtinGaloisMvpoly
+public import Proofs.CoreArithmetic.ArtinGaloisNs54CoreArithmeticLe
+public import Proofs.MatrixLinear.ArtinGaloisNs54DetSumMvpoly
+public import Proofs.ArtinGalois.ArtinGaloisNs54ArtinGaloisEq
+public import Proofs.PolynomialRings.PolynomialRingsFieldNs2FieldWittSubspaceMvpoly
+public import Proofs.MatrixLinear.MatrixLinearNs882MatrixLinearNe
+
+namespace Arithmetic2.AbelianHeights.MatrixLinearNs2836
+open PolynomialRingsBezoutNs2 ArtinGaloisNs54
+
+public theorem core_arithmetic_eq_lem_20272 : PolynomialRingsNs1946 :=
+  PolynomialRingsNs1946.polynomial_rings_prop_lem_1042 PolynomialRingsNs1946.artin_galois_eq_lem_8988 (polynomial_rings_eq_lem_4202 mvpolyPolyIdealDef
+    (artin_galois_prop_lem_2480 artin_galois_eq_lem_7188 core_arithmetic_le_lem_2168 mvpoly_poly_deriv_le_lem_4) IsCardAbsSumLePred2 inverse)
+    polynomial_rings_eq_lem_6976 matrix_linear_eq_lem_6944
+
+end Arithmetic2.AbelianHeights.MatrixLinearNs2836

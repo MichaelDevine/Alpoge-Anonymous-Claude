@@ -1,0 +1,13 @@
+module
+public import Proofs.CoreArithmetic.CorollariesMapCoeffCoeffAbs
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticNePart8
+public import Proofs.CoreArithmetic.CorollariesCoreArithmeticEqPart97
+
+@[expose] public section
+
+namespace Corollaries
+
+theorem core_arithmetic_eq_lem_7012 : IsPolyCoeffNatDegIffPred :=
+  core_arithmetic_eq_lem_2286 core_arithmetic_eq_lem_22718 core_arithmetic_eq_lem_8292
+
+end Corollaries

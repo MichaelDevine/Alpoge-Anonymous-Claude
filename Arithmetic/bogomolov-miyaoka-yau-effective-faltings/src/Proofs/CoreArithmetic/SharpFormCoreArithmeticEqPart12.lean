@@ -1,0 +1,17 @@
+module
+public import Proofs.CoreArithmetic.SharpFormCoreArithmetic2696
+public import Proofs.MatrixLinear.SharpFormValuesPolynomialRingsEq
+public import Proofs.PolynomialRings.SharpFormPolynomialRingsEq
+public import Proofs.AbelianHeights.SharpFormSystemPolynomialRingsMvpoly
+public import Proofs.PolynomialRings.SharpFormPolynomialRingsEqPart2
+public import Proofs.PolynomialRings.SharpFormCardSuppLe
+public import Proofs.CoreArithmetic.SharpFormAbsLe86
+
+@[expose] public section
+
+namespace Arithmetic2.V.SharpForm
+
+theorem core_arithmetic_eq_lem_20144 : IsWittSubspaceEqPred266 :=
+  core_arithmetic_prop_lem_2696 matrix_linear_eq_lem_2690 polynomial_rings_eq_lem_1308 abelian_heights_eq_lem_1312 polynomial_rings_eq_lem_4212 polynomial_rings_exists_lem_454 core_arithmetic_eq_lem_24178
+
+end Arithmetic2.V.SharpForm

@@ -1,0 +1,30 @@
+import Proofs.PolynomialRings.WittSubspaceNs1120PolynomialRingsEqPart2
+import Proofs.PolynomialRings.WittSubspaceNs1120PolynomialRingsEq
+import Proofs.CoreArithmetic.WittSubspaceNs1120SeriesCoreArithmetic2200
+import Proofs.ArtinGalois.WittSubspaceNs1120ArtinGaloisEq
+import Proofs.ArtinGalois.WittSubspaceNs1120PointsArtinGaloisLePart2
+import Proofs.WittSubspace.WittSubspaceNs1120PolynomialRingsEq
+import Proofs.PolynomialRings.WittSubspaceNs1120MvpolyPolyMem
+import Proofs.WittSubspace.WittSubspaceNs1120WittSubspaceLe
+import Proofs.CoreArithmetic.WittSubspaceNs1120ConvexMeasureMem
+import Proofs.ArtinGalois.WittSubspaceNs1120LemmasArtinGaloisSum
+import Proofs.PolynomialRings.WittSubspaceNs1120Eq108Part2
+import Proofs.ArtinGalois.WittSubspaceNs1120CompletionNormIff84
+
+namespace Arithmetic2.MilnorWood.Genus.WittSubspaceNs1120
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_3586 := artin_galois_eq_lem_1294
+  matrix_linear_dvd_of_ideal_prime_lem := core_arithmetic_eq_lem_22068
+  maximal := matrix_linear_ne_zero_lem_704
+  val_fld_3660 := PolynomialRingsNs420
+  core_arithmetic_eq_lem_12134 := polynomial_rings_eq_lem_3972
+  val_fld_5464 := polynomial_rings_eq_lem_7438
+  discr_log_prime_le_lem := PolynomialRingsNs868
+  val_fld_2130 := artin_galois_eq_lem_8728
+  val_fld_2564 := witt_subspace_eq_lem_134
+  IsMvpolyPolyAbsIffPred := polynomial_rings_eq_lem_6458
+  val_fld_6694 := artin_galois_eq_lem_6300
+  val_fld_1476 := witt_subspace_le_lem_434
+
+end Arithmetic2.MilnorWood.Genus.WittSubspaceNs1120

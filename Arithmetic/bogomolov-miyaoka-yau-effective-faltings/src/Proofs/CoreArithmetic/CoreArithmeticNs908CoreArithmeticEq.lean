@@ -1,0 +1,17 @@
+import Proofs.CoreArithmetic.CoreArithmeticNs908CoreArithmeticEqPart2
+import Proofs.CoreArithmetic.CoreArithmeticNs908LogSumMemPart2
+import Proofs.CombinatoricsGraph.CoreArithmeticNs908CombinatoricsGraphEq
+import Proofs.CoreArithmetic.CoreArithmeticNs908PrimeLe98
+import Proofs.ConvexMeasure.CoreArithmeticNs908SqrtLe210
+import Proofs.ConvexMeasure.CoreArithmeticNs908ConvexMeasureEq
+
+noncomputable section
+
+namespace Arithmetic2.E.CoreArithmeticNs908
+
+theorem core_arithmetic_eq_lem_25350 : IsCoreArithmeticEqPred1848 :=
+  core_arithmetic_prop_lem_522 log_eq_lem_82 core_arithmetic_eq_lem_24702 combinatorics_graph_eq_lem_2896 abs_eq_lem_750 log_lt_lem_30
+    log_lt_lem_28 combinatorics_graph_eq_lem_1998 core_arithmetic_eq_lem_16712 abs_le_lem_2316 abs_eq_lem_218
+    sqrt_eq_lem sqrt_lt_lem_18
+
+end Arithmetic2.E.CoreArithmeticNs908

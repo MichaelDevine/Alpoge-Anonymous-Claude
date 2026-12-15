@@ -1,0 +1,11 @@
+import Proofs.CoreArithmetic.ArtinGaloisNs780ArtinGaloisNs676
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticEq
+import Proofs.CoreArithmetic.ArtinGaloisNs780CoreArithmeticNePart2
+import Proofs.MatrixLinear.ArtinGaloisNs780AbsEq1104
+
+namespace Arithmetic2.ArtinGaloisNs780
+
+theorem core_arithmetic_eq_lem_6756 : IsMatrixLinearEqPred1262 :=
+  core_arithmetic_prop_lem_392 core_arithmetic_eq_lem_7830 matrix_linear_eq_lem_10722 core_arithmetic_eq_lem_25310 core_arithmetic_eq_lem_23420 ArtinGaloisNs676 core_arithmetic_exists_lem_1112 core_arithmetic_exists_lem_610
+
+end Arithmetic2.ArtinGaloisNs780

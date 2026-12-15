@@ -1,0 +1,11 @@
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraphEqPart3
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraph428
+import Proofs.CombinatoricsGraph.LevelSevenCombinatoricsGraph464
+import Proofs.CoreArithmetic.LevelSevenCoreArithmeticEqPart2
+
+namespace Arithmetic2.LevelSeven
+
+theorem core_arithmetic_eq_lem_6878 : IsWittSubspaceEqPred342 := core_arithmetic_subset_lem_60 (core_arithmetic_eq_lem_8556 CoreArithmeticNs2120) CombinatoricsGraphNs748 combinatorics_graph_eq_lem_1634 CoreArithmeticNs2120
+theorem core_arithmetic_eq_lem_1374 : IsWittSubspaceEqPred636 := combinatorics_graph_subset_lem_24 CoreArithmeticNs2120
+
+end Arithmetic2.LevelSeven

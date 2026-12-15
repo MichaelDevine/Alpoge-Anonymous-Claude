@@ -1,0 +1,25 @@
+import Proofs.SchemesCurves.ParshinSchemesCurvesEqPart4
+import Proofs.SchemesCurves.ParshinSchemesCurvesEqPart3
+import Proofs.ArtinGalois.ArtinGaloisNs512Done
+import Proofs.AbelianHeights.ParshinPrimeSpectrumExistsPart2
+
+namespace Arithmetic2.Parshin
+
+open WittSubspaceNs958
+
+theorem core_arithmetic_eq_lem_374 : IsPrimeSpectrumFinrankValExistsPred2 := (schemes_curves_prop_of_scheme_lem_358 scheme_eq_lem_210 change scheme_eq_lem_200 MatrixLinearNs1334.core_arithmetic_eq_lem_25480 schemes_curves_le_lem_2).1
+
+theorem abelian_heights_eq_lem_572 : IsPrimeSpectrumIdealNormIdealExistsPred8 := (schemes_curves_prop_of_scheme_lem_358 scheme_eq_lem_210 change scheme_eq_lem_200 MatrixLinearNs1334.core_arithmetic_eq_lem_25480 schemes_curves_le_lem_2).2
+
+theorem abelian_heights_eq_lem_2048 : IsIdealNormIdealDiscrExistsPred := FewOptimal.abelian_heights_eq_lem_2048 scheme_eq_lem_356 abelian_heights_eq_lem_572
+
+theorem abelian_heights_le_lem_1010 : PrimeSpectrumValStruct22 := FewOptimal.abelian_heights_le_lem_1010
+
+theorem core_arithmetic_eq_lem_14658 : IsCoreArithmeticEqZeroPred14 := schemes_curves_eq_lem_822 MatrixLinearNs1334.core_arithmetic_eq_lem_25480
+
+theorem core_arithmetic_eq_lem_22992 : IsPrimeSpectrumValExistsPred :=
+  ArtinGaloisNs512.done (core_arithmetic_eq_lem_136 scheme_eq_lem_210 change) matrix_linear_eq_lem_7804.val_fld_4818 convexMeasureDef_638.1 convexMeasureDef_638.2.1 convexMeasureDef_638.2.2.1 convexMeasureDef_638.2.2.2.1 convexMeasureDef_638.2.2.2.2
+
+theorem core_arithmetic_eq_lem_21360 : IsPrimeSpectrumExistsPred12 := ArtinGaloisNs512.wittSubspaceDef_534 abelian_heights_le_lem_1010 core_arithmetic_eq_lem_22992
+
+end Arithmetic2.Parshin

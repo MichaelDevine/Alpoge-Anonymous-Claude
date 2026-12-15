@@ -1,0 +1,14 @@
+import Mathlib
+import Proofs.ComplexAnalytic.PolynomialRingsDerivNsAbsLt74
+import Proofs.CoreArithmetic.ICoreArithmeticEqPart3
+import Proofs.PolynomialRings.PolynomialRingsNs2138PolynomialRingsMvpoly
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace PolynomialRingsNs360.E
+
+theorem core_arithmetic_eq_lem_9134 : PolynomialRingsNs360.E.EuclideanPlaneR2 :=
+  PolynomialRingsNs360.E.complex_analytic_eq_lem_350 PolynomialRingsNs360.I.core_arithmetic_eq_lem_7798 PolynomialRingsNs360.E.mvpoly_poly_mem_lem_248
+
+end PolynomialRingsNs360.E

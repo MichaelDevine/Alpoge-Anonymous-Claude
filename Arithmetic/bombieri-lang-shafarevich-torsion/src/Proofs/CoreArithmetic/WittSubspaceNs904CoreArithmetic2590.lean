@@ -1,0 +1,76 @@
+import Proofs.CoreArithmetic.WittSubspaceNs904CoreArithmeticEq
+import Proofs.ArtinGalois.SchemesCurvesNs718ArtinGaloisMem
+import Proofs.ArtinGalois.CombinatoricsGraphNs966ArtinGaloisMem
+import Proofs.ArtinGalois.WittSubspaceNs904ArtinGaloisEq
+import Proofs.ArtinGalois.ArtinGaloisNs424PolynomialRingsEq
+import Proofs.ArtinGalois.ArtinGaloisNs1380PolynomialRingsEq
+import Proofs.ArtinGalois.WittSubspaceNs904SubmoduleExists10
+import Proofs.CoreArithmetic.WittSubspaceNs904CoreArithmeticEqPart2
+import Proofs.MatrixLinear.MatrixLinearNs198DerivMemSubmodule
+import Proofs.CoreArithmetic.CoreArithmeticNs2234CoreArithmeticEq
+import Proofs.MatrixLinear.MatrixLinearNs2310MatrixLinearNe
+import Proofs.MatrixLinear.WittSubspaceNs904PolynomialRingsEq
+import Proofs.ArtinGalois.WittSubspaceNs904ArtinGaloisEqPart2
+import Proofs.MatrixLinear.MatrixLinearNs1274ProdLe262
+import Proofs.WittSubspace.WittSubspaceNs894Abs490
+import Proofs.PolynomialRings.PolynomialRingsNs1794PolynomialRingsEq
+import Proofs.ArtinGalois.ArtinGaloisHomogeneousNsHomogeneousMatrixLinearEq
+import Proofs.WittSubspace.WittSubspacePointNsPointPolynomialRingsEq
+import Proofs.ArtinGalois.ArtinGaloisNs744MvpolyPolySupp
+import Proofs.ArtinGalois.ArtinGaloisNs140MatrixLinearEq
+import Proofs.ArtinGalois.ArtinGaloisNs250ArtinGaloisEq
+import Proofs.WittSubspace.WittSubspaceNs296AbsLe
+import Proofs.ArtinGalois.ArtinGaloisNs670MatrixLinearExists
+import Proofs.ArtinGalois.ArtinGaloisNs878ProdMem162
+import Proofs.PolynomialRings.PolynomialRingsNs2292MatrixLinear40
+import Proofs.AbelianHeights.PolynomialRingsNs1142MvpolyPolyDeg
+import Proofs.AbelianHeights.AbelianHeightsNs566ValuesMatrixLinearEq
+import Proofs.AbelianHeights.AbelianHeightsNs186AbelianHeightsNe
+import Proofs.ArtinGalois.ArtinGaloisNs2866ArtinGalois982
+import Proofs.ArtinGalois.PolynomialRingsNs622ArtinGaloisEq
+
+namespace Arithmetic2.WittSubspaceNs904
+
+theorem core_arithmetic_prop_lem_2590 : WittSubspaceNs1034 where
+  val_fld_2738 := abs_eq_lem_154
+  val_fld_2080 := artin_galois_eq_lem_1434
+  val_fld_5374 := artin_galois_eq_lem_9034
+  linear_recurrence_eq_lem_342 := artin_galois_eq_lem_10062
+  val_fld_300 := artin_galois_eq_lem_9492
+  retraction := artin_galois_eq_lem_9874
+  localFrame := core_arithmetic_eq_lem_4444
+  evaluation := matrix_linear_eq_lem_13112
+  compactness := core_arithmetic_eq_lem_7538
+  val_fld_3928 := ArtinGaloisNs2454
+  val_fld_5802 := matrix_linear_eq_zero_lem_1030
+  polynomial_rings_eq_lem_3438 := artin_galois_eq_lem_7598
+  val_fld_5008 := matrix_linear_eq_lem_10336
+  val_fld_1170 := witt_subspace_eq_lem_3212
+  val_fld_2016 := polynomial_rings_eq_lem_6430
+  val_fld_5208 := mvpoly_poly_exists_lem_114
+  core_arithmetic_eq_lem_18594 := witt_subspace_eq_zero_lem_36
+  core_arithmetic_eq_lem_18018 := artin_galois_eq_lem_9010
+  core_arithmetic_eq_lem_13574 := artin_galois_eq_lem_9004
+
+theorem core_arithmetic_eq_lem_18594 : MvpolyPolyFinrankStruct12 := (core_arithmetic_prop_lem_1368 core_arithmetic_prop_lem_2590 core_arithmetic_eq_lem_22934).1
+
+theorem core_arithmetic_eq_lem_18018 : MvpolyPolyFinPlaceStruct8 := (core_arithmetic_prop_lem_1368 core_arithmetic_prop_lem_2590 core_arithmetic_eq_lem_22934).2.1
+
+theorem core_arithmetic_eq_lem_13574 : ArtinGaloisStruct304 := (core_arithmetic_prop_lem_1368 core_arithmetic_prop_lem_2590 core_arithmetic_eq_lem_22934).2.2
+
+theorem core_arithmetic_eq_lem_200 : IdealValProdStruct := core_arithmetic_eq_lem_4444 (artin_galois_eq_lem_9874
+  (artin_galois_eq_lem_10062 (artin_galois_eq_lem_9034 abs_eq_lem_154 artin_galois_eq_lem_1434)) artin_galois_eq_lem_9492)
+
+theorem artinGaloisDef_60 : MvpolyPolyStruct278 ∧ PolynomialRingsStruct160 ∧ MvpolyPolyAbsStruct34 :=
+  polynomial_rings_prop_lem_574 core_arithmetic_eq_lem_22934 core_arithmetic_eq_lem_200 matrix_linear_eq_lem_13112 core_arithmetic_eq_lem_7538 ArtinGaloisNs2454 mvpoly_poly_exists_lem_114
+    mvpoly_poly_eq_lem_2628 polynomial_rings_eq_lem_6122 abelian_heights_eq_lem_624 artin_galois_eq_lem_3532 witt_subspace_eq_lem_2928
+    artin_galois_eq_lem_7126 abelian_heights_eq_lem_994 abelian_heights_ne_zero_lem_226 artin_galois_eq_lem_5958
+    artin_galois_eq_lem_3954
+
+theorem core_arithmetic_eq_lem_8054 : MvpolyPolyStruct278 := artinGaloisDef_60.1
+
+theorem core_arithmetic_eq_lem_10680 : PolynomialRingsStruct160 := artinGaloisDef_60.2.1
+
+theorem core_arithmetic_eq_lem_9454 : MvpolyPolyAbsStruct34 := artinGaloisDef_60.2.2
+
+end Arithmetic2.WittSubspaceNs904

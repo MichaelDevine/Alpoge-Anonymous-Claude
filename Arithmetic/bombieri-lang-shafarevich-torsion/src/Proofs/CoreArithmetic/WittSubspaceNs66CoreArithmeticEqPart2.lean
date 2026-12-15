@@ -1,0 +1,18 @@
+module
+public import Proofs.CoreArithmetic.PolynomialRingsNs74CoreArithmetic892
+public import Proofs.PolynomialRings.PolynomialRingsNs74DerivSumEq
+public import Proofs.PolynomialRings.PolynomialRingsNs74NatDegDvd
+public import Proofs.PolynomialRings.PolynomialRingsNs74DerivSumEqPart2
+public import Proofs.PolynomialRings.PolynomialRingsNs74SumMem590
+public import Proofs.ArtinGalois.ArtinGaloisRelationNsRelationMvpolyPoly1108
+
+@[expose] public section
+
+namespace Arithmetic2.V.WittSubspaceNs66
+
+theorem core_arithmetic_eq_lem_22202 : IsPolynomialRingsEqPred894 :=
+  Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.core_arithmetic_prop_lem_892 Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.polynomial_rings_eq_lem_3750
+    Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.mvpoly_poly_eq_lem_516 Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.polynomial_rings_eq_lem_5450
+    Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.polynomial_rings_eq_lem_2304 Arithmetic2.Variants.PolynomialRingsNs2322.PolynomialRingsNs74.artin_galois_eq_lem_3360
+
+end Arithmetic2.V.WittSubspaceNs66
