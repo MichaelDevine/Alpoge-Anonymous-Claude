@@ -171,7 +171,7 @@ theorem nat_deg_abs_le_of_log_height_coeff_lem (f : ℚ[X]) (hd : 0 < f.natDegre
   have ha0 : a ≠ 0 := by
     intro h0; rw [h0] at haq; push_cast at haq
     exact h_ne_zero_hyp_1492 (by have : (D : ℚ) ≠ 0 := by exact_mod_cast h_lt_hyp_780.ne'
-                      exact (mul_eq_zero.mp haq.symm).resolve_left this)
+                                 exact (mul_eq_zero.mp haq.symm).resolve_left this)
   have h_supp_mem_hyp_48 : ∀ j, |((f.coeff j : ℚ) : ℝ)| ≤ exp H := fun j =>
     (abs_ne_zero_lem_250 _).trans (by exact_mod_cast (log_height_abs_le_lem_2 (hH j)).1)
   have h_prod_le_hyp_10 : (D : ℝ) ≤ exp ((d + 1) * H) := by

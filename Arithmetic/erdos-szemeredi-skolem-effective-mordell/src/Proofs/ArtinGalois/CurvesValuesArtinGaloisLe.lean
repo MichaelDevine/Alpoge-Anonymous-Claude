@@ -227,7 +227,7 @@ theorem artin_galois_le_lem_3164 {𝓑 : CombinatoricsGraphNs10 F K} {P₀ : F[X
     · exact Real.log_le_log hx0 hx
   have h_step_hyp_10186 : ∀ e : ℕ, e ≤ g → Real.log e ≤ L := fun e he =>
     diff_on_diff_exists_lem_8 e (Nat.cast_nonneg e) (by have : (e : ℝ) ≤ g := by exact_mod_cast he
-                                      linarith)
+                                                        linarith)
   have h_log_eq_hyp_6 : Real.log 2 ≤ L := diff_on_diff_exists_lem_8 2 (by norm_num) (by linarith)
   have log_height_abs_le_lem : ∀ e : ℕ, e ≤ g → ht ((e : ℕ) : F) ≤ L := by
     intro e he

@@ -192,7 +192,7 @@ theorem core_arithmetic_prop_lem_1092 {S S' : (∀ v, X v) → ℚ} {T : (∀ v,
     CoreArithmeticNs2010 O (S + S') (tensorKronecker (core_arithmetic_prop_lem_1934 (A := Fin (J + J')) univ) T) := by
   have IsConvexMeasureExistsPred82 : ∀ {S : (∀ v, X v) → ℚ}, CoreArithmeticNs2010 O S (tensorKronecker (core_arithmetic_prop_lem_1934 (A := Fin 0) univ) T) → S = 0 := fun h =>
     CoreArithmeticNs2010.polynomial_rings_eq_zero_lem_8 (by rwa [show tensorKronecker (core_arithmetic_prop_lem_1934 (A := Fin 0) univ) T = 0 from
-      funext fun z =>    isEmptyElim (z (Classical.arbitrary V)).1] at h)
+                                          funext fun z =>    isEmptyElim (z (Classical.arbitrary V)).1] at h)
   rcases Nat.eq_zero_or_pos J with rfl | matrix_eq_zero_lem_168
   · rwa [IsConvexMeasureExistsPred82 h, zero_add S', Nat.zero_add]
   rcases Nat.eq_zero_or_pos J' with rfl | hJ'

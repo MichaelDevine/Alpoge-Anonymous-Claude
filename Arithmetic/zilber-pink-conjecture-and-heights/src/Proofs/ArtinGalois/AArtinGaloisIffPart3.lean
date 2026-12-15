@@ -62,7 +62,7 @@ theorem artin_galois_exists_lem_126 (wr : IsFinrankNatDegExistsPred4) (D : Polyn
     refine Eq.trans (mulVec_injective (funext fun v => ?_)) ((R.matrix_linear_mem_lem_14 pc 0).trans (mulVec_injective (funext fun v => ?_)))
     · rw [← mulVec_mulVec, (matrix_linear_iff_lem_784 _ _ _).1 (this.ge (h.norm_le_of_matrix_abs_lem_2 0 v)).2, one_smul]
     · rw [← mulVec_mulVec, linear_recurrence_subset_lem z0 (by rw [mulVec_mulVec, ← map_mul, show A * π = 0 from mulVec_injective (funext fun z => by
-        rw [← mulVec_mulVec, hU _ (p1 z),  zero_mulVec]), map_zero, zero_mulVec, zero_smul])]
+                             rw [← mulVec_mulVec, hU _ (p1 z),  zero_mulVec]), map_zero, zero_mulVec, zero_smul])]
   obtain ⟨δ, d1⟩ : ∃ δ, ∀ b ∈ insert 0 T, δ * card_abs_prod_le_lem (insert 0 T) A b = (w b : ℂ) • card_abs_prod_le_lem (insert 0 T) A b :=
     ⟨∑ b ∈ insert 0 T, (w b : ℂ) • card_abs_prod_le_lem _ A b, fun b u => by
       rw [sum_mul, sum_eq_single_of_mem b u fun a _ z => by rw [smul_mul_assoc, R.combinatorics_graph_ne_zero_of_sum_lem z, smul_zero], smul_mul_assoc, R.finrank_submodule_matrix_exists_lem]⟩

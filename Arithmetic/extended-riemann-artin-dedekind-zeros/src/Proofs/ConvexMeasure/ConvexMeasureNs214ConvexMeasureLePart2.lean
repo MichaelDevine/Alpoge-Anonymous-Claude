@@ -257,7 +257,7 @@ theorem convex_measure_le_lem_3370 {η β a Δ : ℝ} (hη : 0 < η) (h_le_hyp_5
     have hle : ∑ k ∈ Finset.range N, c k * (1 + (1 - q) * S.card) ≤
         ∑ k ∈ Finset.range N, ψ k * 2 :=
       Finset.sum_le_sum fun k _ => mul_le_mul (h_step_hyp_39234 k) (by linarith) (by nlinarith [polynomial_rings_eq_lem_774,
-        (Nat.cast_nonneg S.card : (0 : ℝ) ≤ S.card)]) (h_ne_zero_hyp_1598 k)
+                 (Nat.cast_nonneg S.card : (0 : ℝ) ≤ S.card)]) (h_ne_zero_hyp_1598 k)
     rw [← Finset.sum_mul (Finset.range N) ψ 2] at hle
     rw [sumDef_600, ← h_step_hyp_57466]
     linarith

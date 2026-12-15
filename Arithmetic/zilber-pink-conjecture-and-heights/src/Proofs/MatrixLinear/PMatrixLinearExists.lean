@@ -143,7 +143,7 @@ theorem matrix_linear_eq_lem_12242 (ch : PureShimura.N.PolynomialRingsMapsNs) (a
         match u, l with
         | [], _ =>
           rw [(det_deriv_eq_lem_6 y r _).1.2 (by simp [ComplexAnalyticNs6.WittSubspaceNs1056.matrix_eq_lem_818, show D.artinGaloisDef_152 y *ᵥ mvpoly_poly_eq_lem_10 y = 0 from funext fun k =>
-            CharZero.eq_neg_self_iff.1 (congrFun (matrix_eq_lem_1910 (mvpoly_poly_eq_lem_10 y) (mvpoly_poly_eq_lem_10 y)) k)]) [] e le_rfl]
+                       CharZero.eq_neg_self_iff.1 (congrFun (matrix_eq_lem_1910 (mvpoly_poly_eq_lem_10 y) (mvpoly_poly_eq_lem_10 y)) k)]) [] e le_rfl]
           simpa using PolynomialRingsNs1928.mvpoly_poly_eq_lem_20 r.1
         | [i], _ =>
           rw [((idealSubmoduleDef D K μ n c).2 y r).2]

@@ -232,7 +232,7 @@ theorem exp_norm_le_lem_48 (hW : AnalyticZeroFree.IsConvexMeasureIffPred8) (hp :
               (r + 1) * (3 * (L.a : ℝ) * ((L.c j μ : ℝ) + r / 2)) ^ 2 := by
           simp only [IsConvexMeasureLtPred14, Set.indicator_of_mem h_mem_hyp_3708, if_pos hj]
           exact convex_measure_prop_of_sum_lem_14 r h_ne_zero_hyp_1506 (by nlinarith [mul_le_mul_of_nonneg_right h_le_hyp_14222 hr0,
-            mul_le_mul_of_nonneg_right (by linarith : μ ≤ 3 * (L.a : ℝ)) hr0, mul_nonneg ha0.le hc0])
+                                                 mul_le_mul_of_nonneg_right (by linarith : μ ≤ 3 * (L.a : ℝ)) hr0, mul_nonneg ha0.le hc0])
         have hA : 3 * (L.a : ℝ) * ((L.c j μ : ℝ) + r * (L.b j μ : ℝ) / 2) =
             3 * (L.a : ℝ) * ((L.c j μ : ℝ) + r / 2) := by
           rw [h_step_hyp_47926, mul_one]

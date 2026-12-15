@@ -20,7 +20,7 @@ theorem combinatorics_graph_prop_lem_284 {N h_ne_hyp_80 T T' β ε z Λ M comple
     MatrixLinearNs806 + MatrixLinearNs2738 - CoreArithmeticNs3092 ≤ complex_analytic_eq_lem_248 + sumDef_148 + h_ne_hyp_80 * (Λ * (β / T) + 300 * ε * √z * M + M / T) + h_ne_hyp_80 * β := by
   have val_fld_2864 : 0 < T := by linarith
   have h_step_hyp_24714 : 0 < T' := by have : 0 < 256 * T ^ 2 := by positivity
-                              linarith
+                                       linarith
   have ha : 1 ≤ h_ne_hyp_80 * N := one_le_mul_of_one_le_of_one_le hn hN
   have ha0 : 0 ≤ h_ne_hyp_80 * N := by linarith
   set s := √(h_ne_hyp_80 * N) with hs

@@ -58,8 +58,8 @@ theorem log_prime_le_of_coprime_lem [Nonempty ρ] (F : Flat) (hs : s.CoreArithme
     have h1 := ht.abs_sum_le_lem_56 (K := |1 - J s|) (by linarith) (by linarith [le_abs_self (1 - J s)])
     rw [abs_abs] at h1
     exact ⟨hπ.tensor_liouville_prop_lem_218 ht.pos ht.ne, by linarith [h1.trans (le_trans (by
-      unfold tensorLiouvilleDef_138; gcongr; exact hΦ p _ (tensor_liouville_prop_lem_162 _ (sum_ne_zero_lem_26 s p.2) _ _) ht.ne)
-      (hK F p.2 (n p) p.1 (τ p) (π p) hj (by linarith) ht.pos ht.ne hπ))]⟩
+                            unfold tensorLiouvilleDef_138; gcongr; exact hΦ p _ (tensor_liouville_prop_lem_162 _ (sum_ne_zero_lem_26 s p.2) _ _) ht.ne)
+                            (hK F p.2 (n p) p.1 (τ p) (π p) hj (by linarith) ht.pos ht.ne hπ))]⟩
   obtain ⟨w, hw, hcol, h_tendsto_hyp_12⟩ := matrix_tendsto_eq_of_log_lem tensorLiouvilleDef_106 (tendsto_le_lem_50.mono_left tendsto_le_lem_60) matrix_linear_eq_of_mvpoly_poly_lem_12
   refine ⟨w, hw, fun β => ?_, h_tendsto_hyp_12⟩
   have hlim := (hs0.add (tendsto_finsetSum univ fun i _ => (hcol i).mul_const (β i - s.β i))).sub

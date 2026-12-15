@@ -631,7 +631,7 @@ theorem finrankDef_12 (hδ : ConvexMeasureNs14 2 w δ) (h2 : w 2 < 1) {t g h a1 
     ac_rfl) ((mul_le_mul' norm_le_lem_480 hS1).trans_eq (mul_comm _ _)))
   · exact coeff_eq_lem_6 (core_arithmetic_le_lem_3666 hδ _ _) (core_arithmetic_le_lem_2380 (by simp only [Valuation.map_neg, map_mul, map_pow] <;>
     ac_rfl) ((mul_le_mul' norm_le_lem_480 (max_le (by rwa [map_pow] : w (a1 ^ 2) ≤ MatrixLinearNs328) (by rwa [map_mul,
-    map_pow] : w (t * mvpoly_poly_eq_lem_1986 ^ 2) ≤ MatrixLinearNs328))).trans_eq (mul_comm _ _)))
+                      map_pow] : w (t * mvpoly_poly_eq_lem_1986 ^ 2) ≤ MatrixLinearNs328))).trans_eq (mul_comm _ _)))
   · exact coeff_eq_lem_6 (core_arithmetic_le_lem_3430 hδ _) (core_arithmetic_le_lem_2380 (by simp only [Valuation.map_neg, map_mul, map_pow] <;> ac_rfl)
     ((mul_le_mul' norm_le_lem_480 polynomial_rings_lt_lem_106).trans_eq (mul_comm _ _)))
   · exact coeff_eq_lem_6 (core_arithmetic_le_lem_6070 hδ _ _) (core_arithmetic_le_lem_2380 (by simp only [Valuation.map_neg, map_mul, map_pow] <;>

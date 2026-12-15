@@ -195,7 +195,7 @@ private theorem matrix_linear_le_of_log_lem_4 {m k : ℕ} (E : MatrixLinearNs110
       _ = X ^ 80 := by ring
   linarith
 
-attribute [-instance] PlacedTensorLiouville.Heights.instFactPrimeValNat_p PlacedTensorLiouville.Heights.instNeZeroNatHPowValPrime_p
+attribute [-instance] PlacedTensorLiouville.Heights.instFactPrimeValNat_proofs PlacedTensorLiouville.Heights.instNeZeroNatHPowValPrime_proofs
 
 theorem matrix_linear_prop_of_log_card_lem_2 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     (hcard : (Fintype.card (Option (σ₀ ⊕ σ₁)) : ℝ) ≤ T) (hb : ∀ α, ConvexMeasureNs1910 n (b α))

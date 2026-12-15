@@ -118,7 +118,7 @@ theorem convex_measure_eq_lem_5832 (X : ConvexMeasureNs34 a) (ι : ℕ ↪ ℕ) 
   { prop_fld_178 := fun g d hd => by
       rw [ConvexMeasureNs1594.convex_measure_eq_lem_7254, X.prop_fld_178 _ _ ((map_ne_zero_iff _ (inj_eq_lem_320 ι)).2 hd), matrix_linear_eq_lem_5276]
     prop_fld_2368 := fun g φ hφ => by rw [ConvexMeasureNs1594.convex_measure_eq_lem_7254,
-            X.prop_fld_2368 _ _ (hφ.matrixLinearDef_1534 ι)]; exact congrArg X.H (matrix_linear_mem_lem_342 ι g φ)
+                  X.prop_fld_2368 _ _ (hφ.matrixLinearDef_1534 ι)]; exact congrArg X.H (matrix_linear_mem_lem_342 ι g φ)
     convex_measure_eq_lem_2454 := fun c d hc => by rw [map_smul, X.convex_measure_eq_lem_2454 c _ hc]
     convex_measure_ne_zero_lem_106 := fun c φ hc => by rw [core_arithmetic_exists_of_zmod_lem_6, X.convex_measure_ne_zero_lem_106 c _ hc]
     mean := by rw [matrix_linear_eq_lem_4856]; exact X.convex_measure_eq_zero_lem_364 (matrix_linear_ne_zero_lem _)

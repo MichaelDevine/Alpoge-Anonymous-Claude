@@ -216,6 +216,6 @@ theorem matrix_linear_eq_lem_10944 (hx : MatrixLinearNs2216 x m) {τ : convexMea
     matrix_linear_eq_of_zmod_lem_40 (A := fun l ω => artinGaloisDef_50 _ (convexMeasureDef_400 l) ω + artinGaloisDef_50 _ (convexMeasureDef_470 l) ω) hx.convex_measure_eq_lem_1910 convex_measure_eq_lem_1964 (core_arithmetic_eq_lem_11714 h_eq_hyp_4756)]
   refine convex_measure_eq_lem_5068 fun l _ => hx.abs_eq_lem_1510 _ _ ?_
   exact prime_integral_eq_lem (convex_measure_eq_lem_5760 (polynomial_rings_le_lem_14 p j) ⟨![convexMeasureDef_400 l, convexMeasureDef_470 l], by simp [Function.Injective, Fin.forall_fin_two,
-    core_arithmetic_iff_lem_1036, (core_arithmetic_iff_lem_1036 l l).symm]⟩) (zero_ne_one' (Fin 2))
+                                                                                  core_arithmetic_iff_lem_1036, (core_arithmetic_iff_lem_1036 l l).symm]⟩) (zero_ne_one' (Fin 2))
 
 end PlacedTensorLiouville.MatrixLinearNs370.CoreArithmeticNs962

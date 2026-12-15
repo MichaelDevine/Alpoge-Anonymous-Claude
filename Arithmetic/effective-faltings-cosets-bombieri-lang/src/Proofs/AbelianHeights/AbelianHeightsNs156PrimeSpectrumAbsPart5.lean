@@ -166,7 +166,7 @@ theorem abelian_heights_eq_lem_2682 : IsCoreArithmeticEqPred1950 := by
   have hsep : ∀ v ∉ S, IsValPrimeSpectrumNePred v p q := fun v core_arithmetic_eq_lem_15176 =>
     ⟨fun i => zmodDef_48 (by simp [hY]) core_arithmetic_eq_lem_15176, fun i => zmodDef_48 (by simp [hY]) core_arithmetic_eq_lem_15176,
       fun i j hij => hunit v core_arithmetic_eq_lem_15176 _ (by simp only [hY, Finset.mem_union, Finset.mem_image,
-                             Finset.mem_univ, true_and, Prod.exists]; exact Or.inl (Or.inr ⟨i, j, rfl⟩))
+                                                  Finset.mem_univ, true_and, Prod.exists]; exact Or.inl (Or.inr ⟨i, j, rfl⟩))
         (sub_ne_zero.2 (hp.ne hij)),
       fun i j hij => hunit v core_arithmetic_eq_lem_15176 _ (by simp only [hY, Finset.mem_union, Finset.mem_image,
                              Finset.mem_univ, true_and, Prod.exists]; exact Or.inr ⟨i, j, rfl⟩)

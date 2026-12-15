@@ -39,7 +39,7 @@ theorem polynomial_rings_ne_zero_lem_354 [Nontrivial B] :
   refine ⟨⟨fun J matrix_eq_zero_lem_168 => ?_, fun J l a ha i hi => ?_⟩, by simp [polynomialRingsDef_668]⟩
   · by_contra hc
     exact matrix_eq_zero_lem_168 (funext fun _ => by simp [polynomialRingsDef_668, show J ≠ {0} from
-      fun h => hc (by simp [h])])
+                     fun h => hc (by simp [h])])
   · have matrix_eq_zero_lem_168 : J = {0} := by
       by_contra matrix_eq_zero_lem_168
       simp [polynomialRingsDef_668, matrix_eq_zero_lem_168] at ha

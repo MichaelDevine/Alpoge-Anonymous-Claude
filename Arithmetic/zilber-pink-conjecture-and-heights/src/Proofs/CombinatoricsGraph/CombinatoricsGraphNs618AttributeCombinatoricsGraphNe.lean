@@ -129,7 +129,7 @@ theorem combinatorics_graph_ne_zero_of_exp_prime_lem (sc : CoreArithmeticNs3364)
 
 section
 
-attribute [-instance] PlacedTensorLiouville.Heights.instNeZeroNatHPowValPrime_p
+attribute [-instance] PlacedTensorLiouville.Heights.instNeZeroNatHPowValPrime_proofs
 
 theorem card_ne_zero_of_galois_lem (hS : IsPrimeCardExistsPred6) : ∃ c : ℕ, ∀ (w : CombinatoricsGraphNs232) (sc : CoreArithmeticNs3364) (g : CoreArithmeticNs2422), ConvexMeasureNs326 c sc g →
     ∀ (P : Nat.Primes), (P : ℝ) ≤ sc.T →

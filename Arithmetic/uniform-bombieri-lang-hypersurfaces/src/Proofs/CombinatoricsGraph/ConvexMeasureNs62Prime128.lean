@@ -28,7 +28,7 @@ def primeDef_128 (p : ℕ) [Fact p.Prime] (E : Subfield ℂ) (hE : ∀ x ∈ mat
 
 section h_step_hyp_33074
 
-attribute [local instance] ModularForm.instHasAntidiagonalProdNat_p
+attribute [local instance] ModularForm.instHasAntidiagonalProdNat_proofs
 
 variable {p : ℕ} [Fact p.Prime]
 

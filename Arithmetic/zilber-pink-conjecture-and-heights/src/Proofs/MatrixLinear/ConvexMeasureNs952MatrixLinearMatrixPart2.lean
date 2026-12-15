@@ -71,7 +71,7 @@ theorem mvpoly_poly_card_le_lem_34 (𝒜 : Finset (WittSubspaceNs1048.Combinator
     rw [Finset.card_insert_of_notMem ha, Nat.cast_add_one, add_one_mul]
     refine le_trans ?_ (matrix_linear_le_lem_1404 (S.m.a.G.card_abs_prod_le_lem (S.core_arithmetic_le_lem (t + a))) (Finset.sup_le fun a' ha' =>
       (Sub.submodule_eq_lem_330 _ _ _).1 (by rw [← Sub.matrix_linear_eq_lem_2128, matrix_linear_eq_lem_7610,
-        S.mvpoly_poly_eq_zero_lem_204 (by rintro rfl; exact ha ha') (artin_galois_exists_of_submodule_matrix_lem a' ha') t, Sub.matrix_linear_le_lem_1668])))
+                     S.mvpoly_poly_eq_zero_lem_204 (by rintro rfl; exact ha ha') (artin_galois_exists_of_submodule_matrix_lem a' ha') t, Sub.matrix_linear_le_lem_1668])))
     linarith [mvpoly_poly_le_lem_306 S t (h a (by simp)), ih fun b hb => h b (by simp [hb])]
 
 theorem mvpoly_poly_card_le_lem_32 (ht : ∀ β, t β / (S.p : ℝ) ^ β.1.2 < 3 * S.P.Δ) {a : WittSubspaceNs1048.CombinatoricsGraphNs4 dep}

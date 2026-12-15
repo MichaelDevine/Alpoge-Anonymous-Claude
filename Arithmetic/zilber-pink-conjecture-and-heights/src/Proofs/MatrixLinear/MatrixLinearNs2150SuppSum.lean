@@ -127,7 +127,7 @@ theorem matrix_linear_iff_lem_202 (MatrixLinearNs2616 : IsDetIffPred6) (l1 : Mat
       simp only [← matrix_eq_lem_2660, map_apply, ← map_sum]
       simpa [suppSumDef] using this
     · exact matrix_linear_eq_zero_lem_1580 e (by rw [core_arithmetic_eq_lem_15176, show v t = 0 from Matrix.ext fun _ j => isEmptyElim j,
-        show S t = 0 from  Matrix.ext fun _ j => isEmptyElim j, matrix_linear_eq_zero_lem_224]) (matrix_linear_eq_zero_lem_890 e (prod_eq_lem_6 _))
+                               show S t = 0 from  Matrix.ext fun _ j => isEmptyElim j, matrix_linear_eq_zero_lem_224]) (matrix_linear_eq_zero_lem_890 e (prod_eq_lem_6 _))
   exact congrArg Subtype.val ((hl _ ⟨x' t, by rw [p t, p1, zero_add]; exact log_sum_prod_exists_lem _⟩).symm.trans (congrFun (congrArg (·.2.2) N) t))
 end
 theorem matrixMatrixDef_106 {a b : Type} (A : Matrix a b ℤ) : mvpolyPolyMvpolyDef_106 ℂ (A.map Int.cast) = A.map Int.cast := Matrix.ext fun _ _ => Rat.cast_intCast _

@@ -30,7 +30,7 @@ private lemma deriv_sum_eq_of_mvpoly_poly_lem_88 {K ι : Type} [CommRing K] [Fin
     simp only [eval₂_mul, eval₂_X, TrivSqZeroExt.snd_mul, polynomial_rings_eq_of_mvpoly_poly_lem_844, hp, smul_eq_mul,
       MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, pderiv_mul, pderiv_X, map_add, mul_add,
       Finset.sum_add_distrib, Pi.single_apply]
-    simp [Finset.mul_sum, mul_comm, mul_left_comm, apply_ite, Finset.sum_ite_eq, mul_assoc]
+    simp [Finset.mul_sum, mul_comm, mul_left_comm, apply_ite, Finset.sum_ite_eq]
     ring
 
 private lemma polynomial_rings_eq_of_mvpoly_poly_lem_142 {A B ι : Type} [CommRing A] [CommRing B] (g : A →+* B) (a : ι → A)

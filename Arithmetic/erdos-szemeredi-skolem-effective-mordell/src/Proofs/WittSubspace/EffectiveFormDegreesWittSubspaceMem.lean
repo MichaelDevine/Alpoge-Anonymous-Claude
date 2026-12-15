@@ -150,7 +150,7 @@ private theorem witt_subspace_prop_of_submodule_lem_10 {Q : Type} {dep : Q → �
     PolynomialRingsNs1066 ^ e * Y - U * B ∈ H * IsSubmoduleAbsLePred p dep K 1 (e * (1 + IsSumEqPred54) + a + k + 1) := by
   have hc : (0 : ℝ) ≤ 1 + IsSumEqPred54 := by positivity
   have hE : (e : ℝ) ≤ e * (1 + IsSumEqPred54) := by nlinarith [(Nat.cast_nonneg e : (0 : ℝ) ≤ e),
-    (Nat.cast_nonneg IsSumEqPred54 : (0 : ℝ) ≤ IsSumEqPred54)]
+          (Nat.cast_nonneg IsSumEqPred54 : (0 : ℝ) ≤ IsSumEqPred54)]
   have ha : (0 : ℝ) ≤ a := Nat.cast_nonneg a
   have deriv_coeff_nat_deg_le_lem_6 : PolynomialRingsNs1066 ^ e - (matrixDef_896 * CoreArithmeticNs578) ^ e ∈ H * IsSubmoduleAbsLePred p dep K 1 (e * (1 + IsSumEqPred54)) := by
     have h := sum_prod_mem_of_mvpoly_poly_lem_10 (m := e) (a := fun _ => PolynomialRingsNs1066) (b := fun _ => matrixDef_896 * CoreArithmeticNs578) fun _ =>

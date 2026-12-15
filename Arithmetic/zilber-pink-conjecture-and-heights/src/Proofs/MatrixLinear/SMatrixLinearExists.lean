@@ -89,7 +89,7 @@ theorem core_arithmetic_prop_lem_290 : IsSumIffPred16 := fun D J E ι _ _ h ν �
   obtain ⟨w, matrixLinearDef_906⟩ := k.matrixLinearDef_906
   have coreArithmeticDef_2204 := artin_galois_eq_of_matrix_lem_90 (matrix_lt_lem_48 (by rw [map_mul, map_mul, p, k.matrix_linear_eq_of_mvpoly_poly_lem_4 matrixLinearDef_906 (k.submoduleMatrixMatrixDef_2 _)]) : z * φ Y = φ Y * z)
   have artin_galois_eq_lem_10278 := artin_galois_eq_of_matrix_lem_90 (matrix_lt_lem_48 (by rw [map_mul, map_mul, matrix_linear_prop_lem_642, map_neg, p, matrix_eq_lem_2388, transpose_neg, neg_mul,
-    eq_neg_of_add_eq_zero_right (k.mvpolyPolySumDef_28 _)]) : artin_galois_iff_lem_86 ψ * φ Y = (-φ Y)ᵀ * artin_galois_iff_lem_86 ψ)
+                                                        eq_neg_of_add_eq_zero_right (k.mvpolyPolySumDef_28 _)]) : artin_galois_iff_lem_86 ψ * φ Y = (-φ Y)ᵀ * artin_galois_iff_lem_86 ψ)
   have artin_galois_eq_lem_1364 := core_arithmetic_eq_lem_19690 (φ Y)
   have artin_galois_eq_lem_4184 := artin_galois_eq_of_matrix_lem_90 ((ht Y).trans (by rw [artinGaloisDef_682]))
   have matrix_linear_eq_lem_266 := core_arithmetic_eq_lem_19690 (ad D.L ℝ Y)

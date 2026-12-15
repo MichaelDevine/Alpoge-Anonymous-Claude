@@ -179,7 +179,7 @@ theorem convex_measure_le_lem_3924 (hS : IsExpGaloisExistsPred) : ∃ c₀ : ℕ
     ArtinDedekindLSeries.CutOutInWeight.ConvexMeasureNs2154.convex_measure_prop_lem_376 (convex_measure_prop_lem_578 (log_sqrt_card_prop_lem e (ν v) h_eq_hyp_2206 (fun α => (hqz α).2.1) matrix_linear_eq_lem_13028 val_fld_1746 hRS h_mem_hyp_3828 s.rat)) h_eq_hyp_2992
   set o' : ℝ := o + 3 * h_step_hyp_30626 + (Fintype.card σ + 3) / sc.T with ho'
   have h_le_hyp_13126 : o + 3 * h_step_hyp_30626 ≤ o' := by rw [ho']; have : 0 ≤ ((Fintype.card σ : ℝ) + 3) / sc.T := by positivity
-                                            linarith
+                                                            linarith
   have h_le_hyp_12680 : (0 : ℝ) ≤ S₁ := le_trans (by norm_num) h_eq_hyp_2206.prop_fld_2148
   have prop_fld_1244 : 0 ≤ h_step_hyp_30626 := le_trans (by positivity) h_eq_hyp_2206.prop_fld_1112
   have h_card_le_hyp_102 : ((Fintype.card σ : ℝ) + 3) / sc.T ≤ o' := by rw [ho']; linarith

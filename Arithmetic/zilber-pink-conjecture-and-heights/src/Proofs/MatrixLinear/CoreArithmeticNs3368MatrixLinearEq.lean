@@ -71,7 +71,7 @@ theorem matrix_linear_eq_lem_10110 (combinatoricsGraphDef_234 : ArtinGaloisStruc
     rw [c0, show derivDef_10 D _ _ = _ from (m.sq _).symm] at l
     have d0 := apply_nonneg N (absDef_232 D.L y b - y)
     have d1 : N (absDef_232 D.L y b - y) ≤ 1 := core_arithmetic_le_lem_4928 (by nlinarith [mul_le_mul_of_nonneg_right (show 1 ≤ K ^ 2 by nlinarith) (sq_nonneg
-      (N (absDef_232 D.L y b - y)))])
+                             (N (absDef_232 D.L y b - y)))])
     have tb : t *ᵥ b = b := sub_eq_zero.1 (m.z _ (by
       have e := matrix_linear_eq_lem_11836 r.1.2 ty k
       have e' := (cont_iff_lem (z := y) k).1 rfl

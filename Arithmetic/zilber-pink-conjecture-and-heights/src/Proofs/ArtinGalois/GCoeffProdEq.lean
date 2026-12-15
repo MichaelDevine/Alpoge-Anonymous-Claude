@@ -42,7 +42,7 @@ theorem IsCombinatoricsGraphIffPred16 {σ E : Type} [Fintype σ] [DecidableEq σ
     have le := p.length_eq
     rw [List.length_append, List.length_replicate] at le
     obtain ⟨b, mvpoly_poly_eq_lem_1986, polynomial_rings_eq_lem_4406⟩ := ih _ (by have : 0 < l.count i := by simp [hl]
-                                             omega) (l.filter (!· == i)) rfl
+                                                                                  omega) (l.filter (!· == i)) rfl
     obtain ⟨a, a1, a2⟩ := h i (l.count i) b mvpoly_poly_eq_lem_1986
     have r : ∀ m u, (List.replicate m i).foldr (D ·) u = (D i)^[m] u := fun m u => by
       induction m with

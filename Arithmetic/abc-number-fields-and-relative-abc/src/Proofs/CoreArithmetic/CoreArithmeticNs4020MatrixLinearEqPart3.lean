@@ -337,7 +337,7 @@ theorem core_arithmetic_prop_lem_1586 (h_step_hyp_22446 : IsCoreArithmeticLePred
         _ ≤ (3 / 5 * coreArithmeticDef_1504 s a * s.lam) ^ 2 := by linarith [sq_nonneg (coreArithmeticDef_1504 s a * s.lam)]
     exact (pow_le_pow_iff_left₀ (hD ▸ dist_nonneg) (by positivity) two_ne_zero).1 this
   have h_ne_zero_hyp_608 : 0 < s.lam := by linarith [mul_pos (by linarith : (0 : ℝ) < coeff_abs_eq_zero_lem s)
-                                             (by linarith : (0 : ℝ) < coeff_abs_eq_zero_lem s)]
+                                                       (by linarith : (0 : ℝ) < coeff_abs_eq_zero_lem s)]
   have h_ne_zero_hyp_96 : s.idealNormIdealDiscrDef_2 ≠ 0 := fun e => by rw [e, NNReal.coe_zero] at h_log_ne_zero_hyp; linarith
   have core_arithmetic_eq_lem_3856 : Arithmetic2.ConvexMeasureBoxNs.ConvexMeasureNs256 𝒮 (9 * wittSubspaceDef_534 a s ^ j * expDef_4 n a s + 9 * wittSubspaceDef_534 a s ^ j * expDef_4 n a s)
       (wittSubspaceDef_534 a s ^ j * expDef_4 n a s + 3 / 5 * coreArithmeticDef_1504 s a) (s.idealNormIdealDiscrDef_2⁻¹ • u) (fun p => (𝒮 p).T.G j) V := by

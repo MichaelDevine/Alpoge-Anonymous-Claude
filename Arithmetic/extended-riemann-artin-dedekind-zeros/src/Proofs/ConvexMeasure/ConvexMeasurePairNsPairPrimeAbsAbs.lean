@@ -88,7 +88,7 @@ theorem log_le_lem_1536 {f g : ℝ → ℝ≥0} (hf : Measurable f) (hg : Measur
     (hgs : ∀ μ, g μ ≠ 0 → (lo : ℝ) ≤ μ ∧ μ ≤ hi) :
     primeIntegralPrimeDef p (AnalyticZeroFree.core_arithmetic_prop_lem_2 p f) (AnalyticZeroFree.core_arithmetic_prop_lem_2 p g) ≤ K := by
   have h_le_hyp_15048 : (0 : ℝ) < lo := by have : (1 : ℝ) ≤ lo := by exact_mod_cast hlo
-                                    linarith
+                                           linarith
   have h_step_hyp_30462 : (lo : ℝ) ≤ hi := by exact_mod_cast hlh
   have hcf : ∀ μ, AnalyticZeroFree.core_arithmetic_prop_lem_2 p f μ ≤ K := fun μ => (Set.indicator_le_self _ _ μ).trans (hfK μ)
   have hcg : ∀ μ, AnalyticZeroFree.core_arithmetic_prop_lem_2 p g μ ≤ 1 := fun μ => (Set.indicator_le_self _ _ μ).trans (hg1 μ)

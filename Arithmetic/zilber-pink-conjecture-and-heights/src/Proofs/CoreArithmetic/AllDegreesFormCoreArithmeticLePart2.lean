@@ -371,7 +371,7 @@ theorem core_arithmetic_eq_lem_9400 : IsMvpolyPolyIdealEqPred26 := by
     IsFinrankExistsPred82 (fun i => value_2 sc (c i)) ((s' : F) * h) h_step_hyp_20110}
   have h_lt_hyp_1452 : 0 < h_step_hyp_20110 := by positivity
   obtain ⟨a, ha0, h_mem_hyp_2864, haS⟩ := hCD F S D h_step_hyp_59818 (by linarith [Real.log_nonneg (show (1 : ℝ) ≤ 2 * d * G by
-      nlinarith [show (1 : ℝ) ≤ d by exact_mod_cast       Module.finrank_pos (R := ℚ) (M := F)])])
+                      nlinarith [show (1 : ℝ) ≤ d by exact_mod_cast       Module.finrank_pos (R := ℚ) (M := F)])])
     (Real.exp_pos _) (Real.exp_le_one_iff.2 (by linarith [show (0 : ℝ) ≤ Λ from by positivity])) (by
     intro t ht hcard
     obtain ⟨h1, h2⟩ := card_sum_mem_lem_8 (s' : F) h_step_hyp_20110 t fun x hx => ht hx

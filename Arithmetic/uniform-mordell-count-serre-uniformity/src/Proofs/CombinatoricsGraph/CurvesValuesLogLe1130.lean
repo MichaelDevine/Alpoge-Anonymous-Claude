@@ -229,7 +229,7 @@ theorem combinatorics_graph_eq_lem_5608 : IsCoreArithmeticEqPred1902 := by
   have h_le_hyp_5586 : (0 : ℝ) ≤ (g.factorial : ℝ) * (g * (2 * g + 1) ^ 2 + 1) := by positivity
   have h_le_hyp_12492 : (g : ℝ) + 1 ≤ h_step_hyp_9336 := by rw [h_eq_hyp_7904]; push_cast; linarith
   have h_le_hyp_9064 : (1 : ℝ) ≤ h_step_hyp_9336 := by have : (0 : ℝ) ≤ g := by positivity
-                                         linarith
+                                                       linarith
   have hfin : ∀ x : F, ht x ≤ h_step_hyp_9336 * (1 + H) → ht x ≤ G' g * (1 + H) := fun x hx =>
     hx.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hfac.trans (hL.2 g)) (by linarith))
   refine ⟨(S₀ ∪ S₁ ∪ S₂).filter (· ≠ 0), ?_, ?_, ?_⟩

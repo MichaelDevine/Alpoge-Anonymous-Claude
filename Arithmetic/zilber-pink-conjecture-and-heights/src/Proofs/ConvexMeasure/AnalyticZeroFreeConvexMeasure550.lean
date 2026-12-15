@@ -115,7 +115,7 @@ lemma integral_eq_lem_202 {σ : ℝ} (hσ : 0 < σ) :
   have hx0 : 0 < x := by linarith [hx.1, (n.cast_nonneg : (0 : ℝ) ≤ n)]
   have hfr : convexMeasureDef_550 x = x - (n + 1) := by
     rw [convexMeasureDef_550, Set.indicator_of_mem (mem_Ici.2 (by linarith [hx.1,
-      (n.cast_nonneg : (0 : ℝ) ≤ n)]))]
+                   (n.cast_nonneg : (0 : ℝ) ≤ n)]))]
     exact Int.fract_eq_iff.2 ⟨by linarith [hx.1], by linarith [hx.2], ⟨n + 1, by push_cast; ring⟩⟩
   rw [hfr, show -σ - 1 = -(σ + 1) by ring, Real.rpow_neg hx0.le, div_eq_mul_inv, mul_comm]
 

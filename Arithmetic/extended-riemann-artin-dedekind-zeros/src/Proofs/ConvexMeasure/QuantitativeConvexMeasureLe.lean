@@ -22,7 +22,7 @@ noncomputable section
 namespace AnalyticZeroFree.Field.Quantitative
 open PlacedTensorLiouville PlacedTensorLiouville.MatrixLinearNs370 CoreArithmeticNs3666 AnalyticZeroFree.Field
 
-attribute [-instance] PlacedTensorLiouville.Heights.instFactPrimeValNat_p
+attribute [-instance] PlacedTensorLiouville.Heights.instFactPrimeValNat_proofs
 
 set_option maxHeartbeats 800000
 

@@ -23,7 +23,7 @@ noncomputable section
 namespace AnalyticZeroFree
 open PlacedTensorLiouville PlacedTensorLiouville.MatrixLinearNs370 CoreArithmeticNs3666
 
-attribute [-instance] Heights.instNeZeroNatHPowValPrime_p
+attribute [-instance] Heights.instNeZeroNatHPowValPrime_proofs
 
 private theorem witt_subspace_eq_of_zmod_lem_30 {Γ : Type} [Fintype Γ] {E : towerBound → Γ} (h : MatrixLinearNs1134 E) : MatrixLinearNs1134 fun o (_ : Unit) => E o := by
   have h' := CombinatoricsGraphNs104.convex_measure_eq_lem_4042 h (Equiv.funUnique Unit Γ).symm

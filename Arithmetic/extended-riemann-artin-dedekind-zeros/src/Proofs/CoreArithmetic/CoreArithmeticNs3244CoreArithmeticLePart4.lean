@@ -207,6 +207,6 @@ theorem log_le_lem_1256 : ∃ c : ℕ, ∀ {w : AnalyticZeroFree.CombinatoricsGr
     rw [core_arithmetic_eq_lem_22858 hh]; rfl
   rw [hst] at h1
   exact convex_measure_prop_lem_32 le_rfl (by nlinarith [Real.sqrt_nonneg ((Fintype.card (ArtinGaloisNs1314 Φ (1 / 20) r × Fin (2 ^ h₀)) : ℝ) /
-      Fintype.card (CoreArithmeticStruct498 Φ (1 / 20) r h₀ × Fin (r + 1)))]) h1
+                         Fintype.card (CoreArithmeticStruct498 Φ (1 / 20) r h₀ × Fin (r + 1)))]) h1
 
 end ArtinDedekindLSeries.CutOutInWeight.CoreArithmeticNs3244

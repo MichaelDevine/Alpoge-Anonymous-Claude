@@ -125,7 +125,7 @@ theorem matrix_linear_prop_lem_1054 (n1 : MatrixLinearNs2372.F.WittSubspaceWeigh
     obtain ⟨linear_recurrence_eq_lem_486, linear_recurrence_eq_lem_500⟩ := (val_fld_5530 D W z).2 n'
     rw [((abs_subset_lem D).2.1 z matrix_linear_mem_lem_1776.1).1 matrix_linear_ne_zero_lem_38] at linear_recurrence_eq_lem_500
     exact q.2 ⟨(s1 _).2 ⟨_, z, linear_recurrence_eq_lem_486, by rw [← e', ((val_fld_3436 D W z n').2.1 _ (abelian_heights_eq_lem_404 linear_recurrence_eq_lem_486) fun w a =>
-      ⟨a.1, matrix_linear_iff_lem_238.2 le_sup_left a.2⟩).2   (by omega)]⟩, t⟩ l⟩)
+                           ⟨a.1, matrix_linear_iff_lem_238.2 le_sup_left a.2⟩).2   (by omega)]⟩, t⟩ l⟩)
   obtain ⟨W, abelianHeightsDef_260, complexAnalyticDef_38, complexAnalyticDef_128⟩ := (val_fld_3346 D U y).1 n
   have coreArithmeticDef_482 : Q = abelian_heights_le_lem_94 (D.core_arithmetic_eq_of_matrix_lem_476 3) (D.submoduleAbsDef W y) := complexAnalyticDef_128 ▸ i.1.2.antisymm (i.2 ⟨ws, subset_rfl⟩)
   have hm : X W + c (X W) ≤ M := hM ⟨W, mem_biUnion u ⟨y, n, abelianHeightsDef_260, complexAnalyticDef_38, ((val_fld_3436 D U y n).2.1 W complexAnalyticDef_38.1 complexAnalyticDef_128.ge).1⟩, rfl⟩

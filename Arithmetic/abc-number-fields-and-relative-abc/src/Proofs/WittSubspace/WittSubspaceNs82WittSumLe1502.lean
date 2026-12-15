@@ -255,7 +255,7 @@ theorem coeff_eq_of_mvpoly_poly_lem_250 {G : MvPolynomial (Fin 2) R} (hG : G.IsH
   · intro b hb supp_coeff_le_of_mvpoly_poly_lem_80
     by_cases h1 : d 1 = b 1
     · exact absurd (mvpoly_poly_supp_mem_lem_24 (by rw [witt_subspace_eq_of_mvpoly_poly_lem_90 hG
-        (MvPolynomial.mem_support_iff.1 hb), hd]) h1.symm) supp_coeff_le_of_mvpoly_poly_lem_80
+                            (MvPolynomial.mem_support_iff.1 hb), hd]) h1.symm) supp_coeff_le_of_mvpoly_poly_lem_80
     · simp [h1]
   · intro hd'
     simp [MvPolynomial.notMem_support_iff.1 hd']

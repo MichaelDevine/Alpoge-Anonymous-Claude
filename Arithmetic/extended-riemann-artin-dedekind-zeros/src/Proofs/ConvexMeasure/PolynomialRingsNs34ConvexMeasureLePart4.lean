@@ -84,7 +84,7 @@ theorem convex_measure_le_lem_302 (hS : IsExpGaloisExistsPred) (c₁ : ℕ) :
     calc 2 * ((k : ℝ) * σ' * (sc.T ^ (c₁ + 1))⁻¹) = (k : ℝ) * σ' * (2 * (sc.T ^ (c₁ + 1))⁻¹) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hinv h_le_hyp_4526
   have h_lt_hyp_202 : 0 ≤ hi := by have : (1 : ℝ) ≤ σ' := by exact_mod_cast hσ1
-                              linarith
+                                   linarith
   have hX : 0 ≤ (c : ℝ) * Θ ^ 2 * (Fintype.card σ * (hi * √(10 * Real.log CoreArithmeticNs2996 / CoreArithmeticNs2996))) :=
     mul_nonneg (by positivity) (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg h_lt_hyp_202 (Real.sqrt_nonneg _)))
   have hE : 0 ≤ (c : ℝ) * Θ ^ 2 * ((k + 1) * e₀ * √(Fintype.card σ : ℝ)) :=
@@ -175,7 +175,7 @@ theorem convex_measure_le_lem_2336 (hS : IsExpGaloisExistsPred) (c₁ : ℕ) :
     calc 2 * ((k : ℝ) * σ' * (sc.T ^ (c₁ + 1))⁻¹) = (k : ℝ) * σ' * (2 * (sc.T ^ (c₁ + 1))⁻¹) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hinv h_le_hyp_4526
   have h_lt_hyp_202 : 0 ≤ hi := by have : (1 : ℝ) ≤ σ' := by exact_mod_cast hσ1
-                              linarith
+                                   linarith
   have hX : 0 ≤ (c : ℝ) * Θ ^ 2 * (Fintype.card σ * (hi * √(10 * Real.log CoreArithmeticNs2996 / CoreArithmeticNs2996))) :=
     mul_nonneg (by positivity) (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg h_lt_hyp_202 (Real.sqrt_nonneg _)))
   have hE : 0 ≤ (c : ℝ) * Θ ^ 2 * ((k + 1) * e₀ * √(Fintype.card σ : ℝ)) :=
@@ -270,7 +270,7 @@ theorem convex_measure_le_lem_1022 (hS : IsExpGaloisExistsPred) (c₁ : ℕ) :
     calc 2 * ((k : ℝ) * σ' * (sc.T ^ (c₁ + 1))⁻¹) = (k : ℝ) * σ' * (2 * (sc.T ^ (c₁ + 1))⁻¹) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_left hinv h_le_hyp_4526
   have h_lt_hyp_202 : 0 ≤ hi := by have : (1 : ℝ) ≤ σ' := by exact_mod_cast hσ1
-                              linarith
+                                   linarith
   have hX : 0 ≤ (c : ℝ) * Θ ^ 2 * (Fintype.card σ * (hi * √(10 * Real.log CoreArithmeticNs2996 / CoreArithmeticNs2996))) :=
     mul_nonneg (by positivity) (mul_nonneg (Nat.cast_nonneg _) (mul_nonneg h_lt_hyp_202 (Real.sqrt_nonneg _)))
   have hE : 0 ≤ (c : ℝ) * Θ ^ 2 * ((k + 1) * e₀ * √(Fintype.card σ : ℝ)) :=

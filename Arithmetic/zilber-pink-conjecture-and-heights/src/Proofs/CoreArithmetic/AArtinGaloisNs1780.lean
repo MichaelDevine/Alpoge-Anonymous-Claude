@@ -31,7 +31,7 @@ theorem nat_deg_eq_zero_lem_10 (c0 : 0 < c₀) (t : ∀ i, τ * E i = (q : ℚ_[
       (τ * κ - 1).rank ≤ (minpoly ℚ_[q] (τ * κ)).natDegree - 1 := by
   have z' : κ * E 0 = E 0 := u.mul_left_cancel (by rw [← mul_assoc, z, t, mul_zero, zpow_zero, one_smul])
   obtain ⟨w, polynomial_rings_lt_lem_158, hw⟩ := H.tensor_liouville_prop_lem_2 _ ((a h).trans (by rw [show κ *ᵥ h = h by
-    simpa only [← mulVec_mulVec, H.self] using congrArg    (· *ᵥ h) z'])) e i i' z'
+                                            simpa only [← mulVec_mulVec, H.self] using congrArg    (· *ᵥ h) z'])) e i i' z'
   have N : ∀ k : ℤ, ‖w k * (q : ℚ_[q]) ^ ((c₀ : ℤ) * k)‖ = ‖(q : ℚ_[q])‖ ^ ((c₀ : ℤ) * k) := fun k => by
     rw [norm_mul, norm_zpow, show ‖w k‖ = 1 from congrArg NNReal.toReal (hw k).1, one_mul]
   have J := zpow_right_injective₀ (norm_pos_iff.2 (matrix_eq_zero_lem_4 (q := q))) Padic.norm_p_lt_one.ne

@@ -61,7 +61,7 @@ theorem convex_measure_prop_of_measurable_lem_68 (hW : IsConvexMeasureIffPred8) 
         exact (mul_le_of_le_one_left zero_le tsub_le_self).trans (hb μ)
       · exact zero_le
     · unfold IsConvexMeasureLtPred24; split_ifs <;> (try simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply]) <;> first | omega | exact le_rfl | exact zero_le |
-        exact mul_le_of_le_one_left zero_le tsub_le_self
+                        exact mul_le_of_le_one_left zero_le tsub_le_self
     · unfold IsConvexMeasureLtPred24; funext μ; simp [show ¬ i < m by omega, show i ≠ m by omega]
   · refine ⟨fun i => ?_, ⟨p, fun i μ => ?_⟩, fun i μ => ?_, fun i hi => ?_⟩
     · unfold IsZmodLtPred2; split_ifs
@@ -74,7 +74,7 @@ theorem convex_measure_prop_of_measurable_lem_68 (hW : IsConvexMeasureIffPred8) 
         exact (mul_le_of_le_one_left zero_le hε).trans (hb μ)
       · exact zero_le
     · unfold IsZmodLtPred2; split_ifs <;> (try simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply]) <;> first | omega | exact le_rfl | exact zero_le |
-        exact mul_le_of_le_one_left zero_le hε
+              exact mul_le_of_le_one_left zero_le hε
     · unfold IsZmodLtPred2; funext μ; simp [show ¬ i < m by omega, show i ≠ m by omega]
 
 theorem convex_measure_eq_zero_lem_654 {γ : ℝ → ℝ≥0} (h : ∀ μ ∉ matrix_linear_eq_lem_80 p, γ μ = 0) : AnalyticZeroFree.core_arithmetic_prop_lem_2 p γ = γ := by

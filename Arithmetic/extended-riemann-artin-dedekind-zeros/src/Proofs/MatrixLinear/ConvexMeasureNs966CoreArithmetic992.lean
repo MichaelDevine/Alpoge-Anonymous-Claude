@@ -161,7 +161,7 @@ theorem coreArithmeticDef_992 (hS : IsExpGaloisExistsPred) :
     have h0 := (h_ne_zero_hyp_1974 u).1
     have h1 := (h_ne_zero_hyp_1974 u).2
     fin_cases v <;> simp [convexMeasureDef_306] <;> first | exact_mod_cast h0 | exact_mod_cast h1 |
-      (intro h; exact h0 (by exact_mod_cast h.symm)) | (intro h; exact h1 (by exact_mod_cast h.symm))
+                   (intro h; exact h0 (by exact_mod_cast h.symm)) | (intro h; exact h1 (by exact_mod_cast h.symm))
   choose CoreArithmeticNs1746 h_step_hyp_15664 witt_subspace_prop_lem_538 h_supp_mem_hyp_58 hgl h_log_height_finrank_le_hyp h_step_hyp_27298 using schemes_curves_eq_lem_3492
   have h_step_hyp_18944 : ((0 : ℚ), (1 : ℚ)) ≠ 0 := fun h0 => one_ne_zero (congrArg Prod.snd h0)
   have hz : ∀ u, (k : ℝ) ^ 2 * norm_integral_eq_of_measurable_lem (D.z u) ^ 2 ≤ (k : ℝ) ^ 2 * ((σ' : ℝ) ^ 2 * sumDef_196 sc.n st) + err := by

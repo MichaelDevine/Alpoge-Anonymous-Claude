@@ -202,7 +202,7 @@ theorem convex_measure_le_lem_18 {y : K} (hy : ∃ n, n ≠ 0 ∧ ∃ c, v (y ^ 
     exact N2 z' matrix_linear_mem_lem_1776 ⟨c, _, _, c0, e, e'⟩
   rw [Multiset.mem_toFinset, mem_nthRoots (Nat.pos_of_ne_zero hn)] at matrix_linear_mem_lem_1776
   have s : CombinatoricsGraphNs772 z z' := ⟨by rw [← pow_eq_zero_iff hn, hd, ← pow_eq_zero_iff hn (a := z'), matrix_linear_mem_lem_1776,
-    (hs d).1], matrix_linear_ne_zero_lem_38⟩
+                    (hs d).1], matrix_linear_ne_zero_lem_38⟩
   have hm := monic_X_pow_sub_C d hn
   have r1 : aeval z (X ^ n - C d) = 0 := by simp [hd]
   have r2 : aeval z' (X ^ n - C d) = 0 := by simp [matrix_linear_mem_lem_1776]

@@ -76,7 +76,7 @@ theorem core_arithmetic_eq_lem_19100 : IsCoreArithmeticEqPred200 := by
   have hVc : ConvexMeasureNs2086 V z₂ 0 := core_arithmetic_prop_lem_1916 hV
   obtain ⟨y, hy, h_step_hyp_11284⟩ := hlift V hVc
   have prod_prop_lem := val_fld_4566 V z z₁ u L.x hu (by linarith [hL.size.2.2.1, hL.size.2.2.2,
-    (Nat.cast_nonneg L.U : (0 : ℝ) ≤ L.U)]) hVc hz
+               (Nat.cast_nonneg L.U : (0 : ℝ) ≤ L.U)]) hVc hz
   have happ : matrix_linear_exists_lem_20 (fun v α => v (.inl α) + u * v (.inr α)) V = matrix_linear_exists_lem_20 (coreArithmeticDef_294 u) V := rfl
   rw [happ] at prod_prop_lem
   obtain ⟨g, hg⟩ := convex_measure_eq_lem_704 _ Z z _ 0 prod_prop_lem IsConvexMeasureExistsPred82

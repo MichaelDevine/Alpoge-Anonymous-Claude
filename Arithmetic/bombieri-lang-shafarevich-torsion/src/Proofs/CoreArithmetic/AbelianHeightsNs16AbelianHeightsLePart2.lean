@@ -53,7 +53,7 @@ theorem finrank_lt_lem_40 : DiscrFinrankLogStruct46 → MatrixLinearNs1934 → I
     refine mul_le_mul_of_nonneg_right (inv_le_of_inv_le₀ hη ?_) (by linarith)
     exact le_trans (by linarith) (le_self_pow₀ abelianHeightsDef_260 (by norm_num)))⟩
   have l := core_arithmetic_le_lem_5828 K (W ^ 513) _ (by have : 0 ≤ size f := by linarith
-                                      positivity) mvpolyPolyDef_720
+                                                          positivity) mvpolyPolyDef_720
   have k := abelian_heights_le_of_abs_lem (p := (W : ℝ) ^ 513) (w := W) d1 (by linarith : 0 ≤ size f) hC hD (by exact_mod_cast n₂) (by linarith)
     (one_le_pow₀ abelianHeightsDef_260) (b.trans (by
       rw [Nat.cast_pow] at l

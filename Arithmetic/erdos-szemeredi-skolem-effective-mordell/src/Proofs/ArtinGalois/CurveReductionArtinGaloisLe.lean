@@ -63,7 +63,7 @@ private theorem mvpoly_poly_exists_of_ideal_prime_lem_4 (hz : IsDerivCoeffExists
     have h2 := le_max_left (-Q.nat_deg_exists_lem w) 0
     omega
   refine ⟨a, ((artin_galois_iff_lem_774 t0 m).1 h_mem_hyp_1508).1, by rw [P.sum_eq_zero_lem_206 a0, h_eq_hyp_1648, neg_zero,
-    WithZero.exp_zero], a * w, ((artin_galois_iff_lem_774 t0 m).1 h_mem_hyp_1170).1, b, h_mvpoly_poly_mem_hyp_4, ?_⟩
+                            WithZero.exp_zero], a * w, ((artin_galois_iff_lem_774 t0 m).1 h_mem_hyp_1170).1, b, h_mvpoly_poly_mem_hyp_4, ?_⟩
   rw [mul_assoc, h_step_hyp_18508]
 theorem sum_exists_lem_146 (hz : IsDerivCoeffExistsPred2 k z) (ht : Transcendental k t) {h : L}
     (hh : h ∈ matrixDef_200 (submoduleSuppDef k z)) : ∃ (n : ℕ) (a b : Fin n → L), (∀ i, a i ∈ artinGaloisDef_962 k t) ∧
