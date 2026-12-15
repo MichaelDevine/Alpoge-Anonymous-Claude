@@ -8,6 +8,8 @@ Michael Devine | mike@circumjovial.com | https://circumjovial.com
 > [!NOTE]
 > **Compilation Verification Status (In Progress):** A full `lake build` and `#print axioms` verification pass across all 15 deobfuscated Lean `v4.34.1` projects (`100,481` `.lean` files) is currently running. Layout, associative-`simp` confluence, and heartbeat adjustments identified during compilation have been applied, and this repository will be updated with full build and axiom-verification certificates once all 15 projects finish.
 
+**Companion Reading Guide:** See **[`TWEET_DEOBFUSCATION.md`](TWEET_DEOBFUSCATION.md)** for a line-by-line translation of Levent Alpöge's release post—including why the upstream Lean was hashed and direct links into the Euclidean placed tensor-cost / Strassen-spectrum engine (`Foundations/TensorSpectrum/` and `Proofs/TensorLiouville/`) that powers all 15 projects.
+
 ---
 
 ## Overview
