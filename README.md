@@ -5,7 +5,9 @@ Deobfuscated source edition of the 15-project Lean 4 formalization corpus by **L
 **Deobfuscation & Repository Contact:**
 Michael Devine | mike@circumjovial.com | https://circumjovial.com
 
-> [!TIP]
+**Regarding Pull Requests:**
+There are no mathematical changes in the Lean in this repo as compared to the obfuscated Lean dump from Alpoge and colleagues. My intention with this repository is to simply present the Lean code as true to the original as possible, with de-obfuscation being the only change. I won't be making any changes or integrating pull requests. There will be many projects driven by others to simplify and extend.
+
 > **Full Lean `v4.34.1` Compilation & Axiom Verification (`15 / 15 PASS`):** All 15 deobfuscated Lake projects (`100,481` `.lean` files / `39,476` distinct modules) compile cleanly (`lake build` exit code `0`) under `leanprover/lean4:v4.34.1` + Mathlib `d13f23b7`, and all `56` `Statements/*Proved*.lean` entry theorems pass `#print axioms` using **only** Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound` — `0` `sorryAx`, `0` custom axioms). **Total build runtime:** **`~3h 55m`** active 128-vCPU parallel wall-clock time with Lake's shared content-addressed artifact cache (`2h 06m 36s` on the final 15-project cached verification sweep; **`5h 44m 32s` / `20,672.0s`** cumulative sum of individual project `lake build` runtimes). Full transcripts and per-project timings: **[`verification/VERIFICATION_REPORT.md`](verification/VERIFICATION_REPORT.md)** and **[`verification/verification_summary.json`](verification/verification_summary.json)**.
 
 **Companion Reading Guide:** See **[`TWEET_DEOBFUSCATION.md`](TWEET_DEOBFUSCATION.md)** for a line-by-line translation of Levent Alpöge's release post—including why the upstream Lean was hashed and direct links into the Euclidean placed tensor-cost / Strassen-spectrum engine (`Foundations/TensorSpectrum/` and `Proofs/TensorLiouville/`) that powers all 15 projects.
