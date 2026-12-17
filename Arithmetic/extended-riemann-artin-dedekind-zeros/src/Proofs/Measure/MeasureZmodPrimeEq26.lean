@@ -1,0 +1,103 @@
+module
+
+public import Proofs.Measure.MeasureZmodPrimeLe72
+
+@[expose] public section
+
+open Filter Topology MeasureTheory
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace aux_sym_4249.aux_sym_1256.AuxNs1721
+open aux_sym_10020
+
+theorem aux_eq_lem_15024 {K : Type} [Field K] {W : AuxStruct53 K} {Γ : Type} [Fintype Γ]
+    {x : (aux_sym_1797 → Γ) → W.M.F} (hx : Eqv x) {E E' : aux_sym_1797 → Γ} (hE : AuxNs2909 E) (h_step_42058 : AuxNs2909 E') :
+    aux_sym_10645 (x E) = aux_sym_10645 (x E') := by
+  obtain ⟨g, hg⟩ := conj' hE.1 h_step_42058.1 (aux_lem_22646 hE h_step_42058)
+  subst hg
+  rw [← hx g E hE]
+  exact ((aux_eq_lem_6955 g (x E)).1).symm
+
+variable {p : ℕ} [Fact p.Prime] [NeZero p] {W : zmodPrimeDef_17 p} [W.IsDense] {s : Sc} {n C₀ : ℕ}
+  (h : aux_sym_25 s n C₀ p) {T : AuxStruct14 W n s.lam s.aux_sym_36} {j : ℕ} (hj : j < n)
+include h
+
+omit [W.IsDense] in
+theorem le_of_zmod_lem {E : aux_sym_1797 → ZMod (p ^ n)} (hE : AuxNs2909 E) : aux_sym_2804 (s.aux_sym_9989 • aux_sym_9505 W E) ≤ s.lam * s.t := by
+  have sq := aux_eq_lem_12804 (W := W) hE.1
+  rw [hE.H, ZMod.card] at sq
+  rw [aux_eq_lem_14871, h.aux_eq_lem_372]
+  nlinarith [aux_sym_6881 (aux_sym_9505 W E), h.fld_360, h.log_fld_18, h.aux_sym_9855]
+
+include hj
+omit [W.IsDense] in
+theorem aux_le_lem_2839 {E : aux_sym_1797 → ZMod (p ^ n)} (hE : AuxNs2909 E) :
+    aux_sym_2804 (aux_sym_11024 s.aux_sym_36 s.lam • T.G j E) ≤ 2 * s.lam * s.t := by
+  have hjn : (j : ℝ) ≤ n := by exact_mod_cast hj.le
+  have : aux_sym_2804 (T.G j E) ≤ s.t := by
+    nlinarith [(T.fld_2418 j hj.le E hE).1, aux_sym_6881 (T.G j E), h.aux_sym_9024, h.fld_360,
+      mul_le_of_le_one_right (Nat.cast_nonneg (α := ℝ) j) h.aux_sym_5122]
+  rw [aux_eq_lem_14871]
+  exact mul_le_mul h.aux_le_lem_9615.2 this (aux_sym_6881 _) (by linarith [h.aux_sym_9855])
+
+omit [W.IsDense] in
+theorem aux_le_lem_5166 {E : aux_sym_1797 → ZMod (p ^ n)} (hE : AuxNs2909 E) : aux_sym_2804 (T.q j E) ≤ 2 * s.lam * s.t := by
+  refine (T.fld_686 j hj E hE).trans (mul_le_mul_of_nonneg_left ?_ (by linarith [h.aux_sym_9855]))
+  exact Real.sqrt_le_iff.2 ⟨by linarith [h.fld_360], by nlinarith [h.aux_sym_9024, h.fld_360]⟩
+
+theorem aux_sym_162 {q q' : ℕ} [NeZero q] [NeZero q'] (hq : Real.log (Fintype.card (ZMod q)) ≤ s.J)
+    (h_step_8840 : (p : ℝ) ^ n / q ≤ s.J⁻¹ ^ 5) (hq' : 2 * (p : ℝ) ^ (n + 1) ≤ q') {δ ε : ℝ} {ρ : ℝ≥0}
+    (hρ : 1 ≤ ρ) (hδ : 1 ≤ δ) (e₁ : 10 * (ρ * δ) ≤ ε)
+    (e₂ : √(2 * (3 * ρ * s.lam * s.t) * (5 * (ρ * δ))) ≤ ε) (e₃ : √(s.lam ^ 2 / ρ) ≤ ε)
+    {yo : (aux_sym_1797 → ZMod q) → W.M.F} {X : aux_sym_1797 → ZMod q} {X' : aux_sym_1797 → ZMod q'} (hS : AuxStruct242 T j δ yo)
+    (hP : AuxNs2375 T j δ (2 * q') yo) (hu : AuxNs2909 (aux_sym_352 X X')) {E₀ : aux_sym_1797 → ZMod (p ^ n)}
+    (h_step_26637 : AuxNs2909 E₀) (h_step_15578 : aux_sym_297 (fun ω => E₀ ω ≠ aux_sym_4713 _ (aux_sym_1850 X') ω) ≤ 2 * s.J⁻¹ ^ 5)
+    (aux_sym_6589 : aux_sym_2804 (aux_sym_10645 (aux_decl_921 X' (ρ • yo X ⊞₂ s.aux_sym_9989 • aux_sym_9505 W (aux_sym_76 X (aux_sym_1850 X'))))) ≤ δ) :
+    ∃ yh, aux_sym_7899 T j (5 * ε) yh ∧
+      ∀ E, aux_sym_7357 s E (aux_sym_1850 X') →
+        dist (aux_decl_921 X' (ρ • yo X ⊞₂ s.aux_sym_9989 • aux_sym_9505 W (aux_sym_76 X (aux_sym_1850 X')))) (yh E) ≤ 5 * ε := by
+  obtain ⟨h_step_15480, -, iX⟩ := aux_sym_3104.1 hu
+  have r1 : (1 : ℝ) ≤ ρ := hρ
+  have h_step_21930 : δ ≤ ρ * δ := by nlinarith
+  have rr : (ρ : ℝ) ≤ ρ * δ := by nlinarith
+  have lt : 0 ≤ s.lam * s.t := mul_nonneg h.aux_sym_9855.le (by linarith [h.fld_360])
+  have h_step_54440 : s.lam * s.t ≤ ρ * (s.lam * s.t) := by nlinarith
+  have aux_sym_5891 := h.aux_sym_182 4
+  have aux_sym_8014 := h.aux_sym_182 3
+  set y := aux_decl_921 X' (ρ • yo X ⊞₂ s.aux_sym_9989 • aux_sym_9505 W (aux_sym_76 X (aux_sym_1850 X')))
+  set yh := (auxDef_9476 s.aux_sym_9989 ρ yo : (aux_sym_1797 → ZMod (p ^ n)) → W.M.F)
+  have eqv : Eqv yh := zmod_lem_102 s.aux_sym_9989 ρ hS.eqv
+  have up := zmod_lem_13 hj hS.eqv hP (by linarith) s.aux_sym_9989 ρ
+  obtain ⟨A, aux_sym_9707, iA, aux_sym_4⟩ := aux_lem_16378 (V := aux_sym_4713 (p ^ n) (aux_sym_1850 X')) iX.symm (by aux_lem_18450) h_step_26637
+  have h_step_1248 := aux_sym_4.trans h_step_15578
+  have aux_sym_6609 : dist y (yh A) ≤ ρ * (3 * δ + 1) :=
+    dist_le_of_zmod_log_lem_14 hj h hS hq hP (by linarith [h.aux_le_lem_10697]) (by linarith) h_step_15480 aux_sym_9707 iA.symm
+      (h_step_1248.trans (by linarith))
+  have hν : ∀ E, AuxNs2909 E → aux_sym_2804 (aux_sym_10645 (yh E)) ≤ 5 * (ρ * δ) := fun E hE => by
+    rw [aux_eq_lem_15024 eqv hE aux_sym_9707]
+    have := (aux_le_lem_2125 _ _).trans (add_le_add aux_sym_6589 ((dist_comm _ _).trans_le aux_sym_6609))
+    linarith
+  have lo := low hj h hS h_step_8840 hρ (D := 3 * ρ * s.lam * s.t) (fun E E' hE h_step_42058 => by
+    have := mul_le_mul_of_nonneg_left (aux_le_lem_5166 (T := T) h hj hE) ρ.coe_nonneg
+    have := le_of_zmod_lem (W := W) h h_step_42058
+    refine (aux_le_lem_3726 _ _).trans ?_
+    rw [aux_eq_lem_14871]; linarith) hν
+  have hc : s.lam ≤ ((ρ * aux_sym_11024 s.aux_sym_36 s.lam : ℝ≥0) : ℝ) := by
+    push_cast; nlinarith [h.aux_le_lem_9615.1, h.aux_sym_9855]
+  have hi := high hj (T := T) eqv hc up
+    (fun E E' hE => by simpa only [mul_smul] using dist_le_of_zmod_lem_17 hj hS.eqv hP (by linarith) s.aux_sym_9989 ρ hE)
+    (D := 3 * ρ * s.lam * s.t) (fun E E' hE h_step_42058 => by
+      have := mul_le_mul_of_nonneg_left (aux_le_lem_2839 (T := T) h hj h_step_42058) ρ.coe_nonneg
+      have : aux_sym_2804 (s.lam.toNNReal • aux_sym_9505 W E) ≤ s.lam * s.t := le_of_zmod_lem h hE
+      refine (aux_le_lem_3726 _ _).trans ?_
+      rw [mul_smul, aux_eq_lem_14871 ρ]; linarith) hν
+  refine ⟨yh, ⟨eqv, fun E E' hE => (up E E' hE).trans (by linarith),
+    fun E E' hE => (lo E E' hE).trans (by linarith),
+    fun E E' hE => (hi E E' hE).trans (by linarith)⟩, fun E hE => ?_⟩
+  have aux_sym_1626 : aux_sym_297 (fun ω => A ω ≠ E ω) ≤ _ := aux_le_lem_2945 h_step_1248 hE.2 fun ω h₁ h₂ =>
+    not_not.2 ((not_not.1 h₁).trans (not_not.1 h₂).symm)
+  have aux_sym_4507 := aux_sym_3679 h.aux_le_lem_2037 h.zmod_log_le_lem_15 eqv up aux_sym_9707 hE.1 (aux_sym_1626.trans (by linarith))
+  have := h.aux_le_lem_2674 (ϱ := s.aux_sym_9989) (by rw [h.aux_eq_lem_372]; linarith [h.aux_sym_9855])
+  linarith [dist_triangle y (yh A) (yh E)]
+
+end aux_sym_4249.aux_sym_1256.AuxNs1721

@@ -1,0 +1,379 @@
+import Proofs.NumberField.NumberFieldPlaceMvpoly9
+
+noncomputable section
+namespace aux_sym_5167.AuxNs1036
+open NumberField Module
+open aux_sym_5167.One (lead matrixDef_112)
+
+section ringHomDef_176
+variable {R ι : Type} [CommRing R] {n : ℕ}
+
+private lemma matrix_prod_eq_lem_2 (N : Matrix ι (Fin n) R) (D : Fin n → R) (τ : Fin n → ι)
+    (i : Fin (n + 1)) :
+    lead (N * Matrix.diagonal D) τ i = lead N τ i * ∏ k : Fin i, D (Fin.castLE i.is_le k) := by
+  unfold lead
+  rw [show (N * Matrix.diagonal D).submatrix (τ ∘ Fin.castLE i.is_le) (Fin.castLE i.is_le) =
+      N.submatrix (τ ∘ Fin.castLE i.is_le) (Fin.castLE i.is_le) *
+        Matrix.diagonal fun k => D (Fin.castLE i.is_le k) by
+    ext a b; simp [Matrix.mul_diagonal]]
+  rw [Matrix.det_mul, Matrix.det_diagonal]
+
+private lemma eq_of_matrix_lem_863 {s : ℕ} (N : Matrix ι (Fin n) R) (ν : Matrix ι (Fin s) R)
+    (hsn : s ≤ n) (j : Fin (s + 1))
+    (hN : ∀ l (k : Fin n) (hk : (k : ℕ) < j), N l k = ν l ⟨k, by omega⟩) (τ : Fin n → ι) :
+    lead N τ ⟨j, by omega⟩ = lead ν (τ ∘ Fin.castLE hsn) j :=
+  congrArg Matrix.det (Matrix.ext fun _ q => hN _ _ q.isLt)
+
+private lemma aux_lt_lem_11 {s : ℕ} (hsn : s ≤ n) (τ' : Fin s → ι) (τ₀ : Fin n → ι) :
+    (fun i : Fin n => if h : (i : ℕ) < s then τ' ⟨i, h⟩ else τ₀ i) ∘ Fin.castLE hsn = τ' := by
+  funext k; simp [k.isLt]
+
+private lemma sum_lem_226 (f : Fin n → ℝ) (j : ℕ) (h : j ≤ n) :
+    ∑ i, f i = ∑ k : Fin j, f (Fin.castLE h k) + ∑ i : Fin n with j ≤ i.val, f i := by
+  rw [← Finset.sum_filter_add_sum_filter_not Finset.univ (fun i : Fin n => j ≤ i.val),
+    add_comm]
+  congr 1
+  refine (Finset.sum_bij (fun k _ => Fin.castLE h k) (by simp) (fun a _ b _ hab =>
+    Fin.castLE_injective h hab) ?_ (by simp)).symm
+  intro i hi
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_le] at hi
+  exact ⟨⟨i, hi⟩, Finset.mem_univ _, Fin.ext rfl⟩
+
+private lemma aux_eq_lem_10278 {L : Type} [Field L] (w : AbsoluteValue L ℝ) (u : ℤˣ) (x : L) :
+    w (((u : ℤ) : L) * x) = w x := by
+  rcases Int.units_eq_one_or u with h | h <;> simp [h]
+
+private lemma det_eq_of_matrix_lem_3 {L : Type} [Field L] [Fintype ι] [DecidableEq ι]
+    (w : AbsoluteValue L ℝ) (M : Matrix ι (Fin n) L) (τ e : Fin n ≃ ι) :
+    w (lead M τ (Fin.last n)) = w (M.submatrix e id).det := by
+  have h : M.submatrix τ id = (M.submatrix e id).submatrix (τ.trans e.symm) id := by
+    ext a b; simp
+  change w (M.submatrix τ id).det = _
+  rw [h, Matrix.det_permute, aux_eq_lem_10278]
+
+private lemma aux_sym_4121 {L : Type} [Field L] (w : AbsoluteValue L ℝ) {M : Matrix ι (Fin n) L}
+    {τ : Fin n ≃ ι} {Y : Matrix ι (Fin n) L} {B : Matrix (Fin n) (Fin n) L}
+    (hF : AuxNs169 M τ Y B) (hl : ∀ i, lead M τ i ≠ 0) (j : ℕ) (hj : j ≤ n) :
+    ∑ i : Fin n with j ≤ i.val, Real.log (w (B i i)) =
+      Real.log (w (lead M τ (Fin.last n))) - Real.log (w (lead M τ ⟨j, by omega⟩)) := by
+  obtain ⟨f, hf⟩ : ∃ f : ℕ → ℝ, f = fun m => Real.log (w (lead M τ ⟨min m n, by omega⟩)) :=
+    ⟨_, rfl⟩
+  have key : ∀ i : Fin n, Real.log (w (B i i)) = f (i + 1) - f i := by
+    intro i
+    have h1 : B i i = lead M τ i.succ / lead M τ i.castSucc := by
+      rw [eq_div_iff (hl _)]; exact hF.2.2.1 i
+    have e1 : (⟨min (i + 1) n, by omega⟩ : Fin (n + 1)) = i.succ := Fin.ext (by simp)
+    have e2 : (⟨min i n, by omega⟩ : Fin (n + 1)) = i.castSucc := Fin.ext (by simp)
+    simp only [hf, e1, e2, h1, map_div₀]
+    exact Real.log_div (w.pos (hl _)).ne' (w.pos (hl _)).ne'
+  have aux_sym_7858 : f n = Real.log (w (lead M τ (Fin.last n))) := by
+    have h3 : (⟨min n n, by omega⟩ : Fin (n + 1)) = Fin.last n := Fin.ext (min_self n)
+    rw [hf]; dsimp only; rw [h3]
+  have aux_sym_755 : f j = Real.log (w (lead M τ ⟨j, by omega⟩)) := by
+    have h4 : (⟨min j n, by omega⟩ : Fin (n + 1)) = ⟨j, by omega⟩ := Fin.ext (min_eq_left hj)
+    rw [hf]; dsimp only; rw [h4]
+  rw [← aux_sym_7858, ← aux_sym_755, Finset.sum_filter]
+  calc ∑ i : Fin n, (if j ≤ (i : ℕ) then Real.log (w (B i i)) else 0)
+      = ∑ i : Fin n, (f (max ((i : ℕ) + 1) j) - f (max (i : ℕ) j)) := by
+        refine Finset.sum_congr rfl fun i _ => ?_
+        split_ifs with h
+        · rw [key, max_eq_left (by omega), max_eq_left h]
+        · rw [max_eq_right (by omega), max_eq_right (by omega), sub_self]
+    _ = f (max n j) - f (max 0 j) := by
+        rw [Fin.sum_univ_eq_sum_range (fun m => f (max (m + 1) j) - f (max m j)) n]
+        exact Finset.sum_range_sub (fun m => f (max m j)) n
+    _ = f n - f j := by rw [max_eq_left hj, max_eq_right (Nat.zero_le _)]
+end ringHomDef_176
+
+section Point
+variable {F : Type} [Field F] [NumberField F] {s r : ℕ} {φ : Type} (d : aux_sym_3910 F s r)
+
+omit [NumberField F] in
+private lemma det_eq_lem_32 (κ : AuxNs38 (Fin s ⊕ Fin r)) (u : F) :
+    (matrixDef_245 κ u).det = if κ.kind = 1 then ((κ.e κ.i₀ : F) / u)⁻¹ else 1 := by
+  unfold matrixDef_245
+  split_ifs
+  · rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
+    have h := Matrix.det_updateCol_sum (1 : Matrix (Fin s ⊕ Fin r) (Fin s ⊕ Fin r) F) κ.i₀
+      fun l => (κ.e l : F) / u
+    simp only [Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
+      Finset.mem_univ, ite_true, Matrix.det_one] at h
+    rw [h]
+  · exact Matrix.det_one
+
+private lemma det_ne_zero_lem_25 {κ : AuxNs38 (Fin s ⊕ Fin r)} {W : ℕ} (hκ : κ.auxDef_3529 W) {u : F}
+    (hu : u ≠ 0) : (matrixDef_245 κ u).det ≠ 0 := by
+  rw [det_eq_lem_32]
+  split_ifs with h1
+  · exact inv_ne_zero (div_ne_zero (Int.cast_ne_zero.mpr (hκ.2.2 h1)) hu)
+  · exact one_ne_zero
+
+private lemma aux_lem_21404 : 0 < d.aux_sym_226 := Nat.ceil_pos.mpr (Real.exp_pos _)
+
+private lemma aux_ne_zero_lem_335 (b : Bool) : d.aux_sym_9852 b ≠ 0 := by
+  unfold aux_sym_3910.aux_sym_9852; split_ifs
+  · exact inv_ne_zero (Nat.cast_ne_zero.mpr (aux_lem_21404 d).ne')
+  · exact one_ne_zero
+
+private lemma det_prod_lem (ch : AuxStruct183 s r φ) (κ : AuxNs38 (Fin s ⊕ Fin r)) (j : ℕ) :
+    ((d.aux_sym_3876 ch κ j).submatrix finSumFinEquiv.symm id).det =
+      (matrixDef_245 κ (d.u κ.real)).det *
+        ((d.aux_sym_288 (ch.π j) j).submatrix finSumFinEquiv.symm id).det *
+        ∏ k, d.aux_sym_9852 κ.real ^ d.size j k := by
+  unfold aux_sym_3910.aux_sym_3876
+  rw [Matrix.submatrix_mul _ _ _ id id Function.bijective_id,
+    Matrix.submatrix_mul _ _ _ finSumFinEquiv.symm _ finSumFinEquiv.symm.bijective,
+    Matrix.submatrix_id_id, Matrix.det_mul, Matrix.det_mul, Matrix.det_submatrix_equiv_self,
+    Matrix.det_diagonal]
+
+private lemma aux_sym_10672 (ch : AuxStruct183 s r φ) (Φ : Matrix (Fin s ⊕ Fin r) (Fin s ⊕ Fin r) F)
+    (j : ℕ) (hjs : j ≤ s) (l : Fin s ⊕ Fin r) (k : Fin (s + r)) (hk : (k : ℕ) < j) :
+    (Φ * d.aux_sym_288 (ch.π j) j) l k = (Φ * d.ν) l ⟨k, by omega⟩ := by
+  have aux_sym_1427 : (k : ℕ) < s := by omega
+  simp [Matrix.mul_apply, aux_sym_3910.aux_sym_288, hk, aux_sym_1427]
+
+private lemma det_log_lem (ch : AuxStruct183 s r φ) (w : AbsoluteValue F ℝ)
+    (κ : AuxNs38 (Fin s ⊕ Fin r)) (j : ℕ) (τ : Fin (s + r) ≃ Fin s ⊕ Fin r)
+    (h1 : (matrixDef_245 κ (d.u κ.real)).det ≠ 0)
+    (h2 : ((d.aux_sym_288 (ch.π j) j).submatrix finSumFinEquiv.symm id).det ≠ 0) :
+    Real.log (w (lead (d.aux_sym_3876 ch κ j) τ (Fin.last _))) =
+      Real.log (w (matrixDef_245 κ (d.u κ.real)).det) +
+        Real.log (w ((d.aux_sym_288 (ch.π j) j).submatrix finSumFinEquiv.symm id).det) +
+        ∑ k, (d.size j k : ℝ) * Real.log (w (d.aux_sym_9852 κ.real)) := by
+  have hA := (w.pos h1).ne'
+  have hB := (w.pos h2).ne'
+  have hC : ∀ k, w (d.aux_sym_9852 κ.real ^ d.size j k) ≠ 0 :=
+    fun k => (w.pos (pow_ne_zero _ (aux_ne_zero_lem_335 d _))).ne'
+  rw [det_eq_of_matrix_lem_3 w _ τ finSumFinEquiv.symm, det_prod_lem, map_mul, map_mul, map_prod,
+    Real.log_mul (mul_ne_zero hA hB) (Finset.prod_ne_zero_iff.mpr fun k _ => hC k),
+    Real.log_mul hA hB, Real.log_prod fun k _ => hC k]
+  simp only [map_pow, Real.log_pow]
+
+private lemma aux_ne_zero_lem_589 (h_step_47252 : matrixDef_112) (h_step_35789 : AuxNs277) {g : ℕ}
+    {ch : AuxStruct183 s r φ} (hC : detDef_10 d g ch) (w : AbsoluteValue F ℝ)
+    {κ : AuxNs38 (Fin s ⊕ Fin r)} (hκ : κ.auxDef_3529 d.W) (hu : d.u κ.real ≠ 0) (j : Fin (s + 1)) :
+    (∀ i, lead (d.aux_sym_3876 ch κ j) (matrixDef_161 w (d.aux_sym_3876 ch κ j)) i ≠ 0) ∧
+    (∀ i l, w (aux_sym_5167.One.aux_sym_14 (d.aux_sym_3876 ch κ j) (matrixDef_161 w (d.aux_sym_3876 ch κ j)) i l) ≤
+      w (lead (d.aux_sym_3876 ch κ j) (matrixDef_161 w (d.aux_sym_3876 ch κ j)) i.succ)) ∧
+    AuxNs169 (d.aux_sym_3876 ch κ j) (matrixDef_161 w (d.aux_sym_3876 ch κ j))
+      (d.matrixDef_282 ch (ch.cls κ fun j => matrixDef_161 w (d.aux_sym_3876 ch κ j)) j).1
+      (d.matrixDef_282 ch (ch.cls κ fun j => matrixDef_161 w (d.aux_sym_3876 ch κ j)) j).2 := by
+  set M := d.aux_sym_3876 ch κ j with hM
+  have aux_sym_6395 : lead M finSumFinEquiv.symm (Fin.last _) ≠ 0 := by
+    change (M.submatrix finSumFinEquiv.symm id).det ≠ 0
+    rw [hM, det_prod_lem]
+    exact mul_ne_zero (mul_ne_zero (det_ne_zero_lem_25 hκ hu) (hC.2.2.1 j))
+      (Finset.prod_ne_zero_iff.mpr fun k _ => pow_ne_zero _ (aux_ne_zero_lem_335 d _))
+  obtain ⟨τ, hτ, h_step_43447⟩ := h_step_47252 F _ w _ M _ aux_sym_6395
+  have hspec : (∀ i, lead M (matrixDef_161 w M) i ≠ 0) ∧
+      ∀ i l, w (aux_sym_5167.One.aux_sym_14 M (matrixDef_161 w M) i l) ≤ w (lead M (matrixDef_161 w M) i.succ) :=
+    Classical.epsilon_spec (p := fun τ : Fin (s + r) ≃ Fin s ⊕ Fin r =>
+      (∀ i, lead M τ i ≠ 0) ∧ ∀ i l, w (aux_sym_5167.One.aux_sym_14 M τ i l) ≤ w (lead M τ i.succ))
+      ⟨τ, hτ, fun i l => (h_step_43447 i).1 l⟩
+  refine ⟨hspec.1, hspec.2, ?_⟩
+  have h_step_26621 : ch.order (ch.cls κ fun j => matrixDef_161 w (d.aux_sym_3876 ch κ j))
+      (Fin.ofNat _ (j : ℕ)) = matrixDef_161 w M := by
+    rw [(hC.2.1 κ hκ _).2]
+    simp [hM]
+  unfold aux_sym_3910.matrixDef_282
+  rw [(hC.2.1 κ hκ _).1, h_step_26621, ← hM]
+  unfold aux_decl_115
+  rw [ite_eq_left_of_eq_true _ _ (eq_true hspec.1)]
+  obtain ⟨Y, B, h_step_49671⟩ := h_step_35789 F _ _ M _ hspec.1
+  exact Classical.epsilon_spec (p := fun p : _ × _ => AuxNs169 M (matrixDef_161 w M) p.1 p.2)
+    ⟨(Y, B), h_step_49671⟩
+
+private lemma place_log_eq_zero_lem {x : F} (hx : x ≠ 0) (T : Finset (FinitePlace F))
+    (hT : ∀ w ∉ T, w x = 1) :
+    ∑ w : InfinitePlace F, (w.mult : ℝ) * Real.log (w x) + ∑ w ∈ T, Real.log (w x) = 0 := by
+  have h := prod_abs_eq_one hx
+  rw [finprod_eq_prod_of_mulSupport_subset (s := T) _ fun w hw => by
+    by_contra h'; exact hw (hT w h')] at h
+  have hI : ∀ w : InfinitePlace F, w x ^ w.mult ≠ 0 := fun w => pow_ne_zero _ (w.1.pos hx).ne'
+  have hF : ∀ w : FinitePlace F, w x ≠ 0 := fun w => (w.1.pos hx).ne'
+  have := congrArg Real.log h
+  rw [Real.log_mul (Finset.prod_ne_zero_iff.mpr fun w _ => hI w)
+    (Finset.prod_ne_zero_iff.mpr fun w _ => hF w), Real.log_prod fun w _ => hI w,
+    Real.log_prod fun w _ => hF w, Real.log_one] at this
+  simpa [Real.log_pow] using this
+end Point
+
+theorem aux_lem_24994 : finrankDef_4 := by
+  classical
+  intro h_step_47252 h_step_35789 F _ _ s r φ _ d k θ g 𝓛 c V A S ch hP hC j
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hK, hMin, -, -⟩ := hP
+  obtain ⟨hu, h_step_30784, hκ₁, -⟩ := hK
+  have hjn : (j : ℕ) ≤ s + r := by omega
+  have hjs : (j : ℕ) ≤ s := by omega
+  have hδ := hC.2.2.1 j
+  have hI := fun w : InfinitePlace F => aux_ne_zero_lem_589 d h_step_47252 h_step_35789 hC w.1 (h_step_30784 w).1 (hu _).1 j
+  have hF := fun w : FinitePlace F => aux_ne_zero_lem_589 d h_step_47252 h_step_35789 hC w.1 (hκ₁ w).1 (hu _).1 j
+  obtain ⟨T, hST, hT⟩ : ∃ T : Finset (FinitePlace F), S ⊆ T ∧ ∀ w ∉ T,
+      ∀ τ i, lead (d.aux_sym_288 (ch.π j) j) τ i ≠ 0 → w (lead (d.aux_sym_288 (ch.π j) j) τ i) = 1 := by
+    have hX : (⋃ p : (Fin (s + r) → Fin s ⊕ Fin r) × Fin (s + r + 1),
+        {w : FinitePlace F | lead (d.aux_sym_288 (ch.π j) j) p.1 p.2 ≠ 0 ∧
+          w (lead (d.aux_sym_288 (ch.π j) j) p.1 p.2) ≠ 1}).Finite := by
+      refine Set.finite_iUnion fun p => ?_
+      by_cases h : lead (d.aux_sym_288 (ch.π j) j) p.1 p.2 = 0
+      · simp [h]
+      · exact (FinitePlace.hasFiniteMulSupport h).subset fun w hw => hw.2
+    refine ⟨S ∪ hX.toFinset, Finset.subset_union_left, fun w hw τ i aux_sym_8036 => ?_⟩
+    by_contra h
+    exact hw (Finset.mem_union_right _
+      (hX.mem_toFinset.mpr (Set.mem_iUnion.mpr ⟨(τ, i), aux_sym_8036, h⟩)))
+  have aux_sym_3307 : ∀ w : FinitePlace F, d.aux_sym_3876 ch (d.κ₁ w) j =
+      matrixDef_245 (d.κ₁ w) (d.u false) * d.aux_sym_288 (ch.π j) j := by
+    intro w; simp [aux_sym_3910.aux_sym_3876, aux_sym_3910.aux_sym_9852, (hκ₁ w).2.1]
+  have aux_sym_3059 : ∀ w : FinitePlace F, w ∉ S → d.aux_sym_3876 ch (d.κ₁ w) j = d.aux_sym_288 (ch.π j) j := by
+    intro w hw
+    have h0 : (d.κ₁ w).kind ≠ 1 := by rw [(hκ₁ w).2.2.1 hw]; decide
+    rw [aux_sym_3307, matrixDef_245]; simp [h0]
+  have hMI : ∀ w : InfinitePlace F, d.aux_sym_3876 ch (d.aux_sym_6518 w) j =
+      (1 : Matrix (Fin s ⊕ Fin r) (Fin s ⊕ Fin r) F) * d.aux_sym_288 (ch.π j) j * Matrix.diagonal fun k => ((d.aux_sym_226 : F)⁻¹) ^ d.size j k := by
+    intro w
+    have h2 : (d.aux_sym_6518 w).kind ≠ 1 := by rw [(h_step_30784 w).2.2.1]; decide
+    simp [aux_sym_3910.aux_sym_3876, matrixDef_245, h2, aux_sym_3910.aux_sym_9852, (h_step_30784 w).2.1]
+  obtain ⟨aux_sym_6043, h_step_25211⟩ : ∃ f : InfinitePlace F → ℝ, f = fun w => Real.log (w (lead
+      (d.aux_sym_3876 ch (d.aux_sym_6518 w) j) (matrixDef_161 w.1 (d.aux_sym_3876 ch (d.aux_sym_6518 w) j))
+      ⟨j, by omega⟩)) := ⟨_, rfl⟩
+  obtain ⟨aux_sym_1400, hnI⟩ : ∃ f : InfinitePlace F → ℝ, f = fun w => Real.log (w (lead
+      (d.aux_sym_3876 ch (d.aux_sym_6518 w) j) (matrixDef_161 w.1 (d.aux_sym_3876 ch (d.aux_sym_6518 w) j))
+      (Fin.last _))) := ⟨_, rfl⟩
+  obtain ⟨lF, h_step_46597⟩ : ∃ f : FinitePlace F → ℝ, f = fun w => Real.log (w (lead
+      (d.aux_sym_3876 ch (d.κ₁ w) j) (matrixDef_161 w.1 (d.aux_sym_3876 ch (d.κ₁ w) j))
+      ⟨j, by omega⟩)) := ⟨_, rfl⟩
+  obtain ⟨h_step_46425, h_step_27243⟩ : ∃ f : FinitePlace F → ℝ, f = fun w => Real.log (w (lead
+      (d.aux_sym_3876 ch (d.κ₁ w) j) (matrixDef_161 w.1 (d.aux_sym_3876 ch (d.κ₁ w) j))
+      (Fin.last _))) := ⟨_, rfl⟩
+  have h_step_9445 : d.aux_sym_5421 ch j =
+      -(∑ w : InfinitePlace F, (w.mult : ℝ) * (aux_sym_1400 w - aux_sym_6043 w) + ∑ w ∈ T, (h_step_46425 w - lF w)) := by
+    have h_step_13974 : ∀ w : InfinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
+        Real.log (w ((d.matrixDef_282 ch (d.placeDef_23 ch w) j).2 i i)) = aux_sym_1400 w - aux_sym_6043 w := by
+      intro w; rw [hnI, h_step_25211]; exact aux_sym_4121 w.1 (hI w).2.2 (hI w).1 j hjn
+    have aux_sym_3576 : ∀ w : FinitePlace F, ∑ i : Fin (s + r) with j.val ≤ i.val,
+        Real.log (w ((d.matrixDef_282 ch (d.placeDef_4 ch w) j).2 i i)) = h_step_46425 w - lF w := by
+      intro w; rw [h_step_27243, h_step_46597]; exact aux_sym_4121 w.1 (hF w).2.2 (hF w).1 j hjn
+    have hsupp : ∀ w ∉ T, h_step_46425 w - lF w = 0 := by
+      intro w hw
+      have hl := (hF w).1
+      rw [aux_sym_3059 w fun h => hw (hST h)] at hl
+      rw [h_step_27243, h_step_46597]; dsimp only
+      rw [aux_sym_3059 w fun h => hw (hST h), hT w hw _ _ (hl _), hT w hw _ _ (hl _), Real.log_one,
+        sub_self]
+    unfold aux_sym_3910.aux_sym_5421
+    simp_rw [h_step_13974, aux_sym_3576]
+    rw [finsum_eq_sum_of_support_subset (s := T) _ fun w hw => ?_]
+    by_contra h; exact hw (hsupp w h)
+  obtain ⟨δ, h_step_52427⟩ : ∃ x : F, x = ((d.aux_sym_288 (ch.π j) j).submatrix finSumFinEquiv.symm id).det :=
+    ⟨_, rfl⟩
+  have hm : ∑ w : InfinitePlace F, (w.mult : ℝ) = finrank ℚ F := by
+    exact_mod_cast InfinitePlace.sum_mult_eq
+  have h_step_50172 : ∀ w : InfinitePlace F,
+      aux_sym_1400 w = Real.log (w δ) - ∑ k, (d.size j k : ℝ) * d.logDef_37 := by
+    intro w
+    have h2 : (d.aux_sym_6518 w).kind ≠ 1 := by rw [(h_step_30784 w).2.2.1]; decide
+    have hs : w.1 (d.aux_sym_9852 true) = (d.aux_sym_226 : ℝ)⁻¹ := by
+      simp only [aux_sym_3910.aux_sym_9852, ↓reduceIte, map_inv₀]; exact congrArg _ (w.map_natCast _)
+    rw [hnI, h_step_52427]; dsimp only
+    refine (det_log_lem d ch w.1 _ _ _ (det_ne_zero_lem_25 (h_step_30784 w).1 (hu _).1) hδ).trans ?_
+    rw [det_eq_lem_32, (h_step_30784 w).2.1, hs]
+    simp [h2, Real.log_inv, aux_sym_3910.logDef_37]
+    rfl
+  have h_step_1937 : ∀ w : FinitePlace F, h_step_46425 w =
+      (if (d.κ₁ w).kind = 1 then Real.log (w (d.u false)) else 0) + Real.log (w δ) := by
+    intro w
+    rw [h_step_27243, h_step_52427]; dsimp only
+    refine (det_log_lem d ch w.1 _ _ _ (det_ne_zero_lem_25 (hκ₁ w).1 (hu _).1) hδ).trans ?_
+    rw [det_eq_lem_32, (hκ₁ w).2.1]
+    simp only [aux_sym_3910.aux_sym_9852, Bool.false_eq_true, ite_false, map_one, Real.log_one,
+      mul_zero, Finset.sum_const_zero, add_zero]
+    congr 1
+    split_ifs with h1
+    · have he : w.1 ((d.κ₁ w).e (d.κ₁ w).i₀ : F) = 1 := ((hκ₁ w).2.2.2.2.2 h1).2
+      show Real.log (w.1 _) = Real.log (w.1 _)
+      rw [map_inv₀, map_div₀, he, one_div, inv_inv]
+    · simp
+  have aux_sym_8200 := place_log_eq_zero_lem (h_step_52427 ▸ hδ) T fun w hw => by
+    rw [h_step_52427]; exact hT w hw finSumFinEquiv.symm (Fin.last _) hδ
+  have h_step_3470 : ∑ w ∈ T, (if (d.κ₁ w).kind = 1 then Real.log (w (d.u false)) else 0) =
+      -aux_decl_52 d S := by
+    unfold aux_decl_52
+    rw [neg_neg, Finset.sum_filter]
+    refine (Finset.sum_subset hST fun w _ hw => ?_).symm
+    have h0 : (d.κ₁ w).kind ≠ 1 := by rw [(hκ₁ w).2.2.1 hw]; decide
+    simp [h0]
+  have hN : ∑ w : InfinitePlace F, (w.mult : ℝ) * aux_sym_1400 w + ∑ w ∈ T, h_step_46425 w =
+      -(finrank ℚ F * ∑ k, (d.size j k : ℝ) * d.logDef_37) - aux_decl_52 d S := by
+    simp only [h_step_50172, h_step_1937, mul_sub, Finset.sum_sub_distrib, Finset.sum_add_distrib, h_step_3470]
+    rw [← Finset.sum_mul, hm]
+    linarith
+  obtain ⟨Q, hQ⟩ : ∃ Q : ℝ, Q = ∑ k : Fin j, (d.size j (Fin.castLE hjn k) : ℝ) := ⟨_, rfl⟩
+  have hfin : ∀ w ∈ T, ∀ τ : Fin s → Fin s ⊕ Fin r,
+      w (lead (matrixDef_245 (d.κ₁ w) (d.u false) * d.ν) τ j) ≤ Real.exp (lF w) := by
+    intro w _ τ
+    have hcol : ∀ l (k : Fin (s + r)) (hk : (k : ℕ) < j), d.aux_sym_3876 ch (d.κ₁ w) j l k =
+        (matrixDef_245 (d.κ₁ w) (d.u false) * d.ν) l ⟨k, by omega⟩ := by
+      intro l k hk; rw [aux_sym_3307]; exact aux_sym_10672 d ch _ j hjs l k hk
+    have hle := ((hF w).2.2.2.2.2.2.2 w.1 (hF w).2.1 1
+      (Or.inr ⟨le_rfl, fun a b => map_add_le_max w a b⟩)).2.2
+      (fun i : Fin (s + r) => if h : (i : ℕ) < s then τ ⟨i, h⟩ else
+        matrixDef_161 w.1 (d.aux_sym_3876 ch (d.κ₁ w) j) i) ⟨j, by omega⟩
+    rw [eq_of_matrix_lem_863 _ _ (Nat.le_add_right s r) j hcol, aux_lt_lem_11, one_mul] at hle
+    rw [h_step_46597]; dsimp only
+    exact hle.trans_eq (Real.exp_log (w.1.pos ((hF w).1 _))).symm
+  have hinf : ∀ (w : InfinitePlace F) (τ : Fin s → Fin s ⊕ Fin r), w (lead d.ν τ j) ≤
+      Real.exp ((((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2 + aux_sym_6043 w + Q * d.logDef_37) := by
+    intro w τ
+    have hcol : ∀ l (k : Fin (s + r)) (hk : (k : ℕ) < j),
+        ((1 : Matrix (Fin s ⊕ Fin r) (Fin s ⊕ Fin r) F) * d.aux_sym_288 (ch.π j) j) l k =
+          d.ν l ⟨k, by omega⟩ := by
+      intro l k hk; rw [aux_sym_10672 d ch 1 j hjs l k hk, Matrix.one_mul]
+    have hle := ((hI w).2.2.2.2.2.2.2 w.1 (hI w).2.1 ((2 : ℝ) ^ (s + r) ^ 2)
+      (Or.inl le_rfl)).2.2
+      (fun i : Fin (s + r) => if h : (i : ℕ) < s then τ ⟨i, h⟩ else
+        matrixDef_161 w.1 (d.aux_sym_3876 ch (d.aux_sym_6518 w) j) i) ⟨j, by omega⟩
+    have hlead : lead (d.aux_sym_3876 ch (d.aux_sym_6518 w) j)
+        (fun i : Fin (s + r) => if h : (i : ℕ) < s then τ ⟨i, h⟩ else
+          matrixDef_161 w.1 (d.aux_sym_3876 ch (d.aux_sym_6518 w) j) i) ⟨j, by omega⟩ =
+        lead d.ν τ j * ∏ k : Fin j, ((d.aux_sym_226 : F)⁻¹) ^ d.size j (Fin.castLE hjn k) := by
+      rw [hMI w, matrix_prod_eq_lem_2, eq_of_matrix_lem_863 _ _ (Nat.le_add_right s r) j hcol,
+        aux_lt_lem_11]
+    have aux_sym_3318 : (0 : ℝ) < d.aux_sym_226 := Nat.cast_pos.mpr (aux_lem_21404 d)
+    have hP : w.1 (∏ k : Fin j, ((d.aux_sym_226 : F)⁻¹) ^ d.size j (Fin.castLE hjn k)) =
+        Real.exp (-(Q * d.logDef_37)) := by
+      have hs : w.1 ((d.aux_sym_226 : F)⁻¹) = (d.aux_sym_226 : ℝ)⁻¹ := by
+        rw [map_inv₀]; exact congrArg _ (w.map_natCast _)
+      rw [map_prod, hQ, Finset.sum_mul, ← Finset.sum_neg_distrib, Real.exp_sum]
+      refine Finset.prod_congr rfl fun k _ => ?_
+      rw [map_pow, hs, aux_sym_3910.logDef_37, ← mul_neg, ← Real.log_inv, Real.exp_nat_mul,
+        Real.exp_log (inv_pos.mpr aux_sym_3318)]
+    rw [hlead, map_mul, hP] at hle
+    have hb : Real.exp (aux_sym_6043 w) = w.1 (lead (d.aux_sym_3876 ch (d.aux_sym_6518 w) j)
+        (matrixDef_161 w.1 (d.aux_sym_3876 ch (d.aux_sym_6518 w) j)) ⟨j, by omega⟩) := by
+      rw [h_step_25211]; exact Real.exp_log (w.1.pos ((hI w).1 _))
+    have h2 : Real.exp ((((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2) = 2 ^ (s + r) ^ 2 := by
+      rw [Real.exp_nat_mul, Real.exp_log two_pos]
+    rw [Real.exp_add, Real.exp_add, h2, hb]
+    calc w (lead d.ν τ j)
+        = w.1 (lead d.ν τ j) * Real.exp (-(Q * d.logDef_37)) * Real.exp (Q * d.logDef_37) := by
+          rw [mul_assoc, ← Real.exp_add, neg_add_cancel, Real.exp_zero, mul_one]; rfl
+      _ ≤ _ := mul_le_mul_of_nonneg_right hle (Real.exp_pos _).le
+  have h_step_39932 := hMin.2.2.2.2 j T lF _ hfin hinf
+  simp only [Fintype.card_sum, Fintype.card_fin, Nat.cast_add] at h_step_39932
+  have aux_sym_4200 : ∑ w : InfinitePlace F, (w.mult : ℝ) *
+      ((((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2 + aux_sym_6043 w + Q * d.logDef_37) =
+      ∑ w : InfinitePlace F, (w.mult : ℝ) * aux_sym_6043 w +
+        finrank ℚ F * ((((s + r) ^ 2 : ℕ) : ℝ) * Real.log 2 + Q * d.logDef_37) := by
+    rw [← hm, Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun w _ => by ring
+  have hsplit := sum_lem_226 (fun k => (d.size j k : ℝ) * d.logDef_37) j hjn
+  have hQs : ∑ k : Fin j, (d.size j (Fin.castLE hjn k) : ℝ) * d.logDef_37 = Q * d.logDef_37 := by
+    rw [hQ, Finset.sum_mul]
+  rw [hQs] at hsplit
+  rw [h_step_9445]
+  simp only [mul_sub, Finset.sum_sub_distrib]
+  rw [aux_sym_4200] at h_step_39932
+  rw [hsplit] at hN
+  linarith
+
+end aux_sym_5167.AuxNs1036

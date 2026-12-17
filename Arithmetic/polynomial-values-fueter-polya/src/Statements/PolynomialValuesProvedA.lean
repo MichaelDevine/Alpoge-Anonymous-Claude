@@ -1,19 +1,19 @@
 import Statements.PolynomialValues
-import Proofs.CoreArithmetic.BinaryValuesCoreArithmeticEq
+import Proofs.General.AuxLemmas1240
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace CoreArithmeticNs1684
+namespace PolynomialValuesProofA
 
-theorem core_arithmetic_eq_lem_10518 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.evaluation = @_root_.Arithmetic2.Deduction.BinaryValues.ev := rfl
-theorem core_arithmetic_eq_lem_2162 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.integerEvaluation = @_root_.Arithmetic2.Deduction.BinaryValues.val := rfl
-theorem core_arithmetic_eq_lem_560 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.LandauFew = @_root_.Arithmetic2.Deduction.BinaryValues.LandauFew := rfl
-theorem core_arithmetic_eq_lem_13312 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.FewIfBelow = @_root_.Arithmetic2.Deduction.BinaryValues.FewIfBelow := rfl
+theorem aux_eq_lem_6765 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.evaluation = @_root_.aux_sym_5167.AuxNs288.AuxNs4518.ev := rfl
+theorem aux_eq_lem_1524 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.integerEvaluation = @_root_.aux_sym_5167.AuxNs288.AuxNs4518.val := rfl
+theorem aux_eq_lem_457 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.LandauFew = @_root_.aux_sym_5167.AuxNs288.AuxNs4518.LandauFewInternal := rfl
+theorem aux_eq_lem_8537 : @PolynomialValues.Arithmetic.Deduction.BinaryValues.FewIfBelow = @_root_.aux_sym_5167.AuxNs288.AuxNs4518.FewIfBelowInternal := rfl
 
-theorem statement_type_bridge : PolynomialValues.FewValues = (_root_.Arithmetic2.Deduction.BinaryValues.FewIfBelow) := rfl
+theorem aux_sym_1626 : PolynomialValues.FewValues = (_root_.aux_sym_5167.AuxNs288.AuxNs4518.FewIfBelowInternal) := rfl
 
-theorem conjecture_proved_entry : PolynomialValues.FewValues := Eq.mpr statement_type_bridge _root_.Arithmetic2.Deduction.BinaryValues.core_arithmetic_eq_lem_16524
+theorem aux_sym_8590 : PolynomialValues.FewValues := Eq.mpr aux_sym_1626 _root_.aux_sym_5167.AuxNs288.AuxNs4518.fewIfBelow
 
-end CoreArithmeticNs1684
+end PolynomialValuesProofA

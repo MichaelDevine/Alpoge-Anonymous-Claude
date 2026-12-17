@@ -1,3 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart20
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart39
-import Proofs.ArtinGalois.AbelianHeightsMatrix540

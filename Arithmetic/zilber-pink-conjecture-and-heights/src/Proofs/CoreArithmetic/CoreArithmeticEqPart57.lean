@@ -1,5 +1,0 @@
-import Proofs.PolynomialRings.PolynomialRingsNs1434WittSubspaceNs26
-import Proofs.ArtinGalois.RDerivSumEq
-
-set_option autoImplicit false
-theorem PureShimura.PolynomialRingsNs526.R.core_arithmetic_eq_lem_13978 (ex : PureShimura.PolynomialRingsNs1434.IsPrimeValExistsPred12) : PureShimura.PolynomialRingsNs526.IsPolynomialRingsEqPred212 := PureShimura.PolynomialRingsNs526.R.polynomial_rings_eq_lem_6840 ex

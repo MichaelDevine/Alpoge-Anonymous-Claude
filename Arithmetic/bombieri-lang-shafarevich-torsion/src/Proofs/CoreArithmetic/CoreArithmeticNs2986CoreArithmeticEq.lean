@@ -1,6 +1,0 @@
-import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmetic182
-
-namespace CoreArithmeticNs2986
-theorem core_arithmetic_eq_lem_18370 : ProjectiveVarieties.MatrixLinearNs206 1 0 := ProjectiveVarieties.core_arithmetic_eq_lem_19852
-theorem core_arithmetic_eq_zero_lem_8 : ProjectiveVarieties.CoreArithmeticNs3214.CoreArithmeticNs96 := ProjectiveVarieties.CoreArithmeticNs3214.core_arithmetic_eq_zero_lem_8
-end CoreArithmeticNs2986

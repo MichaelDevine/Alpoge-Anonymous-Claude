@@ -1,7 +1,0 @@
-import Proofs.CoreArithmetic.PolynomialRingsNs78CoreArithmeticNs2530
-import Proofs.MatrixLinear.MatrixLinearNs1450SubmoduleAbsMem
-
-set_option autoImplicit false
-namespace PureShimura.MatrixLinearNs806.MatrixLinearNs1450
-theorem core_arithmetic_eq_lem_6928 : PureShimuraBounds.PolynomialRingsNs78.IsFinrankLePred12 := fun _ _ b l => PureShimuraBounds.ArtinGaloisNs2270.mvpoly_poly_le_of_submodule_lem (submodule_abs_mem_of_card_lem b l)
-end PureShimura.MatrixLinearNs806.MatrixLinearNs1450

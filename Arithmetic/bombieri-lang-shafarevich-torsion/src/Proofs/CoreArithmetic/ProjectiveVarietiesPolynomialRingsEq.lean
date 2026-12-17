@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
-import Proofs.CoreArithmetic.CoreArithmeticNs1968Lift
-
-set_option autoImplicit false
-namespace ProjectiveVarieties
-
-theorem polynomial_rings_eq_lem_6268 : SmoothHypersurfaces.IsDerivNormExistsPred → IsAnalyticDerivSumEqPred → IsEuclidEqPred → IsValLePred10 := CoreArithmeticNs1968.bound
-
-end ProjectiveVarieties

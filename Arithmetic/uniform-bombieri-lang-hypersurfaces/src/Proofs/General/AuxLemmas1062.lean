@@ -1,0 +1,46 @@
+import Proofs.General.AuxModule88
+import Proofs.Derivation.DerivationMvpolyPoly48
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace91
+import Proofs.MvPolynomial.MvpolyIdealLocalizationExists
+import Proofs.MvPolynomial.MvpolyPolyAlgHom36
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyExists5
+import Proofs.MvPolynomial.MvpolySubmoduleIdealEq18
+import Proofs.IntermediateField.IntermediateFieldMvpolySubmoduleMem2
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdealNeZero3
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal31
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal33
+import Proofs.IntermediateField.IntermediateFieldValuationMvpoly6
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMap26
+import Proofs.NumberField.NumberFieldMvpolyPolyLe34
+import Proofs.MvPolynomial.MvpolyPolyRingHom59
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyDefs12
+import Proofs.Galois.GaloisIntermediateFieldValuationEq
+import Proofs.General.AuxModule83
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationEq6
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationEq8
+import Proofs.NumberField.NumberFieldPlaceValuation
+import Proofs.IntermediateField.IntermediateFieldMvpolyAlgHom32
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyLe20
+import Proofs.Valuation.ValuationMvpolyPoly11
+import Proofs.IntermediateField.IntermediateFieldValuationMvpoly37
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal29
+import Proofs.IntermediateField.IntermediateFieldMvpolyCardEq
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly107
+import Proofs.IntermediateField.IntermediateFieldMvpolyCard
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEq24
+import Proofs.MvPolynomial.MvpolyPolyRingHom57
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceIff2
+set_option autoImplicit false
+namespace AuxNs5378.J
+theorem aux_sym_775 : auxDef_4762 := AuxNs5378.K.aux_lem_27874
+theorem aux_lem_27033 : auxDef_10264 := AuxNs5378.K.aux_lem_5631
+theorem aux_sym_568 : aux_sym_9636 := AuxNs5378.K.aux_lem_13271
+theorem aux_sym_9408 : aux_sym_1728 := AuxNs5378.K.aux_lem_15294 aux_sym_568 aux_sym_775
+theorem aux_lem_14113 : submoduleIdealAlgHomDef_2 := AuxNs5378.K.aux_lem_1023 aux_sym_568 aux_sym_9408 aux_sym_775
+theorem aux_lem_19517 : auxDef_10406 := AuxNs5378.K.aux_lem_14984 aux_lem_14113 aux_lem_27033
+theorem aux_lem_19321 : mvpolyIdealOptionDef := AuxNs5378.K.aux_lem_20199 aux_lem_19517 aux_lem_14113 aux_sym_9408 aux_lem_27033 aux_sym_775
+theorem aux_lem_10974 : auxDef_7507 := AuxNs5378.K.aux_lem_28303 aux_sym_775 aux_lem_19517 aux_lem_14113 aux_lem_19321 aux_lem_27033
+theorem aux_lem_5080 : aux_sym_556 := AuxNs5378.K.aux_lem_3363 aux_lem_14113 aux_sym_9408
+theorem aux_lem_22917 : auxDef_8225 := AuxNs5378.K.aux_lem_12053 aux_lem_10974
+theorem aux_lem_18330 : auxDef_4796 := AuxNs5378.K.aux_lem_21058
+end AuxNs5378.J

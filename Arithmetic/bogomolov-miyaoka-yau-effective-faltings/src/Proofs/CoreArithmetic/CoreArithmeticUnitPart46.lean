@@ -1,2 +1,0 @@
-import Proofs.ArtinGalois.ValMatrixLinearLe
-import Proofs.CoreArithmetic.CoreArithmeticNs3662CoreArithmeticNePart4

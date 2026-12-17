@@ -1,0 +1,292 @@
+import Mathlib
+import Proofs.Galois.GaloisIntermediateFieldNumberField2
+import Proofs.IntermediateField.IntermediateFieldMvpolyPoly59
+import Proofs.Analytic.SubgroupComplexAnalytic
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace AuxNs6287.aux_sym_2723
+
+open Filter Topology MvPolynomial aux_sym_1422.P aux_sym_2662.Z.IntermediateFieldMvpolyNs10
+open aux_sym_1422 (aux_sym_4014)
+open aux_sym_2662.Z (aux_sym_10665 auxDef_1609)
+open aux_sym_2662.F (aux_sym_2758)
+open AuxNs4326 (aux_sym_6281 aux_sym_1148)
+
+noncomputable section
+
+theorem aux_sym_7778 {σ : Type} [Fintype σ] (P : σ → ℂ) (I : Finset σ) (hind : AlgebraicIndependent aux_sym_4014 fun i : I => P i)
+    (halg : ∀ i, IsAlgebraic (IntermediateField.adjoin aux_sym_4014 (Set.range fun i : I => P i)) (P i))
+    (Y : I → ℂ → ℂ) (hY : ∀ i, AnalyticAt ℂ (Y i) 0 ∧ Y i 0 = P i) :
+    ∃ g : IntermediateField.adjoin aux_sym_4014 (Set.range P) → ℂ → ℂ, (∀ f, AnalyticAt ℂ (g f) 0 ∧ g f 0 = f) ∧
+      (∀ (i : I) (f : IntermediateField.adjoin aux_sym_4014 (Set.range P)), (f : ℂ) = P i → g f =ᶠ[𝓝 0] Y i) ∧
+      ∀ (κ : Type) (v : κ → IntermediateField.adjoin aux_sym_4014 (Set.range P)) (F : MvPolynomial κ aux_sym_4014),
+        aeval (fun k => (v k : ℂ)) F = 0 → ∀ᶠ u in 𝓝 0, aeval (fun k => g (v k) u) F = 0 := by
+  let e := (Fintype.equivFin I).symm
+  obtain ⟨φ, h1, h2, h3⟩ := aux_eq_lem_9280 aux_sym_4014 (fun j => P (e j)) Finset.univ
+    (hind.comp (fun j : (Finset.univ : Finset (Fin (Fintype.card I))) => e j) (e.injective.comp Subtype.val_injective))
+    (fun j => AuxNs4916.complexAnalyticDef_4 (Y (e j)) (hY _).1) fun j => (hY _).2
+  have hs : (fun j => P (e j)) '' (Finset.univ : Finset (Fin (Fintype.card I))) = Set.range fun i : I => P i := by
+    rw [Finset.coe_univ, Set.image_univ]
+    exact e.surjective.range_comp fun i : I => P i
+  rw [← hs] at halg
+  haveI := IntermediateField.finiteDimensional_adjoin (S := Set.range P) fun z ⟨i, hi⟩ => hi ▸ (halg i).isIntegral
+  obtain ⟨η, aux_sym_5336, aux_sym_5555⟩ := ring_hom_alg_hom_eq_of_intermediate_field_lem_3 (IntermediateField.adjoin _ (Set.range P)) φ h1
+  have hle : IntermediateField.adjoin aux_sym_4014 (Set.range P) ≤ (IntermediateField.adjoin (IntermediateField.adjoin aux_sym_4014
+      ((fun j => P (e j)) '' (Finset.univ : Finset (Fin (Fintype.card I))))) (Set.range P)).restrictScalars aux_sym_4014 :=
+    IntermediateField.adjoin_le_iff.2 (IntermediateField.subset_adjoin _ _)
+  let θ : IntermediateField.adjoin aux_sym_4014 (Set.range P) →+* AuxStruct4 := η.comp (IntermediateField.inclusion hle).toRingHom
+  choose g g1 g2 using fun f => (θ f).2
+  refine ⟨g, fun f => ⟨g1 f, (congrArg Germ.value (g2 f)).trans (aux_sym_5336 _)⟩, fun i f hf => ?_, fun κ v F hF => ?_⟩
+  · obtain ⟨j, rfl⟩ := e.surjective i
+    have h4 : θ f = _ := ((congrArg η (Subtype.ext hf)).trans (aux_sym_5555 _)).trans (h2 ⟨j, Finset.mem_univ j⟩)
+    exact Germ.coe_eq.1 ((g2 f).trans (congrArg Subtype.val h4))
+  · have h4 : eval₂ (algebraMap aux_sym_4014 _) v F = 0 := Subtype.ext ((comp_aeval_apply v (IntermediateField.val _) F).trans hF)
+    have h5 := eval₂_comp_left (AuxStruct4.subtype.comp θ) (algebraMap aux_sym_4014 _) v F
+    rw [h4, map_zero] at h5
+    refine Germ.coe_eq.1 ((mvpoly_alg_hom_lem_3 _ F).trans (Eq.trans ?_ h5.symm))
+    congr 1
+    · exact RingHom.ext fun c => congrArg Subtype.val ((aux_sym_5555 _).trans (h3 c)).symm
+    · exact funext fun k => g2 _
+
+theorem aux_decl_49 {κ : Type} [Fintype κ] (H : κ → ℂ → ℂ) (H' : κ → ℂ) (h : ∀ k, HasDerivAt (H k) (H' k) 0)
+    (F : MvPolynomial κ aux_sym_4014) :
+    HasDerivAt (fun u => aeval (fun k => H k u) F) (∑ k, aeval (fun k => H k 0) (pderiv k F) * H' k) 0 := by
+  classical
+  induction F using MvPolynomial.induction_on with
+  | C c => simpa using hasDerivAt_const (0 : ℂ) (algebraMap aux_sym_4014 ℂ c)
+  | add p q hp hq => simpa [add_mul, Finset.sum_add_distrib] using hp.fun_add hq
+  | mul_X p i hp =>
+    simp only [map_mul, aeval_X]
+    refine (hp.fun_mul (h i)).congr_deriv ?_
+    simp only [pderiv_mul, map_add, map_mul, aeval_X, add_mul, Finset.sum_add_distrib, Finset.sum_mul]
+    congr 1
+    · exact Finset.sum_congr rfl fun k _ => by ring
+    · rw [Finset.sum_eq_single i (fun k _ hk => by simp [pderiv_X_of_ne hk.symm]) (by simp)]
+      simp
+
+theorem of_mvpoly_complex_lem_48 {κ : Type} (v : Option κ → ℂ) (ht : Transcendental aux_sym_4014 (v none))
+    (hc : ∀ F : MvPolynomial (Option κ) aux_sym_4014, aeval v F = 0 → ∀ i, aeval v (pderiv (some i) F) = 0) :
+    AlgebraicIndependent aux_sym_4014 v := by
+  classical
+  rw [algebraicIndependent_iff]
+  intro F
+  induction h : F.totalDegree using Nat.strong_induction_on generalizing F with
+  | _ n ih =>
+    intro hF
+    have h1 : ∀ i, pderiv (some i) F = 0 := fun i => by
+      by_contra h0
+      refine h0 (ih _ ?_ _ rfl (hc F hF i))
+      obtain ⟨m, hm, h2⟩ := Finset.exists_mem_eq_sup _ (support_nonempty.2 h0) fun s => s.sum fun _ e => e
+      rw [mem_support_iff, coeff_pderiv] at hm
+      have h3 := le_totalDegree (mem_support_iff.2 (left_ne_zero_of_mul hm))
+      rw [Finsupp.sum_add_index' (fun _ => rfl) fun _ _ _ => rfl, Finsupp.sum_single_index rfl] at h3
+      rw [totalDegree, h2]
+      omega
+    obtain ⟨G, rfl⟩ := exists_rename_eq_of_vars_subset_range F (fun _ : Unit => none) (fun _ _ _ => rfl) (by
+      rintro (_ | i) hi
+      · exact ⟨(), rfl⟩
+      obtain ⟨m, hm, h2⟩ := (mem_vars _).1 hi
+      have h3 := coeff_pderiv (i := some i) F (m - Finsupp.single (some i) 1)
+      rw [h1, tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (Nat.one_le_iff_ne_zero.2 (Finsupp.mem_support_iff.1 h2)))]
+        at h3
+      exact absurd h3.symm (mul_ne_zero (mem_support_iff.1 hm) (Nat.cast_add_one_ne_zero _)))
+    rw [aeval_rename] at hF
+    rw [algebraicIndependent_iff.1 (algebraicIndependent_unique_type_iff.2 ht) G hF, map_zero]
+
+theorem intermediate_field_lin_indep_exists_lem {σ : Type} [Fintype σ] (P : σ → ℂ) (κ : Type) [Fintype κ] :
+    ∃ μ : κ → ℂ, LinearIndependent (IntermediateField.adjoin aux_sym_4014 (Set.range P)) μ := by
+  have h1 : Countable aux_sym_4014 := ((Algebraic.countable ℚ ℂ).mono fun z hz => mem_algebraicClosure_iff.1 hz).to_subtype
+  have h2 : Countable (IntermediateField.adjoin aux_sym_4014 (Set.range P)) := Cardinal.mk_le_aleph0_iff.1
+    ((IntermediateField.cardinalMk_adjoin_le _ _).trans (by simp))
+  obtain ⟨t, ht⟩ := aux_sym_2662.Z.IntermediateFieldMvpolyNs15.aux_lem_29882 ((IntermediateField.adjoin aux_sym_4014 (Set.range P)).restrictScalars ℚ) h2
+    (Fintype.card κ)
+  exact ⟨_, (ht.comp _ (Fintype.equivFin κ).injective).linearIndependent⟩
+
+theorem lift (φ H : ℂ → ℂ) (p : ℂ) (h1 : AnalyticAt ℂ φ p) (h2 : deriv φ p ≠ 0) (h3 : AnalyticAt ℂ H 0)
+    (h4 : H 0 = φ p) : ∃ Z : ℂ → ℂ, AnalyticAt ℂ Z 0 ∧ Z 0 = p ∧ ∀ᶠ u in 𝓝 0, φ (Z u) = H u :=
+  ⟨_, (h1.analyticAt_localInverse h2).comp_of_eq h3 h4, by
+    rw [Function.comp, h4]; exact HasStrictFDerivAt.localInverse_apply_image ..,
+    (h4 ▸ h3.continuousAt.tendsto).eventually (h1.hasStrictDerivAt.eventually_right_inverse h2)⟩
+
+theorem complex_analytic_lem_24 {z : ℂ} (hz : 0 < z.im) : AnalyticAt ℂ aux_sym_2662.aux_sym_5590 z := by
+  simpa [Function.comp_def] using (complex_analytic_lem_77 hz).comp_of_eq (f := fun w => w - z) (x := z)
+    (analyticAt_id.sub analyticAt_const) (by simp)
+
+theorem of_complex_deriv_lem_23 {z : ℂ} (hz : 0 < z.im) (h : deriv aux_sym_2662.aux_sym_5590 z = 0) : IsAlgebraic ℚ (aux_sym_2662.aux_sym_5590 z) := by
+  obtain ⟨-, r2, aux_sym_1252⟩ := aux_sym_2662.Z.aux_lem_13446 ⟨z, hz⟩
+  have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
+  rw [Derivative.normalizedDerivOfComplex, inv_mul_eq_iff_eq_mul₀ hπ] at r2 aux_sym_1252
+  have aux_sym_5663 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₄ ⟨z, hz⟩)).hasDerivAt
+  have aux_sym_7310 := (UpperHalfPlane.mdifferentiableAt_iff.1 (ModularFormClass.holo ModularForm.E₆ ⟨z, hz⟩)).hasDerivAt
+  have aux_sym_8036 := aux_sym_2662.Z.SubgroupComplexNs5.aux_ne_zero_lem_1185 ⟨z, hz⟩
+  have d := ((((aux_sym_5663.fun_pow 3).const_mul 1728).fun_div ((aux_sym_5663.fun_pow 3).fun_sub (aux_sym_7310.fun_pow 2)) (by
+    simpa [UpperHalfPlane.ofComplex_apply_of_im_pos hz] using aux_sym_8036)).congr_of_eventuallyEq (f₁ := aux_sym_2662.aux_sym_5590) (by
+      filter_upwards [UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hz] with w (hw : 0 < w.im)
+      simp [aux_sym_2662.aux_sym_5590, hw, aux_sym_2662.Z.SubgroupComplexNs5.aux_eq_lem_5499, UpperHalfPlane.ofComplex_apply_of_im_pos hw])).deriv
+  rw [r2, aux_sym_1252] at d
+  replace d := (div_eq_zero_iff.1 (d.symm.trans h)).resolve_right (by simpa [UpperHalfPlane.ofComplex_apply_of_im_pos hz] using aux_sym_8036)
+  simp only [Function.comp, UpperHalfPlane.ofComplex_apply_of_im_pos hz] at d
+  rw [aux_sym_2662.aux_sym_5590, dif_pos hz, aux_sym_2662.Z.SubgroupComplexNs5.aux_eq_lem_5499]
+  generalize ModularForm.E₄ ⟨z, hz⟩ = Q at d aux_sym_8036 ⊢
+  generalize ModularForm.E₆ ⟨z, hz⟩ = R at d aux_sym_8036 ⊢
+  have h1 : 2 * Real.pi * Complex.I * (Q ^ 3 - R ^ 2) * (Q ^ 2 * R) = 0 := by
+    push_cast at d
+    linear_combination (-1 / 1728) * d
+  rcases mul_eq_zero.1 ((mul_eq_zero.1 h1).resolve_left (mul_ne_zero hπ aux_sym_8036)) with h2 | h2
+  · simpa [pow_eq_zero_iff two_ne_zero |>.1 h2] using isAlgebraic_zero
+  · rw [h2, zero_pow two_ne_zero, sub_zero] at aux_sym_8036 ⊢
+    rw [mul_div_cancel_right₀ _ aux_sym_8036]
+    exact isAlgebraic_nat 1728
+
+theorem aux_lem_556 {δ t : ℝ} (hδ : 0 < δ) (ht : t ∈ Set.Ioo (0 : ℝ) 1) : ((δ * t : ℝ) : ℂ) ∈ Metric.ball (0 : ℂ) δ := by
+  rw [mem_ball_zero_iff, Complex.norm_real, Real.norm_of_nonneg (mul_pos hδ ht.1).le]
+  exact mul_lt_of_lt_one_right hδ ht.2
+
+def aux_sym_8474 {δ : ℝ} (hδ : 0 < δ) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.ball 0 δ)) : aux_sym_10665 :=
+  ⟨fun t => f ((δ * t : ℝ) : ℂ), fun t => f ((δ * t : ℝ) : ℂ), fun t ht =>
+    AnalyticAt.comp (g := f) (f := fun t : ℝ => ((δ * t : ℝ) : ℂ)) (hf _ (aux_lem_556 hδ ht)).restrictScalars
+      ((Complex.ofRealCLM.analyticAt _).comp (analyticAt_const.mul analyticAt_id)), fun _ => rfl⟩
+
+theorem complex_eventually_iff_of_dist_lem {δ : ℝ} (hδ : 0 < δ) (f : ℂ → ℂ) (hf : AnalyticOnNhd ℂ f (Metric.ball 0 δ)) (c : ℂ) :
+    (∀ t : auxDef_1609, f ((δ * t : ℝ) : ℂ) = c) ↔ ∀ᶠ u in 𝓝 0, f u = c := by
+  refine ⟨fun h => ((hf 0 (Metric.mem_ball_self hδ)).frequently_eq_iff_eventually_eq analyticAt_const).1 ?_,
+    fun h t => hf.eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const (convex_ball _ _).isPreconnected
+      (Metric.mem_ball_self hδ) h (aux_lem_556 hδ t.2)⟩
+  have h1 : Tendsto (fun t : ℝ => ((δ * t : ℝ) : ℂ)) (𝓝[>] 0) (𝓝[≠] 0) := tendsto_nhdsWithin_iff.2
+    ⟨(Continuous.tendsto' (by fun_prop) 0 0 (by simp)).mono_left nhdsWithin_le_nhds,
+      eventually_nhdsWithin_of_forall fun t ht => Complex.ofReal_ne_zero.2 (mul_pos hδ ht).ne'⟩
+  refine h1.frequently (Eventually.frequently ?_)
+  filter_upwards [Ioo_mem_nhdsGT one_pos] with t ht using h ⟨t, ht⟩
+
+theorem sum_eq_of_complex_lem_9 {ι : Type} [Fintype ι] (b : ι → ℤ) (w : ι → ℂ) : aux_sym_2758 (∑ j, b j * w j) = aux_sym_6281 b fun j => aux_sym_2758 (w j) := by
+  simp only [aux_sym_2758, aux_sym_6281, Finset.mul_sum, Complex.exp_sum, ← Complex.exp_int_mul, mul_left_comm]
+
+theorem aux_lem_22959 {ι : Type} [Fintype ι] (b : ι → ℤ) (x : ι → ℂ) (hx : aux_sym_1148 x) :
+    aux_sym_6281 b x * ∏ j, x j ^ (-b j).toNat = ∏ j, x j ^ (b j).toNat := by
+  rw [aux_sym_6281, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun j _ => ?_
+  rw [← zpow_natCast, ← zpow_natCast, ← zpow_add₀ (hx j)]
+  congr 1
+  omega
+
+theorem aux_lem_22919 : AuxNs6287.auxDef_8384 := by
+  classical
+  intro _ α ι _ _ ξ y I hy hind halg
+  set P := Sum.elim ξ y with hP
+  have hπ : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by simp
+  set φ : α ⊕ ι → ℂ → ℂ := Sum.elim (fun _ => aux_sym_2662.aux_sym_5590) fun _ => aux_sym_2758 with hφ
+  have hp : ∀ k, ∃ p, φ k p = P k ∧ AnalyticAt ℂ (φ k) p ∧ (deriv (φ k) p = 0 → IsAlgebraic ℚ (P k)) ∧
+      ∀ i, k = .inl i → 0 < p.im := by
+    rintro (i | j)
+    · obtain ⟨τ, hτ⟩ := aux_sym_1422.J.aux_lem_4689 (ξ i)
+      have h1 : aux_sym_2662.aux_sym_5590 τ = ξ i := (dif_pos τ.im_pos).trans hτ
+      exact ⟨τ, h1, complex_analytic_lem_24 τ.im_pos, fun h => (congrArg _ h1).mp (of_complex_deriv_lem_23 τ.im_pos h), fun _ _ => τ.im_pos⟩
+    · refine ⟨Complex.log (y j) / (2 * Real.pi * Complex.I), ?_, (analyticAt_const.mul analyticAt_id).cexp',
+        fun h => absurd (((hasDerivAt_id' _).const_mul _).cexp.deriv.symm.trans h) (by simp), by simp⟩
+      exact (congrArg Complex.exp (mul_div_cancel₀ _ hπ)).trans (Complex.exp_log (hy j))
+  choose p p1 p2 aux_sym_838 aux_sym_2364 using hp
+  obtain ⟨μ, hμ⟩ := intermediate_field_lin_indep_exists_lem P I
+  have aux_sym_6778 : ∀ i : I, ¬ IsAlgebraic ℚ (P i) := fun i h => hind.transcendental i (h.tower_top aux_sym_4014)
+  have aux_sym_8385 : ∀ (a b : ℂ), AnalyticAt ℂ (fun u => a + b * u) 0 := fun a b => by fun_prop
+  obtain ⟨g, g1, g2, aux_sym_8244⟩ := aux_sym_7778 P I hind halg (fun i u => φ i (p i + μ i / deriv (φ i) (p i) * u)) fun i =>
+    ⟨(p2 i).comp_of_eq (aux_sym_8385 _ _) (by simp), by simp [p1]⟩
+  set Q : α ⊕ ι → IntermediateField.adjoin aux_sym_4014 (Set.range P) :=
+    fun k => ⟨P k, IntermediateField.subset_adjoin _ _ ⟨k, rfl⟩⟩ with hQ
+  have hc : ∀ f, (∃ c, ∀ᶠ u in 𝓝 0, g f u = c) ↔ IsAlgebraic ℚ (f : ℂ) := fun f => by
+    constructor
+    · rintro ⟨c, hc⟩
+      haveI : Algebra.IsAlgebraic ℚ aux_sym_4014 := algebraicClosure.isAlgebraic ℚ ℂ
+      refine IsAlgebraic.restrictScalars ℚ (S := aux_sym_4014) (by_contra fun ht => ?_)
+      have h1 := of_mvpoly_complex_lem_48 (fun o : Option I => ((o.elim f fun i => Q i : _) : ℂ)) ht fun F hF i => by
+        have h2 := (aux_decl_49 (fun o : Option I => g (o.elim f fun i => Q i)) (fun o => o.elim 0 μ) (by
+          rintro (_ | i)
+          · exact (hasDerivAt_const 0 c).congr_of_eventuallyEq hc
+          · refine (((p2 i).differentiableAt.hasDerivAt.comp_of_eq 0 (((hasDerivAt_id' (0 : ℂ)).const_mul
+              _).const_add _) (by simp)).congr_deriv ?_).congr_of_eventuallyEq (g2 i _ rfl)
+            rw [mul_one, mul_div_cancel₀ _ (mt (aux_sym_838 i) (aux_sym_6778 i))]
+            rfl) F).unique ((hasDerivAt_const 0 0).congr_of_eventuallyEq (aux_sym_8244 _ _ F hF))
+        have h3 := fun G => comp_aeval_apply (fun o : Option I => (o.elim f fun i => Q i : _))
+          (IntermediateField.val _) G
+        simp only [(g1 _).2, Fintype.sum_option, Option.elim_none, Option.elim_some, mul_zero, zero_add] at h2
+        exact (h3 _).symm.trans (congrArg Subtype.val (Fintype.linearIndependent_iff.1 hμ _
+          ((Finset.sum_congr rfl fun k _ => congrArg (· * μ k) (h3 (pderiv (some k) F))).trans h2) i))
+      refine (hind.option_iff_transcendental f).1 (by convert h1 using 2 with o; cases o <;> rfl)
+        (IntermediateField.isAlgebraic_adjoin_iff.1 (mem_algebraicClosure_iff.1 ?_))
+      exact (IntermediateField.adjoin_le_iff (T := (algebraicClosure _ ℂ).restrictScalars aux_sym_4014)).2
+        (Set.range_subset_iff.2 fun k => (IntermediateField.mem_restrictScalars aux_sym_4014).2
+          (mem_algebraicClosure_iff.2 (halg k))) f.2
+    · intro h
+      refine ⟨f, (aux_sym_8244 Unit (fun _ => f) (X () - C ⟨f, mem_algebraicClosure_iff.2 h⟩) (by simp)).mono fun u hu => ?_⟩
+      simpa [sub_eq_zero] using hu
+  have aux_sym_5944 : ∀ k, ∃ Z : ℂ → ℂ, AnalyticAt ℂ Z 0 ∧ Z 0 = p k ∧ (∀ᶠ u in 𝓝 0, φ k (Z u) = g (Q k) u) ∧
+      (k ∈ I → ∃ b, ∀ u, Z u = p k + b * u) ∧ (IsAlgebraic ℚ (P k) → ∀ u, Z u = p k) := fun k => by
+    by_cases h1 : k ∈ I
+    · exact ⟨_, aux_sym_8385 _ _, by simp, (g2 ⟨k, h1⟩ _ rfl).symm, fun _ => ⟨_, fun _ => rfl⟩,
+        fun h => absurd h (aux_sym_6778 ⟨k, h1⟩)⟩
+    by_cases h2 : IsAlgebraic ℚ (P k)
+    · obtain ⟨c, h3⟩ := (hc (Q k)).2 h2
+      exact ⟨fun _ => p k, analyticAt_const, rfl, h3.mono fun u hu => by
+        rw [hu, ← h3.self_of_nhds, (g1 _).2, p1], fun h => absurd h h1, fun _ _ => rfl⟩
+    · obtain ⟨Z, aux_sym_7014, aux_sym_619, aux_sym_2634⟩ := lift (φ k) _ _ (p2 k) (mt (aux_sym_838 k) h2) (g1 (Q k)).1 ((g1 _).2.trans (p1 k).symm)
+      exact ⟨Z, aux_sym_7014, aux_sym_619, aux_sym_2634, fun h => absurd h h1, fun h => absurd h h2⟩
+  choose Z aux_sym_7014 aux_sym_619 aux_sym_2634 aux_sym_6603 h_step_14060 using aux_sym_5944
+  obtain ⟨δ, hδ, hb⟩ := Metric.eventually_nhds_iff_ball.1 ((eventually_all.2 fun k => (aux_sym_2634 k).and
+    ((aux_sym_7014 k).eventually_analyticAt.and (g1 (Q k)).1.eventually_analyticAt)).and (eventually_all.2 fun i =>
+      (aux_sym_7014 (.inl i)).continuousAt.tendsto.eventually (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds
+        (show 0 < (Z _ 0).im from aux_sym_619 _ ▸ aux_sym_2364 _ i rfl))))
+  have aux_sym_7132 : ∀ k, AnalyticOnNhd ℂ (Z k) (Metric.ball 0 δ) := fun k u hu => ((hb u hu).1 k).2.1
+  have aux_sym_4870 : ∀ k, AnalyticOnNhd ℂ (g (Q k)) (Metric.ball 0 δ) := fun k u hu => ((hb u hu).1 k).2.2
+  refine ⟨fun i => aux_sym_8474 hδ _ (aux_sym_7132 (.inl i)), fun i => aux_sym_8474 hδ _ (aux_sym_4870 (.inl i)), fun j => aux_sym_8474 hδ _ (aux_sym_7132 (.inr j)),
+    fun j => aux_sym_8474 hδ _ (aux_sym_4870 (.inr j)), ⟨fun i s => ⟨(hb _ (aux_lem_556 hδ s.2)).2 i,
+      ((hb _ (aux_lem_556 hδ s.2)).1 (.inl i)).1.symm⟩, fun j s => ((hb _ (aux_lem_556 hδ s.2)).1 (.inr j)).1.symm⟩,
+    fun G => ?_, fun k hk => ?_, fun i => ?_, fun b => ?_⟩
+  · refine Iff.trans (forall_congr' fun s => Eq.congr_left (congrArg (aeval · G) (funext fun k => by cases k <;> rfl)))
+      ((complex_eventually_iff_of_dist_lem hδ (fun u => aeval (fun k => g (Q k) u) G)
+        (fun u hu => mvpoly_complex_lem_4 _ u (fun k => aux_sym_4870 k u hu) G) 0).trans ⟨fun h => ?_, aux_sym_8244 _ Q G⟩)
+    simpa only [(g1 _).2] using h.self_of_nhds
+  · obtain ⟨b, h⟩ := aux_sym_6603 k hk
+    exact ⟨p k, b * δ, fun s => by cases k <;> exact (h _).trans (by push_cast; ring)⟩
+  · refine ⟨fun ⟨c, h⟩ => (hc (Q (.inl i))).1 ⟨aux_sym_2662.aux_sym_5590 c, ?_⟩, fun h => ⟨_, fun s => h_step_14060 (.inl i) h _⟩⟩
+    filter_upwards [(complex_eventually_iff_of_dist_lem hδ _ (aux_sym_7132 (.inl i)) c).1 h, aux_sym_2634 (.inl i)] with u h1 h2
+    rw [← h2, h1]
+    rfl
+  · have hW : ∀ b : ι → ℤ, AuxNs6287.aux_sym_8737 (∑ j, b j • aux_sym_8474 hδ _ (aux_sym_7132 (.inr j))) ↔ IsAlgebraic ℚ (aux_sym_6281 b y) := fun b => by
+      have aux_sym_9400 : AnalyticOnNhd ℂ (fun u => ∑ j, b j * Z (.inr j) u) (Metric.ball 0 δ) := fun u hu =>
+        Finset.analyticAt_fun_sum _ fun j _ => analyticAt_const.mul (aux_sym_7132 _ u hu)
+      have hm : aux_sym_6281 b y ∈ IntermediateField.adjoin aux_sym_4014 (Set.range P) := prod_mem fun j _ => zpow_mem (Q (.inr j)).2 _
+      have h1 : ∀ᶠ u in 𝓝 0, g ⟨_, hm⟩ u = aux_sym_2758 (∑ j, b j * Z (.inr j) u) := by
+        filter_upwards [aux_sym_8244 (Option ι) (fun o => o.elim ⟨_, hm⟩ fun j => Q (.inr j)) (X none * ∏ j, X (some j) ^
+          (-b j).toNat - ∏ j, X (some j) ^ (b j).toNat) (by simpa [sub_eq_zero, hQ, hP] using aux_lem_22959 b y hy),
+          eventually_all.2 aux_sym_2634] with u h2 h3
+        have h4 : aux_sym_1148 fun j => aux_sym_2758 (Z (.inr j) u) := fun j => Complex.exp_ne_zero _
+        refine mul_right_cancel₀ (Finset.prod_ne_zero_iff.2 fun j _ => pow_ne_zero _ (h4 j))
+          (Eq.trans ?_ ((congrArg (· * _) (sum_eq_of_complex_lem_9 _ _)).trans (aux_lem_22959 b _ h4)).symm)
+        simpa [sub_eq_zero, ← h3, hφ] using h2
+      refine Iff.trans (exists_congr fun c => Iff.trans (forall_congr' fun s => Eq.congr_left (by simp [aux_sym_8474]))
+        (complex_eventually_iff_of_dist_lem hδ _ aux_sym_9400 c)) (Iff.trans ⟨fun ⟨c, h⟩ => ⟨aux_sym_2758 c, ?_⟩, fun ⟨c, h⟩ => ⟨∑ j, b j * Z (.inr j) 0, ?_⟩⟩
+          (hc ⟨_, hm⟩))
+      · filter_upwards [h, h1] with u h2 h3 using by rw [h3, h2]
+      · filter_upwards [h, h1, (aux_sym_9400 0 (Metric.mem_ball_self hδ)).continuousAt.tendsto.eventually
+          (Metric.ball_mem_nhds _ one_pos)] with u h2 h3 h4
+        obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1
+          (h3.symm.trans (h2.trans (h.self_of_nhds.symm.trans h1.self_of_nhds)))
+        rw [mul_comm (n : ℂ), ← mul_add, mul_right_inj' hπ] at hn
+        rw [dist_eq_norm, hn, add_sub_cancel_left, Complex.norm_intCast] at h4
+        rw [hn, Int.abs_lt_one_iff.1 (show |n| < 1 by exact_mod_cast h4), Int.cast_zero, add_zero]
+    refine ⟨fun h => Submodule.subset_span ⟨⟨_, mem_algebraicClosure_iff.2 ((hW b).1 h)⟩, rfl⟩, fun h => ?_⟩
+    induction h using Submodule.span_induction with
+    | mem a ha => exact (hW a).2 (ha.choose_spec ▸ mem_algebraicClosure_iff.1 ha.choose.2)
+    | zero => exact ⟨0, by simp⟩
+    | add a a' _ _ h1 h2 =>
+      obtain ⟨c, h1⟩ := h1
+      obtain ⟨c', h2⟩ := h2
+      exact ⟨c + c', fun s => by simp [← h1 s, ← h2 s, add_mul, Finset.sum_add_distrib]⟩
+    | smul n a _ h1 =>
+      obtain ⟨c, h1⟩ := h1
+      exact ⟨n * c, fun s => by simp [← h1 s, Finset.mul_sum, mul_assoc]⟩
+
+end
+
+end AuxNs6287.aux_sym_2723

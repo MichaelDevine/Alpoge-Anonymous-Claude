@@ -1,0 +1,36 @@
+import Proofs.Scheme.SchemeDefs2
+import Proofs.Scheme.SchemeIntermediateFieldNumberFieldEq12
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyLe11
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly32
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly26
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly39
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyEq23
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLe28
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLe22
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyEqZero2
+import Proofs.IntermediateField.IntermediateFieldNumberFieldValuationMem4
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEq12
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly30
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace73
+import Proofs.Measure.MeasurableMeasureIntegralLe23
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyLe4
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyLe28
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace77
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace42
+import Proofs.Scheme.MeasureSchemeIntermediateFieldEq
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEqZero2
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyNeZero8
+import Proofs.Measure.MeasurableMeasureIntegralLe21
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyEqZero
+import Proofs.Scheme.SchemeIntermediateFieldNumberFieldMem4
+import Proofs.NumberField.NumberFieldPlaceMatrix19
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyIff2
+
+namespace aux_sym_5167.AuxNs6225.aux_sym_3661
+
+theorem done : AuxStruct184 → numberFieldDef_165 ∧ ((∀ g, 2 ≤ g → AuxNs2369.numberFieldMvpolyFinrankDef_65 g) → numberFieldPlaceMatrixDef_39 → numberFieldFinrankIdealDef_4) :=
+  aux_lem_324 AuxNs4277 aux_lem_9684 aux_lem_3594 AuxNs4144 AuxNs4393 AuxNs2045 aux_lem_7310 aux_lem_14871 AuxNs3046 AuxNs3607 AuxNs3526 AuxNs4460
+    AuxNs1376 AuxNs1063 AuxNs5407 AuxNs2118 aux_lem_2983 aux_lem_17931 AuxNs2431 AuxNs4290 AuxNs624 aux_lem_30692 AuxNs5182
+    AuxNs2114 AuxNs2884 AuxNs5753
+
+end aux_sym_5167.AuxNs6225.aux_sym_3661

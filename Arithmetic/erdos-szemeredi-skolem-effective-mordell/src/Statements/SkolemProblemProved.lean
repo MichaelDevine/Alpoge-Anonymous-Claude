@@ -1,50 +1,50 @@
 import Statements.SkolemProblem
-import Proofs.CoreArithmetic.Subspace2Computable46
-import Proofs.CoreArithmetic.Subspace2LinearRecurrenceEqPart2
-import Proofs.CoreArithmetic.Subspace2CoreArithmeticEqPart5
-import Proofs.CoreArithmetic.Subspace2CoreArithmetic1046
-import Proofs.CoreArithmetic.Subspace2SignsExplicit
+import Proofs.Computability.Computable70
+import Proofs.Computability.Computable71
+import Proofs.General.AuxLemmas985
+import Proofs.Computability.ComputableList7
+import Proofs.Finset.DetExpFinset
 
 set_option smartUnfolding false in
-theorem LinearRecurrenceNs32.definitions_rfl_bridge :
-    @SkolemProblem.AbcStatement.tower = @_root_.AbcStatement.tower ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.recStep = @_root_.Arithmetic2.Roth.Subspace2.recStep ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.recSeq = @_root_.Arithmetic2.Roth.Subspace2.recSeq ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemBound = @_root_.Arithmetic2.Roth.Subspace2.SkolemBound ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.recSeqList = @_root_.Arithmetic2.Roth.Subspace2.recSeqList ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemDecidable = @_root_.Arithmetic2.Roth.Subspace2.SkolemDecidable ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet = @_root_.Arithmetic2.Roth.Subspace2.SkolemZeroSet ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.IsLinearRecurrence = @_root_.Arithmetic2.Roth.Subspace2.IsLinearRecurrence ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.recurrenceCharPoly = @_root_.Arithmetic2.Roth.Subspace2.recurrenceCharPoly ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleRecurrence = @_root_.Arithmetic2.Roth.Subspace2.IsSimpleRecurrence ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.torsionBound = @_root_.Arithmetic2.Roth.Subspace2.torsionBound ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.ZerosPeriodicFrom = @_root_.Arithmetic2.Roth.Subspace2.ZerosPeriodicFrom ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.skolemPeriod = @_root_.Arithmetic2.Roth.Subspace2.skolemPeriod ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemZerosPeriodic = @_root_.Arithmetic2.Roth.Subspace2.SkolemZerosPeriodic ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.skolemExplicit = @_root_.Arithmetic2.Roth.Subspace2.skolemExplicit ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.PositivityThresholdWith = @_root_.Arithmetic2.Roth.Subspace2.PositivityThresholdWith ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.PositivityFiniteWith = @_root_.Arithmetic2.Roth.Subspace2.PositivityFiniteWith ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.recurrenceStep = @_root_.Arithmetic2.Roth.Subspace2.recurrenceStep ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.listRecurrence = @_root_.Arithmetic2.Roth.Subspace2.listRecurrence ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleList = @_root_.Arithmetic2.Roth.Subspace2.IsSimpleList ∧
-    @SkolemProblem.Arithmetic.Roth.Subspace.signsExplicit = @_root_.Arithmetic2.Roth.Subspace2.signsExplicit :=
+theorem AuxNs1209.aux_eq_lem_11606 :
+    @SkolemProblem.AbcStatement.tower = @_root_.aux_sym_4157.aux_sym_8097 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.recStep = @_root_.aux_sym_5167.AuxNs191.AuxNs380.recStep_2 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.recSeq = @_root_.aux_sym_5167.AuxNs191.AuxNs380.recSeq_2 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemBound = @_root_.aux_sym_5167.AuxNs191.AuxNs380.SkolemBoundInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.recSeqList = @_root_.aux_sym_5167.AuxNs191.AuxNs380.recSeqList_2 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemDecidable = @_root_.aux_sym_5167.AuxNs191.AuxNs380.SkolemDecidableInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemZeroSet = @_root_.aux_sym_5167.AuxNs191.AuxNs380.SkolemZeroSetInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.IsLinearRecurrence = @_root_.aux_sym_5167.AuxNs191.AuxNs380.SatisfiesIntegerRecurrence ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.recurrenceCharPoly = @_root_.aux_sym_5167.AuxNs191.AuxNs380.recurrenceCharPoly_2 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleRecurrence = @_root_.aux_sym_5167.AuxNs191.AuxNs380.IsSimpleRecurrenceInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.torsionBound = @_root_.aux_sym_5167.AuxNs191.AuxNs380.auxDef_661 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.ZerosPeriodicFrom = @_root_.aux_sym_5167.AuxNs191.AuxNs380.ZerosPeriodicFromInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.skolemPeriod = @_root_.aux_sym_5167.AuxNs191.AuxNs380.skolemPeriod_2 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.SkolemZerosPeriodic = @_root_.aux_sym_5167.AuxNs191.AuxNs380.SkolemZerosPeriodicInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.skolemExplicit = @_root_.aux_sym_5167.AuxNs191.AuxNs380.skolemExplicitInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.PositivityThresholdWith = @_root_.aux_sym_5167.AuxNs191.AuxNs380.PositivityThresholdWithInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.PositivityFiniteWith = @_root_.aux_sym_5167.AuxNs191.AuxNs380.PositivityFiniteWithInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.recurrenceStep = @_root_.aux_sym_5167.AuxNs191.AuxNs380.aux_sym_9667 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.listRecurrence = @_root_.aux_sym_5167.AuxNs191.AuxNs380.aux_sym_9754 ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.IsSimpleList = @_root_.aux_sym_5167.AuxNs191.AuxNs380.IsSimpleListInternal ∧
+    @SkolemProblem.Arithmetic.Roth.Subspace.signsExplicit = @_root_.aux_sym_5167.AuxNs191.AuxNs380.signsExplicitInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem LinearRecurrenceNs32.statement_type_bridge :
-    SkolemProblem.Statement = ((type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_16648) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_2814) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_11532) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.computable_eq_lem_334) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_iff_of_computable_lem_4) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_18196) ∧
-      (type_of% @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_25694)) :=
+theorem AuxNs1209.aux_sym_1626 :
+    SkolemProblem.Statement = ((type_of% @aux_sym_5167.AuxNs191.AuxNs380.skolemDecidable) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.skolemZeroSet) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.skolemBound_explicit_internal) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.computable_skolemExplicit_internal) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.positivityDecisionInternal) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.skolemZerosPeriodic_explicit_internal) ∧
+      (type_of% @aux_sym_5167.AuxNs191.AuxNs380.positivity_explicit_internal)) :=
   rfl
 
-theorem LinearRecurrenceNs32.conjecture_proved_entry : SkolemProblem.Statement :=
-  ⟨@Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_16648,
-    @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_2814,
-    @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_11532,
-    @Arithmetic2.Roth.Subspace2.computable_eq_lem_334,
-    @Arithmetic2.Roth.Subspace2.core_arithmetic_iff_of_computable_lem_4,
-    @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_18196,
-    @Arithmetic2.Roth.Subspace2.core_arithmetic_eq_lem_25694⟩
+theorem AuxNs1209.aux_sym_8590 : SkolemProblem.Statement :=
+  ⟨@aux_sym_5167.AuxNs191.AuxNs380.skolemDecidable,
+    @aux_sym_5167.AuxNs191.AuxNs380.skolemZeroSet,
+    @aux_sym_5167.AuxNs191.AuxNs380.skolemBound_explicit_internal,
+    @aux_sym_5167.AuxNs191.AuxNs380.computable_skolemExplicit_internal,
+    @aux_sym_5167.AuxNs191.AuxNs380.positivityDecisionInternal,
+    @aux_sym_5167.AuxNs191.AuxNs380.skolemZerosPeriodic_explicit_internal,
+    @aux_sym_5167.AuxNs191.AuxNs380.positivity_explicit_internal⟩

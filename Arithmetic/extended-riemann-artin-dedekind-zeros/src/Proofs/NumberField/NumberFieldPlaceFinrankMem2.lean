@@ -1,0 +1,53 @@
+import Mathlib
+import Proofs.ZetaAndIdealCharacterConditions
+import Proofs.Galois.GaloisNumberFieldPlace15
+import Proofs.Galois.GaloisNumberFieldPlace40
+import Proofs.Galois.GaloisNumberFieldPlace25
+import Proofs.NumberField.NumberFieldPlaceIdeal14
+
+namespace AuxNs288.AuxNs3937.AuxNs1215
+
+open NumberField NumberField.InfinitePlace Complex
+
+noncomputable section
+
+variable {K : Type} [Field K] [NumberField K]
+
+theorem finrank_ideal_mem_of_finset_lem_3 (n : ℕ) (hn : n ≠ 0) (S : Finset (Ideal (𝓞 K)))
+    (hS : ∀ p ∈ S, p.IsMaximal)
+    (hnS : ∀ p : Ideal (𝓞 K), p.IsMaximal → (n : 𝓞 K) ∈ p → p ∈ S) :
+    ∏ p ∈ S, Ideal.absNorm p ^ AuxNs3766.AuxNs5869.aux_sym_199 K (Ideal.span {(n : 𝓞 K)}) p =
+      n ^ Module.finrank ℚ K := by
+  classical
+  set N : Ideal (𝓞 K) := Ideal.span {(n : 𝓞 K)} with hN
+  have aux_sym_6804 : N ≠ ⊥ := by
+    rw [hN, Ne, Ideal.span_singleton_eq_bot]
+    exact_mod_cast hn
+  have hnorm : Ideal.absNorm N = n ^ Module.finrank ℚ K := by
+    rw [hN, Ideal.absNorm_span_natCast, NumberField.RingOfIntegers.rank]
+  have aux_sym_8200 : (UniqueFactorizationMonoid.normalizedFactors N).prod = N :=
+    associated_iff_eq.mp (UniqueFactorizationMonoid.prod_normalizedFactors aux_sym_6804)
+  have h1 : Ideal.absNorm N = ∏ p ∈ (UniqueFactorizationMonoid.normalizedFactors N).toFinset,
+      Ideal.absNorm p ^ (UniqueFactorizationMonoid.normalizedFactors N).count p := by
+    conv_lhs => rw [← aux_sym_8200]
+    rw [map_multiset_prod, Finset.prod_multiset_map_count]
+  rw [← hnorm, h1]
+  simp only [AuxNs3766.AuxNs5869.aux_sym_199]
+  symm
+  apply Finset.prod_subset
+  · intro p hp
+    rw [Multiset.mem_toFinset] at hp
+    have hpr : Prime p := UniqueFactorizationMonoid.prime_of_normalized_factor p hp
+    have hp0 : p ≠ ⊥ := hpr.ne_zero
+    have hmax : p.IsMaximal :=
+      (Ideal.isPrime_of_prime hpr).isMaximal hp0
+    apply hnS p hmax
+    have hdvd : p ∣ N := UniqueFactorizationMonoid.dvd_of_mem_normalizedFactors hp
+    exact Ideal.le_of_dvd hdvd (Ideal.mem_span_singleton_self _)
+  · intro p _ hp
+    rw [Multiset.mem_toFinset] at hp
+    simp [AuxNs3766.AuxNs5869.aux_sym_199, Multiset.count_eq_zero.mpr hp]
+
+end
+
+end AuxNs288.AuxNs3937.AuxNs1215

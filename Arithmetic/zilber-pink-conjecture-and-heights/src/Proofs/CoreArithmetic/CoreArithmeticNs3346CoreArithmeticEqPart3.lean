@@ -1,7 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs3994CoreArithmeticEqPart3
-import Proofs.MatrixLinear.ComplexAnalyticNs76CardIff48
-
-namespace CoreArithmeticNs3346
-theorem core_arithmetic_eq_lem_14300 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.IsArtinGaloisExistsPred226 := fun h => CoreArithmeticNs3994.core_arithmetic_eq_lem_17552 h PureShimuraBounds.PolynomialRingsNs2102.ComplexAnalyticNs76.mvpoly_poly_eq_lem_28
-theorem polynomial_rings_eq_lem_6036 : ZetaLSeriesNs22.CoreArithmeticNs2660 → PureShimuraBounds.IsPolynomialRingsExistsPred402 := fun h => PureShimuraBounds.PolynomialRingsNs2102.CoreArithmeticNs186.primeSpectrumIdealPrimeDef (PureShimuraBounds.J.core_arithmetic_eq_lem_15082 h) (core_arithmetic_eq_lem_14300 h)
-end CoreArithmeticNs3346

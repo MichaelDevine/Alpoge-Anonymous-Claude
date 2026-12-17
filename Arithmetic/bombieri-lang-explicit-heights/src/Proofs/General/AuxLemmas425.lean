@@ -1,0 +1,23 @@
+module
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldFinrankLt
+public import Proofs.NumberField.NumberFieldMod9
+public import Proofs.NumberField.NumberFieldPlaceLogLe
+public import Proofs.NumberField.NumberFieldPlaceFinrank6
+public import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal2
+public import Proofs.IntermediateField.IntermediateFieldMvpolyPolyNeZero2
+public import Proofs.IntermediateField.IntermediateFieldPolySubalgebra
+public import Proofs.IntermediateField.IntermediateFieldMvpolyPoly18
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceEq5
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly12
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyEq24
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly5
+
+@[expose] public section
+
+namespace aux_sym_5167.V.AuxNs296
+
+theorem aux_lem_4351 : AuxNs4548 :=
+  aux_lem_17973 aux_sym_8184 aux_lem_18472 aux_lem_24686 aux_lem_28174 aux_lem_3067 aux_lem_12330
+    aux_lem_22518 aux_lem_20494 aux_lem_20731 aux_lem_3122 aux_lem_8957 aux_lem_14377
+
+end aux_sym_5167.V.AuxNs296

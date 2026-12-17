@@ -1,4 +1,0 @@
-import Proofs.AbelianHeights.SerreUniformity
-import Proofs.CoreArithmetic.AbelianHeightsNs194CoreArithmeticLe
-
-theorem core_arithmetic_eq_lem_22200 : SerreUniformity := Arithmetic2.CoreArithmeticNs202.AbelianHeightsNs194.core_arithmetic_eq_lem_7058

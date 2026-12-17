@@ -1,5 +1,5 @@
 import Statements.ZilberPinkHeightsDefinitions
-import Proofs.CoreArithmetic.CoreArithmeticEqPart63
+import Proofs.General.AuxLemmas1665
 
-theorem CoreArithmeticNs1090.conjecture_proved_entry : ZilberPinkHeights.Statement :=
-  CoreArithmeticPureNs2.of Closed2.CoreArithmeticNs3346.polynomial_rings_eq_lem_6036 Closed2.CoreArithmeticNs3346.core_arithmetic_eq_lem_18322 Closed2.MixedShimuraBounds.J.matrixDef_584
+theorem AuxNs1986.aux_sym_8590 : ZilberPinkHeights.Statement :=
+  SubgroupComplexNs7.of aux_sym_223.AuxNs5694.aux_lem_26969 aux_sym_223.AuxNs5694.aux_lem_23770 aux_sym_223.AuxNs5875.J.aux_sym_6661

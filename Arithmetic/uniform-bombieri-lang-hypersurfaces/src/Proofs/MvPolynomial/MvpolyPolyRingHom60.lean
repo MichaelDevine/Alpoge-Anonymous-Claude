@@ -1,0 +1,151 @@
+module
+public import Proofs.Weierstrass.WeierstrassGaloisIntermediateField8
+public import Proofs.Valuation.ValuationMvpolyPoly10
+public import Proofs.Polynomial.PolyRingHomComplex
+public import Proofs.Analytic.ComplexAnalyticEventuallyNeZero
+public import Proofs.Polynomial.PolyComplexTendstoEq7
+public import Proofs.Calculus.ComplexDerivEventually12
+
+@[expose] public section
+
+namespace AuxNs3019.AuxNs273
+
+
+open Polynomial UpperHalfPlane Filter
+
+private lemma complex_analytic_lem_10 (τ : ℍ) :
+    AnalyticAt ℂ (fun z : ℂ => aux_sym_10519 (ofComplex z)) (τ : ℂ) :=
+  (DifferentiableOn.analyticOnNhd (fun z hz =>
+    (complex_deriv_lem_27 ⟨z, hz⟩).differentiableAt.differentiableWithinAt)
+    isOpen_upperHalfPlaneSet) τ τ.im_pos
+
+private lemma mvpoly_poly_of_subfield_lem {K : Subfield ℂ} (x₀ : K) (y : ℂ) :
+    (evalRingHom y).comp ((mapRingHom K.subtype).comp
+      (MvPolynomial.eval₂Hom (Polynomial.C.comp (RingHom.id K)) ![Polynomial.C x₀, Polynomial.X])) =
+    (MvPolynomial.eval ![(x₀ : ℂ), y]).comp (MvPolynomial.map K.subtype) := by
+  apply MvPolynomial.ringHom_ext
+  · intro r
+    simp
+  · intro i
+    fin_cases i <;> simp
+
+private lemma mvpoly_ring_hom_of_poly_lem_2 {K : Subfield ℂ} (Q : Polynomial (MvPolynomial (Fin 2) K))
+    (x₀ : K) (y : ℂ) :
+    ((mvpolyPolyRingHomDef_7 (RingHom.id K) Q x₀).map (mapRingHom K.subtype)).map (evalRingHom y) =
+      Q.map ((MvPolynomial.eval ![(x₀ : ℂ), y]).comp (MvPolynomial.map K.subtype)) := by
+  rw [mvpolyPolyRingHomDef_7, Polynomial.map_map, Polynomial.map_map, RingHom.comp_assoc,
+    ← mvpoly_poly_of_subfield_lem x₀ y]
+
+theorem poly_ring_hom_eq_of_mvpoly_lem {K : Subfield ℂ} (Q : Polynomial (MvPolynomial (Fin 2) K))
+    (hQ : Q.Monic) {ιF : Type} [Fintype ιF] (F : ιF → ℍ → ℍ → ℂ)
+    (aux_sym_8200 : ∀ z₁ z₂ : ℍ, Q.map ((MvPolynomial.eval ![aux_sym_10519 z₁, aux_sym_10519 z₂]).comp
+      (MvPolynomial.map K.subtype)) = ∏ k, (X - C (F k z₁ z₂)))
+    (τ₀ τ₁ : ℍ) (x₀ x₁ : K) (hx₀ : (x₀ : ℂ) = aux_sym_10519 τ₀) (hx₁ : (x₁ : ℂ) = aux_sym_10519 τ₁)
+    (h0 : aux_sym_10519 τ₁ ≠ 0) (h1728 : aux_sym_10519 τ₁ ≠ 1728) (e : ℕ)
+    (hF : ∀ k, AnalyticAt ℂ (fun z => F k τ₀ (ofComplex z)) τ₁ ∧
+      (e : ℕ∞) ≤ analyticOrderAt (fun z => F k τ₀ (ofComplex z)) τ₁) :
+    (∀ i, (X - C x₁) ^ ((Q.natDegree - i) * e) ∣ (mvpolyPolyRingHomDef_7 (RingHom.id K) Q x₀).coeff i) ∧
+    ∀ (k₀ : ιF) (H : ℂ → ℂ), ContinuousAt H τ₁ →
+      (∀ᶠ z in nhds (τ₁ : ℂ), F k₀ τ₀ (ofComplex z) = (aux_sym_10519 (ofComplex z) - aux_sym_10519 τ₁) ^ e * H z) →
+      ∀ h : H τ₁ ∈ K, (polyFinsetCoeffDef_4 (mvpolyPolyRingHomDef_7 (RingHom.id K) Q x₀) x₁ e).IsRoot ⟨H τ₁, h⟩ := by
+  classical
+  set S := mvpolyPolyRingHomDef_7 (RingHom.id K) Q x₀ with hS
+  have h_step_33531 : S.Monic := hQ.map _
+  have h_step_51373 : S.natDegree = Q.natDegree := hQ.natDegree_map _
+  have hcard : Fintype.card ιF = Q.natDegree := by
+    have h := congrArg natDegree (aux_sym_8200 τ₀ τ₀)
+    rw [hQ.natDegree_map, natDegree_prod_of_monic _ _ (fun k _ => monic_X_sub_C _)] at h
+    simpa using h.symm
+  have hP : ∀ w : ℍ, (S.map (mapRingHom K.subtype)).map (evalRingHom (aux_sym_10519 w)) =
+      ∏ k, (X - C (F k τ₀ w)) := by
+    intro w
+    rw [hS, mvpoly_ring_hom_of_poly_lem_2, hx₀]
+    exact aux_sym_8200 τ₀ w
+  have h_step_36023 : ∀ i ≤ Q.natDegree, ∀ z : ℂ,
+      ((S.coeff i).map K.subtype).eval (aux_sym_10519 (ofComplex z)) =
+        ∑ t ∈ (Finset.univ : Finset ιF).powersetCard (Q.natDegree - i),
+          ∏ k ∈ t, -F k τ₀ (ofComplex z) := by
+    intro i hi z
+    have h3 := congrArg (fun p => p.coeff i) (hP (ofComplex z))
+    simp only [coeff_map, coe_mapRingHom, coe_evalRingHom] at h3
+    rw [h3]
+    simp_rw [sub_eq_add_neg, ← map_neg C]
+    rw [Finset.prod_X_add_C_coeff _ _ (by simpa [hcard] using hi)]
+    simp only [Finset.card_univ, hcard]
+  have hdvd : ∀ i, (X - C x₁) ^ ((Q.natDegree - i) * e) ∣ S.coeff i := by
+    intro i
+    by_cases hi : i ≤ Q.natDegree
+    swap
+    · simp [Nat.sub_eq_zero_of_le (le_of_not_ge hi)]
+    apply of_poly_ring_hom_lem_15 K.subtype _ τ₁ x₁ hx₁ h0 h1728
+    rw [show (fun z : ℂ => ((S.coeff i).map K.subtype).eval (aux_sym_10519 (ofComplex z))) =
+      fun z => ∑ t ∈ (Finset.univ : Finset ιF).powersetCard (Q.natDegree - i),
+          ∏ k ∈ t, -F k τ₀ (ofComplex z) from funext (h_step_36023 i hi)]
+    have hg : ∀ k, ∃ g : ℂ → ℂ, AnalyticAt ℂ g τ₁ ∧
+        ∀ᶠ z in nhds (τ₁ : ℂ), F k τ₀ (ofComplex z) = (z - τ₁) ^ e • g z :=
+      fun k => (natCast_le_analyticOrderAt (hF k).1).mp (hF k).2
+    choose g hga h_step_31969 using hg
+    refine (natCast_le_analyticOrderAt ?_).mpr
+      ⟨fun z => ∑ t ∈ (Finset.univ : Finset ιF).powersetCard (Q.natDegree - i),
+        ∏ k ∈ t, -g k z, ?_, ?_⟩
+    · exact Finset.analyticAt_fun_sum _ fun t _ =>
+        Finset.analyticAt_fun_prod _ fun k _ => (hF k).1.neg
+    · exact Finset.analyticAt_fun_sum _ fun t _ =>
+        Finset.analyticAt_fun_prod _ fun k _ => (hga k).neg
+    · filter_upwards [Filter.eventually_all.mpr h_step_31969] with z hz
+      rw [smul_eq_mul, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun t ht => ?_
+      rw [Finset.mem_powersetCard] at ht
+      rw [Finset.prod_congr rfl fun k _ => show -F k τ₀ (ofComplex z) =
+        (z - τ₁) ^ e * -g k z by rw [hz k, smul_eq_mul]; ring]
+      rw [Finset.prod_mul_distrib, Finset.prod_const, ht.2, ← pow_mul, mul_comm e]
+  refine ⟨hdvd, ?_⟩
+  intro k₀ H h_step_3871 h_step_51771 hmem
+  have hq : ∀ k, ∃ aux_sym_10430 : ℂ → ℂ, AnalyticAt ℂ aux_sym_10430 τ₁ ∧
+      (∀ᶠ z in nhds (τ₁ : ℂ), F k τ₀ (ofComplex z) = (aux_sym_10519 (ofComplex z) - aux_sym_10519 τ₁) ^ e * aux_sym_10430 z) ∧
+      (analyticOrderAt (fun z => F k τ₀ (ofComplex z)) τ₁ = e → aux_sym_10430 τ₁ ≠ 0) :=
+    fun k => complex_analytic_ne_zero_lem_5 (hF k).1 h0 h1728 e (hF k).2
+  choose aux_sym_10430 h_step_21710 h_step_3783 _ using hq
+  let H' : ιF → ℂ → ℂ := fun k => if k = k₀ then H else aux_sym_10430 k
+  have h_step_6214 := complex_analytic_lem_10 τ₁
+  have h_step_9750 : ∀ᶠ z in nhdsWithin (τ₁ : ℂ) {(τ₁ : ℂ)}ᶜ, aux_sym_10519 (ofComplex z) ≠ (x₁ : ℂ) := by
+    rcases h_step_6214.eventually_eq_or_eventually_ne (analyticAt_const (v := (x₁ : ℂ))) with h | h
+    · exfalso
+      have htop : ((2 : ℕ) : ℕ∞) ≤ analyticOrderAt
+          (fun z : ℂ => ((X - C x₁).map K.subtype).eval (aux_sym_10519 (ofComplex z))) (τ₁ : ℂ) := by
+        rw [analyticOrderAt_eq_top.mpr]
+        · exact le_top
+        · filter_upwards [h] with z hz
+          simp [hz]
+      have hd := of_poly_ring_hom_lem_15 K.subtype (X - C x₁) τ₁ x₁ hx₁ h0 h1728 2 htop
+      have := natDegree_le_of_dvd hd (X_sub_C_ne_zero x₁)
+      simp at this
+    · exact h
+  have aux_sym_5102 := of_poly_complex_lem (Q := S.map (mapRingHom K.subtype))
+    (h_step_33531.map _) (x := (x₁ : ℂ)) (z₀ := (τ₁ : ℂ)) (e := e)
+    (J := fun z => aux_sym_10519 (ofComplex z)) h_step_6214.continuousAt
+    (by simp only [ofComplex_apply, hx₁]) h_step_9750
+    (F := fun k z => F k τ₀ (ofComplex z)) (H := H')
+    (fun k => by
+      by_cases hk : k = k₀
+      · simp only [H', hk, ite_true]; exact h_step_3871
+      · simp only [H', hk, ite_false]; exact (h_step_21710 k).continuousAt)
+    (by
+      refine Filter.eventually_all.mpr fun k => ?_
+      by_cases hk : k = k₀
+      · subst hk
+        filter_upwards [h_step_51771] with z hz
+        simp only [H', ite_true, hz, hx₁]
+      · filter_upwards [h_step_3783 k] with z hz
+        simp only [H', hk, ite_false, hz, hx₁])
+    (Filter.Eventually.of_forall fun z => hP (ofComplex z))
+    (by
+      intro i
+      rw [(h_step_33531).natDegree_map, h_step_51373, coeff_map, coe_mapRingHom]
+      simpa using Polynomial.map_dvd K.subtype (hdvd i))
+    k₀
+  simp only [H', ite_true] at aux_sym_5102
+  rw [← isRoot_map_iff (f := K.subtype) Subtype.coe_injective, eq_of_poly_ring_hom_lem_46]
+  exact aux_sym_5102
+
+end AuxNs3019.AuxNs273

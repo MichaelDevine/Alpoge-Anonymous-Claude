@@ -1,0 +1,167 @@
+import Proofs.Scheme.IntegralSchemeIntermediateFieldDefs
+
+noncomputable section
+
+namespace aux_sym_5167.AuxNs6225.Scheme
+
+open Module AuxNs6291 IntermediateField NumberField AuxNs5946 AuxNs2369 KaehlerDifferential AlgebraicGeometry
+open scoped Classical TensorProduct
+
+namespace AuxNs4339
+
+theorem eq_zero_of_derivation_lem_52 {R K : Type} [CommRing R] [Field K] [Algebra R K] (d : Derivation R K K)
+    {x y z : K} (hy : y ≠ 0) (h : z * y = x) (hx : d x = 0) (hdy : d y = 0) : d z = 0 := by
+  have := d.leibniz z y
+  rw [h, hx, hdy, smul_zero, zero_add, smul_eq_mul] at this
+  exact (mul_eq_zero.mp this.symm).resolve_left hy
+
+end AuxNs4339
+
+theorem AuxNs4339 : auxDef_1561 := by
+  intro hS h_step_47409 aux_sym_7773 hSU h_step_14129 hPR F _ _ C O 𝒳 _ t _ i hO h_step_54421 h_step_55255
+  have : IsDiscreteValuationRing O := (h_step_47409 F O hO).1
+  obtain ⟨e, he1, aux_sym_5187, h_step_9279⟩ := h_step_14129 F C O 𝒳 t i h_step_55255
+  refine ⟨e, he1, fun d hd U θ hU => ?_⟩
+  obtain ⟨V, hUV, g, h_step_36029, aux_sym_9141, h_step_12352⟩ := hU
+  letI := (t.appLE V U hUV).hom.toAlgebra
+  obtain ⟨δ, h_step_17996, h_step_39059, hδ⟩ := h_step_12352
+  have : Nonempty U := ⟨⟨_, g⟩⟩
+  obtain ⟨B, hB, hfin, h_step_43002, h_step_23599, hnormal, hloc⟩ :=
+    hPR F C O 𝒳 t i e U h_step_54421 he1 aux_sym_5187 h_step_9279 h_step_36029 g
+  have kill : ∀ r : Base t, d (e (algebraMap (Base t) 𝒳.functionField r)) = 0 := by
+    have hA : IsAffineOpen (⊤ : (Spec (.of O)).Opens) := isAffineOpen_top _
+    let x0 : (⊤ : (Spec (.of O)).Opens) := ⟨t (genericPoint 𝒳), trivial⟩
+    letI := (Spec (.of O)).presheaf.algebra_section_stalk x0
+    have hL := hA.isLocalization_stalk x0
+    let ψ := (t.stalkMap (genericPoint 𝒳)).hom
+    have hbase : ∀ c : Γ(Spec (.of O), ⊤),
+        d (e (ψ (algebraMap Γ(Spec (.of O), ⊤) ((Spec (.of O)).presheaf.stalk x0) c))) = 0 := by
+      intro c
+      have h1 : ψ (algebraMap Γ(Spec (.of O), ⊤) ((Spec (.of O)).presheaf.stalk x0) c) =
+          aux_sym_391 t ((Scheme.ΓSpecIso (.of O)).hom c) := by
+        simp only [aux_sym_391, CommRingCat.hom_comp, RingHom.comp_apply,
+          CategoryTheory.Iso.hom_inv_id_apply]
+        exact Scheme.Hom.germ_stalkMap_apply t ⊤ (genericPoint 𝒳) trivial c
+      rw [h1, he1, Derivation.map_algebraMap]
+    intro (r : (Spec (.of O)).presheaf.stalk x0)
+    show d (e (ψ r)) = 0
+    obtain ⟨⟨a, s⟩, hs⟩ := IsLocalization.surj (hA.primeIdealOf x0).asIdeal.primeCompl r
+    have aux_sym_8036 :
+        e (ψ (algebraMap Γ(Spec (.of O), ⊤) ((Spec (.of O)).presheaf.stalk x0) s)) ≠ 0 :=
+      (((IsLocalization.map_units ((Spec (.of O)).presheaf.stalk x0) s).map ψ).map e).ne_zero
+    refine AuxNs4339.eq_zero_of_derivation_lem_52 d aux_sym_8036 ?_ (hbase a) (hbase s)
+    rw [← map_mul, ← map_mul]
+    exact congrArg (fun w => e (ψ w)) hs
+  let D' : Derivation (Base t) 𝒳.functionField 𝒳.functionField :=
+    { toFun := fun f => e.symm (d (e f))
+      map_add' := fun a b => by simp
+      map_smul' := fun r f => by
+        simp only [Algebra.smul_def, map_mul, Derivation.leibniz, kill, add_zero,
+          smul_eq_mul, RingHom.id_apply, RingEquiv.symm_apply_apply, Algebra.algebraMap_self,
+          mul_zero]
+      map_one_eq_zero' := by simp
+      leibniz' := fun a b => by simp [Derivation.leibniz, smul_eq_mul] }
+  set θ' : C.field := e (D'.liftKaehlerDifferential θ) with h_step_23956
+  let φ : Γ(𝒳, U) →+* C.field := e.toRingHom.comp (𝒳.presheaf.germ U _ g).hom
+  have hφ : ∀ a, d (φ a) = φ (δ a) * θ' := by
+    intro a
+    have h1 := congrArg D'.liftKaehlerDifferential (hδ a)
+    rw [Derivation.liftKaehlerDifferential_comp_D, LinearMap.map_smul] at h1
+    have h2 := congrArg e h1
+    simpa [D', φ, θ'] using h2
+  have h_step_6001 : ∀ a, φ a ∈ B := by
+    intro a
+    show φ a ∈ (B : Set C.field)
+    rw [hB]
+    exact ⟨_, ⟨g, a, rfl⟩, rfl⟩
+  have h_step_16281 : ∀ b ∈ B, ∃ a, φ a = b := by
+    intro b hb
+    have hb' : b ∈ (B : Set C.field) := hb
+    rw [hB] at hb'
+    obtain ⟨s, ⟨hg, a, rfl⟩, rfl⟩ := hb'
+    exact ⟨a, rfl⟩
+  have h_step_4835 : ¬ ∀ a, d (φ a) = 0 := by
+    intro h
+    apply hd
+    ext z
+    obtain ⟨x, y, hy, rfl⟩ := IsFractionRing.div_surjective (A := B) z
+    rw [Derivation.zero_apply]
+    have hy0 : algebraMap B C.field y ≠ 0 :=
+      IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hy
+    obtain ⟨a, ha⟩ := h_step_16281 _ x.2
+    obtain ⟨b, hb⟩ := h_step_16281 _ y.2
+    refine AuxNs4339.eq_zero_of_derivation_lem_52 d hy0 (div_mul_cancel₀ _ hy0) ?_ ?_
+    · show d (x : C.field) = 0
+      rw [← ha]; exact h a
+    · show d (y : C.field) = 0
+      rw [← hb]; exact h b
+  have h_step_33380 : θ' ≠ 0 := by
+    intro h0
+    exact h_step_4835 fun a => by rw [hφ a, h0, mul_zero]
+  have hex : ∃ b, φ (δ b) ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    exact h_step_4835 fun a => by rw [hφ a, hc a, zero_mul]
+  have hinj : Function.Injective φ :=
+    e.injective.comp (germ_injective_of_isIntegral 𝒳 _ g)
+  have h_step_20424 : ∀ a ∈ B, d a / θ' ∈ B := by
+    intro a ha
+    obtain ⟨x, rfl⟩ := h_step_16281 a ha
+    rw [hφ x, mul_div_cancel_right₀ _ h_step_33380]
+    exact h_step_6001 _
+  have hft : Algebra.FiniteType Γ(Spec (.of O), V) Γ(𝒳, U) := by
+    obtain ⟨n, P, -⟩ := h_step_17996
+    exact P.toGenerators.finiteType
+  refine ⟨B, θ', ⟨h_step_33380, hfin, h_step_43002, h_step_23599, h_step_20424, ?_, hnormal, ?_⟩, hB, ?_⟩
+  · intro W hW
+    obtain ⟨u, hu1, hu2, hu3⟩ :=
+      aux_sym_7773 _ _ _ δ φ hft h_step_39059 hex hinj W (fun b => hW (h_step_6001 b))
+    refine ⟨φ u / φ (δ u), hu3, φ u, ?_⟩
+    rw [hφ u]
+    field_simp
+  · intro W h_step_24275 hW z hz
+    obtain ⟨s, hs, hs0, h_step_32981, aux_sym_2965⟩ := hloc W h_step_24275 hW z hz
+    have h1 : d (s * z) / θ' ∈ W := hW (h_step_20424 _ aux_sym_2965)
+    have h2 : d s / θ' ∈ W := hW (h_step_20424 _ hs)
+    have heq : d z / θ' = s⁻¹ * (d (s * z) / θ' - z * (d s / θ')) := by
+      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+      field_simp
+      ring
+    rw [heq]
+    exact mul_mem h_step_32981 (sub_mem h1 (mul_mem hz h2))
+  · intro y hy aux_sym_4595
+    have h_step_27032 := (formallySmooth_stalkMap_iff V aux_sym_9141 U h_step_36029 hUV hy).mp aux_sym_4595
+    have : IsDomain Γ(𝒳, U) := IsIntegral.component_integral U
+    have h_step_10667 : δ ≠ 0 := by
+      rintro rfl
+      obtain ⟨b, hb⟩ := hex
+      exact hb (by simp)
+    obtain ⟨b, hb⟩ := hSU _ _ δ h_step_17996 h_step_10667 (h_step_36029.primeIdealOf ⟨y, hy⟩).asIdeal h_step_27032
+    refine ⟨𝒳.presheaf.germ U _ g b, ⟨g, b, rfl⟩, ?_⟩
+    have key :
+        e.symm (d (e (𝒳.presheaf.germ U _ g b)) / θ') = 𝒳.presheaf.germ U _ g (δ b) := by
+      have h := hφ b
+      simp only [φ, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom] at h
+      rw [h, mul_div_cancel_right₀ _ h_step_33380, RingEquiv.symm_apply_apply]
+    rw [key]
+    letI := 𝒳.presheaf.algebra_section_stalk ⟨y, hy⟩
+    have hL := h_step_36029.isLocalization_stalk ⟨y, hy⟩
+    have hu0 : IsUnit (algebraMap Γ(𝒳, U) (𝒳.presheaf.stalk y) (δ b)) :=
+      IsLocalization.map_units (𝒳.presheaf.stalk y) (⟨δ b, hb⟩ :
+        (h_step_36029.primeIdealOf ⟨y, hy⟩).asIdeal.primeCompl)
+    have hu : IsUnit (𝒳.presheaf.germ U y hy (δ b)) := hu0
+    have halg :
+        algebraMap (𝒳.presheaf.stalk y) 𝒳.functionField (𝒳.presheaf.germ U y hy (δ b)) =
+        𝒳.presheaf.germ U _ g (δ b) :=
+      Scheme.algebraMap_germ_eq_germToFunctionField 𝒳 hy (δ b)
+    refine ⟨?_, ⟨_, halg⟩, ⟨(hu.unit⁻¹ : (𝒳.presheaf.stalk y)ˣ), ?_⟩⟩
+    · intro h0
+      apply hb
+      have : δ b = 0 := germ_injective_of_isIntegral 𝒳 _ g (by rw [h0, map_zero])
+      rw [this]
+      exact Ideal.zero_mem _
+    · rw [← halg]
+      refine eq_inv_of_mul_eq_one_left ?_
+      rw [← map_mul, IsUnit.val_inv_mul, map_one]
+
+end aux_sym_5167.AuxNs6225.Scheme

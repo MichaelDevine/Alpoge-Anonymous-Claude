@@ -1,9 +1,0 @@
-module
-
-public import Proofs.ConvexMeasure.ArtinGaloisNs38SumMem342
-public import Proofs.ArtinGalois.ArtinGaloisNs38ArtinGaloisLe
-public import Proofs.ConvexMeasure.ArtinGaloisNs38MeasurableLogEq
-public import Proofs.ArtinGalois.ArtinGaloisNs38ArtinGaloisSum
-public import Proofs.ArtinGalois.ArtinGaloisNs38ArtinGalois1028
-
-@[expose] public section

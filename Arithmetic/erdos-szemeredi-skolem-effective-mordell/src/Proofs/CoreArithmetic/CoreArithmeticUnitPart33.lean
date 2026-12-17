@@ -1,2 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart28
-import Proofs.SchemesCurves.AbelianHeightsMatrixDetStruct26

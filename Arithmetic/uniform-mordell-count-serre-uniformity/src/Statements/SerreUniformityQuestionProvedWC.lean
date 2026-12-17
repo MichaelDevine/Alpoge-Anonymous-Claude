@@ -1,13 +1,13 @@
 import Statements.SerreUniformityQuestion
-import Proofs.CoreArithmetic.CoreArithmeticEqPart50
+import Proofs.General.AuxLemmas1277
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
 
-theorem CoreArithmeticNs1178.definitions_rfl_bridge : @SerreUniformityQuestion.SerreUniformity = @_root_.SerreUniformity := rfl
+theorem AuxNs2108.aux_eq_lem_11606 : @SerreUniformityQuestion.SerreUniformity = @_root_.SerreUniformityInternal := rfl
 
-theorem CoreArithmeticNs1178.statement_type_bridge : SerreUniformityQuestion.SerreUniformity = (type_of% @core_arithmetic_eq_lem_22200) :=
-  CoreArithmeticNs1178.definitions_rfl_bridge
+theorem AuxNs2108.aux_sym_1626 : SerreUniformityQuestion.SerreUniformity = (type_of% @serreUniformity) :=
+  AuxNs2108.aux_eq_lem_11606
 
-theorem CoreArithmeticNs1178.conjecture_proved_entry : SerreUniformityQuestion.SerreUniformity := CoreArithmeticNs1178.statement_type_bridge.mpr @core_arithmetic_eq_lem_22200
+theorem AuxNs2108.aux_sym_8590 : SerreUniformityQuestion.SerreUniformity := AuxNs2108.aux_sym_1626.mpr @serreUniformity

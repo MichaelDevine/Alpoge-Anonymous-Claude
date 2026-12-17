@@ -1,0 +1,21 @@
+import Proofs.NumberField.NumberFieldMatrixZmod3
+import Proofs.Weierstrass.WeierstrassNumberFieldPlaceEq10
+import Proofs.Galois.GaloisIntermediateFieldNumberFieldEq17
+import Proofs.NumberField.NumberFieldValuationMatrixEq8
+import Proofs.NumberField.NumberFieldMatrixSubmoduleLe2
+import Proofs.PowerSeries.PowerSeriesMatrixSubringEq
+import Proofs.Matrix.MatrixZmodPrimeLe4
+import Proofs.Norm.ComplexNormExpEq
+import Proofs.Matrix.MatrixRingHomZmodEq11
+import Proofs.MvPolynomial.MvpolyRingHomAlgHomEq35
+import Proofs.Matrix.MatrixSubgroupZmod4
+
+namespace AuxNs3019
+
+open aux_sym_5167.AuxNs105.aux_sym_66
+
+theorem aux_lem_6854 : auxDef_3505 :=
+  aux_lem_15723 aux_lem_19679 aux_lem_30802 aux_lem_26572 aux_lem_22619 aux_lem_25036
+    aux_lem_30561 aux_lem_2743 aux_lem_4030 aux_lem_16217 aux_lem_13174
+
+end AuxNs3019

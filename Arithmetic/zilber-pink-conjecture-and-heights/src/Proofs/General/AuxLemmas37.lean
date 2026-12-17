@@ -1,0 +1,23 @@
+import Proofs.Matrix.MatrixZmodPrimeEq6
+import Proofs.Matrix.MatrixTendstoNhdsMem
+import Proofs.Submodule.SubmoduleEnnrealNnrealEq
+import Proofs.Matrix.MatrixSubmoduleLinearMap18
+import Proofs.NumberField.NumberFieldMatrixFinrankEq2
+import Proofs.NumberField.NumberFieldMatrixFinrank30
+import Proofs.Measure.MeasureNumberFieldPlaceEq
+import Proofs.NumberField.NumberFieldFinrankAlgHomEqZero
+import Proofs.NumberField.NumberFieldMatrixFinrankEq20
+import Proofs.NumberField.NumberFieldMatrixFinrankEq8
+import Proofs.NumberField.NumberFieldMatrixFinrankEq5
+import Proofs.NumberField.NumberFieldMatrixFinrankEq15
+import Proofs.NumberField.NumberFieldFinrankEnnrealEq
+import Proofs.NumberField.NumberFieldMatrixFinrankEq4
+import Proofs.NumberField.NumberFieldPlaceFinrankLe13
+
+namespace aux_sym_5167.aux_sym_10058
+
+theorem aux_lem_32597 (prime : numberFieldRingHomCoeffDef) : numberFieldDef_98 :=
+  aux_lem_12212 aux_sym_8425 aux_lem_16431 aux_lem_15010 aux_lem_32521 aux_lem_22191 aux_lem_6827 prime
+    aux_lem_26725 aux_lem_17686 aux_lem_12788 aux_lem_26049 aux_lem_33155 aux_lem_27080 aux_lem_7629 aux_lem_16174
+
+end aux_sym_5167.aux_sym_10058

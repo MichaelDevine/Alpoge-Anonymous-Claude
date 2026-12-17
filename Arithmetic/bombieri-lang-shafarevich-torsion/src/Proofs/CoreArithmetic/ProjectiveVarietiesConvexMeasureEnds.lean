@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
-import Proofs.ComplexAnalytic.ConvexMeasureNs386MvpolyPolyNe
-
-set_option autoImplicit false
-namespace ProjectiveVarieties
-
-theorem ConvexMeasureEndsNs : SmoothHypersurfaces.IsLinIndepMatrixDetLePred → IsAnalyticDerivSumEqPred → IsMvpolyPolySumNeZeroPred := ConvexMeasureNs386.nat_deg_exists_lem_2
-
-end ProjectiveVarieties

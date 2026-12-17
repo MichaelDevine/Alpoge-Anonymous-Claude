@@ -1,0 +1,23 @@
+module
+public import Proofs.IntermediateField.IntermediateFieldMod
+public import Proofs.IntermediateField.IntermediateFieldMvpolyPoly9
+public import Proofs.MvPolynomial.MvpolyRingHomAlgHomEq5
+public import Proofs.MvPolynomial.MvpolyPolyRingHom3
+public import Proofs.MvPolynomial.MvpolyPolyIdealEq9
+public import Proofs.MvPolynomial.MvpolyAlgHomFinsetEq3
+public import Proofs.IntermediateField.IntermediateFieldDerivationMvpoly
+public import Proofs.Matrix.MatrixDet2
+public import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyEq13
+public import Proofs.Derivation.DerivationMatrixDetNeZero
+public import Proofs.IntermediateField.IntermediateFieldMvpolyPolyNeZero9
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceEq4
+
+@[expose] public section
+
+namespace aux_sym_5167.V.AuxNs6735
+
+theorem aux_lem_25096 : auxDef_4313 :=
+  aux_lem_3923 aux_lem_4998 aux_lem_22983 aux_lem_29021 aux_lem_24506 aux_lem_5423
+    aux_lem_32806 aux_lem_19889 aux_lem_13244 aux_lem_12324 aux_lem_31889 aux_sym_2647 aux_lem_23622
+
+end aux_sym_5167.V.AuxNs6735

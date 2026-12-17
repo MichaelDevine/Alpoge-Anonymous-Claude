@@ -1,0 +1,167 @@
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLe5
+import Proofs.IntermediateField.IntermediateFieldMvpolyMatrixLe2
+import Proofs.General.AuxLemmas26
+set_option autoImplicit false
+
+namespace AuxNs5267.aux_sym_2504.N.K
+open MvPolynomial IntermediateField Set Function Submodule aux_sym_10583 Filter
+variable {Ω R : Type} [Field Ω] [Field R] [Algebra Ω R] [aux_sym_7723 Ω] {Φ : S.AuxStruct302 ℚ Ω} {ℓ : Fin (Φ.κ + 1) → AuxStruct153 Φ.M Ω} {x : Fin (Φ.M + 1) → R}
+theorem aux_sym_9917.aux_sym_8365 (g : aux_sym_9917 Φ ℓ x) (fx : auxDef_13417) (nu : auxDef_6409) (aux_sym_7125 : traceAlgHomDef_2) {q : ℕ} {t : Fin q → Ω} (ht : IsTranscendenceBasis ℚ t) [aux_sym_7723 R] {Y : Type} [Field Y] [aux_sym_7723 Y]
+    [Algebra Ω Y] [Algebra Y R] [IsScalarTower Ω Y R] {y : Fin Φ.κ → Y} (hy : algebraMap Y R ∘ y = aux_sym_6666 ℓ x) (ty : adjoin Ω (range y) = ⊤) :
+    ∃ c d D, ∃ S : aux_sym_2788 ⟨q, Φ.κ, Φ.M, Φ.δ, c, d, D⟩ Ω Y R, S.AuxNs149 ℚ ∧ S.t = t ∧ S.y = y ∧ S.x = x ∧
+      S.aux_sym_8538 = span Ω (range (aux_sym_387 Φ.F x)) := by
+  obtain ⟨φ, u, u0, e⟩ := g.aux_decl_26
+  obtain ⟨_, D, d, m, m1⟩ := aux_decl_33 Y g.top (g.aux_sym_4826.aux_sym_3811 Y g.aux_sym_10535 fun k => ⟨y k, congrFun hy k⟩) g.aux_sym_62
+  have h_step_42991 : AlgebraicIndependent Ω y := .of_comp (IsScalarTower.toAlgHom Ω Y R) (by rw [IsScalarTower.coe_toAlgHom', hy]; exact g.ind)
+  have aux_sym_8407 := N.aux_decl_19 ht (h_step_42991.isTranscendenceBasis_iff_isAlgebraic.2 (aux_lem_24894 _ ty (aux_lem_8402 y)))
+  have aux_sym_6691 : IsTranscendenceBasis ℚ (algebraMap Y R ∘ Sum.elim (algebraMap Ω Y ∘ t) y) := by
+    convert N.aux_decl_19 ht g.aux_decl_19 using 1
+    exact _root_.funext (Sum.rec (fun i => (IsScalarTower.algebraMap_apply Ω Y R _).symm) (congrFun hy))
+  generalize hz : algebraMap Y R ∘ Sum.elim (algebraMap Ω Y ∘ t) y = z at aux_sym_6691
+  have aux_sym_5404 : IsTranscendenceBasis ℚ (φ ∘ z) := (aux_sym_6691.1.map' (f := φ.restrictScalars ℚ) φ.injective).isTranscendenceBasis_of_trdeg_le_of_finite
+    aux_sym_6691.cardinalMk_eq_trdeg.ge
+  obtain ⟨E, f⟩ := (fx R _ z aux_sym_7723.fg aux_sym_6691).1
+  obtain ⟨⟨E', f'⟩, aux_sym_3336⟩ := fx R _ _ aux_sym_7723.fg aux_sym_5404
+  replace aux_sym_3336 := aux_sym_3336 z E f
+  have r : range (fun a => aeval x (ℓ a)) = insert 1 (range (algebraMap Y R ∘ y)) := by rw [Fin.range_fin_succ, g.aux_sym_10535.2, hy]; rfl
+  obtain ⟨c, c1, c2⟩ := ((nu Ω R _ _ x (fun a => aeval x (ℓ a)) 1 one_pos (fun O o => (pow_one _).trans_le (g.aux_sym_4826.aeval_le_of_mvpoly_ideal_lem_2 g.aux_sym_10535 o))
+    fun a => aux_lem_22980.2 ⟨_, g.aux_sym_4826.one a, rfl⟩).and (nu Ω R _ _ x (aux_sym_387 Φ.F x) Φ.δ (by have := Φ.two; omega)
+      (fun O o => (Φ.aux_sym_5331 R O x (fun _ => o _) (fun _ => o _) g.aux_sym_10535.1).ge) (aux_mem_lem_680 x))).exists
+  rw [r, add_comm 1 c] at c1
+  rw [← e, add_comm _ c] at c2
+  let τ : R →ₗ[Ω] R := ⟨⟨fun a => traceRingHomDef (φ : R →+* R) (a / aux_sym_211 E (φ ∘ z)), fun a b => by rw [add_div]; exact map_add _ _ _⟩, fun s a => by
+    change traceRingHomDef _ (s • a / _) = s • traceRingHomDef _ (a / _)
+    rw [Algebra.smul_def, Algebra.smul_def, mul_div_assoc, ← aux_eq_lem_15291]
+    exact congrArg (fun w => traceRingHomDef (φ : R →+* R) (w * _)) (φ.commutes s).symm⟩
+  subst hz
+  refine ⟨c, d, D, ⟨t, y, x, m, φ, u, τ⟩, ⟨⟨inferInstance, inferInstance, inferInstance⟩, Φ.two,
+    ⟨(fx Ω _ t aux_sym_7723.fg ht).1, (fx Y _ _ aux_sym_7723.fg aux_sym_8407).1, E, f, aux_sym_3336, fun _ => rfl⟩, r.ge.trans (range_subset_iff.2 fun a => ?_), ty, m1,
+    ⟨c1, fun j _ a s => ?_⟩, u0, fun s => ?_, span_le.2 (range_subset_iff.2 fun i => congrFun e i ▸ aux_mem_lem_680 x i), c2⟩, rfl, rfl, rfl,
+    congrArg (span Ω <| range ·) e⟩
+  · obtain ⟨k, s⟩ := g.rat a
+    exact (mem_span_range_iff_exists_fun ℚ).2 ⟨k, by simp [s, Rat.smul_def]⟩
+  · have := mem_map_of_mem (f := (IsScalarTower.toAlgHom Ω Y R).toLinearMap) (aux_sym_7125 Ω Y R _ y a j h_step_42991 ty fun O o => (aux_lem_351 o s).trans
+      (pow_le_pow_left' ((g.aux_sym_4826.aeval_le_of_mvpoly_ideal_lem_2 g.aux_sym_10535 o).trans (aux_le_lem_5155 (Fin.cases (by rw [g.aux_sym_10535.2, map_one]; exact le_max_left _ _)
+        fun k => le_max_of_le_right (by rw [hy]; exact aux_le_lem_2220 k)))) j))
+    rwa [Submodule.map_pow, map_span, image_insert_eq, ← range_comp, AlgHom.toLinearMap_apply _ 1, map_one] at this
+  · have := f'.fin
+    refine @aux_lem_7875 R R _ _ (φ : R →+* R).toAlgebra _ ℚ _ _ _ this (fun a s => (adjoin_le_iff (T := (φ.restrictScalars ℚ).fieldRange)).2
+      (range_subset_iff.2 fun i => ⟨_, rfl⟩) s) ?_
+    rw [← div_self aux_sym_3336]
+    exact LinearMap.congr_fun s _
+theorem aux_sym_9917.fin {Y : Type} [Field Y] [CharZero Y] [CharZero R] [Algebra Ω Y] [Algebra Y R] {q c d D t : ℕ}
+    {S : aux_sym_2788 ⟨q, Φ.κ, Φ.M, Φ.δ, c, d, D⟩ Ω Y R} (g : aux_sym_9917 Φ ℓ S.x) (ok : S.AuxNs149 ℚ) (aux_sym_6865 : S.aux_sym_8538 = span Ω (range (aux_sym_387 Φ.F S.x)))
+    {G : Fin (Φ.M + 1) → Fin (Φ.M + 1) → AuxStruct153 Φ.M Ω} (hG : ∀ i, X i ^ (t + Φ.δ) - ∑ l, G i l * Φ.F l ∈ Φ.I ∧ ∀ l, (G i l).IsHomogeneous t) :
+    ∃ a n e, S.aux_sym_142 a n e ∧ S.aux_sym_142 (a + 1) n e ∧ S.E n (a + 1) = S.V * S.E n a ∧ a + 1 ≤ (Φ.M + 1) * (t + Φ.δ + 3) := by
+  have hc : S.V ^ ((Φ.M + 1) * (t + Φ.δ) + Φ.δ) ≤ S.aux_sym_8538 * S.V ^ ((Φ.M + 1) * (t + Φ.δ)) := fun a m => by
+    obtain ⟨P, p, rfl⟩ := aux_lem_22980.1 m
+    rw [aeval_def, eval₂_eq']
+    refine sum_mem fun α s => ?_
+    rw [← Algebra.smul_def]
+    refine smul_mem _ _ ?_
+    have w : ∑ i, α i = (Φ.M + 1) * (t + Φ.δ) + Φ.δ :=
+      (Finsupp.degree_eq_sum α).symm.trans (by_contra fun n => mem_support_iff.1 s (p.coeff_eq_zero n))
+    obtain ⟨i, -, b⟩ := Finset.exists_le_of_sum_le Finset.univ_nonempty (f := fun _ => t + Φ.δ) (g := α)
+      (by rw [w, Finset.sum_const, Finset.card_fin]; exact Nat.le_add_right _ _)
+    obtain ⟨r, b⟩ := Nat.exists_eq_add_of_le b
+    have u := g.aux_sym_10535.1 _ (hG i).1
+    rw [map_sub, map_pow, aeval_X, map_sum, sub_eq_zero] at u
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i), b] at w
+    rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i), b, pow_add, u, Finset.sum_mul, Finset.sum_mul]
+    refine sum_mem fun l _ => ?_
+    rw [map_mul, mul_comm (aeval _ (G i l)), mul_assoc, mul_assoc]
+    have v := fun j r => S.V.pow_mem_pow (subset_span (mem_range_self j)) r
+    exact Submodule.mul_mem_mul (aux_sym_6865.ge (subset_span ⟨l, rfl⟩)) (ok.mul (aux_lem_22980.2 ⟨_, (hG i).2 l, rfl⟩) (ok.mul (v i r)
+      (aux_sym_2504.prod_mem_lem fun j => v j _) le_rfl) (Nat.le_of_add_le_add_right (b := Φ.δ) (Eq.le (.trans (by ring) w))))
+  have k : Φ.κ + 1 ≤ Φ.M + 1 := by
+    have := trdeg_le_of_surjective (Ideal.Quotient.mkₐ Ω Φ.I) (Ideal.Quotient.mkₐ_surjective Ω Φ.I)
+    rw [Φ.dim, MvPolynomial.trdeg_of_isDomain, Cardinal.mk_fin, Cardinal.lift_natCast] at this
+    exact_mod_cast this
+  obtain ⟨e, Δ, m, z, b⟩ := ok.den
+  obtain ⟨n, -, f⟩ := finrank_le_lem_10 (a := (Φ.M + 1) * (t + Φ.δ) + (Φ.κ + 1)) ok m z b (Nat.le_add_left _ _) hc (Nat.le_add_right _ _)
+  exact ⟨_, n, e, f 0, f 1, (ok.aux_eq_lem_4317 (Nat.le_add_left _ _) hc (Nat.le_add_right _ _) 1).trans (congrArg (· * _) (pow_one _)),
+    show (Φ.M + 1) * (t + Φ.δ) + (Φ.κ + 1) + 1 ≤ _ by rw [mul_add _ _ 3]; omega⟩
+open Matrix
+theorem aux_lem_8462 (fx : auxDef_13417) (mv : auxDef_899) (nu : auxDef_6409) (aux_sym_7125 : traceAlgHomDef_2) (aux_sym_4815 : aux_sym_9203.algHomProdDef) : AuxNs3345.matrixDetAlgHomDef_5 := by
+  intro Ω _ _ Φ t₀ G₀ hG
+  have : aux_sym_7723 Ω := { fg := Φ.top ▸ IntermediateField.fg_adjoin_of_finite (finite_range _) }
+  obtain ⟨R, _, _, ℓ, x, g⟩ := aux_exists_lem_207 Φ
+  have := aux_sym_5923 g.top
+  obtain ⟨q, t, ht, aux_sym_3823⟩ : ∃ q, ∃ t : Fin q → Ω, IsTranscendenceBasis ℚ t ∧ range t ⊆ range Φ.b := by
+    have := aux_lem_24894 (Algebra.adjoin ℚ (range Φ.b)) Φ.top (aux_lem_8402 _)
+    obtain ⟨s, a, b⟩ := exists_isTranscendenceBasis_subset (R := ℚ) (range Φ.b)
+    have := ((finite_range _).subset a).fintype
+    exact ⟨_, _, (isTranscendenceBasis_equiv (Fintype.equivFin s).symm).2 b, range_subset_iff.2 fun i => a (Subtype.coe_prop _)⟩
+  obtain ⟨Y, _, _, _, _, y, hy, ty⟩ : ∃ (Y : Type) (_ : Field Y) (_ : Algebra Ω Y) (_ : Algebra Y R) (_ : IsScalarTower Ω Y R)
+      (y : Fin Φ.κ → Y), algebraMap Y R ∘ y = aux_sym_6666 ℓ x ∧ adjoin Ω (range y) = ⊤ := ⟨_, _, _, _, inferInstance, aux_eq_lem_5778 Ω (aux_sym_6666 ℓ x)⟩
+  have := aux_sym_5923 ty
+  have aux_sym_2906 : aux_sym_9203.aux_sym_8737 Ω Y := fun c h => by
+    obtain ⟨d, e⟩ := IntermediateField.mem_bot.1 (g.aux_decl_305 _ ((h.tower_top Ω).algebraMap (A := R)))
+    exact IntermediateField.mem_bot.2 ⟨d, (algebraMap Y R).injective ((IsScalarTower.algebraMap_apply Ω Y R d).symm.trans e)⟩
+  obtain ⟨c, d, D, S, ok, rfl, rfl, rfl, aux_sym_6865⟩ := g.aux_sym_8365 fx nu aux_sym_7125 ht hy ty
+  obtain ⟨a, n, e, aux_sym_1305, f1, em, aux_sym_4203⟩ := g.fin ok aux_sym_6865 hG
+  have qs : q ≤ Φ.s := by
+    choose f hf using range_subset_iff.1 aux_sym_3823
+    simpa using Fintype.card_le_of_injective f fun i j r => ht.1.injective ((hf i).symm.trans (r ▸ hf j))
+  obtain ⟨Δ, -, z, del⟩ := aux_sym_1305.del
+  have o : ∀ a, 1 ∈ S.E n a := fun a => S.aux_le_lem_2491 (one_le.1 (one_le_pow_of_one_le' g.aux_sym_62 _))
+  obtain ⟨A, G, hA⟩ := g.aux_decl_76 (fun i => S.E n (a + i)) z (o _) em del
+  refine ⟨A, fun i => a + i, fun i => (Nat.add_le_add_left i.is_le a).trans aux_sym_4203, fun i m ν => ?_⟩
+  by_cases ex : ∃ (K : Type) (_ : Field K) (_ : Algebra Ω K) (z : Fin m → _ → K), aux_sym_11009 Φ.I ℓ Ω z ∧ adjoin Ω (range (uncurry z)) = ⊤
+  swap
+  · exact ⟨1, by simp, fun L _ _ _ _ _ _ _ w _ h _ => let ⟨_, z, _, p⟩ := g.aux_sym_8060 h; absurd ⟨_, _, _, z, p⟩ ex⟩
+  obtain ⟨K, _, _, w, p, aux_sym_8248⟩ := ex
+  have := aux_sym_5923 aux_sym_8248
+  choose ι hι using fun i => g.hom (p.1 i) (p.aux_sym_62 i)
+  obtain ⟨-, aux_sym_4725, aux_sym_5959⟩ := alg_hom_le_lem_17 g.aux_sym_10535.1 ν
+  have s0 : 0 < Φ.δ ^ ν := pow_pos (by have := Φ.two; omega) ν
+  obtain ⟨k, hk⟩ := (nu Ω R _ _ S.x _ _ s0 (fun O o => (aux_sym_5959 O (fun _ => o _) fun _ => o _).ge) fun j => aux_sym_4725 (subset_span ⟨j, rfl⟩)).exists
+  obtain ⟨E, fr⟩ := (fx K _ (S.Z ι) aux_sym_7723.fg (by
+    convert aux_decl_19 ht (p.2.isTranscendenceBasis_iff_isAlgebraic.2 (g.aux_sym_4826.aux_sym_299 p.1 aux_sym_8248)) using 1
+    exact _root_.funext (Sum.rec (fun _ => rfl) fun r => show ι r.1 (algebraMap Y R (S.y r.2)) = aux_sym_6666 ℓ (w r.1) r.2 by
+      rw [← hι, eq_of_alg_hom_lem_101, ← hy]; rfl))).1
+  obtain ⟨M, sp, hM⟩ := aux_sym_4815 _ (a + i) n e Ω Y R S aux_sym_2906 (fun c h => g.aux_decl_305 c (h.tower_top Ω)) ok
+    ((Fin.forall_fin_two (p := fun i : Fin 2 => S.aux_sym_142 (a + i) n e)).2 ⟨aux_sym_1305, f1⟩ i) K m ι _
+    ((aux_sym_387 Φ.F)^[ν] S.x) _ k _ Φ.b (fun c h => g.aux_sym_4826.aux_decl_305 p aux_sym_8248 (h.tower_top Ω)) ⟨E, fr⟩ s0 (le_antisymm (by rw [pow_add]; exact mul_le_mul_left aux_sym_4725 _) hk) aux_sym_3823
+    fun O o b => (aux_sym_5959 O (fun c => IsScalarTower.algebraMap_apply ℚ Ω R c ▸ o c) b).ge
+  have ne : M.Nonempty := nonempty_iff_ne_empty.2 fun t => by
+    have : 1 ≤ span Ω M := sp.symm ▸ Finset.one_le_prod' fun r _ => Submodule.one_le.2 (Submodule.mem_map.2 ⟨1, o _, map_one (ι r)⟩)
+    rw [t, span_empty, Submodule.one_le, Submodule.mem_bot] at this
+    exact one_ne_zero this
+  obtain ⟨C, C0, hC⟩ := matrix_det_ne_zero_lem_21 (Ω := Ω) (fun J : Fin m → Fin (A.r i) => ∏ r, ι r (G i (J r))) ne (by rw [sp, ← prod_eq_of_alg_hom_lem_4, (hA i).1])
+  refine ⟨C, C0, fun L _ _ _ _ n' D' y' v cr h hy' => ?_⟩
+  obtain ⟨u, w', hu, p', h_step_1969⟩ := g.aux_sym_8060 h
+  generalize adjoin Ω (range (uncurry v)) = F at u w' hu p' h_step_1969 hy' ⊢
+  obtain ⟨ψ, hψ⟩ := aux_lem_16080 aux_sym_8248 (g.aux_sym_4826.aeval_iff_of_mvpoly_lem_22 p p')
+  have ev : ∀ r, v r = (u r : L) • ((F.val.comp ψ).comp (ι r) ∘ S.x) := fun r => (hu r).2.trans (_root_.funext fun j =>
+    congrArg (fun a : F => (u r : L) * a) ((hψ (r, j)).symm.trans (congrArg ψ (congrFun (hι r) j).symm)))
+  have sj : ∀ b : F, ∃ c, ψ c = b := fun b => (adjoin_le_iff (T := ψ.fieldRange)).2 (range_subset_iff.2 fun s => ⟨_, hψ s⟩)
+    (h_step_1969.ge (IntermediateField.mem_top (x := b)))
+  obtain ⟨j, aux_sym_3336, hj⟩ := mv K L _ (F.val.comp ψ).toRingHom _ E n' D' y' fr cr fun r =>
+    (sj ⟨y' r, hy' r⟩).imp fun _ e => congrArg Subtype.val e
+  have aux_sym_5270 : (∏ r, u r ^ (A.e + 1 + i) * ψ (ι r Δ)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun r _ =>
+    mul_ne_zero (pow_ne_zero _ (hu r).1) ((map_ne_zero _).2 ((map_ne_zero _).2 z))
+  refine ⟨F.val ((ψ j * ∏ r, u r ^ (a + i)) / ∏ r, u r ^ (A.e + 1 + i) * ψ (ι r Δ)), by rw [coe_val]; exact SetLike.coe_mem _,
+    (map_ne_zero _).2 (div_ne_zero
+    (mul_ne_zero ((map_ne_zero _).2 aux_sym_3336) (Finset.prod_ne_zero_iff.2 fun r _ => pow_ne_zero _ (hu r).1)) aux_sym_5270), fun J O U aux_sym_1303 => ?_⟩
+  obtain ⟨aux_sym_7933, u', r', E', fr', aux_sym_3308, le⟩ := hj O U aux_sym_1303
+  have key := move _ O ((hM _ (hC J) _ u' r' E' fr' aux_sym_3308).trans_le (mul_le_mul_left (pow_le_pow_right' (le_max_left _ _)
+    (Nat.mul_le_mul_right _ (Nat.add_le_add_right qs 1))) _)) (c := fun r => (u r : L)) fun r t => (hu r).1 (Subtype.ext t)
+  have e1 : (C.map (algebraMap Ω L) *ᵥ aux_sym_4751 (A.P i) v) J =
+      F.val ((∏ r, u r ^ (A.e + 1 + i) * ψ (ι r Δ)) * ψ (∑ J', C J J' • ∏ r, ι r (G i (J' r)))) := by
+    simp only [mulVec, dotProduct, aux_sym_4751, ev, aux_sym_4595 (A.hom i _), aux_sym_5461, (hA i).2, map_sum, map_prod, map_mul, map_pow, Finset.mul_sum,
+      Algebra.smul_def (C J _), AlgHom.commutes, Finset.prod_mul_distrib, map_apply, AlgHom.comp_apply]
+    exact Finset.sum_congr rfl fun _ _ => (mul_left_comm _ _ _).trans ((congrArg _ (mul_left_comm _ _ _)).trans (mul_assoc _ _ _).symm)
+  generalize ∑ J', C J J' • ∏ r, ι r (G i (J' r)) = γ at key e1
+  have e2 := fun r => (congrArg (aux_sym_387 Φ.F)^[ν] (ev r)).trans (aux_eq_lem_9006 _ _ ν)
+  beta_reduce
+  simp only [e2]
+  rw [e1, ← map_mul, ← mul_assoc, div_mul_cancel₀ _ aux_sym_5270, show algebraMap Ω L ∘ Φ.b = (F.val.comp ψ).toRingHom ∘ algebraMap Ω K ∘ Φ.b from
+    _root_.funext fun s => ((F.val.comp ψ).commutes _).symm]
+  refine lt_of_le_of_lt ((pow_le_pow_left' ?_ _).trans_eq (mul_pow _ _ _)) (mul_lt_mul_of_pos_left key
+    (pow_pos (zero_lt_iff.2 ((map_ne_zero _).2 aux_sym_7933)) _))
+  refine le_trans (le_of_eq ?_) ((mul_le_mul_left le (O.valuation (F.val (ψ γ) * ∏ r, (u r : L) ^ (a + i)))).trans_eq ?_) <;>
+    simp only [← map_mul O.valuation] <;> congr 1 <;> simp <;> ring
+end AuxNs5267.aux_sym_2504.N.K
+open AuxNs5267.aux_sym_2504 in
+theorem AuxNs3345.aux_sym_1872.aux_sym_3640 : AuxNs3345.matrixDetAlgHomDef_5 := N.K.aux_lem_8462 aux_lem_16291 N.K.aux_sym_8472 aux_sym_9136 aux_sym_2746 AuxNs5267.aux_sym_9203.aux_lem_934

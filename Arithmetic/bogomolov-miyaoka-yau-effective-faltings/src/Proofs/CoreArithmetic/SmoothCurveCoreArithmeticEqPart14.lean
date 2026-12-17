@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEqPart15
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEqPart16
-
-namespace Arithmetic2.SmoothCurve
-open MilnorWood
-
-theorem core_arithmetic_eq_lem_19708 : IsFinrankLePred78 (nestedBound 24) := core_arithmetic_prop_lem_1974 matrix_exists_of_lin_indep_lem core_arithmetic_eq_lem_11656 core_arithmetic_eq_lem_22808
-
-end Arithmetic2.SmoothCurve

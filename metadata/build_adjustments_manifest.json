@@ -1,0 +1,875 @@
+{
+  "adjusted_files_count": 54,
+  "byte_exact_token_only_files": 100427,
+  "files": {
+    "project-01/P.M80274": {
+      "deobf_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Proofs/Weierstrass/WeierstrassNumberFieldPoly3.lean",
+      "final_v2_sha256": "47ea03c5b5a04e9c0fcd805d2f32680433edf8c6dd0bc422ddd9e2705d45d7e5",
+      "layout_shifts": [
+        {
+          "line": 74,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "3a947774e048ab71c85c1b6408e0e70cb215465a92cc3e7cc2eca21e98268314",
+      "upstream_sha256": "cb58ca325dfaf6ecf9a762033d55ac2fcfbcd369543be391ebfc7048aa7ee7f5"
+    },
+    "project-01/P.M91412": {
+      "deobf_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Proofs/Submodule/SubmoduleLinearMapRingHomEqZero2.lean",
+      "final_v2_sha256": "2e6208a62d949bc3dc9d0739d93a56adf4500408eacb13f5309a6e5974926979",
+      "layout_shifts": [
+        {
+          "line": 200,
+          "new_indent": 29,
+          "old_indent": 24
+        },
+        {
+          "line": 201,
+          "new_indent": 29,
+          "old_indent": 24
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "52a49b7b23000a6d29271140e518c71cb80af23ef0f270ab45476505d65ac4e2",
+      "upstream_sha256": "2015efa83841ae15109a878ad36e3fa250687ade09f4775ac5c5cc34aaaca17f"
+    },
+    "project-01/P.M97733": {
+      "deobf_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Proofs/MvPolynomial/MvpolyMatrixLinearMapEq10.lean",
+      "final_v2_sha256": "8dca35a1e055c7068303879d98a5979bcb0537ae58d1fe030ce7f101351a297a",
+      "layout_shifts": [
+        {
+          "line": 43,
+          "new_indent": 30,
+          "old_indent": 25
+        },
+        {
+          "line": 44,
+          "new_indent": 30,
+          "old_indent": 25
+        },
+        {
+          "line": 45,
+          "new_indent": 32,
+          "old_indent": 27
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "728aa42ad1e47db56d63c42f2d76e305f89a2e11a09aca9d9f1d41a50e4bf274",
+      "upstream_sha256": "aef22bcfaa7c4206c85cf01a8f022e0a3f8aa513f8436ae099341d89bfd042b5"
+    },
+    "project-01/P.M98254": {
+      "deobf_path": "Arithmetic/bombieri-lang-shafarevich-torsion/src/Proofs/NumberField/NumberFieldPolyFinrankLe6.lean",
+      "final_v2_sha256": "27d86ee23c5e043c49383371cbe26e09e68533c16e38ce7cf6dec53ee9ff3afd",
+      "layout_shifts": [
+        {
+          "line": 56,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "f547575a901e11c52f5e4d101b1ee0c82c83ac54cb1b1c105ba0d4f259775132",
+      "upstream_sha256": "b8f23b59a7b73f35d45daac6b771ec8d87dd57ba65412dab6ef5dc3f9a46538a"
+    },
+    "project-02/P.M52924": {
+      "deobf_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "685ac01d5c5a2d0114cbb08865a363a401dbd07061fd5b1cd68f3a4aa0dd638a",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "afd12bc1cb722c09d8e01f1347e188f6fc77bb7606caa4b727b4ccabd70493b4",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-02/P.M97703": {
+      "deobf_path": "Arithmetic/bogomolov-miyaoka-yau-effective-faltings/src/Proofs/Scheme/SchemeNumberFieldDerivation2.lean",
+      "final_v2_sha256": "c45e4699f72cc25a7b39465addc80b469926d6b8ec2ac9ef332a6a73b374078a",
+      "layout_shifts": [
+        {
+          "line": 115,
+          "new_indent": 59,
+          "old_indent": 49
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "b2b34e5d2ef0532767174e2e14bcbedfdeee79fe34349f054549bac50c8062ba",
+      "upstream_sha256": "e3fe773f0b2c668fa6f1f20d1adaf51a208fa0bf065fb7e446504939a70a9feb"
+    },
+    "project-03/P.M37771": {
+      "deobf_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Proofs/NumberField/NumberFieldPolyMatrixLe7.lean",
+      "final_v2_sha256": "84fd48c65b4318f34ff5e4829b81a7958220cef18c0bc1324b5a7b7c117200d0",
+      "layout_shifts": [
+        {
+          "line": 232,
+          "new_indent": 50,
+          "old_indent": 41
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "cf1341790b37cea1388cb9d94482af3e8932b7c71c3f8cba1cd1b2c6af771665",
+      "upstream_sha256": "94a3f542f8fa5437441b6fda1868a1e0d0459bb47ed0856cd0b3a455b7206646"
+    },
+    "project-03/P.M89372": {
+      "deobf_path": "Arithmetic/erdos-szemeredi-skolem-effective-mordell/src/Proofs/IntermediateField/IntermediateFieldNumberFieldPolyLe48.lean",
+      "final_v2_sha256": "7edfd3466df48e74057171bd5f57096363053c793616c42467e1f78b084b6976",
+      "layout_shifts": [
+        {
+          "line": 230,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "0a75a7fa3b97a486440116180f71b8c18b69c194ba18be012db9ef3eb9842140",
+      "upstream_sha256": "377bb1112ac1b36619ad8270826a6c0b6793f705aafc4a7aa249840d5e70e5ae"
+    },
+    "project-04/P.M52924": {
+      "deobf_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "685ac01d5c5a2d0114cbb08865a363a401dbd07061fd5b1cd68f3a4aa0dd638a",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "afd12bc1cb722c09d8e01f1347e188f6fc77bb7606caa4b727b4ccabd70493b4",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-04/P.M80274": {
+      "deobf_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Proofs/Weierstrass/WeierstrassNumberFieldPoly3.lean",
+      "final_v2_sha256": "47ea03c5b5a04e9c0fcd805d2f32680433edf8c6dd0bc422ddd9e2705d45d7e5",
+      "layout_shifts": [
+        {
+          "line": 74,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "3a947774e048ab71c85c1b6408e0e70cb215465a92cc3e7cc2eca21e98268314",
+      "upstream_sha256": "cb58ca325dfaf6ecf9a762033d55ac2fcfbcd369543be391ebfc7048aa7ee7f5"
+    },
+    "project-04/P.M98254": {
+      "deobf_path": "Arithmetic/uniform-bombieri-lang-hypersurfaces/src/Proofs/NumberField/NumberFieldPolyFinrankLe6.lean",
+      "final_v2_sha256": "27d86ee23c5e043c49383371cbe26e09e68533c16e38ce7cf6dec53ee9ff3afd",
+      "layout_shifts": [
+        {
+          "line": 56,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "f547575a901e11c52f5e4d101b1ee0c82c83ac54cb1b1c105ba0d4f259775132",
+      "upstream_sha256": "b8f23b59a7b73f35d45daac6b771ec8d87dd57ba65412dab6ef5dc3f9a46538a"
+    },
+    "project-05/P.M52924": {
+      "deobf_path": "Arithmetic/effective-faltings-cosets-bombieri-lang/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "e692076b878790f11bb9a85d15b3006f2a4ba4d9f745824059b2608cddd6e186",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "e7bcba9400181aa436556c85e49a503a7594f84ad7d7aaa74cedd036f362bcbf",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-07/P.M15149": {
+      "deobf_path": "Arithmetic/polynomial-values-fueter-polya/src/Proofs/NumberField/NumberFieldMvpolyPolyEq41.lean",
+      "final_v2_sha256": "22321f76fbd1f4c6b2aed8da7810f431c3aefe8d55c0a6bbba653d0b6f796192",
+      "layout_shifts": [
+        {
+          "line": 174,
+          "new_indent": 27,
+          "old_indent": 22
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "2744c18cac2e61f0ec4c974bdc3df190a699244662fa1f682d37a9492765fdf7",
+      "upstream_sha256": "91b38c9269fbfdba8b046579eae7d01b76e8c01b1ed4fa7170cb34fc17462fc1"
+    },
+    "project-07/P.M37771": {
+      "deobf_path": "Arithmetic/polynomial-values-fueter-polya/src/Proofs/NumberField/NumberFieldPolyMatrixLe7.lean",
+      "final_v2_sha256": "84fd48c65b4318f34ff5e4829b81a7958220cef18c0bc1324b5a7b7c117200d0",
+      "layout_shifts": [
+        {
+          "line": 232,
+          "new_indent": 50,
+          "old_indent": 41
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "cf1341790b37cea1388cb9d94482af3e8932b7c71c3f8cba1cd1b2c6af771665",
+      "upstream_sha256": "94a3f542f8fa5437441b6fda1868a1e0d0459bb47ed0856cd0b3a455b7206646"
+    },
+    "project-07/P.M52924": {
+      "deobf_path": "Arithmetic/polynomial-values-fueter-polya/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "ec710e0f60b2f196d5064d6a767044324431fa8cc04a1a268e4fcc8e1b47d211",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "4b274446a64bb2e61e31c338e2d3eaafdede61309863a07c29b7d6e5eba0142c",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-07/P.M89372": {
+      "deobf_path": "Arithmetic/polynomial-values-fueter-polya/src/Proofs/IntermediateField/IntermediateFieldNumberFieldPolyLe48.lean",
+      "final_v2_sha256": "7edfd3466df48e74057171bd5f57096363053c793616c42467e1f78b084b6976",
+      "layout_shifts": [
+        {
+          "line": 230,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "0a75a7fa3b97a486440116180f71b8c18b69c194ba18be012db9ef3eb9842140",
+      "upstream_sha256": "377bb1112ac1b36619ad8270826a6c0b6793f705aafc4a7aa249840d5e70e5ae"
+    },
+    "project-08/P.M37771": {
+      "deobf_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Proofs/NumberField/NumberFieldPolyMatrixLe7.lean",
+      "final_v2_sha256": "84fd48c65b4318f34ff5e4829b81a7958220cef18c0bc1324b5a7b7c117200d0",
+      "layout_shifts": [
+        {
+          "line": 232,
+          "new_indent": 50,
+          "old_indent": 41
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "cf1341790b37cea1388cb9d94482af3e8932b7c71c3f8cba1cd1b2c6af771665",
+      "upstream_sha256": "94a3f542f8fa5437441b6fda1868a1e0d0459bb47ed0856cd0b3a455b7206646"
+    },
+    "project-08/P.M52924": {
+      "deobf_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "ec710e0f60b2f196d5064d6a767044324431fa8cc04a1a268e4fcc8e1b47d211",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "4b274446a64bb2e61e31c338e2d3eaafdede61309863a07c29b7d6e5eba0142c",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-08/P.M89372": {
+      "deobf_path": "Arithmetic/uniform-mordell-count-serre-uniformity/src/Proofs/IntermediateField/IntermediateFieldNumberFieldPolyLe48.lean",
+      "final_v2_sha256": "7edfd3466df48e74057171bd5f57096363053c793616c42467e1f78b084b6976",
+      "layout_shifts": [
+        {
+          "line": 230,
+          "new_indent": 43,
+          "old_indent": 38
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "0a75a7fa3b97a486440116180f71b8c18b69c194ba18be012db9ef3eb9842140",
+      "upstream_sha256": "377bb1112ac1b36619ad8270826a6c0b6793f705aafc4a7aa249840d5e70e5ae"
+    },
+    "project-09/P.M52924": {
+      "deobf_path": "Arithmetic/bombieri-lang-explicit-heights/src/Proofs/IntermediateField/IntermediateFieldNumberFieldDerivationEq11.lean",
+      "final_v2_sha256": "e692076b878790f11bb9a85d15b3006f2a4ba4d9f745824059b2608cddd6e186",
+      "layout_shifts": [
+        {
+          "line": 320,
+          "new_indent": 23,
+          "old_indent": 18
+        },
+        {
+          "line": 323,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "e7bcba9400181aa436556c85e49a503a7594f84ad7d7aaa74cedd036f362bcbf",
+      "upstream_sha256": "b60288376eec208a6ee8720bb98470afadfc8543e4cb0719a0e20dad657e0e86"
+    },
+    "project-11/P.M06455": {
+      "deobf_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Proofs/NumberField/NumberFieldPlaceMvpolyLe70.lean",
+      "final_v2_sha256": "960975f6a8fcb9bbf0fada702e765ff89a1b336ea113d4fb3cf46cae9cc4e8ef",
+      "layout_shifts": [
+        {
+          "line": 161,
+          "new_indent": 40,
+          "old_indent": 35
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "1f7fa4b4be7c41d963c1b2d544e18d792b46cccbb3d67f68f6a2ab8db604e0d2",
+      "upstream_sha256": "e6b43c212392a475071845d1c76e268677507395479d7fb9ee5563486c3a35de"
+    },
+    "project-11/P.M09640": {
+      "deobf_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Proofs/MvPolynomial/MvpolyMatrixDet171.lean",
+      "final_v2_sha256": "a54ae9fa73636a5ce51cb12fd2a53f795d52050139dbf6eb7e3017c2600b9d11",
+      "layout_shifts": [
+        {
+          "line": 174,
+          "new_indent": 36,
+          "old_indent": 31
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "dd89e47c8ecca6558db384b093c064757c38033b0f7390780785667437e6e10f",
+      "upstream_sha256": "320de9b6b34c41a85219abc5a3da443c3283086e709e740c58578ef3c52199e5"
+    },
+    "project-11/P.M34862": {
+      "deobf_path": "Arithmetic/abc-rationals-effective-roth-subspace/src/Proofs/MvPolynomial/MvpolySubmodulePrimeMem11.lean",
+      "final_v2_sha256": "258f77db304c1a3cd323ee6759bbd08b2103a7ffcf2204355dce2d6fddac338a",
+      "layout_shifts": [
+        {
+          "line": 50,
+          "new_indent": 62,
+          "old_indent": 52
+        },
+        {
+          "line": 86,
+          "new_indent": 64,
+          "old_indent": 54
+        },
+        {
+          "line": 87,
+          "new_indent": 70,
+          "old_indent": 60
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "fe96df2ff95df61ff024734aaf8e6789fb233b3f08331b797f6b869185ef1562",
+      "upstream_sha256": "558820e193184fc29a3f28aa276157d92f57b92c54118754acc478cc780e89aa"
+    },
+    "project-12/P.M80847": {
+      "deobf_path": "Arithmetic/four-term-s-unit-equation/src/Proofs/IntermediateField/IntermediateFieldValuationDerivationEq47.lean",
+      "final_v2_sha256": "9431c4fc05f7f7550838d5cf86a667c7c35f3f587cdb79c794953ca9be982956",
+      "layout_shifts": [
+        {
+          "line": 5572,
+          "new_indent": 32,
+          "old_indent": 27
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "4387b16aa839078a5b5f3d883a4d0245cb9245c968876fcc001bc7c327877706",
+      "upstream_sha256": "e8b94488ac6092fd59aab6038876924f5e2481a0a227cf7a1e84c611d56103fd"
+    },
+    "project-13/P.M03917": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/Matrix/MatrixTendstoNhdsEq4.lean",
+      "final_v2_sha256": "f1bf40cb67049d9ce774cbba6858e2a0b3d75266e900e703b0b402ba141d6ef4",
+      "layout_shifts": [
+        {
+          "line": 275,
+          "new_indent": 41,
+          "old_indent": 36
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "a61434c468a19bff0750e736b1b1ec51cfa1aeacc121b68c145a32b17b72fa57",
+      "upstream_sha256": "d512c9d47f6857b825b903d6e49993687f1dce48a315f805f152a8bdd6e04c2f"
+    },
+    "project-13/P.M05300": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/MeasureIntegralWittEq.lean",
+      "final_v2_sha256": "02160884dfa01cfee6bc6c716b00d316ecbe82c2405c832adf195c72b67c101e",
+      "layout_shifts": [
+        {
+          "line": 339,
+          "new_indent": 52,
+          "old_indent": 42
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "6b9587e050ac6567f4149aa3ba0903375a4e8a771b1422490f96c29677297561",
+      "upstream_sha256": "b21002697f46373d8938e25ea0f0387be566d217f33292b2c830d4a234b6ff82"
+    },
+    "project-13/P.M08332": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldPolyMatrixLe14.lean",
+      "final_v2_sha256": "65ab40d89db7c363ec72bfab2c2397bb348841c74fefb7ff7b7979967a7abbdd",
+      "layout_shifts": [
+        {
+          "line": 193,
+          "new_indent": 34,
+          "old_indent": 29
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "5b95937bb32521cd5cb68fdf8a8da2477a620f67189309be1a57425ad54f88df",
+      "upstream_sha256": "22494f2af6d5d61a8539b12b0e401428b08c379d351a768244c7047856be8bae"
+    },
+    "project-13/P.M19802": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldMvpolySubmoduleEq4.lean",
+      "final_v2_sha256": "d8b41d4bea1c9c126e9ded03752796aa604c8cc61ba83a4d3f526c0d2b4c1ca4",
+      "layout_shifts": [
+        {
+          "line": 319,
+          "new_indent": 53,
+          "old_indent": 48
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "9cb16f71094969f2382a0cfe2223bdbd48eb9999bfdc4281bd62b149405b027e",
+      "upstream_sha256": "4c25f5d2baad21451cce2aa6e7b4bbe8e4a77a92028885f4a462a2e105d54f6d"
+    },
+    "project-13/P.M32990": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMvpolyMatrixMem20.lean",
+      "final_v2_sha256": "2686a2facc7f66221d32b10a6ea2d19ae93b665c498ce21ea26f948e07661300",
+      "layout_shifts": [
+        {
+          "line": 167,
+          "new_indent": 40,
+          "old_indent": 33
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "c7de8d72561364f351207877912cc85ce6e9a7079d4390d7b949d493413afac9",
+      "upstream_sha256": "f292de0a5430ab9eb867650d3349f8fada66b05ee4630aeb757d3829853e285d"
+    },
+    "project-13/P.M33362": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMatrixDetLe2.lean",
+      "final_v2_sha256": "8d18e126a02c0c8ca86c2834cc08b23eb48c9bc02b85f62883af9389b221121d",
+      "layout_shifts": [
+        {
+          "line": 256,
+          "new_indent": 47,
+          "old_indent": 42
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "26bbe71eb55da1f9fdf06457c5ead79956bc5f8077c130e25470a9aab4bb28c0",
+      "upstream_sha256": "4d179f90a5d8626676e63eec0f967d22df47a37e62af25139d2b3cbcbe0f73e0"
+    },
+    "project-13/P.M34259": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMvpolySubmodule106.lean",
+      "final_v2_sha256": "0dd593716209e90a3b223b9b85030cf32019f7b6cec2df79857875ca8b9547a4",
+      "layout_shifts": [
+        {
+          "line": 103,
+          "new_indent": 44,
+          "old_indent": 36
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "acdc6aa3f0399d328fa5d351c8d310cf7f2bbc4ede77d84643304d7297c46327",
+      "upstream_sha256": "a73ee21b6f42ed8d9fd3a6b9d44036ff50b51cde976f70eb6436bade13e00975"
+    },
+    "project-13/P.M36104": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldTraceFinrankLe3.lean",
+      "final_v2_sha256": "00d08c2888fca0a50fa9ede880cb6d4906af687e9cf9390955f21c3979805380",
+      "layout_shifts": [
+        {
+          "line": 17,
+          "new_indent": 55,
+          "old_indent": 45
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "18e33a9943a54e9d79afaac78a750f91d1da454ae543b6a80f85250d0aa04b09",
+      "upstream_sha256": "e87cd8f0ff73c8d139508ee999b9d1f4742009566d6e98351c153dfc5f080aaf"
+    },
+    "project-13/P.M41983": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/Metric/ZmodPrimeDistLe10.lean",
+      "final_v2_sha256": "abf54a7bf76a2efd9a54f42099097475a71828a20083967d559c7d86d4debe0d",
+      "layout_shifts": [
+        {
+          "line": 340,
+          "new_indent": 40,
+          "old_indent": 35
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "7c01b94585759318df83bec147ae2d6db96f142f5f04da8362c2eb1494d7e0f4",
+      "upstream_sha256": "830c978f6efade3a75eb56735a9390e21ed56a76ddbdbb1a4d4040a8b5a34b8b"
+    },
+    "project-13/P.M43590": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMatrixDet16.lean",
+      "final_v2_sha256": "36eb74510fa066ea8473cc29e48d10e8f07f5e79305ecf4d2b2c048b88d5fe93",
+      "layout_shifts": [
+        {
+          "line": 154,
+          "new_indent": 53,
+          "old_indent": 42
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "8a7b1e47415a7eb6edd00a6b1257a7f50bf8905d29c56cdcb9c89448e31e9d91",
+      "upstream_sha256": "bf987ab6774b8c9ffb02a7840d312f03771f874bb9faced76a3c9b87e4237ac8"
+    },
+    "project-13/P.M45656": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/General/AuxLemmas1382.lean",
+      "final_v2_sha256": "40a0758761982ef2388fd216bbcb5db9ed6228198d61dab04bd38cd90eb7428b",
+      "layout_shifts": [
+        {
+          "line": 323,
+          "new_indent": 46,
+          "old_indent": 41
+        },
+        {
+          "line": 366,
+          "new_indent": 46,
+          "old_indent": 41
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "f3fc564e1db4c0bb4f2c99a61a58a7750b69ebfe51f1e3e1c86eb57cd8855ac7",
+      "upstream_sha256": "426e3b5addb09ce9e64065c3e6c291534ae4f091c3952349a3dc8983f8d48df8"
+    },
+    "project-13/P.M46618": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittNumberFieldPlace24.lean",
+      "final_v2_sha256": "c28b3f17ca004140f2f11afed97c74e456684905255a6c3085c354cae34e9d9f",
+      "layout_shifts": [
+        {
+          "line": 45,
+          "new_indent": 36,
+          "old_indent": 31
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "eb18c42ace10487184d166583bedbe20101b171c32cc9219896a87d6b7485b71",
+      "upstream_sha256": "e43c1487c367a7a12e1aeccf248599cbce2d3d3187648733686b23998de05878"
+    },
+    "project-13/P.M46881": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/Matrix/MatrixDetZmod16.lean",
+      "final_v2_sha256": "25d25096500000fa677b39726e6c0923957e3539a240ae2363ad41abe04e41f7",
+      "layout_shifts": [
+        {
+          "line": 287,
+          "new_indent": 51,
+          "old_indent": 35
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "81f78c6a97b00f85de1024a66b5efaf4877e8d0146f67baa0f6d2013054487e7",
+      "upstream_sha256": "aabd873b3f3523b0775494304f9431cc2e573e455705ddc7c9e5efd5da318542"
+    },
+    "project-13/P.M57476": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/General/AuxLeLemmas157.lean",
+      "final_v2_sha256": "4cc05d82cdb7907c55feb1a75fe8c53c1cb42ab854c51ecd5bb8445b6765aa50",
+      "layout_shifts": [
+        {
+          "line": 117,
+          "new_indent": 36,
+          "old_indent": 31
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "537b1aa6ff8a5975f4c117d5677095fbe5a28289b72ce2d88eb2be1838ee30d9",
+      "upstream_sha256": "1b933a22ead1a88ab6d1220894caac696a4969a2c3a027cc04de155374a12cb0"
+    },
+    "project-13/P.M74290": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldMatrixDet56.lean",
+      "final_v2_sha256": "4ff81416106055ffd36f517c52e580b2d0e3508fefab0ec9baa69f0a5760761d",
+      "layout_shifts": [
+        {
+          "line": 117,
+          "new_indent": 53,
+          "old_indent": 44
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "cc4928954599a64c9c6589884441afc34ed6b4ebb4dac47041e99f02902fd749",
+      "upstream_sha256": "1a1bec0bc3e3f90d07e954a72d8456b283a2ccf07190642e9223dcff7cecd042"
+    },
+    "project-13/P.M84748": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMvpolySubmoduleEq64.lean",
+      "final_v2_sha256": "cc1a3a7053bb11822a2775035806ddc342b2df20ad5d1e299b01635b4e589294",
+      "layout_shifts": [
+        {
+          "line": 246,
+          "new_indent": 39,
+          "old_indent": 34
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "3674d19cee0f31944150225a3452847bd945b9e1cb1297806d958ea6634bea3d",
+      "upstream_sha256": "a9473bd50b5f3e6867d9ef621ccaf50f742c08177e8884a81e6c1fd0969e1523"
+    },
+    "project-13/P.M84917": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/Measure/MeasureZmodEventuallyLe17.lean",
+      "final_v2_sha256": "c82840d4e2de8664f0e176cd2670d1abc966c75873bd4465614459c7270b133c",
+      "layout_shifts": [
+        {
+          "line": 93,
+          "new_indent": 33,
+          "old_indent": 28
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "80a28216ee29f76683a8d62092da625d7080fcf4e68aaa20e5b2bbe18e9ce8fd",
+      "upstream_sha256": "f2e65873e1c8c9a7070062a4e2af19d98015200b67d50729f07a1e12ce2099a8"
+    },
+    "project-13/P.M87676": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldIdealPrimeLt2.lean",
+      "final_v2_sha256": "553b9f128c0447a96fff9b221c099a746fbec7f743347d7b21f7941f40e8f51c",
+      "layout_shifts": [
+        {
+          "line": 308,
+          "new_indent": 32,
+          "old_indent": 27
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "3aafa3f124a1bb9ffbd8c77b4d7fe300ba4a3fb2f2359e927417a93ffd04719e",
+      "upstream_sha256": "d568e3cc79fc3b4249405eb82fd82eadc408bcca26cd65f28a03134fbb079b2d"
+    },
+    "project-13/P.M88864": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/NumberField/NumberFieldPlaceFinrankIff8.lean",
+      "final_v2_sha256": "c778509b765e4b5cf02b62569282effd7294d4c75c0520f8badc7bbc22776651",
+      "layout_shifts": [
+        {
+          "line": 537,
+          "new_indent": 50,
+          "old_indent": 44
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "156431391f8da5b782228e2cbc0d251da9f0d3770e34e8641b614c35252d0396",
+      "upstream_sha256": "71babb0fa1b068f80bd58122ab3e26ad186c003abf0e9445ee3e0b9913129f60"
+    },
+    "project-13/P.M89444": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/MeasureIntegrableIntegralLe.lean",
+      "final_v2_sha256": "ec8f15b321c58f119dc73a4366a49f44b60417e61c5a3598d686ff77bcf0d074",
+      "layout_shifts": [
+        {
+          "line": 64,
+          "new_indent": 52,
+          "old_indent": 42
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "c3522f079decf8fa0f4ff0a6b3f8755c2c202e5af272d31972f644ace7345707",
+      "upstream_sha256": "9d6ea607459321a6b007a25672b6a23c539aec93b8ee8ad3ebd6194785aa6106"
+    },
+    "project-13/P.M89857": {
+      "deobf_path": "Arithmetic/abc-number-fields-and-relative-abc/src/Proofs/WittVector/WittMvpolyMatrixLe10.lean",
+      "final_v2_sha256": "efd1107b274f03f4121b6d0e037d13b91da48a6bd2e0b3faa48255d4d3d0c1c4",
+      "layout_shifts": [
+        {
+          "line": 287,
+          "new_indent": 40,
+          "old_indent": 33
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "8b49174f83ee8d49e46448b938f0485490c2ef4fef47eaa6aaf00bee1f4b0656",
+      "upstream_sha256": "fcaef63ec81efff0352242574b055f6dac794cf32e4d8b03bd98324afcbcfec8"
+    },
+    "project-zeros/P.M00865": {
+      "deobf_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Proofs/Measure/MeasureDistLogNeZero.lean",
+      "final_v2_sha256": "073d65aa6d50d956729ff91a0c45b363b509231dd555a04f129d900c4d835dc5",
+      "layout_shifts": [
+        {
+          "line": 182,
+          "new_indent": 54,
+          "old_indent": 44
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "ade0f4fb9b899ead7e9a2dff0f1aec3ba94eedbffaa13310e5bab98f14733dde",
+      "upstream_sha256": "93c9c1c6b984188a35bbc840f5da1a873ae4e1ceb42a8e6a56ccfe2a0314b2ff"
+    },
+    "project-zeros/P.M39365": {
+      "deobf_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Proofs/Measure/MeasurableMeasureAlgHomDefs2.lean",
+      "final_v2_sha256": "ac6fe818ddc50a9adecf5c37dd41b4cfd7c3d6cce81a23c09febb5db355c1be8",
+      "layout_shifts": [
+        {
+          "line": 139,
+          "new_indent": 73,
+          "old_indent": 61
+        },
+        {
+          "line": 208,
+          "new_indent": 71,
+          "old_indent": 46
+        },
+        {
+          "line": 269,
+          "new_indent": 52,
+          "old_indent": 39
+        },
+        {
+          "line": 313,
+          "new_indent": 97,
+          "old_indent": 63
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "c8070bb17e0fa262cb2c454c49f34a271b08e89dd6d7ceadf83d465fc180500c",
+      "upstream_sha256": "15938429439eb2e10bc565bf54ff3ca7f6e7bd499016b209c8a68624da6b3ad8"
+    },
+    "project-zeros/P.M71399": {
+      "deobf_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Proofs/Measure/MeasureDetDistNeZero2.lean",
+      "final_v2_sha256": "8e7c105517da46377b04c4a0c473a34bf59cf5e934d3b1ec0ef9a2f37e8e3792",
+      "layout_shifts": [
+        {
+          "line": 87,
+          "new_indent": 34,
+          "old_indent": 30
+        },
+        {
+          "line": 178,
+          "new_indent": 34,
+          "old_indent": 30
+        },
+        {
+          "line": 273,
+          "new_indent": 34,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "adaae8e0625a4453774899a88d5d14c02f417053cd27aa0950fbf97287dc3d2a",
+      "upstream_sha256": "e2973ece0cc19db97ebd70da82ec01ea6921b20d05aede6fd003257a8c4f151e"
+    },
+    "project-zeros/P.M92072": {
+      "deobf_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Proofs/Measure/MeasurableMeasureIntegrable144.lean",
+      "final_v2_sha256": "f17e4e3244728a9ef381d49a544ae6b606fc1c3d876214f6f0bac61d72cb55c9",
+      "layout_shifts": [
+        {
+          "line": 91,
+          "new_indent": 41,
+          "old_indent": 36
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "845cf14254779035a589ce273a926a82846d133c43b0efd32750edc959bbea1e",
+      "upstream_sha256": "e205fbfe7cddea2dec770526be0b94857b001d1197008f905528a732f94679a5"
+    },
+    "project-zeros/P.M98827": {
+      "deobf_path": "Arithmetic/extended-riemann-artin-dedekind-zeros/src/Proofs/Finset/LogSqrtFinsetLe6.lean",
+      "final_v2_sha256": "412828f409cb325069599b49b3dc246449dd5e98081006faf07800e7c99b13c8",
+      "layout_shifts": [
+        {
+          "line": 23,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "f46d283118f27ef2996fb41fbdfe2ab4d32ba1c907796f045ecbda29cfdc8c6f",
+      "upstream_sha256": "6adf0f2edfea7e71026bfb89628ffb8d79a3d0787845e203f1f59f326b7762af"
+    },
+    "project-zilber-pink/P.M16376": {
+      "deobf_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Proofs/Galois/GaloisDerivationMvpolyEq.lean",
+      "final_v2_sha256": "bfe961f2dc74af2d6e30d60cb6edba70dadcb3a9392a38dbb84fe9112367e738",
+      "layout_shifts": [
+        {
+          "line": 45,
+          "new_indent": 55,
+          "old_indent": 45
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "80cb680282a7ef13cd2e09f10017aa852d6acebd431f0eb355dc4034cef9ca9f",
+      "upstream_sha256": "1a939d325374a1b20185c0d83b5d277c14103ed8d2f6076f47d04be20dde1c10"
+    },
+    "project-zilber-pink/P.M39365": {
+      "deobf_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Proofs/Measure/MeasurableMeasureAlgHomDefs2.lean",
+      "final_v2_sha256": "ac6fe818ddc50a9adecf5c37dd41b4cfd7c3d6cce81a23c09febb5db355c1be8",
+      "layout_shifts": [
+        {
+          "line": 139,
+          "new_indent": 73,
+          "old_indent": 61
+        },
+        {
+          "line": 208,
+          "new_indent": 71,
+          "old_indent": 46
+        },
+        {
+          "line": 269,
+          "new_indent": 52,
+          "old_indent": 39
+        },
+        {
+          "line": 313,
+          "new_indent": 97,
+          "old_indent": 63
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "c8070bb17e0fa262cb2c454c49f34a271b08e89dd6d7ceadf83d465fc180500c",
+      "upstream_sha256": "15938429439eb2e10bc565bf54ff3ca7f6e7bd499016b209c8a68624da6b3ad8"
+    },
+    "project-zilber-pink/P.M97733": {
+      "deobf_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Proofs/MvPolynomial/MvpolyMatrixLinearMapEq10.lean",
+      "final_v2_sha256": "8dca35a1e055c7068303879d98a5979bcb0537ae58d1fe030ce7f101351a297a",
+      "layout_shifts": [
+        {
+          "line": 43,
+          "new_indent": 30,
+          "old_indent": 25
+        },
+        {
+          "line": 44,
+          "new_indent": 30,
+          "old_indent": 25
+        },
+        {
+          "line": 45,
+          "new_indent": 32,
+          "old_indent": 27
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "728aa42ad1e47db56d63c42f2d76e305f89a2e11a09aca9d9f1d41a50e4bf274",
+      "upstream_sha256": "aef22bcfaa7c4206c85cf01a8f022e0a3f8aa513f8436ae099341d89bfd042b5"
+    },
+    "project-zilber-pink/P.M98827": {
+      "deobf_path": "Arithmetic/zilber-pink-conjecture-and-heights/src/Proofs/Finset/LogSqrtFinsetLe7.lean",
+      "final_v2_sha256": "159c23e0b855362961ac1b27f917c66ecd155f09fa0004f0840998f82d0f4ab8",
+      "layout_shifts": [
+        {
+          "line": 27,
+          "new_indent": 35,
+          "old_indent": 30
+        }
+      ],
+      "line_patches": [],
+      "pre_adjustment_sha256": "895c58d367142389f7747b663d4af7952025daddd1c2499a673240823ce897d4",
+      "upstream_sha256": "3077702b1e1777a2c112596531f3644da554fa5bed49e562f11aca3fc0ecfd30"
+    }
+  },
+  "layout_shifted_files_count": 54,
+  "line_patched_files_count": 0,
+  "total_lean_files": 100481
+}

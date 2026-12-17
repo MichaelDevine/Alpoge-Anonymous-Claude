@@ -1,0 +1,172 @@
+import Proofs.General.AuxLemmas407
+import Proofs.Measure.MeasureIntegralFinrankEq3
+import Proofs.Measure.MeasureComplexDerivLe7
+
+noncomputable section
+
+open MeasureTheory Metric Set Filter Topology Complex
+open scoped ContDiff
+
+namespace aux_sym_5167.AuxNs5459.MeasureIntegralNs36
+
+open aux_sym_5167.AuxNs5459
+
+private lemma aux_eq_lem_9314 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] (f : E → ℝ) (y v : E) (t : ℝ) :
+    aux_sym_3547 f y (t • v) = t ^ 2 * aux_sym_3547 f y v := by
+  unfold aux_sym_3547
+  have h1 : (I • (t • v)) = t • (I • v) := smul_comm I t v
+  rw [h1]
+  simp only [map_smul, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private lemma eq_of_complex_norm_lem_13 {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E] {f g : E → ℝ} {y : E}
+    (hf : ContDiffAt ℝ 2 f y) (hg : ContDiffAt ℝ 2 g y) (α β γ : ℝ) (v : E) :
+    aux_sym_3547 (fun x => α * f x + β * g x + γ) y v = α * aux_sym_3547 f y v + β * aux_sym_3547 g y v := by
+  have hfe : ∀ᶠ x in 𝓝 y, DifferentiableAt ℝ f x :=
+    (hf.eventually (by simp)).mono fun x hx => hx.differentiableAt (by norm_num)
+  have aux_sym_1561 : ∀ᶠ x in 𝓝 y, DifferentiableAt ℝ g x :=
+    (hg.eventually (by simp)).mono fun x hx => hx.differentiableAt (by norm_num)
+  have heq : fderiv ℝ (fun x => α * f x + β * g x + γ) =ᶠ[𝓝 y]
+      fun x => α • fderiv ℝ f x + β • fderiv ℝ g x := by
+    filter_upwards [hfe, aux_sym_1561] with x hx1 hx2
+    rw [fderiv_add_const]
+    exact ((hx1.hasFDerivAt.const_mul α).add (hx2.hasFDerivAt.const_mul β)).fderiv
+  have hf1 : DifferentiableAt ℝ (fderiv ℝ f) y :=
+    (hf.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  have hg1 : DifferentiableAt ℝ (fderiv ℝ g) y :=
+    (hg.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+  unfold aux_sym_3547
+  have h2 : HasFDerivAt (fun x => α • fderiv ℝ f x + β • fderiv ℝ g x)
+      (α • fderiv ℝ (fderiv ℝ f) y + β • fderiv ℝ (fderiv ℝ g) y) y :=
+    (hf1.hasFDerivAt.const_smul α).add (hg1.hasFDerivAt.const_smul β)
+  rw [heq.fderiv_eq, h2.fderiv]
+  simp only [add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+  ring
+
+private lemma le_of_norm_lem {n : ℕ} (y : AuxStruct22 n) (t R : ℝ) (hy : ‖y‖ ≤ R) :
+    aux_sym_1914 (t • y) ≤ t ^ 2 * (n * R ^ 2) := by
+  unfold aux_sym_1914
+  have h : ∀ i, ‖(t • y) i‖ ^ 2 ≤ t ^ 2 * R ^ 2 := by
+    intro i
+    rw [Pi.smul_apply, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs]
+    exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _)
+      ((norm_le_pi_norm y i).trans hy) 2) (sq_nonneg t)
+  calc ∑ i, ‖(t • y) i‖ ^ 2 ≤ ∑ _i : Fin n, t ^ 2 * R ^ 2 := Finset.sum_le_sum fun i _ => h i
+    _ = t ^ 2 * (n * R ^ 2) := by simp; ring
+
+private lemma aux_lem_2878 {n : ℕ} : ContDiff ℝ 2 (aux_sym_1914 : AuxStruct22 n → ℝ) := by
+  unfold aux_sym_1914
+  exact ContDiff.sum fun i _ => (contDiff_norm_sq ℝ).comp (contDiff_apply ℝ ℂ i)
+
+theorem integral_dist_le_of_nnreal_lem (hL : matrixComplexAnalyticDef_2) (hP : auxDef_10703) {n : ℕ} {κ : ℝ} {C : NNReal}
+    (hE : ∀ k : AuxStruct22 n → ℝ, complexDistDef_23 (ball 0 4) k → (∀ y ∈ ball 0 4, k y ≤ 0) → -κ ≤ k 0 →
+      aux_sym_127 (ball 0 1) 1 k ≤ C)
+    {W S : AuxStruct22 n → ℝ} {a : AuxStruct22 n} {s L : ℝ} (hs : 0 < s) (h_step_14704 : 0 ≤ L)
+    (hW : complexDistDef_23 (ball a (8 * s)) W)
+    (hS : ∀ z ∈ ball a (8 * s), ContDiffAt ℝ ∞ S z ∧ ∀ u, aux_sym_3547 S z u ≤ L * aux_sym_1914 u)
+    (h_step_18403 : ∀ z ∈ ball a (8 * s), W z ≤ S z) (ha : S a - W a + 64 * n * L * s ^ 2 ≤ κ) :
+    ∫⁻ z in ball a (2 * s), ENNReal.ofReal (Real.exp (S z - W z)) ≤
+      ENNReal.ofReal ((2 * s) ^ (2 * n)) * C := by
+  set t : ℝ := 2 * s with h_step_26333
+  have ht : 0 < t := by positivity
+  set c : ℝ := 64 * n * L * s ^ 2 with h_step_12036
+  set aux_sym_3151 : AuxStruct22 n → AuxStruct22 n := fun ζ => a + t • ζ with h_step_7466
+  have h_step_6192 : Continuous aux_sym_3151 := continuous_const.add (continuous_const_smul t)
+  have h_step_30002 : ∀ ζ ∈ ball (0 : AuxStruct22 n) 4, aux_sym_3151 ζ ∈ ball a (8 * s) := by
+    intro ζ hζ
+    rw [mem_ball, dist_eq_norm] at hζ ⊢
+    rw [sub_zero] at hζ
+    simp only [aux_sym_3151, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos ht]
+    nlinarith
+  have h_step_42758 : aux_sym_3151 = fun ζ => a + (t : ℂ) • ζ := by
+    funext ζ; simp [aux_sym_3151, Complex.coe_smul]
+  have h_step_37793 : ∀ ζ, HasFDerivAt (𝕜 := ℂ) aux_sym_3151 ((t : ℂ) • ContinuousLinearMap.id ℂ (AuxStruct22 n)) ζ := by
+    intro ζ
+    rw [h_step_42758]
+    exact ((hasFDerivAt_id ζ).const_smul (t : ℂ)).const_add a
+  have h_step_19610 : ∀ ζ, AnalyticAt ℂ aux_sym_3151 ζ := by
+    intro ζ
+    rw [h_step_42758]
+    exact analyticAt_const.add
+      (((t : ℂ) • ContinuousLinearMap.id ℂ (AuxStruct22 n)).analyticAt ζ)
+  have h_step_30621 : ∀ ζ v, fderiv ℂ aux_sym_3151 ζ v = t • v := by
+    intro ζ v
+    rw [(h_step_37793 ζ).fderiv]
+    simp [Complex.coe_smul]
+  set W' : AuxStruct22 n → ℝ := fun ζ => W (aux_sym_3151 ζ) with h_step_16258
+  have hW' : complexDistDef_23 (ball 0 4) W' := by
+    obtain ⟨⟨h_step_19353, hbdd⟩, h_step_47938⟩ := hW
+    refine ⟨⟨h_step_19353.comp h_step_6192.continuousOn h_step_30002, ?_⟩, ?_⟩
+    · intro y hy
+      obtain ⟨b, hb⟩ := hbdd (aux_sym_3151 y) (h_step_30002 y hy)
+      exact ⟨b, (h_step_6192.tendsto y).eventually hb⟩
+    · intro y v aux_sym_6589
+      have key : ∀ ζ : ℂ, aux_sym_3151 (y + ζ • v) = aux_sym_3151 y + ζ • (t • v) := by
+        intro ζ
+        simp only [aux_sym_3151, smul_add, add_assoc, smul_comm t ζ v]
+      have := h_step_47938 (aux_sym_3151 y) (t • v) (fun ζ hζ => by rw [← key]; exact h_step_30002 _ (aux_sym_6589 ζ hζ))
+      simpa only [W', key] using this
+  set G : AuxStruct22 n → ℝ := fun x => -1 * S x + L * aux_sym_1914 (x - a) + -c with h_step_30488
+  have h_step_41087 : ContDiff ℝ 2 (fun x : AuxStruct22 n => aux_sym_1914 (x - a)) :=
+    aux_lem_2878.comp (contDiff_id.sub contDiff_const)
+  have aux_sym_7803 : ∀ x ∈ ball a (8 * s), ContDiffAt ℝ 2 G x := by
+    intro x hx
+    have hS2 : ContDiffAt ℝ 2 S x := (hS x hx).1.of_le (by norm_cast)
+    exact ((contDiffAt_const.mul hS2).add (contDiffAt_const.mul h_step_41087.contDiffAt)).add contDiffAt_const
+  have h_step_50753 : ∀ x u, aux_sym_3547 (fun x : AuxStruct22 n => aux_sym_1914 (x - a)) x u = aux_sym_1914 u := by
+    intro x u
+    have hfd : HasFDerivAt (𝕜 := ℂ) (fun x : AuxStruct22 n => x - a) (ContinuousLinearMap.id ℂ (AuxStruct22 n)) x :=
+      (hasFDerivAt_id x).sub_const a
+    have han : AnalyticAt ℂ (fun x : AuxStruct22 n => x - a) x :=
+      (ContinuousLinearMap.id ℂ (AuxStruct22 n)).analyticAt x |>.sub analyticAt_const
+    have := hL.2.1 (AuxStruct22 n) (AuxStruct22 n) aux_sym_1914 (fun x : AuxStruct22 n => x - a) x u
+      aux_lem_2878.contDiffAt han
+    rw [hfd.fderiv] at this
+    simp only [ContinuousLinearMap.id_apply] at this
+    rw [show (fun x : AuxStruct22 n => aux_sym_1914 (x - a)) = aux_sym_1914 ∘ (fun x : AuxStruct22 n => x - a) from rfl, this]
+    exact (hL.2.2.2 n (x - a) u).1
+  have h_step_49355 : ∀ x ∈ ball a (8 * s), ∀ u, aux_sym_3547 G x u = -1 * aux_sym_3547 S x u + L * aux_sym_1914 u := by
+    intro x hx u
+    have hS2 : ContDiffAt ℝ 2 S x := (hS x hx).1.of_le (by norm_cast)
+    rw [h_step_30488, eq_of_complex_norm_lem_13 hS2 h_step_41087.contDiffAt (-1) L (-c) u, h_step_50753]
+  set Q : AuxStruct22 n → ℝ := fun ζ => G (aux_sym_3151 ζ) with h_step_15839
+  have hQ : ∀ z ∈ ball (0 : AuxStruct22 n) 4, ContDiffAt ℝ 2 Q z ∧ ∀ v, 0 ≤ aux_sym_3547 Q z v := by
+    intro z hz
+    have hx := h_step_30002 z hz
+    have h_step_41218 : ContDiff ℝ 2 aux_sym_3151 := contDiff_const.add (contDiff_id.const_smul t)
+    refine ⟨(aux_sym_7803 _ hx).comp z h_step_41218.contDiffAt, fun v => ?_⟩
+    · have := hL.2.1 (AuxStruct22 n) (AuxStruct22 n) G aux_sym_3151 z v (aux_sym_7803 _ hx) (h_step_19610 z)
+      rw [show Q = G ∘ aux_sym_3151 from rfl, this, h_step_30621, aux_eq_lem_9314, h_step_49355 _ hx]
+      have h1 := (hS _ hx).2 v
+      have : 0 ≤ -1 * aux_sym_3547 S (aux_sym_3151 z) v + L * aux_sym_1914 v := by linarith
+      positivity
+  have hk := MeasureComplexNs7.aux_lem_25245 hP isOpen_ball hW' hQ
+  have h_step_2864 : ∀ ζ ∈ ball (0 : AuxStruct22 n) 4, L * aux_sym_1914 (aux_sym_3151 ζ - a) ≤ c := by
+    intro ζ hζ
+    rw [mem_ball, dist_zero_right] at hζ
+    have h1 := le_of_norm_lem ζ t 4 hζ.le
+    simp only [aux_sym_3151, add_sub_cancel_left]
+    calc L * aux_sym_1914 (t • ζ) ≤ L * (t ^ 2 * (n * 4 ^ 2)) := mul_le_mul_of_nonneg_left h1 h_step_14704
+      _ = c := by rw [h_step_12036, h_step_26333]; ring
+  have h_step_8135 : ∀ ζ, (W' + Q) ζ = W (aux_sym_3151 ζ) - S (aux_sym_3151 ζ) + L * aux_sym_1914 (aux_sym_3151 ζ - a) - c := by
+    intro ζ; simp only [Pi.add_apply, W', Q, G]; ring
+  have h_step_42243 := hE (W' + Q) hk (fun y hy => by
+      rw [h_step_8135]; have := h_step_18403 _ (h_step_30002 y hy); have := h_step_2864 y hy; linarith)
+    (by
+      rw [h_step_8135]
+      have h0 : aux_sym_3151 0 = a := by simp [aux_sym_3151]
+      rw [h0, sub_self]
+      have : aux_sym_1914 (0 : AuxStruct22 n) = 0 := by simp [aux_sym_1914]
+      rw [this]; linarith)
+  rw [MeasureIntegralNs42.integral_dist_eq_of_complex_lem_2 _ a ht]
+  refine mul_le_mul' le_rfl (le_trans ?_ h_step_42243)
+  unfold aux_sym_127
+  refine setLIntegral_mono' measurableSet_ball fun ζ hζ => ?_
+  apply ENNReal.ofReal_le_ofReal
+  rw [Pi.one_apply, one_mul, h_step_8135]
+  apply Real.exp_le_exp.2
+  have := h_step_2864 ζ (ball_subset_ball (by norm_num) hζ)
+  simp only [aux_sym_3151] at this ⊢
+  linarith
+
+end aux_sym_5167.AuxNs5459.MeasureIntegralNs36

@@ -1,4 +1,0 @@
-import Proofs.CoreArithmetic.WCoreArithmetic1502
-import Proofs.CoreArithmetic.EffectiveCaseCoreArithmeticEq
-
-theorem ProjectiveVarieties.SmoothCase.core_arithmetic_eq_lem_118 : ProjectiveVarieties.SmoothCase.Torsion2 := ProjectiveVarieties.W.core_arithmetic_eq_lem_2052.1 ProjectiveVarieties.EffectiveCase.core_arithmetic_eq_lem_118

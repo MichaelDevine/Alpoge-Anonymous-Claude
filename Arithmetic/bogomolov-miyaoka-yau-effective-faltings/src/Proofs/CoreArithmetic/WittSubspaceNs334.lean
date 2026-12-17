@@ -1,9 +1,0 @@
-import Proofs.WittSubspace.WittSubspaceNs334Matrix622
-import Proofs.CoreArithmetic.CoreArithmeticNs2226MatrixLinearNs1594
-
-open scoped NNReal ENNReal BigOperators
-noncomputable section
-namespace Arithmetic2.AllDegreesForm.CoreArithmeticNs134.WittSubspaceNs334
-open PlacedTensorLiouville PlacedTensorLiouville.Heights CoreArithmeticNs3666 NumberField WittSubspaceNs70 Arithmetic2.AllDegreesForm Arithmetic2.AllDegreesForm.CoreArithmeticNs2854
-
-end Arithmetic2.AllDegreesForm.CoreArithmeticNs134.WittSubspaceNs334

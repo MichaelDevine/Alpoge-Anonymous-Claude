@@ -1,0 +1,43 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+open Finset
+namespace aux_sym_4249.AuxNs65.AuxNs3701
+variable {Q A : Type} [Fintype Q] [DecidableEq Q] [Fintype A]
+
+theorem card_sum_eq_lem_17 (q : Q) (f : (Q → A) → ℝ) :
+    ∑ z : Q → A, ∑ a, f (Function.update z q a) = Fintype.card A * ∑ z, f z := by
+  have inv : Function.Involutive fun p : (Q → A) × A => (Function.update p.1 q p.2, p.1 q) := fun p => by simp
+  rw [← Fintype.sum_prod_type', ← inv.bijective.sum_comp, Fintype.sum_prod_type]
+  simp [mul_sum]
+
+theorem card_sum_le_lem_21 (aux_sym_5807 : Q → ℕ) (P : Q → (Q → A) → ℝ) {c : ℝ} (hc : 0 ≤ c) (h0 : ∀ q z, 0 ≤ P q z)
+    (h_step_32633 : ∀ q q' z a, q' ≠ q → aux_sym_5807 q ≤ aux_sym_5807 q' → P q (Function.update z q' a) = P q z)
+    (hsum : ∀ q z, ∑ a, P q (Function.update z q a) ≤ c) : ∑ z, ∏ q, P q z ≤ c ^ Fintype.card Q := by
+  have key : ∀ s : Finset Q, (Fintype.card A : ℝ) ^ #s * ∑ z, ∏ q ∈ s, P q z ≤
+      c ^ #s * Fintype.card (Q → A) := fun s => by
+    induction s using Finset.induction_on_max_value aux_sym_5807 with
+    | empty => simp
+    | insert q s hq hmax ih =>
+      have step : (Fintype.card A : ℝ) * ∑ z, ∏ q' ∈ insert q s, P q' z ≤ c * ∑ z, ∏ q' ∈ s, P q' z := by
+        rw [← card_sum_eq_lem_17 q, mul_sum]
+        refine sum_le_sum fun z _ => ?_
+        have h_step_12352 (a : A) : ∏ q' ∈ s, P q' (Function.update z q a) = ∏ q' ∈ s, P q' z :=
+          prod_congr rfl fun q' hq' => h_step_32633 q' q z a (ne_of_mem_of_not_mem hq' hq).symm (hmax q' hq')
+        simp only [prod_insert hq, h_step_12352, ← sum_mul]
+        exact mul_le_mul_of_nonneg_right (hsum q z) (prod_nonneg fun _ _ => h0 _ _)
+      rw [card_insert_of_notMem hq, pow_succ, pow_succ', mul_assoc, mul_assoc]
+      refine (mul_le_mul_of_nonneg_left step (by positivity)).trans ?_
+      rw [mul_left_comm]
+      exact mul_le_mul_of_nonneg_left ih hc
+  rcases isEmpty_or_nonempty (Q → A) with _ | _
+  · simpa using pow_nonneg hc _
+  have hpos : (0 : ℝ) < Fintype.card (Q → A) := by exact_mod_cast Fintype.card_pos
+  have := key univ
+  rw [card_univ, ← Nat.cast_pow, ← Fintype.card_fun, mul_comm] at this
+  exact le_of_mul_le_mul_right this hpos
+
+end aux_sym_4249.AuxNs65.AuxNs3701

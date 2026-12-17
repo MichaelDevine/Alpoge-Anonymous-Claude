@@ -1,0 +1,157 @@
+import Proofs.NumberField.NumberFieldMvpolyPoly28
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+noncomputable section
+namespace AuxNs604.AuxStruct23
+open Polynomial NumberField Finset Module Height
+open Polynomial.Bivariate (swap)
+open scoped Classical
+
+namespace aux_sym_3628
+variable {K : Type} [Field K]
+
+theorem aux_ne_zero_lem_1108 (x : Option K) : aux_sym_8458 x ≠ 0 := by
+  cases x with
+  | none => exact fun h => one_ne_zero (congrFun h 0)
+  | some a => exact fun h => one_ne_zero (congrFun h 1)
+
+theorem eq_of_option_lem_8 (x : Option K) : auxDef_3596 (aux_sym_8458 x) = x := by cases x <;> simp [auxDef_3596, aux_sym_8458]
+
+theorem aux_eq_lem_3555 {c : K} (hc : c ≠ 0) (v : Fin 2 → K) : auxDef_3596 (c • v) = auxDef_3596 v := by
+  simp [auxDef_3596, hc, mul_div_mul_left]
+
+theorem aux_lem_11091 {v : Fin 2 → K} (aux_sym_6589 : v ≠ 0) : ∃ c : K, c ≠ 0 ∧ aux_sym_8458 (auxDef_3596 v) = c • v := by
+  by_cases h : v 1 = 0
+  · have h0 : v 0 ≠ 0 := fun h0 => aux_sym_6589 (funext fun i => by fin_cases i <;> simp [h, h0])
+    exact ⟨(v 0)⁻¹, inv_ne_zero h0, funext fun i => by fin_cases i <;> simp [auxDef_3596, aux_sym_8458, h, h0]⟩
+  · exact ⟨(v 1)⁻¹, inv_ne_zero h, funext fun i => by fin_cases i <;> simp [auxDef_3596, aux_sym_8458, h, div_eq_inv_mul]⟩
+
+theorem aux_lem_114 (u : GL (Fin 2) K) (v : Fin 2 → K) : (u⁻¹).1.mulVec (u.1.mulVec v) = v := by
+  rw [Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mulVec]
+
+theorem aux_lem_16109 (u : GL (Fin 2) K) {v : Fin 2 → K} (aux_sym_6589 : v ≠ 0) : u.1.mulVec v ≠ 0 := fun h =>
+  aux_sym_6589 (by rw [← aux_lem_114 u v, h, Matrix.mulVec_zero])
+
+def aux_sym_192 (u : GL (Fin 2) K) (x : Option K) : Option K := auxDef_3596 (u.1.mulVec (aux_sym_8458 x))
+
+theorem matrix_eq_lem_91 (u : GL (Fin 2) K) {v : Fin 2 → K} (aux_sym_6589 : v ≠ 0) : aux_sym_192 u (auxDef_3596 v) = auxDef_3596 (u.1.mulVec v) := by
+  obtain ⟨c, hc, h⟩ := aux_lem_11091 aux_sym_6589
+  rw [aux_sym_192, h, Matrix.mulVec_smul, aux_eq_lem_3555 hc]
+
+theorem aux_injective_lem_151 (u : GL (Fin 2) K) : Function.Injective (aux_sym_192 u) :=
+  Function.LeftInverse.injective (g := aux_sym_192 u⁻¹) fun x => by
+    rw [aux_sym_192.eq_1 u, matrix_eq_lem_91 _ (aux_lem_16109 u (aux_ne_zero_lem_1108 x)), aux_lem_114, eq_of_option_lem_8]
+
+end aux_sym_3628
+
+theorem aux_sym_5754 : aux_sym_7414 → aux_sym_9823 → numberFieldFinrankFinsetDef_32 := by
+  intro aux_sym_9946 aux_sym_3185 de hde K _ _ f T
+  obtain ⟨C, -, aux_sym_9946⟩ := aux_sym_9946 de hde
+  have i0 : 0 ≤ ⨅ u : GL (Fin 2) K, mvpolyDef_161 de (mvpolyMatrixDef_16 u f.F f.G) := Real.iInf_nonneg fun _ => logHeight_nonneg _
+  obtain ⟨u, hu⟩ := exists_lt_of_ciInf_lt (lt_add_one (⨅ u : GL (Fin 2) K, mvpolyDef_161 de (mvpolyMatrixDef_16 u f.F f.G)))
+  obtain ⟨g, h₁, h₂, h₃⟩ := aux_sym_3185 de hde K f u
+  have d1 : (1 : ℝ) ≤ finrank ℚ K := by exact_mod_cast finrank_pos
+  refine ⟨le_add_of_nonneg_right i0, g, T.image (aux_sym_3628.aux_sym_192 u), h₂, ?_, card_image_of_injective _ (aux_sym_3628.aux_injective_lem_151 u),
+    fun x' hx' => ?_⟩
+  · rw [h₁, h₂, size]; linarith
+  · obtain ⟨x, hx, rfl⟩ := mem_image.1 hx'
+    refine ⟨x, hx, ?_⟩
+    rw [eq_of_option_lem_40, eq_of_option_lem_40, aux_sym_3628.aux_sym_192, (aux_sym_9946 K g _ (aux_sym_3628.aux_lem_16109 u (aux_sym_3628.aux_ne_zero_lem_1108 x))).2.2.2.2.2,
+      (h₃ _).2 (aux_sym_3628.aux_ne_zero_lem_1108 x)]
+
+theorem aux_decl_182 : aux_sym_5369 := by
+  intro K L _ _ σ σ' a b c e X hX aux_sym_8036 h
+  obtain ⟨p, hp, q, hq, r, hr, aux_sym_9366, pr, aux_sym_4062⟩ := two_lt_card.1 hX
+  have d : (!![q - r, -p * (q - r); q - p, -r * (q - p)] : Matrix (Fin 2) (Fin 2) K).det ≠ 0 := by
+    rw [Matrix.det_fin_two_of, show (q - r) * (-r * (q - p)) - -p * (q - r) * (q - p) = (q - r) * (q - p) * (p - r) by
+      ring]
+    exact mul_ne_zero (mul_ne_zero (sub_ne_zero.2 aux_sym_4062) (sub_ne_zero.2 aux_sym_9366.symm)) (sub_ne_zero.2 pr)
+  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero _ d, fun x hx t ht => ?_⟩
+  have v0 : (Matrix.GeneralLinearGroup.mkOfDetNeZero _ d).1.mulVec ![x, 1] 0 = (x - p) * (q - r) := by
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; ring
+  have v1 : (Matrix.GeneralLinearGroup.mkOfDetNeZero _ d).1.mulVec ![x, 1] 1 = (x - r) * (q - p) := by
+    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]; ring
+  rw [auxDef_3596, v0, v1] at ht
+  split_ifs at ht with h0
+  obtain rfl := Option.some.inj ht
+  have z : (!![σ x * σ' x, σ x, σ' x, 1; σ p * σ' p, σ p, σ' p, 1; σ q * σ' q, σ q, σ' q, 1; σ r * σ' r, σ r, σ' r, 1] :
+      Matrix (Fin 4) (Fin 4) L).det = 0 := by
+    refine Matrix.exists_mulVec_eq_zero_iff.1 ⟨![a, b, c, e], fun h0 => aux_sym_8036
+      ⟨congrFun h0 0, congrFun h0 1, congrFun h0 2, congrFun h0 3⟩, funext fun i => ?_⟩
+    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_four]
+    · linear_combination h x hx
+    · linear_combination h p hp
+    · linear_combination h q hq
+    · linear_combination h r hr
+  rw [map_div₀, map_div₀, div_eq_div_iff ((_root_.map_ne_zero σ).2 h0) ((_root_.map_ne_zero σ').2 h0)]
+  simp only [map_mul, map_sub]
+  simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Fin.succAbove] at z
+  first | linear_combination z | linear_combination -z
+
+theorem aux_sym_2616 : aux_sym_6446 → numberFieldFinrankRingHomDef_5 → auxDef_2504 → numberFieldFinrankFinsetDef_32 → ∀ de, AuxNs4199 de := by
+  intro aux_sym_9427 aux_sym_3321 aux_sym_9966 aux_sym_5754 de hde aux_sym_7269
+  obtain ⟨C, hC, sup⟩ := aux_sym_9427 de hde
+  obtain ⟨c₀, ha⟩ := aux_sym_3321 de C hde hC sup aux_sym_7269
+  have hb := aux_sym_9966 de C hde hC sup
+  set c₁ := c₀ + 1024 with hc₁
+  obtain ⟨A, hA⟩ : ∃ A, A = (de * c₁) ^ 1080 := ⟨_, rfl⟩
+  have aux_sym_2105 : 0 < A := by rw [hA]; exact pow_pos (Nat.mul_pos (by omega) (by omega)) _
+  refine ⟨2 * A, by omega, ?_⟩
+  suffices h : ∀ (d : ℕ) (K : Type) [Field K] [NumberField K] (f : AuxNs2124 K de) (T : Finset (Option K)),
+      finrank ℚ K = d → (∀ x ∈ T, filterDef_7 f x ≤ size f / (2 * A * d ^ 1080 : ℕ)) → T.card ≤ 2 * A * d ^ 1080 by
+    intro K _ _ f T hT
+    exact_mod_cast h _ K f T rfl fun x hx => by simpa using hT x hx
+  intro d
+  induction d using Nat.strong_induction_on with
+  | _ d ih =>
+  intro K _ _ f₀ T₀ hd hT₀
+  obtain ⟨hs, f, T, e₁, e₂, e₃, e₄⟩ := aux_sym_5754 de hde K f₀ T₀
+  have d0 : 0 < d := hd ▸ finrank_pos
+  have hT : ∀ x ∈ T, filterDef_7 f x ≤ size f / (2 * A * d ^ 1080 : ℕ) := fun x hx => by
+    obtain ⟨y, hy, e⟩ := e₄ x hx
+    rw [e, e₁]; exact hT₀ y hy
+  have s0 : 0 ≤ size f := by rw [e₁]; exact (Nat.cast_nonneg _).trans hs
+  rw [← e₃]
+  obtain ⟨W, hW⟩ : ∃ W, W = de ^ (Nat.log de (c₁ * d) + 1) := ⟨_, rfl⟩
+  have W₁ : c₁ * d ≤ W := by rw [hW]; exact (Nat.lt_pow_succ_log_self (by omega) _).le
+  have W₂ : W ≤ de * c₁ * d := by
+    rw [hW, pow_succ', mul_assoc]
+    exact Nat.mul_le_mul_left _ (Nat.pow_log_le_self _ (Nat.mul_pos (by omega) d0).ne')
+  have aux_sym_5737 : 0 < W := lt_of_lt_of_le (Nat.mul_pos (by omega) d0) W₁
+  have W₃ : ∀ j ≤ 1080, W ^ j ≤ A * d ^ 1080 := fun j hj =>
+    (Nat.pow_le_pow_right aux_sym_5737 hj).trans (by rw [hA, ← mul_pow]; exact Nat.pow_le_pow_left W₂ _)
+  have aux_sym_10448 : ∀ x ∈ T, filterDef_7 f x ≤ size f / W ^ 1000 := fun x hx => (hT x hx).trans (by
+    refine div_le_div_of_nonneg_left s0 (pow_pos (Nat.cast_pos.2 aux_sym_5737) _) ?_
+    rw [← Nat.cast_pow, Nat.cast_le, mul_assoc]
+    have := W₃ 1000 (by norm_num)
+    omega)
+  rw [mul_assoc]
+  by_cases aux_sym_5344 : ∀ σ σ' : K →+* aux_sym_4014, σ ≠ σ' → ¬ AuxNs5263 σ σ' (W ^ 513) (2 * C * size f / finrank ℚ K / W ^ 5)
+  · have a := ha K f T _ W hW (by rw [hd]; exact (Nat.mul_le_mul_right _ (by omega)).trans W₁) e₂ aux_sym_10448 aux_sym_5344
+    have b := W₃ 1041 (by norm_num)
+    omega
+  push Not at aux_sym_5344
+  obtain ⟨σ, σ', hσ, aux_sym_5344⟩ := aux_sym_5344
+  rcases hb K f T _ W σ σ' hW (by rw [hd]; exact (Nat.mul_le_mul_right _ (by omega)).trans W₁) e₂ aux_sym_10448 hσ aux_sym_5344 with
+    a | ⟨K', _, _, f', T', k₁, k₂, k₃⟩
+  · have b := W₃ 673 (by norm_num)
+    omega
+  have h_step_53319 : 0 < finrank ℚ K' := finrank_pos
+  have p : 2 * finrank ℚ K' ^ 1080 ≤ d ^ 1080 := by
+    rw [pow_succ' _ 1079, pow_succ' d 1079, ← mul_assoc]
+    exact Nat.mul_le_mul (by omega) (Nat.pow_le_pow_left (by omega) _)
+  have p' : 2 * A * finrank ℚ K' ^ 1080 ≤ A * d ^ 1080 := by
+    rw [mul_comm 2 A, mul_assoc]; exact Nat.mul_le_mul_left _ p
+  have q := ih _ (by omega) K' f' T' rfl fun x hx => by
+    refine (k₃ ((2 * A * d ^ 1080 : ℕ) : ℝ)⁻¹ (inv_nonneg.2 (Nat.cast_nonneg _))
+      (fun x hx => by rw [← div_eq_inv_mul]; exact hT x hx) x hx).trans ?_
+    rw [← div_eq_inv_mul]
+    refine div_le_div_of_nonneg_left ((Nat.cast_nonneg _).trans (aux_sym_5754 de hde K' f' ∅).1)
+      (Nat.cast_pos.2 (Nat.mul_pos (by omega) (pow_pos h_step_53319 _))) (Nat.cast_le.2 (p'.trans ?_))
+    rw [mul_assoc]; omega
+  have b := W₃ 672 (by norm_num)
+  omega
+
+end AuxNs604.AuxStruct23

@@ -1,0 +1,24 @@
+import Proofs.NumberField.NumberFieldMvpolyLe3
+import Proofs.NumberField.NumberFieldPlaceFinrankLe10
+import Proofs.MvPolynomial.MvpolyFinsuppEq2
+import Proofs.NumberField.NumberFieldFinsetSumEqZero
+import Proofs.NumberField.NumberFieldFinrankPrimeLe
+import Proofs.NumberField.NumberFieldLogLt
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe8
+import Proofs.NumberField.NumberFieldMvpolyPrimeLe
+import Proofs.NumberField.NumberFieldMvpolyFinsetEqZero2
+import Proofs.NumberField.NumberFieldMvpolyFinsetEq4
+import Proofs.MvPolynomial.MvpolyFinset2
+import Proofs.NumberField.NumberFieldMvpolyFinsetLe3
+
+namespace aux_sym_5167.aux_sym_10058.AuxNs5223
+
+theorem aux_sym_7519 : AuxNs1286 := aux_lem_30740 aux_lem_23513 aux_lem_2818 aux_lem_8254
+
+theorem aux_sym_5794 : numberFieldPlaceRingHomDef_2 := aux_lem_32071 aux_lem_27792 aux_lem_23513 aux_lem_24061 aux_lem_24082 aux_lem_4401
+
+theorem aux_sym_9300 : numberFieldMvpolyPrimeDef_2 := aux_lem_5095 aux_lem_25721 aux_lem_17385
+
+theorem aux_lem_3953 : numberFieldMvpolyRingHomDef_8 := aux_lem_6875 aux_decl_402 aux_lem_25199
+
+end aux_sym_5167.aux_sym_10058.AuxNs5223

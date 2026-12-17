@@ -1,0 +1,26 @@
+import Mathlib
+import Proofs.Weierstrass.WeierstrassMvpolyFinrank
+import Proofs.MvPolynomial.MvpolyIdealFinsetEq
+import Proofs.Weierstrass.WeierstrassDerivationMvpolyEq
+import Proofs.Weierstrass.WeierstrassDerivationMvpoly2
+import Proofs.Derivation.DerivationMvpolyPoly
+import Proofs.Weierstrass.WeierstrassDerivationMvpolyEq2
+import Proofs.Weierstrass.WeierstrassMvpolyIdeal
+import Proofs.General.AuxLemmas382
+import Proofs.Weierstrass.WeierstrassDerivationMvpoly5
+import Proofs.Polynomial.PolySubmoduleIdeal
+import Proofs.Matrix.MatrixDetFinrankEq9
+import Proofs.Weierstrass.WeierstrassSubmoduleLinIndep
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace aux_sym_8266.aux_sym_6392
+
+theorem aux_lem_6744 : aux_sym_8266.aux_sym_6392.complexDef_390 :=
+  aux_sym_8266.aux_sym_6392.aux_lem_13218 aux_sym_8266.aux_sym_6392.aux_lem_11088 aux_sym_8266.aux_sym_6392.aux_lem_27066 aux_sym_8266.aux_sym_6392.aux_lem_31381 aux_sym_8266.aux_sym_6392.aux_lem_12092
+    aux_sym_8266.aux_sym_6392.aux_lem_19312 aux_sym_8266.aux_sym_6392.aux_lem_8794 aux_sym_8266.aux_sym_6392.aux_lem_24880 aux_sym_8266.aux_sym_6392.aux_lem_28068 aux_sym_8266.aux_sym_6392.Z.aux_lem_12026
+    aux_sym_8266.aux_sym_6392.Z.aux_lem_3435 (aux_sym_8266.aux_sym_6392.aux_lem_20514 aux_sym_8266.aux_sym_6392.aux_lem_17107) (aux_sym_8266.aux_sym_6392.aux_lem_17922 aux_sym_8266.aux_sym_6392.aux_lem_31045)
+    (aux_sym_8266.aux_sym_6392.aux_lem_8066 aux_sym_8266.aux_sym_6392.aux_lem_18034)
+
+end aux_sym_8266.aux_sym_6392

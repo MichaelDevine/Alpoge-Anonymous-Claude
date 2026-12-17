@@ -1,31 +1,31 @@
 import Statements.BombieriLangConjecture
-import Proofs.CoreArithmetic.DivisorialModelsCoreArithmetic2590
+import Proofs.General.AuxLemmas706
 
-namespace SchemesCurvesNs496
+namespace BombieriLangConjectureProofA
 
-theorem definitions_rfl_bridge :
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.Arithmetic2.V.EffectiveForm.Bounded2 ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.Arithmetic2.V.EffectiveForm.Exceptional ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.Arithmetic2.V.EffectiveForm.AlgOfSize ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.QuotOfSize = @_root_.Arithmetic2.V.EffectiveForm.QuotOfSize ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.wedgeD = @_root_.Arithmetic2.V.SchemeSetting.wedgeD ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.PluriForm = @_root_.Arithmetic2.V.SchemeSetting.PluriForm ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsRegularOn = @_root_.Arithmetic2.V.SchemeSetting.IsRegularOn ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.HasTrdeg = @_root_.Arithmetic2.V.SchemeSetting.HasTrdeg ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsDivisorial = @_root_.Arithmetic2.V.SchemeSetting.IsDivisorial ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IndependentRatios = @_root_.Arithmetic2.V.SchemeSetting.IndependentRatios ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType = @_root_.Arithmetic2.V.SchemeSetting.IsGeneralType ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BigDivisorial = @_root_.Arithmetic2.V.SchemeSetting.BigDivisorial :=
+theorem aux_eq_lem_11606 :
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_388 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_6190 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_9536 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.EffectiveForm.QuotOfSize = @_root_.aux_sym_5167.V.aux_sym_7037.AuxNs6360 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.wedgeD = @_root_.aux_sym_5167.V.aux_sym_956.wedgeD_2 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.PluriForm = @_root_.aux_sym_5167.V.aux_sym_956.PluriFormInternal ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsRegularOn = @_root_.aux_sym_5167.V.aux_sym_956.auxDef_11757 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.HasTrdeg = @_root_.aux_sym_5167.V.aux_sym_956.HasTrdeg2 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsDivisorial = @_root_.aux_sym_5167.V.aux_sym_956.mvpolyAlgHomAevalDef_18 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IndependentRatios = @_root_.aux_sym_5167.V.aux_sym_956.IndependentRatios2 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsGeneralType = @_root_.aux_sym_5167.V.aux_sym_956.IsGeneralTypeInternal ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BigDivisorial = @_root_.aux_sym_5167.V.aux_sym_956.BigDivisorialInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-def schemeDef_26 {k : Type} [Field k] (V : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k) : _root_.Arithmetic2.V.SchemeSetting.PolynomialRingsNs1224 k where
+def auxDef_1636 {k : Type} [Field k] (V : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k) : _root_.aux_sym_5167.V.aux_sym_956.ProjVarietyInternal k where
   M := V.M
   ideal := V.ideal
   isPrime := V.isPrime
   homogeneous := V.homogeneous
   relevant := V.relevant
 
-def schemeDef_256 {k : Type} [Field k] (V : _root_.Arithmetic2.V.SchemeSetting.PolynomialRingsNs1224 k) : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k where
+def auxDef_12715 {k : Type} [Field k] (V : _root_.aux_sym_5167.V.aux_sym_956.ProjVarietyInternal k) : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k where
   M := V.M
   ideal := V.ideal
   isPrime := V.isPrime
@@ -33,21 +33,21 @@ def schemeDef_256 {k : Type} [Field k] (V : _root_.Arithmetic2.V.SchemeSetting.P
   relevant := V.relevant
 
 theorem inverse {k : Type} [Field k] :
-    (∀ V : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k, schemeDef_256 (schemeDef_26 V) = V) ∧
-      ∀ V : _root_.Arithmetic2.V.SchemeSetting.PolynomialRingsNs1224 k, schemeDef_26 (schemeDef_256 V) = V :=
+    (∀ V : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.ProjVariety k, auxDef_12715 (auxDef_1636 V) = V) ∧
+      ∀ V : _root_.aux_sym_5167.V.aux_sym_956.ProjVarietyInternal k, auxDef_1636 (auxDef_12715 V) = V :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem scheme_iff_lem_26 : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BombieriLang ↔ _root_.Arithmetic2.V.SchemeSetting.BombieriLang :=
-  ⟨fun h k _ _ V => h k (schemeDef_256 V), fun h k _ _ V => h k (schemeDef_26 V)⟩
+theorem bombieriLang_iff : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BombieriLang ↔ _root_.aux_sym_5167.V.aux_sym_956.auxDef_8873 :=
+  ⟨fun h k _ _ V => h k (auxDef_12715 V), fun h k _ _ V => h k (auxDef_1636 V)⟩
 
-theorem scheme_iff_lem_8 (G : ℕ → ℕ) : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BombieriLangWith G ↔ _root_.Arithmetic2.V.SchemeSetting.BombieriLangWith G :=
-  ⟨fun h g k _ _ θ V => h g k θ (schemeDef_256 V), fun h g k _ _ θ V => h g k θ (schemeDef_26 V)⟩
+theorem aux_iff_lem_532 (G : ℕ → ℕ) : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.BombieriLangWith G ↔ _root_.aux_sym_5167.V.aux_sym_956.auxDef_7548 G :=
+  ⟨fun h g k _ _ θ V => h g k θ (auxDef_12715 V), fun h g k _ _ θ V => h g k θ (auxDef_1636 V)⟩
 
 theorem iff : BombieriLangConjecture.BombieriLangBound ↔
-    ((type_of% @Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_15902) ∧ (type_of% @Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_21020)) :=
-  and_congr scheme_iff_lem_26 (scheme_iff_lem_8 _)
+    ((type_of% @aux_sym_5167.aux_sym_6159.aux_sym_6875) ∧ (type_of% @aux_sym_5167.aux_sym_6159.bombieriLangWith_ack)) :=
+  and_congr bombieriLang_iff (aux_iff_lem_532 _)
 
-theorem conjecture_proved_entry : BombieriLangConjecture.BombieriLangBound :=
-  iff.2 ⟨Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_15902, Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_21020⟩
+theorem aux_sym_8590 : BombieriLangConjecture.BombieriLangBound :=
+  iff.2 ⟨aux_sym_5167.aux_sym_6159.aux_sym_6875, aux_sym_5167.aux_sym_6159.bombieriLangWith_ack⟩
 
-end SchemesCurvesNs496
+end BombieriLangConjectureProofA

@@ -1,6 +1,0 @@
-import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
-import Proofs.PolynomialRings.PolynomialRingsNs120IdealExistsPrime
-
-namespace ProjectiveVarieties
-theorem core_arithmetic_eq_lem_20090 : CoreArithmeticStruct364 → IsIdealEqPred12 := fun k => PolynomialRingsNs120.ideal_exists_of_prime_lem k.sat
-end ProjectiveVarieties

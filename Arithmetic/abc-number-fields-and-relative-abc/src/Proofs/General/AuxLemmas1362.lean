@@ -1,0 +1,16 @@
+import Proofs.WittVector.WittNumberFieldMvpoly63
+import Proofs.WittVector.WittDerivationMvpoly18
+import Proofs.NumberField.NumberFieldMvpolyPoly132
+import Proofs.WittVector.WittMvpolyAlgHom5
+import Proofs.NumberField.NumberFieldPlaceFinrankLe92
+import Proofs.NumberField.NumberFieldFinrankRingHomLe3
+import Proofs.NumberField.NumberFieldMvpolyPoly131
+import Proofs.Computability.Computable144
+import Proofs.Computability.Computable147
+import Proofs.NumberField.NumberFieldFinrankLog47
+
+namespace aux_sym_5167.AuxNs105.AuxNs5399
+
+def auxDef_13287 : Prop := aux_sym_10058.auxDef_12030
+
+end aux_sym_5167.AuxNs105.AuxNs5399

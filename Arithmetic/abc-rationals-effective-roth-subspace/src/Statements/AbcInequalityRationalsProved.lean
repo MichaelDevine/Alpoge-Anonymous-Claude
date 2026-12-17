@@ -1,17 +1,17 @@
 import Statements.AbcInequalityRationals
-import Proofs.CoreArithmetic.Arithmetic2PrimePart2
+import Proofs.General.AuxLemmas1320
 
 set_option smartUnfolding false in
-theorem CoreArithmeticNs530.definitions_rfl_bridge :
-    @AbcInequalityRationals.AbcStatement.naturalRadical = @_root_.AbcStatement.naturalRadical ∧
-    @AbcInequalityRationals.AbcStatement.NaturalInequalityAt = @_root_.AbcStatement.NaturalInequalityAt ∧
-    @AbcInequalityRationals.AbcStatement.tower = @_root_.AbcStatement.tower ∧
-    @AbcInequalityRationals.AbcStatement.AbcInequality = @_root_.AbcStatement.AbcInequality :=
+theorem AuxNs1015.aux_eq_lem_11606 :
+    @AbcInequalityRationals.AbcStatement.naturalRadical = @_root_.aux_sym_4157.aux_sym_9553 ∧
+    @AbcInequalityRationals.AbcStatement.NaturalInequalityAt = @_root_.aux_sym_4157.NaturalInequalityAtInternal ∧
+    @AbcInequalityRationals.AbcStatement.tower = @_root_.aux_sym_4157.aux_sym_8097 ∧
+    @AbcInequalityRationals.AbcStatement.AbcInequality = @_root_.aux_sym_4157.AbcInequalityInternal :=
   ⟨rfl, rfl, rfl, rfl⟩
 
-theorem CoreArithmeticNs530.statement_type_bridge :
-    AbcInequalityRationals.Statement = (type_of% Arithmetic2.core_arithmetic_eq_lem_10600) :=
+theorem AuxNs1015.aux_sym_1626 :
+    AbcInequalityRationals.Statement = (type_of% aux_sym_5167.aux_lem_13727) :=
   rfl
 
-theorem CoreArithmeticNs530.conjecture_proved_entry : AbcInequalityRationals.Statement :=
-  Arithmetic2.core_arithmetic_eq_lem_10600
+theorem AuxNs1015.aux_sym_8590 : AbcInequalityRationals.Statement :=
+  aux_sym_5167.aux_lem_13727

@@ -1,0 +1,23 @@
+import Mathlib
+import Proofs.Weierstrass.WeierstrassNumberFieldFinrank5
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberField
+import Proofs.General.AuxLemmas248
+import Proofs.General.AuxLemmas317
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberField7
+import Proofs.Weierstrass.WeierstrassGaloisIntermediateFieldEq
+import Proofs.General.AuxLemmas200
+import Proofs.General.AuxLemmas194
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberField6
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberFieldLe2
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace aux_sym_8266.aux_sym_8946
+
+theorem aux_lem_12163 : aux_sym_8266.auxDef_674 :=
+  aux_sym_8266.aux_sym_6392.WeierstrassIntermediateFieldNs7.aux_lem_1147 aux_sym_8266.aux_sym_6392.aux_lem_24580 aux_sym_8266.aux_sym_6392.aux_lem_6744 aux_sym_8266.aux_sym_6392.aux_lem_26425 aux_sym_8266.aux_sym_6392.aux_lem_31350
+    aux_sym_8266.aux_sym_6392.aux_lem_6117 aux_sym_8266.aux_sym_6392.aux_lem_20269 aux_sym_8266.aux_sym_6392.AuxNs532 aux_sym_8266.aux_sym_6392.aux_lem_25986
+    aux_sym_8266.aux_sym_6392.aux_lem_20876
+
+end aux_sym_8266.aux_sym_8946

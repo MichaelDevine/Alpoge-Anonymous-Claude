@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.SchemeSettingCoreArithmeticNe
-import Proofs.CoreArithmetic.SchemeSettingSchemesCurvesNs342
-
-namespace Arithmetic2.Parshin.SchemeSetting
-
-theorem core_arithmetic_eq_lem_7100 : FibreIdentities := SchemesCurvesNs342 IsCoreArithmeticNeZeroPred34 (core_arithmetic_eq_lem_22526 IsCoreArithmeticNeZeroPred34) SchemesCurvesNs896
-
-end Arithmetic2.Parshin.SchemeSetting

@@ -1,0 +1,9 @@
+[
+  {
+    "hash": "w106685",
+    "proposed_name": "tripleEqualityIndicator_value_le_of_card_le",
+    "clash_reason": "mixed role: decls=1, field_occs=0, binder_blobs=1",
+    "demoted_to_scoped_module": "Q.M29380",
+    "reason": "Q.M29380: A cardinality comparison gives an embedding and orders the two values of phi."
+  }
+]

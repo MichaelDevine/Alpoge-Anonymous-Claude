@@ -1,0 +1,67 @@
+import Proofs.Finset.FinsetSumEq6
+
+namespace aux_sym_5167.AuxNs6291.AuxNs253
+
+open Module
+open scoped Classical
+
+theorem FinsetSumNs7.aux_sym_39 (n : ℤ) (m : ℕ) : 6 * ∑ l ∈ Finset.range (m + 1),
+    ((l : ℤ) + n * (aux_sym_6568 (m - l) - l + 1)) * (aux_sym_6568 (m - l) + n * (l - aux_sym_6568 (m - l) + 1)) =
+      -(((m + 1) ^ 3 - (m + 1)) * auxDef_1844 n) := by
+  have gen : ∀ (a b : ℤ) (r : ℕ), 6 * ∑ l ∈ Finset.range r, ((l : ℤ) + a) * (l + b) =
+      (r - 1) * r * (2 * r - 1) + 3 * (a + b) * r * (r - 1) + 6 * a * b * r := fun a b r => by
+    induction r with
+    | zero => simp
+    | succ r ih =>
+      rw [Finset.sum_range_succ, mul_add, ih]
+      push_cast
+      ring
+  rw [Finset.sum_congr rfl (g := fun l : ℕ => ((l : ℤ) + -(n * m)) * (l + (n * (m + 2) - m - 1))) fun l hl => by
+    rw [show aux_sym_6568 (m - l) = l - m - 1 by have := Finset.mem_range.1 hl; rw [aux_sym_6568]; omega]
+    ring, gen, auxDef_1844]
+  push_cast
+  ring
+
+theorem aux_decl_783 : auxDef_9042 := by
+  intro aux_sym_3452 co k A B _ _ _ Y s n T T' α α' hs h h'
+  obtain ⟨D, N, b⟩ := h.aux_sym_2265
+  obtain ⟨D', N', b'⟩ := h'.aux_sym_2265
+  obtain ⟨E, M, hE⟩ : ∃ (E : Finset B) (M : ℕ), ∀ β (m : ℕ), β ∉ E ∨ M < m → ((m : k) ^ 3 - m) * α β (1 - m) = 0 ∧
+      ((m : k) ^ 3 - m) * α' β (1 - m) = 0 ∧ (M < m → α β (1 - m) = 0 ∧ α' β (1 - m) = 0) := by
+    refine ⟨(h.fin.toFinset ∪ h'.fin.toFinset).image Prod.fst, (h.fin.toFinset ∪ h'.fin.toFinset).sup Prod.snd + 2,
+      fun β m c => ?_⟩
+    rcases m with _ | _ | m
+    · simp
+    · simp
+    have : (β, m) ∉ h.fin.toFinset ∪ h'.fin.toFinset := fun e => c.elim (· (Finset.mem_image_of_mem _ e)) fun c => by
+      have := Finset.le_sup (f := Prod.snd) e
+      omega
+    rw [show (1 : ℤ) - (m + 1 + 1 : ℕ) = aux_sym_6568 m by rw [aux_sym_6568]; omega]
+    have z : α β (aux_sym_6568 m) = 0 ∧ α' β (aux_sym_6568 m) = 0 := by simpa using this
+    simp [z]
+  rw [(co k A B Y s T T' (D ∪ D' ∪ E) (N + N' + M) hs
+    (((aux_sym_3452 k A B Y).2.2 _ _ _ b).1 _ _ (fun x hx => by simp [hx]) (by omega))
+    (((aux_sym_3452 k A B Y).2.2 _ _ _ b').1 _ _ (fun x hx => by simp [hx]) (by omega))).2, aux_sym_7843,
+    finsum_eq_sum_of_support_subset (s := (D ∪ D' ∪ E) ×ˢ Finset.range (M + 1)) _ fun x hx => by
+      by_contra c
+      obtain ⟨aux_sym_7014, aux_sym_619, -⟩ := hE x.1 x.2 (by simp at c; by_contra! e; exact absurd (c.2.2 e.1) (by omega))
+      exact Function.mem_support.1 hx (by rw [mul_sub, ← mul_assoc, ← mul_assoc, aux_sym_7014, aux_sym_619]; simp), Finset.sum_product, Finset.mul_sum,
+    Finset.mul_sum]
+  refine Finset.sum_congr rfl fun β _ => ?_
+  have := aux_lem_15722 (fun m => α' β (1 - m) * α β (1 + m) - α β (1 - m) * α' β (1 + m))
+    (fun j l => ((((l : ℤ) + n * (aux_sym_6568 j - l + 1)) * (aux_sym_6568 j + n * (l - aux_sym_6568 j + 1)) : ℤ) : k)) (N + N' + M) M (by omega)
+    fun m hm => by simp [(hE β m (Or.inr hm)).2.2 hm]
+  rw [Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => ?_, this, Finset.sum_range_succ', mul_add,
+    Finset.mul_sum, Finset.mul_sum]
+  · simp only [Nat.cast_zero, zero_pow three_ne_zero, sub_self, zero_mul, mul_zero, add_zero]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    have e := congrArg (Int.cast : ℤ → k) (FinsetSumNs7.aux_sym_39 n m)
+    rw [Int.cast_mul, Int.cast_sum, Int.cast_ofNat] at e
+    rw [← mul_assoc, e]
+    push_cast
+    ring
+  · rw [h.entry, h.entry, h'.entry, h'.entry, show 1 - ((l : ℤ) - aux_sym_6568 j) = aux_sym_6568 j - l + 1 by ring, add_comm 1]
+    push_cast
+    ring
+
+end aux_sym_5167.AuxNs6291.AuxNs253

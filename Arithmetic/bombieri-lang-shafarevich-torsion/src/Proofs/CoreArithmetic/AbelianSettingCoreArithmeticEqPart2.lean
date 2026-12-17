@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.AbelianHeightsNs4CoreArithmeticEq
-import Proofs.CoreArithmetic.AbelianSettingSchemesCurvesNs966
-
-namespace AbelianSetting
-
-theorem core_arithmetic_eq_lem_15822 : SchemesCurvesNs966 := core_arithmetic_eq_lem_3732 CoreArithmeticNs2522.AbelianHeightsNs4.core_arithmetic_eq_lem_14858
-
-end AbelianSetting

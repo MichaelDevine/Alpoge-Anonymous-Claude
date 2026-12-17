@@ -1,0 +1,21 @@
+import Proofs.General.AuxLemmas196
+import Proofs.Derivation.DerivationSubmoduleLinearMapLe
+import Proofs.IntermediateField.IntermediateFieldValuationMvpolyLt
+import Proofs.Finset.FinsetProd2
+import Proofs.Submodule.SubmoduleLinearMap2
+import Proofs.MvPolynomial.MvpolyMatrixDet10
+import Proofs.IntermediateField.IntermediateFieldMvpolyMatrixEq12
+import Proofs.IntermediateField.IntermediateFieldDerivationSubmoduleIff
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmodule3
+import Proofs.Submodule.SubmoduleAlgHomFilterLe
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmodule
+import Proofs.IntermediateField.IntermediateFieldValuationDerivation10
+set_option autoImplicit false
+namespace aux_sym_9017.Top
+theorem aux_lem_9522 : aux_sym_9017.submoduleDef_7 := aux_sym_9017.AuxNs2488.aux_sym_7975
+theorem aux_lem_29898 : aux_sym_9017.prodDef_39 := aux_sym_9017.AuxNs3441.aux_sym_7694 aux_lem_1220 aux_lem_4010
+theorem aux_lem_11546 : aux_sym_9017.auxDef_8289 := aux_sym_9017.AuxNs2641.aux_lem_19974 aux_lem_1220 aux_lem_7810 aux_lem_4980 aux_lem_9522 aux_sym_9017.AuxNs2641.aux_sym_3015 (aux_sym_9017.IntermediateFieldMvpolyNs23.aux_sym_6939 aux_sym_9017.AuxNs5970.aux_sym_7855 (aux_sym_9017.AuxNs2488.aux_sym_3987 aux_lem_29898) aux_lem_1220 aux_lem_21053) (aux_sym_9017.AuxNs2221.aux_sym_2668 aux_lem_1220 aux_lem_21053 aux_lem_28828)
+  (aux_sym_9017.AuxNs5783.aux_sym_8712 aux_lem_18080 aux_lem_1220) (aux_sym_9017.AuxNs1789.aux_sym_10915 aux_lem_1220 aux_lem_796 aux_lem_10416 aux_lem_28828)
+theorem aux_lem_10789 : aux_sym_9017.auxDef_10128 := (aux_sym_9017.aux_sym_7871.aux_lem_17472 aux_lem_1220 aux_lem_7810 aux_lem_796 aux_lem_9522 aux_lem_6780 aux_lem_11546).1
+theorem aux_lem_24347 : aux_sym_9017.sumProdDef_18 := (aux_sym_9017.aux_sym_7871.aux_lem_17472 aux_lem_1220 aux_lem_7810 aux_lem_796 aux_lem_9522 aux_lem_6780 aux_lem_11546).2
+end aux_sym_9017.Top

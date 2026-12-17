@@ -1,0 +1,58 @@
+import Proofs.General.AuxLemmas954
+import Proofs.Matrix.MatrixTraceSubmodule10
+import Proofs.LinearMap.LinearMapMod2
+import Proofs.Finset.FinsetFinsuppSum2
+import Proofs.Submodule.SubmoduleLinearMapFinsetEq2
+import Proofs.Finset.FinsetSumMem2
+import Proofs.Submodule.SubmoduleLinearMapFinset2
+import Proofs.Submodule.SubmoduleLinearMapFinset4
+import Proofs.General.AuxLemmas947
+import Proofs.Derivation.DerivationMatrixDet32
+import Proofs.Derivation.DerivationLaurentAlgHomEqZero
+import Proofs.IntermediateField.IntermediateFieldDerivationLinearMapEq
+import Proofs.Derivation.DerivationAlgHomFinsetEq4
+import Proofs.Derivation.DerivationRingHomFinset
+import Proofs.LinearMap.LinearMapNnrealFinset
+import Proofs.Derivation.DerivationSubmoduleLinearMapEq4
+import Proofs.Derivation.DerivationAlgHomFinsetEq
+import Proofs.Matrix.MatrixSubmoduleAlgHom3
+import Proofs.Derivation.DerivationMatrixDetEq8
+import Proofs.Finset.FinsetFinsupp
+import Proofs.Derivation.DerivationSubmoduleLinearMap
+import Proofs.Derivation.DerivationAlgHomFinsetEqZero2
+import Proofs.Derivation.DerivationLinearMapRingHomEq
+import Proofs.Submodule.SubmoduleLinearMapRingHomEq
+import Proofs.LinearMap.LinearMapFinsetFinsupp
+import Proofs.Submodule.SubmoduleNnrealFinset9
+import Proofs.LinearMap.LinearMapNnreal2
+import Proofs.Finset.NnrealFinset11
+import Proofs.Valuation.ValuationAlgHomNnreal3
+import Proofs.Derivation.DerivationAlgHomNnreal3
+import Proofs.Finset.AlgHomLogNnreal
+import Proofs.Valuation.ValuationSubmoduleLinearMap3
+import Proofs.Derivation.DerivationSubmoduleNnrealEq
+import Proofs.Derivation.DerivationSubmoduleRingHomExists
+import Proofs.Submodule.SubmoduleNnrealFinset12
+import Proofs.Submodule.SubmoduleAlgHomNnreal6
+import Proofs.Matrix.MatrixSubmoduleLog
+import Proofs.Submodule.SubmoduleFinsetSum
+import Proofs.Submodule.SubmoduleLogNnreal
+import Proofs.Derivation.DerivationSubmoduleAlgHom5
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationEqZero3
+import Proofs.IntermediateField.IntermediateFieldDerivationSubmodule7
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationEqZero4
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationLt5
+import Proofs.Valuation.ValuationDerivationMatrix2
+import Proofs.General.AuxLemmas839
+
+namespace aux_sym_5167.AuxNs6291.AuxNs253
+
+theorem done : AuxNs2638 → ValuationNormNnrealStruct → AuxNs5595 → AuxNs5246 → finrankSumDef_3 → submoduleLinIndepDef_2 → auxDef_4424 → auxDef_483 →
+    auxDef_126 ∧ AuxNs6662 ∧ auxDef_10442 ∧ auxDef_13941 :=
+  aux_lem_324 aux_lem_17126 aux_lem_8486 aux_lem_32895 aux_lem_32341 aux_decl_783 aux_lem_24503 aux_lem_23426 aux_sym_4768 aux_lem_33240 aux_lem_9319 aux_lem_10099
+    aux_lem_13579 aux_lem_12068 aux_lem_11436 aux_lem_673 aux_lem_20577 aux_lem_19904 aux_sym_10121 aux_lem_11507 aux_lem_32972 aux_lem_21974
+    aux_lem_2628 aux_lem_23813 aux_lem_21544 aux_lem_30047 aux_lem_8937 aux_lem_3423 aux_lem_32260 aux_lem_27264 aux_lem_5371 aux_lem_20027
+    aux_lem_9028 aux_lem_1244 aux_lem_856 aux_lem_16069 aux_lem_7583 aux_lem_15013 aux_lem_27957 aux_lem_25612 aux_lem_3090 aux_lem_27127
+    aux_lem_24781 aux_lem_1170 aux_decl_974 aux_lem_19892
+
+end aux_sym_5167.AuxNs6291.AuxNs253

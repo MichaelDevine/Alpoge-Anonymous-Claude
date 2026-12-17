@@ -1,6 +1,6 @@
 import Statements.EffectiveMordellDefinitions
-import Proofs.CoreArithmetic.CurveHeightsCombinatoricsGraphNs350
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEq
+import Proofs.NumberField.NumberFieldMod27
+import Proofs.General.AuxLemmas663
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -8,20 +8,20 @@ set_option maxSynthPendingDepth 3
 
 noncomputable section
 
-namespace CoreArithmeticNs3082
+namespace EffectiveMordellProof
 
-theorem core_arithmetic_eq_lem_23962 : EffectiveMordell.Arithmetic.SmoothCurve.PlaneGenus ↔ _root_.Arithmetic2.SmoothCurve.PlaneGenus :=
-  forall_congr' fun G => iff_congr Iff.rfl (and_congr Iff.rfl (ArtinGaloisNs2652.model G))
+theorem aux_sym_10254 : EffectiveMordell.Arithmetic.SmoothCurve.PlaneGenus ↔ _root_.aux_sym_5167.AuxNs2369.auxDef_12600 :=
+  forall_congr' fun G => iff_congr Iff.rfl (and_congr Iff.rfl (IntermediateFieldMvpolyNs55.model G))
 
-theorem statement_type_bridge : EffectiveMordell.Statement ↔
-    ((type_of% @_root_.Arithmetic2.CurveHeights.CombinatoricsGraphNs350) ∧ (type_of% @_root_.Arithmetic2.SmoothCurve.core_arithmetic_eq_lem_23962)) :=
-  and_congr (Iff.of_eq ArtinGaloisNs2652.definitions_rfl_bridge.2.2.2.2.2.1) core_arithmetic_eq_lem_23962
+theorem aux_sym_1626 : EffectiveMordell.Statement ↔
+    ((type_of% @_root_.aux_sym_5167.AuxNs1710.aux_sym_3472) ∧ (type_of% @_root_.aux_sym_5167.AuxNs2369.aux_sym_10254)) :=
+  and_congr (Iff.of_eq IntermediateFieldMvpolyNs55.aux_eq_lem_11606.2.2.2.2.2.1) aux_sym_10254
 
-theorem conjecture_proved_entry : EffectiveMordell.Statement :=
-  statement_type_bridge.mpr ⟨_root_.Arithmetic2.CurveHeights.CombinatoricsGraphNs350, _root_.Arithmetic2.SmoothCurve.core_arithmetic_eq_lem_23962⟩
+theorem aux_sym_8590 : EffectiveMordell.Statement :=
+  aux_sym_1626.mpr ⟨_root_.aux_sym_5167.AuxNs1710.aux_sym_3472, _root_.aux_sym_5167.AuxNs2369.aux_sym_10254⟩
 
-theorem row : EffectiveMordell.JointStatement := ArtinGaloisNs2652.row conjecture_proved_entry
+theorem row : EffectiveMordell.JointStatement := IntermediateFieldMvpolyNs55.row aux_sym_8590
 
-end CoreArithmeticNs3082
+end EffectiveMordellProof
 
 end

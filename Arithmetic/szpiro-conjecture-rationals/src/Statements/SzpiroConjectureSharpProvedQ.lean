@@ -1,59 +1,59 @@
 import Statements.SzpiroConjectureSharp
-import Proofs.AbelianHeights.PolynomialRingsNs22AbelianHeightsEq
+import Proofs.Weierstrass.WeierstrassLog
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
 
 set_option smartUnfolding false in
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_7644 : @SzpiroConjectureSharp.AbcStatement.tower = @_root_.AbcStatement.tower := rfl
+theorem AuxNs2756.aux_eq_lem_4942 : @SzpiroConjectureSharp.AbcStatement.tower = @_root_.aux_sym_4157.aux_sym_8097 := rfl
 
-theorem CoreArithmeticNs1588.definitions_rfl_bridge :
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasCoefficientOrders = @_root_.Corollaries.ConductorCount.HasCoefficientOrders ∧
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasCuspAtOrigin = @_root_.Corollaries.ConductorCount.HasCuspAtOrigin ∧
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.cubicDisc = @_root_.Corollaries.ConductorCount.cubicDisc ∧
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasStarOrders = @_root_.Corollaries.ConductorCount.HasStarOrders ∧
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.SatisfiesStarCondition = @_root_.Corollaries.ConductorCount.SatisfiesStarCondition ∧
-    @SzpiroConjectureSharp.Corollaries.ConductorCount.IsModelOf = @_root_.Corollaries.ConductorCount.IsModelOf :=
+theorem AuxNs2756.aux_eq_lem_11606 :
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasCoefficientOrders = @_root_.AuxNs3019.AuxNs531.AuxNs631 ∧
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasCuspAtOrigin = @_root_.AuxNs3019.AuxNs531.HasCuspAtOriginInternal ∧
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.cubicDisc = @_root_.AuxNs3019.AuxNs531.aux_sym_4929 ∧
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.HasStarOrders = @_root_.AuxNs3019.AuxNs531.HasStarOrdersInternal ∧
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.SatisfiesStarCondition = @_root_.AuxNs3019.AuxNs531.SatisfiesStarConditionInternal ∧
+    @SzpiroConjectureSharp.Corollaries.ConductorCount.IsModelOf = @_root_.AuxNs3019.AuxNs531.IsModelOfInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem CoreArithmeticNs1588.abelian_heights_eq_lem_904 : @SzpiroConjectureSharp.Corollaries.twoCubic = @_root_.Corollaries.twoCubic := rfl
+theorem AuxNs2756.aux_eq_lem_4627 : @SzpiroConjectureSharp.Corollaries.twoCubic = @_root_.AuxNs3019.aux_sym_6085 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_14096 : @SzpiroConjectureSharp.Corollaries.curveArea = @_root_.Corollaries.curveArea := rfl
+theorem AuxNs2756.curveArea_eq : @SzpiroConjectureSharp.Corollaries.curveArea = @_root_.AuxNs3019.curveArea_2 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_5496 : @SzpiroConjectureSharp.Corollaries.faltingsHeightInt = @_root_.Corollaries.faltingsHeightInt := rfl
+theorem AuxNs2756.faltingsHeightInt_eq : @SzpiroConjectureSharp.Corollaries.faltingsHeightInt = @_root_.AuxNs3019.faltingsHeightIntInternal := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_25484 : @SzpiroConjectureSharp.Corollaries.nonsingularPoints = @_root_.Corollaries.nonsingularPoints := rfl
+theorem AuxNs2756.nonsingularPoints_eq : @SzpiroConjectureSharp.Corollaries.nonsingularPoints = @_root_.AuxNs3019.nonsingularPoints_2 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_24640 : @SzpiroConjectureSharp.Corollaries.localIndex = @_root_.Corollaries.localIndex := rfl
+theorem AuxNs2756.localIndex_eq : @SzpiroConjectureSharp.Corollaries.localIndex = @_root_.AuxNs3019.auxDef_1900 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_7952 : @SzpiroConjectureSharp.Corollaries.tamagawaProduct = @_root_.Corollaries.tamagawaProduct := rfl
+theorem AuxNs2756.tamagawaProduct_eq : @SzpiroConjectureSharp.Corollaries.tamagawaProduct = @_root_.AuxNs3019.tamagawaProduct_2 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_1554 : @SzpiroConjectureSharp.Corollaries.IsGloballyMinimal = @_root_.Corollaries.IsGloballyMinimal := rfl
+theorem AuxNs2756.aux_eq_lem_1116 : @SzpiroConjectureSharp.Corollaries.IsGloballyMinimal = @_root_.AuxNs3019.IsGloballyMinimalInternal := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_4662 : @SzpiroConjectureSharp.Corollaries.sizeRoot = @_root_.Corollaries.sizeRoot := rfl
+theorem AuxNs2756.aux_eq_lem_3158 : @SzpiroConjectureSharp.Corollaries.sizeRoot = @_root_.AuxNs3019.aux_sym_7981 := rfl
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_10216 : @SzpiroConjectureSharp.Arithmetic.ExplicitConstantsForm.integerConstant = @_root_.Arithmetic2.ExplicitConstantsForm.integerConstant := by
+theorem AuxNs2756.aux_eq_lem_6567 : @SzpiroConjectureSharp.Arithmetic.ExplicitConstantsForm.integerConstant = @_root_.aux_sym_5167.AuxNs2861.integerConstant_2 := by
   funext n
-  unfold SzpiroConjectureSharp.Arithmetic.ExplicitConstantsForm.integerConstant _root_.Arithmetic2.ExplicitConstantsForm.integerConstant
-  rw [CoreArithmeticNs1588.core_arithmetic_eq_lem_7644]
+  unfold SzpiroConjectureSharp.Arithmetic.ExplicitConstantsForm.integerConstant _root_.aux_sym_5167.AuxNs2861.integerConstant_2
+  rw [AuxNs2756.aux_eq_lem_4942]
 
-theorem CoreArithmeticNs1588.abs_eq_lem_560 : @SzpiroConjectureSharp.Corollaries.ConductorCount.oggValues = @_root_.Corollaries.ConductorCount.oggValues := by
+theorem AuxNs2756.aux_eq_lem_5766 : @SzpiroConjectureSharp.Corollaries.ConductorCount.oggValues = @_root_.AuxNs3019.AuxNs531.oggValues_2 := by
   funext p _ E
   ext f
   constructor
   · rintro ⟨W, κ, h1, h2, h3⟩
     rcases κ with n | _ | _ | _ | n | _ | _ | _
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_2236 n, h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_5436, h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_5670, h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_2224, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_4 n, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_8, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_9, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_3, h1, h2, h3⟩
     · cases n with
-      | zero => exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_2836 0, h1, h2, h3⟩
-      | succ n => exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_2836 (n + 1), h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_1134, h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_1782, h1, h2, h3⟩
-    · exact ⟨W, _root_.Corollaries.ConductorCount.AbelianHeightsNs354.val_fld_6626, h1, h2, h3⟩
+      | zero => exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_5 0, h1, h2, h3⟩
+      | succ n => exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_5 (n + 1), h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_2, h1, h2, h3⟩
+    · exact ⟨W, _root_.AuxNs3019.AuxNs531.KodairaSymbolInternal.ctor_10, h1, h2, h3⟩
   · rintro ⟨W, κ, h1, h2, h3⟩
     rcases κ with n | _ | _ | _ | n | _ | _ | _
     · exact ⟨W, SzpiroConjectureSharp.Corollaries.ConductorCount.KodairaSymbol.typeI n, h1, h2, h3⟩
@@ -67,26 +67,26 @@ theorem CoreArithmeticNs1588.abs_eq_lem_560 : @SzpiroConjectureSharp.Corollaries
     · exact ⟨W, SzpiroConjectureSharp.Corollaries.ConductorCount.KodairaSymbol.typeIIIStar, h1, h2, h3⟩
     · exact ⟨W, SzpiroConjectureSharp.Corollaries.ConductorCount.KodairaSymbol.typeIIStar, h1, h2, h3⟩
 
-theorem CoreArithmeticNs1588.core_arithmetic_eq_lem_7336 : @SzpiroConjectureSharp.Corollaries.ConductorCount.conductorExponent = @_root_.Corollaries.ConductorCount.conductorExponent := by
+theorem AuxNs2756.aux_lem_9443 : @SzpiroConjectureSharp.Corollaries.ConductorCount.conductorExponent = @_root_.AuxNs3019.AuxNs531.conductorExponentInternal := by
   funext p _ E
-  unfold SzpiroConjectureSharp.Corollaries.ConductorCount.conductorExponent _root_.Corollaries.ConductorCount.conductorExponent
-  rw [CoreArithmeticNs1588.abs_eq_lem_560]
+  unfold SzpiroConjectureSharp.Corollaries.ConductorCount.conductorExponent _root_.AuxNs3019.AuxNs531.conductorExponentInternal
+  rw [AuxNs2756.aux_eq_lem_5766]
 
-theorem CoreArithmeticNs1588.abs_eq_lem_1124 : @SzpiroConjectureSharp.Corollaries.ConductorCount.conductor = @_root_.Corollaries.ConductorCount.conductor_2 := by
+theorem AuxNs2756.aux_eq_lem_12090 : @SzpiroConjectureSharp.Corollaries.ConductorCount.conductor = @_root_.AuxNs3019.AuxNs531.aux_decl_261 := by
   funext E
-  unfold SzpiroConjectureSharp.Corollaries.ConductorCount.conductor _root_.Corollaries.ConductorCount.conductor_2
+  unfold SzpiroConjectureSharp.Corollaries.ConductorCount.conductor _root_.AuxNs3019.AuxNs531.aux_decl_261
   first
-    | (rw [CoreArithmeticNs1588.core_arithmetic_eq_lem_7336]; done)
-    | (rw [CoreArithmeticNs1588.core_arithmetic_eq_lem_7336]; rfl)
+    | (rw [AuxNs2756.aux_lem_9443]; done)
+    | (rw [AuxNs2756.aux_lem_9443]; rfl)
 
-theorem CoreArithmeticNs1588.statement_type_bridge : SzpiroConjectureSharp.OverRationals =
-    (type_of% @Arithmetic2.CoreArithmeticNs202.PolynomialRingsNs22.abelian_heights_le_of_abs_lem_2) := by
+theorem AuxNs2756.aux_sym_1626 : SzpiroConjectureSharp.OverRationals =
+    (type_of% @aux_sym_5167.AuxNs404.AuxNs88.szpiro_over_rationals) := by
   unfold SzpiroConjectureSharp.OverRationals
   first
-    | (rw [CoreArithmeticNs1588.abs_eq_lem_1124, CoreArithmeticNs1588.core_arithmetic_eq_lem_10216, CoreArithmeticNs1588.core_arithmetic_eq_lem_4662, CoreArithmeticNs1588.core_arithmetic_eq_lem_1554,
-        CoreArithmeticNs1588.core_arithmetic_eq_lem_5496, CoreArithmeticNs1588.core_arithmetic_eq_lem_7952]; done)
-    | (rw [CoreArithmeticNs1588.abs_eq_lem_1124, CoreArithmeticNs1588.core_arithmetic_eq_lem_10216, CoreArithmeticNs1588.core_arithmetic_eq_lem_4662, CoreArithmeticNs1588.core_arithmetic_eq_lem_1554,
-        CoreArithmeticNs1588.core_arithmetic_eq_lem_5496, CoreArithmeticNs1588.core_arithmetic_eq_lem_7952]; rfl)
+    | (rw [AuxNs2756.aux_eq_lem_12090, AuxNs2756.aux_eq_lem_6567, AuxNs2756.aux_eq_lem_3158, AuxNs2756.aux_eq_lem_1116,
+        AuxNs2756.faltingsHeightInt_eq, AuxNs2756.tamagawaProduct_eq]; done)
+    | (rw [AuxNs2756.aux_eq_lem_12090, AuxNs2756.aux_eq_lem_6567, AuxNs2756.aux_eq_lem_3158, AuxNs2756.aux_eq_lem_1116,
+        AuxNs2756.faltingsHeightInt_eq, AuxNs2756.tamagawaProduct_eq]; rfl)
 
-theorem CoreArithmeticNs1588.conjecture_proved_entry : SzpiroConjectureSharp.OverRationals :=
-  CoreArithmeticNs1588.statement_type_bridge.mpr @Arithmetic2.CoreArithmeticNs202.PolynomialRingsNs22.abelian_heights_le_of_abs_lem_2
+theorem AuxNs2756.aux_sym_8590 : SzpiroConjectureSharp.OverRationals :=
+  AuxNs2756.aux_sym_1626.mpr @aux_sym_5167.AuxNs404.AuxNs88.szpiro_over_rationals

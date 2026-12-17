@@ -1,0 +1,212 @@
+module
+public import Proofs.Derivation.DerivationMvpolyAlgHomEq5
+public import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace69
+public import Mathlib.RingTheory.Nullstellensatz
+
+@[expose] public section
+
+noncomputable section
+namespace AuxNs3019.AuxNs3294
+namespace AuxNs5230
+open MvPolynomial AuxNs3590
+variable {k : Type} [Field k] {r : ℕ} {ι : Type} {ρ : ι → MvPolynomial (Fin (r + 1)) k} {ω : AuxNs3590 ρ}
+
+private theorem aeval_eq_of_mvpoly_lem_114 {R S σ : Type} [CommSemiring R] [CommSemiring S] [Algebra R S]
+    [Fintype σ] {p : MvPolynomial σ R} {e : ℕ} (hp : p.IsHomogeneous e) (u : S) (x : σ → S) :
+    aeval (u • x) p = u ^ e * aeval x p := by
+  classical
+  simp only [aeval_eq_eval₂Hom, coe_eval₂Hom, eval₂_eq', Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  have aux_sym_8921 : ∑ i, d i = e := by
+    have := hp (mem_support_iff.mp hd)
+    simpa [Finsupp.weight_apply, Finsupp.sum_fintype] using this
+  simp only [Pi.smul_apply, smul_eq_mul, mul_pow, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, aux_sym_8921]
+  ring
+
+private theorem aeval_eq_of_mvpoly_alg_hom_lem_5 {σ R A B : Type} [CommSemiring R] [CommSemiring A] [CommSemiring B]
+    [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) (x : σ → A) (p : MvPolynomial σ R) :
+    aeval (fun l => f (x l)) p = f (aeval x p) := by
+  rw [← AlgHom.comp_apply, comp_aeval]
+
+private theorem aeval_of_mvpoly_lem_41 {E T : Type} [Field E] [Algebra k E] [CommRing T] [Algebra k T] [Algebra E T]
+    [IsScalarTower k E T] (t : Fin (r + 1) → T) (c : Fin (r + 1) → E)
+    (p : MvPolynomial (Fin (r + 1) ⊕ Fin (r + 1)) k) :
+    aeval t (aeval (Sum.elim X fun m => C (c m)) p : MvPolynomial (Fin (r + 1)) E) =
+      aeval (Sum.elim t fun m => IsScalarTower.toAlgHom k E T (c m)) p := by
+  have := aeval_eq_of_mvpoly_alg_hom_lem_5 ((aeval t).restrictScalars k : MvPolynomial (Fin (r + 1)) E →ₐ[k] T)
+    (Sum.elim X fun m => C (c m)) p
+  have h_step_55675 : (fun l => ((aeval t).restrictScalars k : MvPolynomial (Fin (r + 1)) E →ₐ[k] T)
+      (Sum.elim X (fun m => C (c m)) l)) = Sum.elim t fun m => IsScalarTower.toAlgHom k E T (c m) := by
+    funext s
+    cases s <;> simp
+  rw [h_step_55675, AlgHom.restrictScalars_apply] at this
+  exact this.symm
+
+private theorem aux_sym_8037 {R K σ : Type} [CommSemiring R] [Field K] [Algebra R K] (O : ValuationSubring K)
+    (hR : ∀ a, algebraMap R K a ∈ O) {z : σ → K} (hz : ∀ l, z l ∈ O) (p : MvPolynomial σ R) :
+    aeval z p ∈ O := by
+  induction p using MvPolynomial.induction_on with
+  | C a => simpa using hR a
+  | add p q hp hq => simpa using O.add_mem _ _ hp hq
+  | mul_X p i hp => simpa using O.mul_mem _ _ hp (hz i)
+
+def mvpolyAevalDef_82 (G : ω.AuxNs4382) {E : Type} [Field E] [Algebra k E] (Q : MvPolynomial (Fin (r + 1)) E)
+    (c : Fin (r + 1) → E) (j : Fin G.n) : MvPolynomial (Fin (r + 1)) E :=
+  bind₁ (fun l => (aeval (Sum.elim X fun m => C (c m)) (G.law j l) : MvPolynomial (Fin (r + 1)) E)) Q
+
+private theorem aeval_of_mvpoly_lem_76 (G : ω.AuxNs4382) {E T : Type} [Field E] [Algebra k E] [CommRing T]
+    [Algebra k T] [Algebra E T] [IsScalarTower k E T] (Q : MvPolynomial (Fin (r + 1)) E) (c : Fin (r + 1) → E)
+    (j : Fin G.n) (t : Fin (r + 1) → T) :
+    aeval t (mvpolyAevalDef_82 G Q c j) =
+      aeval (fun l => aeval (Sum.elim t fun m => IsScalarTower.toAlgHom k E T (c m)) (G.law j l)) Q := by
+  rw [mvpolyAevalDef_82, aeval_bind₁]
+  simp only [aeval_of_mvpoly_lem_41]
+
+private theorem sum_eq_lem_214 (G : ω.AuxNs4382) (hρ : AuxNs70 ρ) {E K : Type} [Field E] [IsAlgClosed E]
+    [Field K] [Algebra k E] [Algebra k K] [Algebra E K] [IsScalarTower k E K] {P : G.AuxStruct13 K}
+    {ξ : Fin (r + 1) → K} (hP : P.AuxNs346 ξ) {o : Fin (r + 1)} (ho : ω.Λ o = ∅) (h_step_52872 : ξ o = 1)
+    (S : G.AuxStruct13 E → Prop) (Q : MvPolynomial (Fin (r + 1)) E)
+    (h : ∀ (p : G.AuxStruct13 E) (x : Fin (r + 1) → E), P.AuxNs3351 E p → p.AuxNs346 x →
+      ∃ (s : G.AuxStruct13 E) (c : Fin (r + 1) → E) (j : Fin G.n), S s ∧ s.AuxNs346 c ∧
+        aeval (fun l => aeval (Sum.elim x c) (G.law j l)) Q ≠ 0) :
+    ∃ (n : ℕ) (b : Fin n → MvPolynomial (Fin (r + 1)) E) (s : Fin n → G.AuxStruct13 E) (c : Fin n → Fin (r + 1) → E)
+      (j : Fin n → Fin G.n), (∀ i, S (s i) ∧ (s i).AuxNs346 (c i)) ∧
+      ∑ i, aeval ξ (b i) * aeval (fun l => aeval (Sum.elim ξ fun m => IsScalarTower.toAlgHom k E K (c i m))
+        (G.law (j i) l)) Q = 1 := by
+  classical
+  let F : {t : G.AuxStruct13 E × (Fin (r + 1) → E) × Fin G.n // S t.1 ∧ t.1.AuxNs346 t.2.1} →
+      MvPolynomial (Fin (r + 1)) E := fun t => mvpolyAevalDef_82 G Q t.1.2.1 t.1.2.2
+  have htop : RingHom.ker (aeval ξ : MvPolynomial (Fin (r + 1)) E →ₐ[E] K) ⊔ Ideal.span (Set.range F) = ⊤ := by
+    by_contra aux_sym_8036
+    obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ aux_sym_8036
+    obtain ⟨x, rfl⟩ := isMaximal_iff_eq_vanishingIdeal_singleton.1 hM
+    have hx : ∀ q : MvPolynomial (Fin (r + 1)) E, aeval ξ q = 0 → aeval x q = 0 := fun q hq =>
+      (mem_vanishingIdeal_singleton_iff x q).1 (hle (Ideal.mem_sup_left (RingHom.mem_ker.2 hq)))
+    have hxo : x o = 1 := by
+      have := hx (X o - 1) (by simp [h_step_52872])
+      simpa [sub_eq_zero] using this
+    have h_step_55536 : ∀ i, aeval x (ρ i) = 0 := fun i => by
+      have := hx (map (algebraMap k E) (ρ i))
+        (by rw [aeval_map_algebraMap]; exact AuxStruct13.AuxNs346.aeval_lem_2 hρ hP i)
+      rwa [aeval_map_algebraMap] at this
+    obtain ⟨p, hp⟩ := AuxStruct13.aux_sym_4080 (ω := ω) hρ h_step_55536 ⟨o, ho, by rw [hxo]; exact one_ne_zero⟩
+    obtain ⟨s, c, j, hs, hc, hQ⟩ := h p x ((AuxStruct13.mvpoly_aeval_iff_lem_9 hP hp h_step_52872 hxo).2 hx) hp
+    apply hQ
+    have hmem : F ⟨(s, c, j), hs, hc⟩ ∈ vanishingIdeal E {x} :=
+      hle (Ideal.mem_sup_right (Ideal.subset_span ⟨_, rfl⟩))
+    rw [mem_vanishingIdeal_singleton_iff, aeval_of_mvpoly_lem_76] at hmem
+    simpa using hmem
+  have h1 : (1 : MvPolynomial (Fin (r + 1)) E) ∈
+      RingHom.ker (aeval ξ : MvPolynomial (Fin (r + 1)) E →ₐ[E] K) ⊔ Ideal.span (Set.range F) := by
+    rw [htop]
+    exact Submodule.mem_top
+  obtain ⟨a, ha, z, hz, h_step_48051⟩ := Submodule.mem_sup.1 h1
+  obtain ⟨n, f, g, rfl⟩ := Submodule.mem_span_set'.1 hz
+  choose t ht using fun i => (g i).2
+  refine ⟨n, f, fun i => (t i).1.1, fun i => (t i).1.2.1, fun i => (t i).1.2.2, fun i => (t i).2, ?_⟩
+  have := congrArg (aeval ξ) h_step_48051
+  rw [map_add, RingHom.mem_ker.1 ha, zero_add, map_sum, map_one] at this
+  rw [← this]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [smul_eq_mul, map_mul, ← ht i, aeval_of_mvpoly_lem_76]
+
+private theorem alg_hom_list_ne_zero_of_mvpoly_lem_2 (G : ω.AuxNs4382) (hρ : AuxNs70 ρ) {E K : Type} [Field E] [IsAlgClosed E]
+    [Field K] [Algebra k E] [Algebra k K] [Algebra E K] [IsScalarTower k E K] {P : G.AuxStruct13 K}
+    {ξ : Fin (r + 1) → K} (hP : P.AuxNs346 ξ) {o : Fin (r + 1)} (ho : ω.Λ o = ∅) (h_step_52872 : ξ o ≠ 0)
+    (S : G.AuxStruct13 E → Prop) (Q : MvPolynomial (Fin (r + 1)) E) {e : ℕ} (hQ : Q.IsHomogeneous e) (he : 0 < e)
+    (h : ∀ (p : G.AuxStruct13 E) (x : Fin (r + 1) → E), P.AuxNs3351 E p → p.AuxNs346 x →
+      ∃ (s : G.AuxStruct13 E) (c : Fin (r + 1) → E) (j : Fin G.n), S s ∧ s.AuxNs346 c ∧
+        aeval (fun l => aeval (Sum.elim x c) (G.law j l)) Q ≠ 0) :
+    ∃ aux_sym_899 : List (G.AuxStruct13 E × (Fin (r + 1) → K)),
+      (∀ t ∈ aux_sym_899, S t.1 ∧ (P - G.map hρ (IsScalarTower.toAlgHom k E K) t.1).AuxNs346 t.2 ∧ aeval t.2 Q ≠ 0) ∧
+      ∀ O : ValuationSubring K, (∀ c, algebraMap E K c ∈ O) → (∀ l, ξ l / ξ o ∈ O) →
+        ∃ t ∈ aux_sym_899, (∀ l, t.2 l ∈ O) ∧ (aeval t.2 Q)⁻¹ ∈ O := by
+  classical
+  obtain ⟨aux_sym_444, hP', h_step_3832, h_step_38388⟩ : ∃ aux_sym_444 : Fin (r + 1) → K, P.AuxNs346 aux_sym_444 ∧ aux_sym_444 o = 1 ∧ ∀ l, aux_sym_444 l = ξ l / ξ o :=
+    ⟨(ξ o)⁻¹ • ξ, hP.smul (inv_ne_zero h_step_52872), by simp [h_step_52872], fun l => by simp [div_eq_inv_mul]⟩
+  obtain ⟨n, b, s, c, j, aux_sym_9897, hsum⟩ := sum_eq_lem_214 G hρ hP' ho h_step_3832 S Q h
+  obtain ⟨y, hy⟩ : ∃ y : Fin n → Fin (r + 1) → K, ∀ i, y i =
+      fun l => aeval (Sum.elim aux_sym_444 fun m => IsScalarTower.toAlgHom k E K (c i m)) (G.law (j i) l) :=
+    ⟨_, fun _ => rfl⟩
+  simp only [← hy] at hsum
+  have hmem : ∀ i, aeval (y i) Q ≠ 0 → (s i, y i) ∈
+      (List.ofFn fun i => (s i, y i)).filter fun t => aeval t.2 Q ≠ 0 := fun i h0 =>
+    List.mem_filter.2 ⟨List.mem_ofFn.2 ⟨i, rfl⟩, by simpa using h0⟩
+  refine ⟨(List.ofFn fun i => (s i, y i)).filter fun t => aeval t.2 Q ≠ 0, ?_, ?_⟩
+  · intro t ht
+    obtain ⟨hti, h_step_40429⟩ := List.mem_filter.1 ht
+    obtain ⟨i, rfl⟩ := List.mem_ofFn.1 hti
+    have hQi : aeval (y i) Q ≠ 0 := by simpa using h_step_40429
+    refine ⟨(aux_sym_9897 i).1, ?_, hQi⟩
+    obtain ⟨l, hl⟩ : ∃ l, y i l ≠ 0 := by
+      by_contra aux_sym_3246
+      push_neg at aux_sym_3246
+      apply hQi
+      have hy0 : y i = (0 : K) • y i := by
+        funext l
+        simp [aux_sym_3246 l]
+      rw [hy0, aeval_eq_of_mvpoly_lem_114 hQ, zero_pow he.ne', zero_mul]
+    have aux_sym_5060 := AuxNs4382.aux_lem_17408 G hρ (IsScalarTower.toAlgHom k E K) (aux_sym_9897 i).2
+    rw [hy i] at hl ⊢
+    exact G.sound K P _ aux_sym_444 _ hP' aux_sym_5060 (j i) l hl
+  · intro O hO h_step_28739
+    have h_step_14438 : ∀ a : k, algebraMap k K a ∈ O := fun a => by
+      rw [IsScalarTower.algebraMap_apply k E K]
+      exact hO _
+    have h_step_33697 : ∀ i l, y i l ∈ O := fun i l => by
+      rw [hy i]
+      refine aux_sym_8037 O h_step_14438 (fun m => ?_) _
+      cases m with
+      | inl m => simpa [h_step_38388] using h_step_28739 m
+      | inr m => simpa using hO (c i m)
+    have hbO : ∀ i, aeval aux_sym_444 (b i) ∈ O := fun i =>
+      aux_sym_8037 O hO (fun l => by simpa [h_step_38388] using h_step_28739 l) _
+    have h_step_54020 : ∀ i, aeval (y i) Q ∈ O := fun i => aux_sym_8037 O hO (h_step_33697 i) _
+    by_contra hno
+    push_neg at hno
+    have hlt : ∀ i, O.valuation (aeval (y i) Q) < 1 := by
+      intro i
+      by_cases h0 : aeval (y i) Q = 0
+      · rw [h0, map_zero]
+        exact zero_lt_one
+      · have hnot := hno (s i, y i) (hmem i h0) (h_step_33697 i)
+        refine lt_of_le_of_ne ((O.valuation_le_one_iff _).2 (h_step_54020 i)) fun h1 => hnot ?_
+        rw [← O.valuation_le_one_iff, map_inv₀, h1, inv_one]
+    have aux_sym_6589 := congrArg O.valuation hsum
+    rw [map_one] at aux_sym_6589
+    refine (ne_of_lt ?_) aux_sym_6589
+    refine O.valuation.map_sum_lt one_ne_zero fun i _ => ?_
+    rw [map_mul]
+    exact lt_of_le_of_lt (mul_le_of_le_one_left' ((O.valuation_le_one_iff _).2 (hbO i))) (hlt i)
+
+theorem aux_lem_19667 (G : ω.AuxNs4382) (hρ : AuxNs70 ρ) {E K : Type} [Field E] [IsAlgClosed E] [Field K]
+    [Algebra k E] [Algebra k K] [Algebra E K] [IsScalarTower k E K] {P : G.AuxStruct13 K} {ξ : Fin (r + 1) → K}
+    (hP : P.AuxNs346 ξ) (S : G.AuxStruct13 E → Prop) (Q : MvPolynomial (Fin (r + 1)) E) {e : ℕ} (hQ : Q.IsHomogeneous e)
+    (he : 0 < e)
+    (h : ∀ (p : G.AuxStruct13 E) (x : Fin (r + 1) → E), P.AuxNs3351 E p → p.AuxNs346 x →
+      ∃ (s : G.AuxStruct13 E) (c : Fin (r + 1) → E) (j : Fin G.n), S s ∧ s.AuxNs346 c ∧
+        aeval (fun l => aeval (Sum.elim x c) (G.law j l)) Q ≠ 0) :
+    ∃ aux_sym_899 : List (G.AuxStruct13 E × (Fin (r + 1) → K)),
+      (∀ t ∈ aux_sym_899, S t.1 ∧ (P - G.map hρ (IsScalarTower.toAlgHom k E K) t.1).AuxNs346 t.2 ∧ aeval t.2 Q ≠ 0) ∧
+      ∀ O : ValuationSubring K, (∀ c, algebraMap E K c ∈ O) → AuxNs5239 ω.Λ O ξ →
+        ∃ t ∈ aux_sym_899, (∀ l, t.2 l ∈ O) ∧ (aeval t.2 Q)⁻¹ ∈ O := by
+  classical
+  have key : ∀ o : Fin (r + 1), ∃ aux_sym_899 : List (G.AuxStruct13 E × (Fin (r + 1) → K)),
+      (∀ t ∈ aux_sym_899, S t.1 ∧ (P - G.map hρ (IsScalarTower.toAlgHom k E K) t.1).AuxNs346 t.2 ∧ aeval t.2 Q ≠ 0) ∧
+      (ω.Λ o = ∅ → ξ o ≠ 0 → ∀ O : ValuationSubring K, (∀ c, algebraMap E K c ∈ O) → (∀ l, ξ l / ξ o ∈ O) →
+        ∃ t ∈ aux_sym_899, (∀ l, t.2 l ∈ O) ∧ (aeval t.2 Q)⁻¹ ∈ O) := by
+    intro o
+    by_cases ho : ω.Λ o = ∅ ∧ ξ o ≠ 0
+    · obtain ⟨aux_sym_899, h1, h2⟩ := alg_hom_list_ne_zero_of_mvpoly_lem_2 G hρ hP ho.1 ho.2 S Q hQ he h
+      exact ⟨aux_sym_899, h1, fun _ _ => h2⟩
+    · exact ⟨[], by simp, fun h1 h2 => (ho ⟨h1, h2⟩).elim⟩
+  choose aux_sym_899 h_step_3799 using key
+  refine ⟨(List.finRange (r + 1)).flatMap aux_sym_899, fun t ht => ?_, fun O hO hI => ?_⟩
+  · obtain ⟨o, -, hto⟩ := List.mem_flatMap.1 ht
+    exact (h_step_3799 o).1 t hto
+  · obtain ⟨o, ho, h_step_52872, hl⟩ := hI
+    obtain ⟨t, ht, h_step_38711⟩ := (h_step_3799 o).2 ho h_step_52872 O hO hl
+    exact ⟨t, List.mem_flatMap.2 ⟨o, List.mem_finRange o, ht⟩, h_step_38711⟩
+
+end AuxNs5230
+end AuxNs3019.AuxNs3294

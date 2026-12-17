@@ -1,0 +1,37 @@
+import Proofs.NumberField.NumberFieldPlaceNormEq
+import Proofs.NumberField.NumberFieldPlaceFinrankEq34
+import Proofs.NumberField.NumberFieldPlaceFinrankLe67
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe6
+import Proofs.MvPolynomial.MvpolyRingHomAevalEq
+import Proofs.MvPolynomial.MvpolyEq
+import Proofs.NumberField.NumberFieldMvpolyExpEqZero
+import Proofs.MvPolynomial.MvpolyPolyRingHomEq4
+import Proofs.MvPolynomial.MvpolyPolyFinsetEq3
+import Proofs.NumberField.NumberFieldPolyMatrix6
+import Proofs.NumberField.NumberFieldPlaceFinrankLe66
+import Proofs.NumberField.NumberFieldMvpolyFinrank38
+import Proofs.NumberField.NumberFieldMvpolyFinsetEq
+import Proofs.NumberField.NumberFieldValuationMvpolyLe2
+import Proofs.NumberField.NumberFieldMvpolyExpMem
+import Proofs.NumberField.NumberFieldPlaceMvpolyEq31
+import Proofs.NumberField.NumberFieldMvpolyPolyEq8
+import Proofs.NumberField.NumberFieldMvpolyAlgHom22
+import Proofs.NumberField.NumberFieldMvpolyMatrixEq30
+import Proofs.NumberField.NumberFieldPlaceMvpolyEq17
+import Proofs.NumberField.NumberFieldMvpolyFinrankLe55
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe62
+import Proofs.NumberField.NumberFieldMvpolyFinrankLe53
+import Proofs.NumberField.NumberFieldMvpolyFinrank112
+import Proofs.NumberField.NumberFieldPlaceFinrankLe33
+
+namespace aux_sym_5167.AuxNs477
+open aux_sym_5167.F
+
+theorem aux_lem_26390 : numberFieldFinrankDef_95 auxDef_4765 :=
+  aux_lem_19856 (aux_lem_6374 aux_lem_23573 (aux_lem_22450 aux_lem_19110))
+    (aux_lem_29067 (aux_lem_22450 aux_lem_19110)) aux_lem_7622 aux_lem_23338 (aux_lem_21898 aux_lem_23338) aux_decl_885
+    (aux_lem_12696 aux_lem_8237 aux_lem_29395 aux_lem_9778) aux_lem_17072 (aux_lem_9005 aux_lem_23338)
+    (aux_lem_32292 aux_lem_23573 aux_lem_7820) aux_lem_29137 aux_lem_8328 aux_lem_8537 aux_lem_32953
+    aux_lem_6099 aux_lem_1254 aux_lem_4451 aux_lem_32347 aux_lem_2942
+
+end aux_sym_5167.AuxNs477

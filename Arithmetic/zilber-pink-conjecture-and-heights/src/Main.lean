@@ -1,8 +1,8 @@
-import Proofs.CoreArithmetic.PlacedTensorLiouvilleCoreArithmeticEqPart31
+import Proofs.General.AuxLemmas1591
 
 open UniqueFactorizationMonoid
 
-theorem coprime_le_lem_16 :
+theorem coprime_le_lem_6 :
     ∀ ε : ℝ, 0 < ε → ∃ K : ℝ, ∀ a b c : ℕ, 0 < a → 0 < b → a + b = c → Nat.Coprime a b →
       (c : ℝ) ≤ K * (radical (a * b * c) : ℕ) ^ (1 + ε) :=
-  PlacedTensorLiouville.core_arithmetic_eq_lem_22806
+  aux_sym_4249.aux_lem_29483

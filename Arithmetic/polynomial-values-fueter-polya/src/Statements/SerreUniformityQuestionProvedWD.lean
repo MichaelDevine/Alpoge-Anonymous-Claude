@@ -1,13 +1,13 @@
 import Statements.SerreUniformityQuestion
-import Proofs.CoreArithmetic.CoreArithmetic3060
+import Proofs.General.AuxLemmas1244
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
 
-theorem CoreArithmeticNs408.definitions_rfl_bridge : @SerreUniformityQuestion.SerreUniformityRatAbove = @_root_.SerreUniformityRatAbove := rfl
+theorem AuxNs772.aux_eq_lem_11606 : @SerreUniformityQuestion.SerreUniformityRatAbove = @_root_.SerreUniformityRatAboveInternal := rfl
 
-theorem CoreArithmeticNs408.statement_type_bridge : SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) = (type_of% @core_arithmetic_eq_lem_11616) :=
-  congrFun CoreArithmeticNs408.definitions_rfl_bridge (2 ^ 2 ^ 161)
+theorem AuxNs772.aux_sym_1626 : SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) = (type_of% @serreUniformityRatAbove) :=
+  congrFun AuxNs772.aux_eq_lem_11606 (2 ^ 2 ^ 161)
 
-theorem CoreArithmeticNs408.conjecture_proved_entry : SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) := CoreArithmeticNs408.statement_type_bridge.mpr @core_arithmetic_eq_lem_11616
+theorem AuxNs772.aux_sym_8590 : SerreUniformityQuestion.SerreUniformityRatAbove (2 ^ 2 ^ 161) := AuxNs772.aux_sym_1626.mpr @serreUniformityRatAbove

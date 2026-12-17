@@ -1,13 +1,13 @@
 import Statements.EffectiveRoth
-import Proofs.PolynomialRings.RothTheoremRothExplicitThreshold
+import Proofs.Polynomial.PolyLogCoeff2
 
-theorem CoreArithmeticNs1472.definitions_rfl_bridge :
-    @EffectiveRoth.ExplicitBounds.RothTheorem.rothExplicitThreshold = @_root_.ExplicitBounds.RothTheorem.rothExplicitThreshold :=
+theorem AuxNs2551.aux_eq_lem_11606 :
+    @EffectiveRoth.ExplicitBounds.RothTheorem.rothExplicitThreshold = @_root_.aux_sym_4781.AuxNs6450.rothExplicitThresholdInternal :=
   rfl
 
-theorem CoreArithmeticNs1472.statement_type_bridge :
-    EffectiveRoth.Statement = (type_of% @ExplicitBounds.RothTheorem.abs_lt_of_poly_log_lem) :=
+theorem AuxNs2551.aux_sym_1626 :
+    EffectiveRoth.Statement = (type_of% @aux_sym_4781.AuxNs6450.effectiveRoth) :=
   rfl
 
-theorem CoreArithmeticNs1472.conjecture_proved_entry : EffectiveRoth.Statement :=
-  @ExplicitBounds.RothTheorem.abs_lt_of_poly_log_lem
+theorem AuxNs2551.aux_sym_8590 : EffectiveRoth.Statement :=
+  @aux_sym_4781.AuxNs6450.effectiveRoth

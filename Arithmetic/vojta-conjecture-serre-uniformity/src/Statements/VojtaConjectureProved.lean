@@ -1,5 +1,5 @@
 import Statements.VojtaConjectureDefinitions
-import Proofs.WittSubspace.TowerBoundsPolynomialRingsMvpoly
+import Proofs.NumberField.NumberFieldPlaceMvpoly112
 
-theorem CoreArithmeticNs3808.conjecture_proved_entry : VojtaConjecture.Statement :=
-  SchemesCurvesNs864.iff.mpr ⟨Arithmetic2.TowerBounds.witt_subspace_eq_lem_2492, Arithmetic2.TowerBounds.witt_subspace_eq_lem_1210⟩
+theorem AuxNs6567.aux_sym_8590 : VojtaConjecture.Statement :=
+  NumberFieldNormNs4.iff.mpr ⟨aux_sym_5167.AuxNs1827.vojtaExplicitInternal, aux_sym_5167.AuxNs1827.vojtaBothDegreesInternal⟩

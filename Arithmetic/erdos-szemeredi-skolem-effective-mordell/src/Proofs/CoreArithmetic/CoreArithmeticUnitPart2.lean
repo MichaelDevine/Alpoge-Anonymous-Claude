@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart24
-import Proofs.PolynomialRings.AbelianHeightsSumMatrix4
-import Proofs.PolynomialRings.AbelianHeightsMatrix878
-import Proofs.MatrixLinear.AbelianHeightsMatrixMatrix128
-import Proofs.MatrixLinear.AbelianHeightsMvpolyPolyMatrix
-import Proofs.WittSubspace.AbelianHeightsWittSubspace512
-import Proofs.CoreArithmetic.AbelianHeightsMatrixExistsPred238
-import Proofs.WittSubspace.AbelianHeightsMatrix230
-import Proofs.PolynomialRings.AbelianHeightsMvpolyPolyMatrixPart4

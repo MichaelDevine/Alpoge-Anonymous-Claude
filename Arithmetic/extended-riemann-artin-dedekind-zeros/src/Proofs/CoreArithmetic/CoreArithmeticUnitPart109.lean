@@ -1,3 +1,0 @@
-import Proofs.CoreArithmetic.AnalyticZeroFreePolynomialRingsEq
-import Proofs.CoreArithmetic.QuantitativeDegEq32
-import Proofs.CoreArithmetic.AnalyticZeroFreeCoreArithmeticEqPart11

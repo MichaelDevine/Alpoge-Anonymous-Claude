@@ -1,2 +1,0 @@
-module
-public import Proofs.MatrixLinear.FieldMatrixLinearExistsPart2

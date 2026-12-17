@@ -1,14 +1,14 @@
 import Statements.DedekindConjecture
-import Proofs.CoreArithmetic.CoreArithmeticNs2906CoreArithmeticEq
+import Proofs.DedekindZetaQuotients
 
 set_option autoImplicit false
 
-namespace ArtinGaloisNs2128
+namespace DedekindConjectureProofE
 
 section
 open NumberField IntermediateField
 
-theorem dedekind_zeta_eq_lem_2 {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] (e : A ≃+* B) (s : ℂ) :
+theorem dedekindZeta_eq_of_ringEquiv {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] (e : A ≃+* B) (s : ℂ) :
     dedekindZeta A s = dedekindZeta B s := by
   let f : 𝓞 A ≃+* 𝓞 B := RingOfIntegers.mapRingEquiv e
   have hn : ∀ I : Ideal (𝓞 A), Ideal.absNorm (I.map (f : 𝓞 A →+* 𝓞 B)) = Ideal.absNorm I := fun I => by
@@ -27,7 +27,7 @@ theorem dedekind_zeta_eq_lem_2 {A B : Type} [Field A] [NumberField A] [Field B] 
   unfold dedekindZeta
   simp only [hc]
 
-theorem artin_galois_prop_of_dedekind_zeta_galois_lem
+theorem compositum_of_galois_intermediateFields
     (H : ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (K M : IntermediateField ℚ L),
       ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 < s.re → g s * (dedekindZeta K s * dedekindZeta M s) = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s) :
     DedekindConjecture.Compositum := by
@@ -44,25 +44,25 @@ theorem artin_galois_prop_of_dedekind_zeta_galois_lem
   obtain ⟨g, hg, h⟩ := H N (restrict hK) (restrict hM)
   refine ⟨g, hg, fun s hs => ?_⟩
   have hs1 : lift (restrict hK ⊔ restrict hM) = K ⊔ M := by rw [lift_sup, lift_restrict, lift_restrict]
-  have det_eq_lem_132 : lift (restrict hK ⊓ restrict hM) = K ⊓ M := by rw [lift_inf, lift_restrict, lift_restrict]
-  rw [dedekind_zeta_eq_lem_2 (restrict_algEquiv hK).toRingEquiv s, dedekind_zeta_eq_lem_2 (restrict_algEquiv hM).toRingEquiv s,
-    ← dedekind_zeta_eq_lem_2 ((liftAlgEquiv _).trans (equivOfEq hs1)).toRingEquiv s,
-    ← dedekind_zeta_eq_lem_2 ((liftAlgEquiv _).trans (equivOfEq det_eq_lem_132)).toRingEquiv s]
+  have aux_sym_4074 : lift (restrict hK ⊓ restrict hM) = K ⊓ M := by rw [lift_inf, lift_restrict, lift_restrict]
+  rw [dedekindZeta_eq_of_ringEquiv (restrict_algEquiv hK).toRingEquiv s, dedekindZeta_eq_of_ringEquiv (restrict_algEquiv hM).toRingEquiv s,
+    ← dedekindZeta_eq_of_ringEquiv ((liftAlgEquiv _).trans (equivOfEq hs1)).toRingEquiv s,
+    ← dedekindZeta_eq_of_ringEquiv ((liftAlgEquiv _).trans (equivOfEq aux_sym_4074)).toRingEquiv s]
   exact h s hs
 
-theorem artin_galois_prop_of_dedekind_zeta_galois_lem_2
+theorem compositum_of_galois_subfields
     (H : ∀ (L : Type) [Field L] [NumberField L] [IsGalois ℚ L] (K M : Subfield L),
       ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 < s.re → g s * (dedekindZeta K s * dedekindZeta M s) = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s) :
     DedekindConjecture.Compositum := by
-  refine artin_galois_prop_of_dedekind_zeta_galois_lem fun L _ _ _ K M => ?_
+  refine compositum_of_galois_intermediateFields fun L _ _ _ K M => ?_
   obtain ⟨g, hg, h⟩ := H L K.toSubfield M.toSubfield
   refine ⟨g, hg, fun s hs => ?_⟩
   have e := h s hs
-  rw [← dedekind_zeta_eq_lem_2 (RingEquiv.subfieldCongr (sup_toSubfield K M)) s,
-    ← dedekind_zeta_eq_lem_2 (RingEquiv.subfieldCongr (inf_toSubfield K M)) s] at e
+  rw [← dedekindZeta_eq_of_ringEquiv (RingEquiv.subfieldCongr (sup_toSubfield K M)) s,
+    ← dedekindZeta_eq_of_ringEquiv (RingEquiv.subfieldCongr (inf_toSubfield K M)) s] at e
   exact e
 
-theorem artin_galois_prop_of_dedekind_zeta_diff_lem
+theorem compositum_of_complex_intermediateFields
     (H : ∀ (K M : IntermediateField ℚ ℂ) [NumberField K] [NumberField M] [NumberField ↥(K ⊔ M)]
       [NumberField ↥(K ⊓ M)],
       ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 < s.re → g s * (dedekindZeta K s * dedekindZeta M s) = dedekindZeta ↥(K ⊔ M) s * dedekindZeta ↥(K ⊓ M) s) :
@@ -70,24 +70,24 @@ theorem artin_galois_prop_of_dedekind_zeta_diff_lem
   intro K M _ _ _ _
   let φ : AlgebraicClosure ℚ →ₐ[ℚ] ℂ := IsAlgClosed.lift
   let eK := (K.equivMap φ).toRingEquiv
-  let core_arithmetic_le_lem_5014 := (M.equivMap φ).toRingEquiv
-  let coreArithmeticDef_1410 := (((K ⊔ M).equivMap φ).trans (equivOfEq (IntermediateField.map_sup K M φ))).toRingEquiv
-  let combinatoricsGraphDef_556 := (((K ⊓ M).equivMap φ).trans (equivOfEq (IntermediateField.map_inf K M φ))).toRingEquiv
+  let aux_sym_8077 := (M.equivMap φ).toRingEquiv
+  let aux_sym_5370 := (((K ⊔ M).equivMap φ).trans (equivOfEq (IntermediateField.map_sup K M φ))).toRingEquiv
+  let aux_sym_8859 := (((K ⊓ M).equivMap φ).trans (equivOfEq (IntermediateField.map_inf K M φ))).toRingEquiv
   haveI := NumberField.of_ringEquiv _ _ eK
-  haveI := NumberField.of_ringEquiv _ _ core_arithmetic_le_lem_5014
-  haveI := NumberField.of_ringEquiv _ _ coreArithmeticDef_1410
-  haveI := NumberField.of_ringEquiv _ _ combinatoricsGraphDef_556
+  haveI := NumberField.of_ringEquiv _ _ aux_sym_8077
+  haveI := NumberField.of_ringEquiv _ _ aux_sym_5370
+  haveI := NumberField.of_ringEquiv _ _ aux_sym_8859
   obtain ⟨g, hg, h⟩ := H (K.map φ) (M.map φ)
   refine ⟨g, hg, fun s hs => ?_⟩
-  rw [dedekind_zeta_eq_lem_2 eK s, dedekind_zeta_eq_lem_2 core_arithmetic_le_lem_5014 s, dedekind_zeta_eq_lem_2 coreArithmeticDef_1410 s, dedekind_zeta_eq_lem_2 combinatoricsGraphDef_556 s]
+  rw [dedekindZeta_eq_of_ringEquiv eK s, dedekindZeta_eq_of_ringEquiv aux_sym_8077 s, dedekindZeta_eq_of_ringEquiv aux_sym_5370 s, dedekindZeta_eq_of_ringEquiv aux_sym_8859 s]
   exact h s hs
 
 end
 
-theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
+theorem aux_sym_8590 : DedekindConjecture.Compositum := by
   first
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 L K M
+  | (refine compositum_of_galois_intermediateFields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity L K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -97,8 +97,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 ℚ L K M
+  | (refine compositum_of_galois_intermediateFields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity ℚ L K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -108,8 +108,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 L ℚ K M
+  | (refine compositum_of_galois_intermediateFields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity L ℚ K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -119,8 +119,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 K M
+  | (refine compositum_of_galois_intermediateFields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -130,8 +130,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem_2 fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 L K M
+  | (refine compositum_of_galois_subfields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity L K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -141,8 +141,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_galois_lem_2 fun L _ _ _ K M => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 K M
+  | (refine compositum_of_galois_subfields fun L _ _ _ K M => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -152,8 +152,8 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | (refine artin_galois_prop_of_dedekind_zeta_diff_lem fun K M _ _ _ _ => ?_
-     obtain ⟨g, hg, h⟩ := ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474 K M
+  | (refine compositum_of_complex_intermediateFields fun K M _ _ _ _ => ?_
+     obtain ⟨g, hg, h⟩ := aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity K M
      refine ⟨g, hg, fun s hs => ?_⟩
      have e := h s hs
      first
@@ -163,6 +163,6 @@ theorem conjecture_proved_entry : DedekindConjecture.Compositum := by
         | linear_combination -e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e
         | simpa [mul_comm, mul_left_comm, mul_assoc] using e.symm)
-  | exact ArtinDedekindLSeries.CoreArithmeticNs2906.core_arithmetic_eq_lem_9474
+  | exact aux_sym_10207.DedekindZetaRelations.dedekind_zeta_compositum_identity
 
-end ArtinGaloisNs2128
+end DedekindConjectureProofE

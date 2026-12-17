@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.Sized2CoreArithmeticEq
-import Proofs.CoreArithmetic.Sized2PowersCoreArithmeticLe
-
-namespace Arithmetic2.ConstantTuple.Sized2
-
-theorem core_arithmetic_eq_lem_6700 : TowerConstants.IsCoreArithmeticEqPred126 := core_arithmetic_eq_lem_18608 core_arithmetic_eq_lem_18774
-
-end Arithmetic2.ConstantTuple.Sized2

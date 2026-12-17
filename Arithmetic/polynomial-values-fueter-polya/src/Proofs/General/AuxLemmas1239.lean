@@ -1,0 +1,116 @@
+module
+public import Proofs.MvPolynomial.MvpolyFinsetFinsuppEq7
+public import Proofs.MvPolynomial.MvpolyFinsetCardEq9
+public import Proofs.Finset.LogFinsetCard24
+public import Proofs.Polynomial.PolyDerivFinsetLe
+public import Proofs.MvPolynomial.MvpolyPolyEventuallyEq
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq20
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomNeZero4
+public import Proofs.MvPolynomial.MvpolyPolyFinset23
+public import Proofs.MvPolynomial.MvpolyFinsetCardLe15
+public import Proofs.MvPolynomial.MvpolyAlgHomFinset18
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq24
+public import Proofs.Polynomial.PolyLocalizationAlgHomLe
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq23
+public import Proofs.Polynomial.PolyAlgHomCoprimeEq
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq26
+public import Proofs.General.AuxLeLemmas126
+public import Proofs.MvPolynomial.MvpolyPolyFinset25
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq22
+public import Proofs.IntermediateField.IntermediateFieldMvpolyRingHom23
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomLe6
+public import Proofs.MvPolynomial.MvpolyFinsetCoeff24
+public import Proofs.MvPolynomial.MvpolyEvalLe
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq25
+public import Proofs.MvPolynomial.MvpolyPolyAlgHom52
+public import Proofs.Topology.FilterContinuousDistLe2
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq19
+public import Proofs.MvPolynomial.MvpolyEq3
+public import Proofs.MvPolynomial.MvpolyPolyMatrix135
+public import Proofs.Polynomial.PolyAlgHomFinsetLe
+public import Proofs.MvPolynomial.MvpolyAlgHomEq4
+public import Proofs.MvPolynomial.MvpolyPolyAlgHom48
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomSubset
+public import Proofs.MvPolynomial.MvpolyPolyAlgHom50
+public import Proofs.MvPolynomial.MvpolyMatrixAlgHom11
+public import Proofs.MvPolynomial.MvpolyPolyAeval2
+public import Proofs.MvPolynomial.MvpolyPolyMatrixLt3
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomEq21
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomLt5
+public import Proofs.ZMod.ZmodPrimeCoprimeNeZero
+public import Proofs.Topology.ZmodPrimeCoprimeEqZero
+public import Proofs.Prime.PrimeLogFinset2
+public import Proofs.MvPolynomial.MvpolyPolyAlgHomLt4
+public import Proofs.Finset.ExpLogSqrtLe3
+public import Proofs.MvPolynomial.MvpolyPolyLogLt2
+public import Proofs.General.AuxLemmas1248
+public import Proofs.MvPolynomial.MvpolyPolyTendstoLe
+public import Proofs.Polynomial.PolyFinsetMultisetExists
+public import Proofs.Polynomial.PolyFinsetEq2
+public import Proofs.MvPolynomial.MvpolyPolyFinsetEq5
+public import Proofs.MvPolynomial.Mvpoly41
+public import Proofs.MvPolynomial.MvpolyEvalLe2
+public import Proofs.MvPolynomial.MvpolyAlgHomFinsetEq12
+
+@[expose] public section
+
+namespace aux_sym_5167.AuxNs288.AuxNs4518
+
+theorem aux_sym_7389 : AuxNs5867 where
+  aux_sym_1072 := aux_sym_1072
+  aux_sym_10590 := aux_sym_10590
+  aux_sym_10739 := aux_sym_10739
+  aux_sym_4962 := aux_sym_4962
+  aux_sym_4165 := aux_sym_4165
+  aux_sym_2851 := aux_sym_2851
+  aux_sym_5540 := aux_sym_5540
+  aux_sym_5856 := aux_sym_5856
+  aux_sym_1182 := aux_sym_1182
+  aux_sym_2817 := aux_sym_2817
+  aux_sym_10443 := aux_sym_10443
+  aux_sym_1330 := aux_sym_1330
+  aux_sym_10241 := aux_sym_10241
+  aux_sym_6625 := aux_sym_6625
+  aux_sym_4767 := aux_sym_4767
+  aux_sym_9108 := aux_sym_9108
+  aux_sym_6626 := aux_sym_6626
+  aux_sym_6880 := aux_sym_6880
+  aux_sym_9655 := aux_sym_9655
+  aux_sym_4941 := aux_sym_4941
+  aux_sym_5714 := aux_sym_5714
+  aux_sym_3796 := aux_sym_3796
+  aux_sym_7361 := aux_sym_7361
+  aux_sym_10929 := aux_sym_10929
+  aux_sym_6192 := aux_sym_6192
+  transport := aux_sym_166
+  aux_sym_1788 := aux_sym_1788
+  aux_sym_9961 := aux_sym_9961
+  aux_sym_6122 := aux_sym_6122
+  aux_sym_563 := aux_sym_563
+  aux_sym_817 := aux_sym_817
+  aux_sym_1235 := aux_sym_1235
+  aux_sym_8357 := aux_sym_8357
+  aux_sym_4148 := aux_sym_4148
+  parameter := aux_lem_310
+  aux_sym_9341 := aux_sym_9341
+  aux_sym_4463 := aux_sym_4463
+  aux_sym_10203 := aux_sym_10203
+  aux_sym_10690 := aux_sym_10690
+  aux_sym_2957 := aux_sym_2957
+  aux_sym_494 := aux_sym_494
+  aux_sym_9476 := aux_sym_9476
+  aux_sym_3271 := aux_sym_3271
+  aux_sym_832 := aux_sym_832
+  aux_sym_4577 := aux_sym_4577
+  aux_sym_5837 := aux_sym_5837
+  aux_sym_10734 := aux_sym_10734
+  aux_sym_10472 := aux_sym_10472
+  aux_sym_9335 := aux_sym_9335
+  aux_sym_1925 := aux_sym_1925
+  aux_sym_4619 := aux_sym_4619
+  aux_sym_5365 := aux_sym_5365
+
+theorem aux_sym_1114 (J : aux_sym_1891) (K : auxDef_3550) : NotOntoNatInternal ∧ FewIfBelowInternal ∧ PairingUniqueInternal ∧ NoIntPairingInternal :=
+  aux_sym_7389.aux_sym_1114 J K
+
+end aux_sym_5167.AuxNs288.AuxNs4518

@@ -1,0 +1,25 @@
+import Proofs.General.AuxLemmas174
+import Proofs.Measure.MeasureIntegrableIntegralEq10
+import Proofs.NumberField.NumberFieldMatrixPrime2
+import Proofs.Matrix.MatrixFinset4
+import Proofs.WittVector.IntegralWittNumberFieldLe
+import Proofs.NumberField.NumberFieldNnrealFinsetEq
+import Proofs.Polynomial.PolyMatrixCoeff
+import Proofs.NumberField.NumberFieldFinrankSubmodule
+import Proofs.NumberField.NumberFieldPlaceFinrank7
+import Proofs.NumberField.NumberFieldMatrixFinrank4
+import Proofs.NumberField.NumberFieldMatrixPrime
+import Proofs.NumberField.NumberFieldMatrixAlgHomLe
+import Proofs.NumberField.NumberFieldMatrixLogLe2
+import Proofs.Measure.MeasureIntegrableIntegralEqZero
+import Proofs.NumberField.NumberFieldMatrixLogEq2
+import Proofs.NumberField.NumberFieldMatrixAlgHomEq2
+
+namespace aux_sym_5167.aux_sym_10058.AuxNs4887.aux_sym_388
+
+theorem aux_lem_18198 : numberFieldDef_224 :=
+  aux_lem_26479 aux_lem_8136 (aux_lem_27879 aux_lem_26457 aux_lem_10190
+    (aux_lem_24905 aux_lem_28375 aux_lem_20439) (aux_lem_22435 aux_lem_28375) aux_lem_4312
+    (aux_lem_1937 aux_lem_19477 aux_lem_1336 aux_lem_15781 aux_lem_33002 aux_lem_30175 aux_lem_4312) aux_lem_22951)
+
+end aux_sym_5167.aux_sym_10058.AuxNs4887.aux_sym_388

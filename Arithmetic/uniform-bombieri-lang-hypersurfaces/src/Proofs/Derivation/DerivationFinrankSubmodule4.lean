@@ -1,0 +1,56 @@
+import Proofs.Derivation.DerivationFinrankSubmoduleEq
+
+set_option autoImplicit false
+noncomputable section
+namespace AuxNs2028.AuxNs6253
+open Submodule Set Module
+open aux_sym_9017.aux_sym_4831
+theorem stop {k Ω R τ : Type} [Field k] [Field Ω] [Field R] [Algebra Ω R] [Algebra k R] {p : ℕ} {C : R →+ R} {Y : R} (h1 : ∀ a b, C (a ^ p * b) = a * C b) [Fact p.Prime] [CharP R p]
+    (δ : τ → Derivation k R R) (h4 : ∀ g, ∀ F : Submodule Ω R, (∀ c : Ω, C (c • g) ∈ F) → g ∈ aux_sym_4191 p C Y F)
+    (h5 : ∀ S ≥ aux_sym_10933 Ω C, (∀ a, ∀ g ∈ S, δ a g ∈ S) → ∀ g ∈ S, C g ^ p * Y ∈ S) (aux_sym_10106 : ∀ a, ∀ g ∈ aux_sym_10933 Ω C, δ a g ∈ aux_sym_10933 Ω C)
+    {F V : Submodule Ω R} {K : ℕ → Submodule Ω R} {ρ J : ℕ} (f : V.FG) (r : finrank Ω V < ρ) (h_step_8056 : ρ ≤ J)
+    (ch : ∀ i < ρ, ∀ v ∈ F, ∀ η ∈ K i, v * η ∈ K (i + 1) ∧ ∀ a, δ a v * η ∈ K (i + 1) ∧ v * δ a η ∈ K (i + 1)) (cl : ∀ i ≤ ρ, ∀ g ∈ F ^ (J - i) * K i, C g ∈ V) :
+    ∃ n ≤ ρ, aux_sym_4191 p C Y (aux_sym_1926 h1 (F ^ (J - n) * K n)) ≤ F ^ (J - n) * K n ⊔ aux_sym_10933 Ω C := by
+  obtain ⟨aux_sym_3082, aux_sym_3480⟩ := fin (p := p) (C := C) (Y := Y) f
+  have lt : ∀ {U U' : Submodule Ω R}, aux_sym_10933 Ω C ≤ U → U < U' → U' ≤ aux_sym_4191 p C Y V → aux_sym_3558 C U < aux_sym_3558 C U' := fun n l q => lt_of_submodule_lem (aux_sym_3082.of_le (map_mono q)) n l
+  have aux_sym_2926 : ∀ j ≤ ρ, F ^ (J - j) * K j ⊔ aux_sym_10933 Ω C ≤ aux_sym_4191 p C Y V := fun j l => sup_le (fun g m => h4 g _ fun c => cl j l _ (smul_mem _ c m)) le_sup_right
+  have aux_sym_7117 : ∀ j < ρ, J - j = J - (j + 1) + 1 := fun j l => by omega
+  have aux_sym_1403 : ∀ j < ρ, F ^ (J - j) * K j ⊔ aux_sym_10933 Ω C ≤ F ^ (J - (j + 1)) * K (j + 1) ⊔ aux_sym_10933 Ω C := fun j l => sup_le_sup_right (by
+    rw [aux_sym_7117 j l, pow_succ, mul_assoc]
+    exact mul_le_mul' le_rfl (mul_le.2 fun v m η q => (ch j l v m η q).1)) _
+  obtain ⟨n, aux_sym_8407, aux_sym_9087⟩ : ∃ n, n < ρ ∧ F ^ (J - n) * K n ⊔ aux_sym_10933 Ω C = F ^ (J - (n + 1)) * K (n + 1) ⊔ aux_sym_10933 Ω C := by
+    by_contra! H
+    have : ∀ n ≤ ρ, n ≤ aux_sym_3558 C (F ^ (J - n) * K n ⊔ aux_sym_10933 Ω C) := fun n => by
+      induction n with
+      | zero => exact fun _ => Nat.zero_le _
+      | succ n ih => exact fun l => (ih (by omega)).trans_lt (lt le_sup_right ((aux_sym_1403 _ l).lt_of_ne (H n l)) (aux_sym_2926 _ l))
+    have c := this ρ le_rfl
+    rcases (aux_sym_2926 ρ le_rfl).eq_or_lt with e | l
+    · rw [e] at c; omega
+    · have := lt le_sup_right l le_rfl
+      omega
+  refine ⟨n, aux_sym_8407.le, sup_le (span_le.2 ?_) le_sup_right⟩
+  rintro _ ⟨_, ⟨g, m, rfl⟩, rfl⟩
+  refine h5 _ le_sup_right (fun a g m => ?_) g (mem_sup_left m)
+  obtain ⟨g, u, z, v, rfl⟩ := mem_sup.1 m
+  rw [map_add, aux_sym_9087]
+  refine add_mem (mem_sup_left ?_) (mem_sup_right (aux_sym_10106 a z v))
+  rw [aux_sym_7117 _ aux_sym_8407] at u
+  refine Submodule.mul_induction_on (C := fun g => δ a g ∈ F ^ (J - (n + 1)) * K (n + 1)) u (fun x c η q => ?_) fun _ _ p q => map_add (δ a) _ _ ▸ add_mem p q
+  rw [(δ a).leibniz, smul_eq_mul, smul_eq_mul, mul_comm η]
+  refine add_mem ?_ ?_
+  · have : F * span Ω {δ a η} ≤ K (n + 1) := mul_le.2 fun v m z l => by
+      obtain ⟨c, rfl⟩ := mem_span_singleton.1 l
+      exact mul_smul_comm c v _ ▸ smul_mem _ c ((ch _ aux_sym_8407 v m η q).2 a).2
+    refine mul_le_mul' le_rfl this ?_
+    rw [← mul_assoc, ← pow_succ]
+    exact mul_mem_mul c (subset_span rfl)
+  · have : span Ω (δ a '' F) * span Ω {η} ≤ K (n + 1) := by
+      rw [span_mul_span]
+      refine span_le.2 ?_
+      rintro _ ⟨_, ⟨v, m, rfl⟩, _, rfl, rfl⟩
+      exact ((ch _ aux_sym_8407 v m _ q).2 a).1
+    refine mul_le_mul' le_rfl this ?_
+    rw [← mul_assoc]
+    exact mul_mem_mul (of_derivation_lem_202 _ F _ x c) (subset_span rfl)
+end AuxNs2028.AuxNs6253

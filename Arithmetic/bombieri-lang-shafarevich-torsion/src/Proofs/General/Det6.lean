@@ -1,0 +1,19 @@
+import Proofs.NumberField.NumberFieldMvpolyFinrankNonempty2
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal8
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyEq4
+import Proofs.IntermediateField.IntermediateFieldMvpolyFilter5
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdeal21
+import Proofs.IntermediateField.IntermediateFieldMvpolySubmodule11
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdealNe2
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEqZero
+import Proofs.IntermediateField.IntermediateFieldDerivationMatrixEq9
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyMem9
+import Proofs.Matrix.MatrixDetFilterEq
+import Proofs.IntermediateField.IntermediateFieldMvpolyMatrixEqZero3
+import Proofs.IntermediateField.IntermediateFieldValuationMvpolyLe5
+import Proofs.IntermediateField.IntermediateFieldDerivationPoly9
+set_option autoImplicit false
+
+theorem AuxNs5267.aux_lem_4364 (aux_sym_3640 : AuxNs5267.matrixDetAlgHomDef_5) : AuxNs5267.auxDef_122 :=
+  AuxNs5267.aux_lem_11626 AuxNs5267.aux_sym_22.aux_sym_27 AuxNs5267.AuxNs5404.aux_sym_2804 AuxNs5267.aux_sym_9861.aux_sym_5353 AuxNs5267.aux_sym_9861.aux_decl_279 AuxNs5267.aux_sym_340.aux_sym_3724 (AuxNs5267.AuxNs223.aux_sym_7649 AuxNs5267.aux_sym_340.aux_sym_3724) AuxNs5267.aux_sym_9861.hb AuxNs5267.AuxStruct4.aux_lem_32107
+    (AuxNs5267.Val.aux_decl_367 AuxNs5267.AuxNs2529.aux_sym_8147) aux_sym_3640 AuxNs5267.aux_sym_7320.aux_lem_32377 AuxNs5267.AuxNs5165.det AuxNs5267.aux_sym_2857.aux_lem_4514 AuxNs5267.aux_sym_340.aux_sym_261

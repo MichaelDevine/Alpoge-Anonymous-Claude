@@ -1,0 +1,16 @@
+import Mathlib
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberFieldNeZero
+import Proofs.Weierstrass.WeierstrassGaloisIntermediateField2
+import Proofs.NumberField.NumberFieldValuationFinrankEq
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLe6
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly22
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace aux_sym_8266.F
+
+theorem aux_lem_17341 : aux_sym_8266.F.aux_sym_10335 :=
+  aux_sym_8266.F.aux_lem_4708 aux_sym_8266.F.aux_lem_11698 aux_sym_8266.G.aux_lem_3061 aux_sym_8266.G.aux_lem_21193 aux_sym_8266.G.aux_lem_9796
+
+end aux_sym_8266.F

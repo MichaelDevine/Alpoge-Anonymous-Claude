@@ -1,0 +1,29 @@
+import Proofs.General.AuxLemmas831
+import Proofs.IntermediateField.IntermediateFieldDerivationPoly13
+import Proofs.IntermediateField.IntermediateFieldDerivationAlgHom6
+import Proofs.Derivation.DerivationLinIndepAlgHomEq
+import Proofs.Topology.AlgHomEventuallyFilter
+import Proofs.IntermediateField.IntermediateFieldSubmoduleAlgHomEq
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleEqZero
+import Proofs.Submodule.SubmoduleAlgHomEventuallyEq
+import Proofs.Topology.EventuallyFilterEqZero
+import Proofs.IntermediateField.IntermediateFieldDerivationPolyNeZero4
+import Proofs.IntermediateField.IntermediateFieldDerivationSubmoduleMem3
+import Proofs.Submodule.FinrankSubmoduleEq2
+import Proofs.Submodule.FinrankSubmoduleEventuallyNe
+import Proofs.Topology.EventuallyFilterFinsuppIff
+import Proofs.Derivation.DerivationAlgHomEventuallyNeZero
+import Proofs.Polynomial.PolyEventuallyFilterEqZero
+import Proofs.Polynomial.PolyIdealEventually
+import Proofs.IntermediateField.IntermediateFieldMvpolyPoly93
+import Proofs.IntermediateField.IntermediateFieldRingHomAlgHomEq
+
+namespace aux_sym_5167.AuxNs6225.AuxNs96
+
+open AuxNs6291
+
+theorem aux_sym_8186 : AuxNs2638 → AuxNs6813.algHomDef_105 → Val.AuxNs263 → AuxNs263 :=
+  aux_lem_324 aux_lem_675 AuxNs2192 aux_lem_3833 aux_lem_32758 aux_lem_6693 aux_lem_257 aux_lem_18313 aux_lem_8139 aux_lem_1397
+    aux_lem_29341 aux_lem_4427 aux_lem_7074 aux_lem_17062 aux_lem_4941 aux_decl_966 aux_decl_832 aux_lem_23188 aux_lem_8767
+
+end aux_sym_5167.AuxNs6225.AuxNs96

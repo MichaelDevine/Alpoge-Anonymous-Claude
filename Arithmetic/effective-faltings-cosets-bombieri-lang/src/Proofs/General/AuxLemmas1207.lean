@@ -1,0 +1,24 @@
+module
+public import Proofs.Derivation.DerivationKaehlerMvpoly6
+public import Proofs.IntermediateField.IntermediateFieldDerivationPoly6
+public import Proofs.Valuation.ValuationDerivationPolyEq3
+public import Proofs.Valuation.ValuationPolyCoeffLe
+public import Proofs.Valuation.ValuationPolyLocalRingLt
+public import Proofs.IntermediateField.IntermediateFieldValuationDerivation43
+public import Proofs.IntermediateField.IntermediateFieldValuationDerivationEq28
+public import Proofs.IntermediateField.IntermediateFieldFinsetIUnion
+public import Proofs.Valuation.ValuationAlgHomSubringEq
+public import Proofs.Derivation.DerivationKaehlerLinearMap
+public import Proofs.Valuation.ValuationDerivationMatrixEq5
+public import Proofs.IntermediateField.IntermediateFieldValuationDerivationEq14
+public import Proofs.IntermediateField.IntermediateFieldDerivationMatrixEq15
+
+@[expose] public section
+
+namespace aux_sym_5167.V.AuxNs289
+
+theorem aux_lem_14318 : intermediateFieldDerivationFinsetDef_6 ∧ intermediateFieldDerivationFinsetDef_2 :=
+  aux_lem_25942 AuxNs5957.aux_lem_7385 AuxNs5957.aux_lem_4631 aux_sym_10260 aux_lem_27291 aux_decl_940
+    aux_lem_4819 aux_lem_5944 aux_sym_5780 aux_lem_29315 aux_lem_14731 aux_lem_10224 aux_lem_31115 aux_lem_31318
+
+end aux_sym_5167.V.AuxNs289

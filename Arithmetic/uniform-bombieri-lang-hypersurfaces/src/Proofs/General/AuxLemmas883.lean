@@ -1,0 +1,66 @@
+import Proofs.Valuation.ValuationSubmoduleFinset
+import Proofs.NumberField.NumberFieldNormLog5
+import Proofs.NumberField.NumberFieldSum
+import Proofs.IntermediateField.IntermediateFieldMvpolyLocalizationExists
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpoly75
+import Proofs.MvPolynomial.Mvpoly33
+import Proofs.Valuation.ValuationMvpolyLe
+import Proofs.MvPolynomial.Mvpoly35
+import Proofs.Valuation.ValuationMvpolyPolyLe8
+import Proofs.IntermediateField.IntermediateFieldMvpolyPoly99
+import Proofs.IntermediateField.IntermediateFieldValuationDerivation34
+import Proofs.IntermediateField.IntermediateFieldValuationMvpoly47
+import Proofs.Valuation.ValuationDerivationMvpoly8
+import Proofs.Valuation.ValuationDerivationMvpoly9
+import Proofs.MvPolynomial.MvpolySubmoduleLog
+import Proofs.MvPolynomial.MvpolySubmodule2
+import Proofs.Valuation.ValuationMvpolySubmodule4
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyEq34
+import Proofs.MvPolynomial.MvpolyPolyIdeal35
+import Proofs.IntermediateField.IntermediateFieldValuationMvpolyNeZero5
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationEq25
+import Proofs.Valuation.ValuationDerivationMvpolyEq5
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationMem6
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyEq47
+import Proofs.MvPolynomial.MvpolyRingHomComapEq
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyEq46
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyIff15
+import Proofs.NumberField.NumberFieldPlaceIdealLe6
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace79
+import Proofs.Galois.GaloisIntermediateFieldNumberFieldEq9
+import Proofs.MvPolynomial.MvpolyAlgHomSubfieldEq
+import Proofs.NumberField.NumberFieldMvpolyPolyEq17
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceEq22
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceEq31
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace50
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace44
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly78
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe52
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceEq34
+import Proofs.NumberField.NumberFieldPlaceFinrank26
+import Proofs.MvPolynomial.MvpolyPolyIdealEq16
+import Proofs.MvPolynomial.MvpolyOptionLe
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyIff5
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMapEqZero5
+import Proofs.MvPolynomial.MvpolyRingHomAlgHomLe8
+import Proofs.Galois.GaloisNumberFieldMvpoly9
+import Proofs.Finset.FinsetCard19
+import Proofs.IntermediateField.IntermediateFieldValuationMvpoly45
+import Proofs.NumberField.NumberFieldPlaceMvpolyEq21
+import Proofs.NumberField.NumberFieldPlaceMvpoly68
+import Proofs.NumberField.NumberFieldMvpolyFinrankLt3
+
+namespace aux_sym_5167.aux_sym_7962.Cone
+
+theorem aux_sym_7389 : AuxNs5867 :=
+  ⟨AuxNs6658, AuxNs611, aux_lem_18286, AuxNs4879, AuxNs5592, AuxNs4681,
+    AuxNs4979, AuxNs4424, AuxNs4298, AuxNs3066, AuxNs5410, AuxNs5644,
+    AuxNs6344, AuxNs5861, AuxNs3597, aux_lem_26384, AuxNs3276, AuxNs2725,
+    AuxNs2176, AuxNs2254, AuxNs5670, AuxNs1329, AuxNs1346, AuxNs4095,
+    AuxNs5715, aux_lem_24879, aux_lem_14279, AuxNs3993, aux_lem_22690, aux_lem_21122,
+    aux_lem_18804, aux_lem_7410, aux_lem_31839, aux_lem_17057, aux_lem_28539, aux_lem_11939,
+    aux_lem_26889, aux_lem_7240, aux_lem_33524, aux_lem_13177, aux_lem_16267,
+    aux_lem_22305, aux_lem_1396, aux_lem_9758, aux_lem_15038, aux_lem_12393,
+    aux_lem_7698, aux_lem_24650, aux_lem_17195, aux_lem_11517, aux_lem_30627⟩
+
+end aux_sym_5167.aux_sym_7962.Cone

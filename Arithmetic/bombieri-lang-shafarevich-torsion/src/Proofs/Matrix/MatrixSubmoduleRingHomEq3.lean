@@ -1,0 +1,148 @@
+import Proofs.NumberField.NumberFieldMatrixDet2
+set_option autoImplicit false
+
+noncomputable section
+namespace aux_sym_3085.P.MatrixSubmoduleNs12
+open Module Matrix
+
+variable {ι T : Type}
+
+theorem eq_of_ring_hom_lem_285 (s : Q ≃+* Q) (e : ℕ) (u u' : ι → Q) :
+    aux_sym_176 e (aux_sym_4751 u (s ∘ u')) = fun W => aux_sym_176 e u (Prod.fst ∘ W) * s (aux_sym_176 e u' (Prod.snd ∘ W)) := by
+  funext W
+  simp only [aux_sym_176, aux_sym_4751, Function.comp_apply, map_prod, Finset.prod_mul_distrib]
+
+theorem eq_of_ring_hom_lem_390 (x : T → ι → Q) (s : Q ≃+* Q) (e : ℕ) (p : T × T) :
+    aux_sym_176 e (aux_sym_4166 x s p) = fun W => aux_sym_176 e (x p.1) (Prod.fst ∘ W) * s (aux_sym_176 e (x p.2) (Prod.snd ∘ W)) :=
+  eq_of_ring_hom_lem_285 s e (x p.1) (x p.2)
+
+def aux_sym_7377 (ι : Type) : ((Fin 2 → ι) × (Fin 2 → ι)) × ((Fin 2 → ι) × (Fin 2 → ι)) ≃
+    (Fin 2 → ι × ι) × (Fin 2 → ι × ι) where
+  toFun v := (fun i => (v.1.1 i, v.2.1 i), fun i => (v.1.2 i, v.2.2 i))
+  invFun W := ((Prod.fst ∘ W.1, Prod.fst ∘ W.2), (Prod.snd ∘ W.1, Prod.snd ∘ W.2))
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem sum_lem_226 [Fintype ι] (s : Q ≃+* Q) (F G : (Fin 2 → ι) × (Fin 2 → ι) → Q) :
+    (∑ V, F V) * s (∑ V, G V) = ∑ W : (Fin 2 → ι × ι) × (Fin 2 → ι × ι),
+      F (Prod.fst ∘ W.1, Prod.fst ∘ W.2) * s (G (Prod.snd ∘ W.1, Prod.snd ∘ W.2)) := by
+  rw [map_sum, Finset.sum_mul_sum, ← Fintype.sum_prod_type']
+  exact Fintype.sum_equiv (aux_sym_7377 ι) _ _ (fun _ => rfl)
+
+def aux_sym_2217 [Fintype ι] (L : aux_sym_4778 ι) (s : Q ≃+* Q) : aux_sym_4778 (ι × ι) :=
+  Matrix.of fun k W => L (k.1.1, k.2.1) (Prod.fst ∘ W.1, Prod.fst ∘ W.2) *
+    s (L (k.1.2, k.2.2) (Prod.snd ∘ W.1, Prod.snd ∘ W.2))
+
+theorem of_ring_hom_lem_24 [Fintype ι] (L : aux_sym_4778 ι) (s : Q ≃+* Q) (u u' w w' : ι → Q) (k : (ι × ι) × (ι × ι)) :
+    aux_decl_3 (aux_sym_2217 L s) (aux_sym_4751 u (s ∘ u')) (aux_sym_4751 w (s ∘ w')) k =
+      aux_decl_3 L u w (k.1.1, k.2.1) * s (aux_decl_3 L u' w' (k.1.2, k.2.2)) := by
+  simp only [aux_decl_3, eq_of_ring_hom_lem_285]
+  simp only [Matrix.mulVec, dotProduct, aux_sym_2217, Matrix.of_apply, aux_sym_4751]
+  rw [sum_lem_226]
+  refine Fintype.sum_congr _ _ (fun W => ?_)
+  simp only [map_mul]
+  ring
+
+theorem of_ring_hom_lem_142 [Fintype ι] [AddCommGroup T] (x : T → ι → Q) (L : aux_sym_4778 ι) (s : Q ≃+* Q)
+    (h : aux_decl_75 x L) : aux_decl_75 (aux_sym_4166 x s) (aux_sym_2217 L s) where
+  ne p := by
+    intro h0
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp (h.ne p.1)
+    obtain ⟨j, hj⟩ := Function.ne_iff.mp (h.ne p.2)
+    have h1 := congrFun h0 (i, j)
+    simp only [aux_sym_4166, aux_sym_4751, Function.comp_apply, Pi.zero_apply] at h1 hi hj
+    exact mul_ne_zero hi ((map_ne_zero s).2 hj) h1
+  add p q := by
+    obtain ⟨c₁, hc₁, e₁⟩ := h.add p.1 q.1
+    obtain ⟨c₂, hc₂, e₂⟩ := h.add p.2 q.2
+    refine ⟨c₁ * s c₂, mul_ne_zero hc₁ ((map_ne_zero s).2 hc₂), ?_⟩
+    funext k
+    simp only [aux_sym_4166]
+    rw [of_ring_hom_lem_24, e₁, e₂]
+    simp only [Pi.smul_apply, smul_eq_mul, aux_sym_4751, Function.comp_apply, Prod.fst_add, Prod.snd_add,
+      Prod.fst_sub, Prod.snd_sub, map_mul]
+    ring
+
+def aux_sym_5862 (s : Q ≃+* Q) (f g : T → Q) : T × T → Q := fun z => f z.1 * s (g z.2)
+
+theorem aux_lem_11139 (s : Q ≃+* Q) (A : Set (T → Q)) {f g : T → Q}
+    (hf : f ∈ Submodule.span Q A) (hg : g ∈ Submodule.span Q A) :
+    aux_sym_5862 s f g ∈ Submodule.span Q (Set.image2 (aux_sym_5862 s) A A) := by
+  induction hf using Submodule.span_induction with
+  | mem f hf =>
+    induction hg using Submodule.span_induction with
+    | mem g hg => exact Submodule.subset_span ⟨f, hf, g, hg, rfl⟩
+    | zero =>
+      have e : aux_sym_5862 s f (0 : T → Q) = 0 := by
+        funext z; simp only [aux_sym_5862, Pi.zero_apply, map_zero, mul_zero]
+      rw [e]; exact Submodule.zero_mem _
+    | add g₁ g₂ _ _ h₁ h₂ =>
+      have e : aux_sym_5862 s f (g₁ + g₂) = aux_sym_5862 s f g₁ + aux_sym_5862 s f g₂ := by
+        funext z; simp only [aux_sym_5862, Pi.add_apply, map_add]; ring
+      rw [e]; exact Submodule.add_mem _ h₁ h₂
+    | smul c g _ h =>
+      have e : aux_sym_5862 s f (c • g) = s c • aux_sym_5862 s f g := by
+        funext z; simp only [aux_sym_5862, Pi.smul_apply, smul_eq_mul, map_mul]; ring
+      rw [e]; exact Submodule.smul_mem _ _ h
+  | zero =>
+    have e : aux_sym_5862 s (0 : T → Q) g = 0 := by
+      funext z; simp only [aux_sym_5862, Pi.zero_apply, zero_mul]
+    rw [e]; exact Submodule.zero_mem _
+  | add f₁ f₂ _ _ h₁ h₂ =>
+    have e : aux_sym_5862 s (f₁ + f₂) g = aux_sym_5862 s f₁ g + aux_sym_5862 s f₂ g := by
+      funext z; simp only [aux_sym_5862, Pi.add_apply]; ring
+    rw [e]; exact Submodule.add_mem _ h₁ h₂
+  | smul c f _ h =>
+    have e : aux_sym_5862 s (c • f) g = c • aux_sym_5862 s f g := by
+      funext z; simp only [aux_sym_5862, Pi.smul_apply, smul_eq_mul]; ring
+    rw [e]; exact Submodule.smul_mem _ _ h
+
+theorem submodule_eq_of_ring_hom_lem (s : Q ≃+* Q) {A B : Set (T → Q)} (h : Submodule.span Q A = Submodule.span Q B) :
+    Submodule.span Q (Set.image2 (aux_sym_5862 s) A A) = Submodule.span Q (Set.image2 (aux_sym_5862 s) B B) := by
+  apply le_antisymm <;> rw [Submodule.span_le] <;> rintro _ ⟨f, hf, g, hg, rfl⟩
+  · exact aux_lem_11139 s B (by rw [← h]; exact Submodule.subset_span hf) (by rw [← h]; exact Submodule.subset_span hg)
+  · exact aux_lem_11139 s A (by rw [h]; exact Submodule.subset_span hf) (by rw [h]; exact Submodule.subset_span hg)
+
+theorem aux_eq_lem_109 {I K α γ : Type} (gy : I → γ) (aux_sym_5889 : K → α) (F : α → α → γ) (p q : I → K)
+    (h : ∀ J, gy J = F (aux_sym_5889 (p J)) (aux_sym_5889 (q J))) (hs : ∀ k₁ k₂, ∃ J, p J = k₁ ∧ q J = k₂) :
+    Set.range gy = Set.image2 F (Set.range aux_sym_5889) (Set.range aux_sym_5889) := by
+  ext y; constructor
+  · rintro ⟨J, rfl⟩; exact ⟨_, ⟨p J, rfl⟩, _, ⟨q J, rfl⟩, (h J).symm⟩
+  · rintro ⟨_, ⟨k₁, rfl⟩, _, ⟨k₂, rfl⟩, rfl⟩
+    obtain ⟨J, h₁, h₂⟩ := hs k₁ k₂
+    exact ⟨J, by rw [h, h₁, h₂]⟩
+
+theorem of_ring_hom_lem_199 [AddCommGroup T] (x : T → ι → Q) (s : Q ≃+* Q) (C : ℕ) (h : aux_sym_4500 x C) :
+    aux_sym_4500 (aux_sym_4166 x s) C := by
+  intro ν a b hb
+  obtain ⟨c, hc, h_step_26873⟩ := h ν a b hb
+  refine ⟨fun z => c z.1 * s (c z.2), fun z => mul_ne_zero (hc _) ((map_ne_zero s).2 (hc _)), ?_⟩
+  have e1 : Set.range (fun (J : (Fin a → ι × ι) × (Fin b → ι × ι)) (z : T × T) =>
+        c z.1 * s (c z.2) * row (aux_sym_4166 x s) (2 ^ ν) a b z J) =
+      Set.image2 (aux_sym_5862 s) (Set.range fun (J : (Fin a → ι) × (Fin b → ι)) (z : T) => c z * row x (2 ^ ν) a b z J)
+        (Set.range fun (J : (Fin a → ι) × (Fin b → ι)) (z : T) => c z * row x (2 ^ ν) a b z J) := by
+    refine aux_eq_lem_109 _ _ _ (fun J => (Prod.fst ∘ J.1, Prod.fst ∘ J.2)) (fun J => (Prod.snd ∘ J.1, Prod.snd ∘ J.2))
+      (fun J => ?_) (fun k₁ k₂ => ⟨(fun i => (k₁.1 i, k₂.1 i), fun i => (k₁.2 i, k₂.2 i)), rfl, rfl⟩)
+    funext z
+    simp only [aux_sym_5862, row, eq_of_ring_hom_lem_390]
+    simp only [aux_sym_4751, Prod.smul_fst, Prod.smul_snd, map_mul]
+    ring
+  have e2 : Set.range (fun (w : Fin (a * 4 ^ ν + b) → ι × ι) (z : T × T) => aux_sym_176 (a * 4 ^ ν + b) (aux_sym_4166 x s z) w) =
+      Set.image2 (aux_sym_5862 s) (Set.range fun (w : Fin (a * 4 ^ ν + b) → ι) (z : T) => aux_sym_176 (a * 4 ^ ν + b) (x z) w)
+        (Set.range fun (w : Fin (a * 4 ^ ν + b) → ι) (z : T) => aux_sym_176 (a * 4 ^ ν + b) (x z) w) := by
+    refine aux_eq_lem_109 _ _ _ (fun w => Prod.fst ∘ w) (fun w => Prod.snd ∘ w)
+      (fun w => ?_) (fun k₁ k₂ => ⟨fun i => (k₁ i, k₂ i), rfl, rfl⟩)
+    funext z
+    simp only [aux_sym_5862, eq_of_ring_hom_lem_390]
+  show Submodule.span Q (Set.range fun (J : (Fin a → ι × ι) × (Fin b → ι × ι)) (z : T × T) =>
+        c z.1 * s (c z.2) * row (aux_sym_4166 x s) (2 ^ ν) a b z J) =
+      Submodule.span Q (Set.range fun (w : Fin (a * 4 ^ ν + b) → ι × ι) (z : T × T) =>
+        aux_sym_176 (a * 4 ^ ν + b) (aux_sym_4166 x s z) w)
+  rw [e1, e2]
+  exact submodule_eq_of_ring_hom_lem s h_step_26873
+
+end aux_sym_3085.P.MatrixSubmoduleNs12
+
+theorem aux_sym_3085.P.aux_sym_4751 : aux_sym_3085.auxDef_5391 := by
+  intro ι T _ _ x L s hc
+  exact ⟨⟨_, aux_sym_3085.P.MatrixSubmoduleNs12.of_ring_hom_lem_142 x L s hc⟩, fun C h => aux_sym_3085.P.MatrixSubmoduleNs12.of_ring_hom_lem_199 x s C h⟩

@@ -1,2 +1,0 @@
-module
-public import Proofs.WittSubspace.CoreArithmeticNs3310WittSubspaceMvpoly

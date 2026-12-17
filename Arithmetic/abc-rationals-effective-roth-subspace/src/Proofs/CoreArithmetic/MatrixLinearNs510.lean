@@ -1,7 +1,0 @@
-import Proofs.ArtinGalois.ArtinGaloisNs48ArtinGalois812
-
-namespace CountingFields.MatrixLinearNs510
-
-export ExplicitBounds.ArtinGaloisNs1054.ArtinGaloisNs48 (IsPrimeSpectrumIdealValExistsPred2)
-
-end CountingFields.MatrixLinearNs510

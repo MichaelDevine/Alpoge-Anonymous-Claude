@@ -1,0 +1,36 @@
+import Proofs.Computability.Computable28
+
+namespace aux_sym_5167.AuxNs105.AuxNs2938.AuxNs3168
+open aux_sym_5167.V.aux_sym_7037 aux_sym_5167.V.AuxNs1934
+
+private theorem aux_le_lem_2924 (n : ℕ) : n * n ≤ 2 ^ (2 * n) := by
+  have h : n ≤ 2 ^ n := (Nat.lt_two_pow_self).le
+  calc n * n ≤ 2 ^ n * 2 ^ n := Nat.mul_le_mul h h
+    _ = 2 ^ (2 * n) := by rw [← pow_add, two_mul]
+
+private theorem aux_le_lem_4023 (n : ℕ) : n ^ n ≤ 2 ^ (2 ^ (2 * n)) := by
+  calc n ^ n ≤ (2 ^ n) ^ n := Nat.pow_le_pow_left (Nat.lt_two_pow_self).le n
+    _ = 2 ^ (n * n) := by rw [← pow_mul]
+    _ ≤ 2 ^ (2 ^ (2 * n)) := Nat.pow_le_pow_right (by norm_num) (aux_le_lem_2924 n)
+
+private theorem aux_le_lem_5914 (x : ℕ) : 2 ^ x ≤ ack 3 x := by
+  have h := aux_le_lem_7772 (le_refl 3) x
+  omega
+
+private theorem aux_le_lem_2992 (x : ℕ) : 2 ^ (2 ^ x) ≤ ack 4 (x + 1) := by
+  calc 2 ^ (2 ^ x) ≤ ack 3 (2 ^ x) := aux_le_lem_5914 _
+    _ ≤ ack 3 (ack 3 x) := ack_mono_right 3 (aux_le_lem_5914 x)
+    _ ≤ ack 3 (ack 4 x) := ack_mono_right 3 (ack_mono_left x (by norm_num))
+    _ = ack 4 (x + 1) := (ack_succ_succ 3 x).symm
+
+theorem aux_lem_9486 : auxDef_4194 := by
+  refine ⟨fun a b h => ack_mono_right 13 (Nat.add_le_add_right h 5), fun b => ?_⟩
+  show (b + 2) ^ (b + 2) ≤ ack 13 (b + 5)
+  have h2 : ack 2 (b + 4) ≤ ack 13 (b + 4) := ack_mono_left (b + 4) (by norm_num)
+  have h1 : 2 * (b + 2) + 1 ≤ ack 2 (b + 4) := by rw [ack_two]; omega
+  calc (b + 2) ^ (b + 2) ≤ 2 ^ (2 ^ (2 * (b + 2))) := aux_le_lem_4023 _
+    _ ≤ ack 4 (2 * (b + 2) + 1) := aux_le_lem_2992 _
+    _ ≤ ack 12 (ack 13 (b + 4)) := ack_le_ack (by norm_num) (h1.trans h2)
+    _ = ack 13 (b + 5) := (ack_succ_succ 12 (b + 4)).symm
+
+end aux_sym_5167.AuxNs105.AuxNs2938.AuxNs3168

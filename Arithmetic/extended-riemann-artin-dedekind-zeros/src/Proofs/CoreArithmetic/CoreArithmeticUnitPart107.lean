@@ -1,5 +1,0 @@
-import Proofs.ArtinGalois.ArtinGaloisNs1970ZetaLseriesEq
-import Proofs.CoreArithmetic.Closed2CoreArithmeticEqPart2
-import Proofs.CoreArithmetic.CoreArithmeticNs1018CoreArithmeticEq
-import Proofs.CoreArithmetic.CoreArithmeticNs2906CoreArithmeticEq
-import Proofs.CoreArithmetic.CoreArithmeticNs3144CoreArithmeticEq

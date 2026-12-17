@@ -1,7 +1,0 @@
-module
-
-public import Proofs.CoreArithmetic.ArtinGaloisNs748CoreArithmeticLe
-public import Proofs.CoreArithmetic.ArtinGaloisNs748CoreArithmeticLePart2
-public import Proofs.CoreArithmetic.ArtinGaloisNs748TendstoLe52
-
-@[expose] public section

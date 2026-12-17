@@ -1,0 +1,94 @@
+import Proofs.IntermediateField.IntermediateFieldMvpolyMatrixEq3
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+set_option linter.unusedSectionVars false
+
+namespace aux_sym_10004.aux_sym_1448
+open MvPolynomial IntermediateField AuxNs Matrix aux_sym_10004.AuxNs3998
+open aux_sym_10004.W (aux_decl_78 eq_of_alg_hom_lem_134 of_alg_hom_lem_199 eval_eq_of_alg_hom_lem aux_eq_lem_1156 aux_sym_10091 aux_lem_3786)
+noncomputable section
+def auxDef_10987 : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] m (ι : Fin 3 → aux_sym_7951 K 1) q, aux_sym_7730 m ι q → ∃ (A B : aux_sym_7951 K 2) (n : ℕ),
+  A.IsHomogeneous n ∧ B.IsHomogeneous n ∧ ¬ q ∣ A ∧ X 0 * bind₁ ι A = X 1 * bind₁ ι B
+variable {κ K W : Type} [Field κ] [IsAlgClosed κ] [CharZero κ] [Field K] [IsAlgClosed K] [CharZero K] [Field W]
+  [IsAlgClosed W] [CharZero W] [Algebra κ K] [Algebra K W] [Algebra κ W] [IsScalarTower κ K W]
+  {f g : aux_sym_328 κ 2} {b m m' e : ℕ} {ι ι' : Fin 3 → aux_sym_7951 K 1} {q q' : aux_sym_7951 K 2} {t : Fin 2 → W} {x x' : Fin 3 → W}
+
+theorem inj (I : auxDef_10987) (B : auxDef_2537) (p : aux_sym_7730 m ι q) : ∃ Δ : aux_sym_7951 K 1, Δ ≠ 0 ∧ ∀ t t' : Fin 2 → W, aeval t Δ ≠ 0 →
+    aux_sym_283 ι t' = aux_sym_283 ι t → t' 0 * t 1 = t' 1 * t 0 := by
+  obtain ⟨A, A', n, a, -, d, e⟩ := I K m ι q p
+  refine ⟨_, mt ((B K m ι q p).1 A (AuxNs781.mvpoly_eq_lem_164 a fun z => d (z ▸ dvd_zero q)).1).1 d, fun t t' h h' => ?_⟩
+  have k : ∀ s : Fin 2 → W, s 0 * aeval (aux_sym_283 ι s) A = s 1 * aeval (aux_sym_283 ι s) A' := fun s : Fin (1 + 1) → W => by
+    have := congrArg (aeval s) e
+    rw [map_mul, map_mul, aeval_X, aeval_X, aeval_bind₁, aeval_bind₁] at this
+    exact this
+  have := k t'
+  rw [h'] at this
+  exact mul_right_cancel₀ (b := aeval (aux_sym_283 ι t) A) (fun z => h ((aeval_bind₁ _ _ _).trans z))
+    (by linear_combination t 1 * this - t' 1 * k t)
+theorem ev (h : g.aux_sym_387 ι = fun i => bind₁ (fun k => X k ^ e) (ι' i)) (s : Fin 2 → W) : g.aux_sym_387 (aux_sym_283 ι s) = aux_sym_283 ι' (s ^ e) :=
+  (eq_of_alg_hom_lem_248 g ((aeval s : aux_sym_7951 K 1 →ₐ[K] W).restrictScalars κ) ι).trans (_root_.funext fun i =>
+    (congrArg (aeval s : aux_sym_7951 K 1 →ₐ[K] W) (congrFun h i)).trans ((aeval_bind₁ s _ _).trans
+      (congrArg (fun y : Fin 2 → W => aeval y (ι' i)) (_root_.funext fun k =>
+        (map_pow _ _ _).trans (congrArg (· ^ e) (aeval_X _ _))))))
+theorem aux_sym_196 (e0 : 0 < e) (s : Fin 2 → W) : ∃ r, r ^ e = s :=
+  ⟨_, funext fun i => (IsAlgClosed.exists_pow_nat_eq (s i) e0).choose_spec⟩
+theorem on (p : aux_sym_7730 m ι q) (s : Fin 2 → W) : eval (aux_sym_283 ι s) (map (algebraMap K W) q) = 0 :=
+  (eval_map _ _ _).trans ((aeval_bind₁ s ι q).symm.trans (by rw [p.on, map_zero]))
+theorem aux_eq_lem_5997 (ι : Fin 3 → aux_sym_7951 K 1) (s : Fin 2 → W) : aux_sym_283 (fun i => map (algebraMap K W) (ι i)) s = aux_sym_283 ι s :=
+  funext fun _ => aeval_map_algebraMap W s _
+theorem aux_decl_194 (p : aux_sym_7730 m ι q) {S : Set (Fin 2 → W)} (h : ∀ c : W, ∀ s ∈ S, c • s ∈ S) (c : W) : ∀ y ∈ aux_sym_283 ι '' S, c • y ∈ aux_sym_283 ι '' S := by
+  rintro _ ⟨s, a, rfl⟩
+  obtain ⟨c, rfl⟩ := IsAlgClosed.exists_pow_nat_eq c (aux_lt_lem_964 p)
+  exact ⟨_, h c s a, aux_sym_2531 p.hom.1 c s⟩
+theorem aux_sym_198 (p : aux_sym_7730 m ι q) : AuxNs781 q ∧ q.totalDegree = m := AuxNs781.mvpoly_eq_lem_164 p.hom.2 p.prime.ne_zero
+theorem aux_ne_lem_2 (d2 : 2 ≤ f.d) (w : aux_sym_4191 f b ι) (l : ℕ) (e0 : 0 < e) {J : (Fin 2 → W) → Fin 3 → W}
+    (h : ∀ s, (f.pow l).aux_sym_387 (aux_sym_283 ι s) = J (s ^ e)) :
+    ∃ (n : ℕ) (ζ : W), ζ ≠ 1 ∧ ∀ i s, (f.pow n).aux_sym_387 (J (Pi.mulSingle i ζ * s)) = (f.pow n).aux_sym_387 (J s) := by
+  obtain ⟨_, ι', _, E, -, -, a, k⟩ := w (l + e * b)
+  have lt : e < E := Nat.lt_of_mul_lt_mul_right (((Nat.lt_pow_self d2).trans_le
+    (Nat.pow_le_pow_right f.d_pos (Nat.le_add_left _ l))).trans_le a)
+  haveI : NeZero (E : W) := ⟨Nat.cast_ne_zero.2 (by omega)⟩
+  obtain ⟨η, hη⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot W E
+  refine ⟨e * b, η ^ e, hη.pow_ne_one_of_pos_of_lt e0.ne' lt, fun i s => ?_⟩
+  obtain ⟨r, rfl⟩ := aux_sym_196 e0 s
+  rw [Pi.mulSingle_pow, ← mul_pow, ← h, ← h, ← aux_sym_328.aux_eq_lem_12705, ← aux_sym_328.aux_eq_lem_12705, ← aux_sym_328.aux_eq_lem_181, ev k, ev k, mul_pow,
+    ← Pi.mulSingle_pow, hη.pow_eq_one, Pi.mulSingle_one, one_mul]
+theorem mono (I : auxDef_10987) (B : auxDef_2537) (w : aux_sym_4191 f b ι) (ht : AlgebraicIndependent K t) {M : Matrix (Fin 2) (Fin 2) W}
+    (M0 : M.det ≠ 0) {z : Fin 2 → W} (z0 : z 0 ≠ z 1) (n : ℕ)
+    (h : ∀ s, (f.pow n).aux_sym_387 (aux_sym_283 ι (M *ᵥ (z * s))) = (f.pow n).aux_sym_387 (aux_sym_283 ι (M *ᵥ s))) :
+    ∃ (π : Equiv.Perm (Fin 2)) (μ : Fin 2 → W), ∀ s i, (M *ᵥ s) i = μ i * s (π i) := by
+  obtain ⟨_, ι', _, E, -, p, a, k⟩ := w n
+  have aux_sym_5432 : 0 < E := Nat.pos_of_mul_pos_right ((pow_pos f.d_pos n).trans_le a)
+  obtain ⟨Δ, h_step_1397, hΔ⟩ := inj (W := W) I B p
+  obtain ⟨N, hN⟩ : ∃ N, N * M = M * diagonal z := ⟨_, nonsing_inv_mul_cancel_right M _ M0.isUnit⟩
+  have u : ∀ r : Fin 2 → W, eval r (aeval (fun k => (X k ^ E : aux_sym_7951 W 1)) Δ) = aeval (r ^ E) Δ := fun r =>
+    (comp_aeval_apply _ ((aeval r).restrictScalars K) Δ).trans (congrArg (aeval · Δ) (funext fun i => by simp))
+  have v : ∀ r : Fin 2 → W, eval r (N.toMvPolynomial 0 ^ E * X 1 ^ E - N.toMvPolynomial 1 ^ E * X 0 ^ E)
+      = (N *ᵥ r) 0 ^ E * r 1 ^ E - (N *ᵥ r) 1 ^ E * r 0 ^ E := fun r => by
+    simp only [map_sub, map_mul, map_pow, eval_X, toMvPolynomial_eval_eq_apply]
+  obtain ⟨r, rfl⟩ := aux_sym_196 aux_sym_5432 t
+  rw [(mul_eq_zero.1 (MvPolynomial.funext (p := aeval (fun k => (X k ^ E : aux_sym_7951 W 1)) Δ *
+    (N.toMvPolynomial 0 ^ E * X 1 ^ E - N.toMvPolynomial 1 ^ E * X 0 ^ E)) (q := 0) fun r => by
+      obtain ⟨s, rfl⟩ := (mulVec_surjective_iff_isUnit.2 ((isUnit_iff_isUnit_det M).2 M0.isUnit)) r
+      rw [map_mul, map_zero, u, v, mul_eq_zero, or_iff_not_imp_left]
+      exact fun c => sub_eq_zero.2 (hΔ _ ((N *ᵥ M *ᵥ s) ^ E) c (by
+        rw [← ev k, ← ev k, ← h, mulVec_mulVec, hN, ← mulVec_mulVec]
+        exact congrArg (fun y => (f.pow n).aux_sym_387 (aux_sym_283 ι (M *ᵥ y))) (funext (mulVec_diagonal z s)))))).resolve_left
+    fun c => h_step_1397 (ht.eq_zero_of_aeval_eq_zero _ ((u r).symm.trans (by rw [c, map_zero])))] at v
+  have n0 : N 0 1 = 0 := by simpa [mulVec, dotProduct, aux_sym_5432.ne'] using (v ![0, 1]).symm
+  have n1 : N 1 0 = 0 := by simpa [mulVec, dotProduct, aux_sym_5432.ne'] using (v ![1, 0]).symm
+  have c : ∀ i j, N i 0 * M 0 j + N i 1 * M 1 j = M i j * z j := fun i j => by
+    rw [← mul_diagonal, ← hN, mul_apply, Fin.sum_univ_two]
+  have a0 : M 0 0 * M 0 1 = 0 := (mul_eq_zero.1 (by
+    linear_combination M 0 0 * c 0 1 - M 0 1 * c 0 0 + (M 0 1 * M 1 0 - M 0 0 * M 1 1) * n0)).resolve_right (sub_ne_zero.2 z0)
+  have a1 : M 1 0 * M 1 1 = 0 := (mul_eq_zero.1 (by
+    linear_combination M 1 0 * c 1 1 - M 1 1 * c 1 0 + (M 0 0 * M 1 1 - M 0 1 * M 1 0) * n1)).resolve_right (sub_ne_zero.2 z0)
+  rw [det_fin_two] at M0
+  rcases mul_eq_zero.1 a0 with a0 | a0 <;> rcases mul_eq_zero.1 a1 with a1 | a1
+  · simp [a0, a1] at M0
+  · exact ⟨Equiv.swap 0 1, ![M 0 1, M 1 0], fun s => Fin.forall_fin_two.2 (by simp [mulVec, dotProduct, a0, a1])⟩
+  · exact ⟨1, ![M 0 0, M 1 1], fun s => Fin.forall_fin_two.2 (by simp [mulVec, dotProduct, a0, a1])⟩
+  · simp [a0, a1] at M0
+
+end
+end aux_sym_10004.aux_sym_1448

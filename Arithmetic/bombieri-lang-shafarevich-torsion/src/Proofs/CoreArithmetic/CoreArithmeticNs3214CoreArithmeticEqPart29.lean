@@ -1,7 +1,0 @@
-import Proofs.ConvexMeasure.CoreArithmeticNs3214Size
-import Proofs.ConvexMeasure.ConvexMeasureNs2126SumMemIdeal
-set_option autoImplicit false
-
-namespace SmoothHypersurfaces.CoreArithmeticNs3214
-theorem core_arithmetic_eq_lem_6302 : PolynomialRingsNs106 := ConvexMeasureNs2126.all
-end SmoothHypersurfaces.CoreArithmeticNs3214

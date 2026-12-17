@@ -1,4 +1,0 @@
-module
-
-public import Proofs.CoreArithmetic.PlacedTensorLiouvilleCoreArithmeticEqPart7
-public import Proofs.CoreArithmetic.PlacedTensorLiouvilleLogCardLePart2

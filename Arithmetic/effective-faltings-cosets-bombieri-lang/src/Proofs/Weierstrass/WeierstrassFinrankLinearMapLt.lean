@@ -1,0 +1,205 @@
+module
+public import Proofs.Weierstrass.WeierstrassDetPrime
+
+public section
+
+namespace AuxNs3019
+
+open Real WeierstrassCurve
+open scoped DirectSum
+
+private theorem aux_lt_lem_1138 (A B : ℤ) : 0 < logDef_64 A B :=
+  Real.log_pos (lt_of_lt_of_le one_lt_two (le_max_right _ _))
+
+private theorem aux_eq_zero_lem_1966 (hQ : auxDef_1755) {A B : ℤ} (hd : aux_sym_2112 A B ≠ 0) :
+    filterDef_7 (0 : auxDef_2138 A B) = 0 := by
+  have h := hQ A B hd 0 2
+  rw [smul_zero] at h
+  norm_num at h
+  linarith
+
+private theorem aux_eq_zero_lem_1312 (hQ : auxDef_1755) {A B : ℤ}
+    (hd : aux_sym_2112 A B ≠ 0) {P : auxDef_2138 A B} (hP : IsOfFinAddOrder P) :
+    filterDef_7 P = 0 := by
+  have hk := hP.addOrderOf_pos
+  have h := hQ A B hd P (addOrderOf P)
+  rw [natCast_zsmul, addOrderOf_nsmul_eq_zero, aux_eq_zero_lem_1966 hQ hd] at h
+  have aux_sym_8036 : ((addOrderOf P : ℤ) : ℝ) ^ 2 ≠ 0 := pow_ne_zero _ (by exact_mod_cast hk.ne')
+  exact (mul_eq_zero.mp h.symm).resolve_left aux_sym_8036
+
+private theorem aux_le_lem_9498 (hQ : auxDef_1755) {c : ℝ} (hc : 0 < c)
+    (hL : ∀ A B : ℤ, aux_sym_2112 A B ≠ 0 → aux_sym_1463 A B →
+      ∀ P : auxDef_2138 A B, ¬ IsOfFinAddOrder P → c * logDef_64 A B ≤ filterDef_7 P)
+    {A B : ℤ} (hd : aux_sym_2112 A B ≠ 0) (hr : aux_sym_1463 A B) (P : auxDef_2138 A B) :
+    0 ≤ filterDef_7 P := by
+  by_cases hP : IsOfFinAddOrder P
+  · exact (aux_eq_zero_lem_1312 hQ hd hP).ge
+  · exact (mul_pos hc (aux_lt_lem_1138 A B)).le.trans (hL A B hd hr P hP)
+
+private theorem aux_eq_lem_8422 {y : ℚ} {k : ℤ} (h : y ^ 2 = k) :
+    ∃ m : ℤ, y = m := by
+  refine ⟨y.num, ?_⟩
+  have hden := congrArg Rat.den h
+  rw [Rat.den_pow, Rat.den_intCast] at hden
+  have h1 : y.den = 1 := by simpa using hden
+  exact ((Rat.den_eq_one_iff y).mp h1).symm
+
+private theorem aux_eq_lem_10793 {A B : ℤ} {x y : ℚ}
+    (h : (weierstrassDef_71 A B).toAffine.Nonsingular x y) : y ^ 2 = x ^ 3 + A * x + B := by
+  have h1 := (Affine.equation_iff x y).mp h.1
+  simpa [weierstrassDef_71] using h1
+
+private theorem aux_le_lem_1349 {t : ℝ} {k : ℕ} (hk : k ≠ 0) : t ≤ max (t ^ k) 2 := by
+  rcases le_or_gt t 2 with h | h
+  · exact h.trans (le_max_right _ _)
+  · exact (le_self_pow₀ (by linarith) hk).trans (le_max_left _ _)
+
+private theorem log_le_lem_514 (A B : ℤ) :
+    Real.log (max (max |(A : ℝ)| |(B : ℝ)|) 2) ≤ logDef_64 A B := by
+  unfold logDef_64
+  apply Real.log_le_log (by positivity)
+  refine max_le (max_le ?_ ?_) (le_max_right _ _)
+  · exact (aux_le_lem_1349 (t := |(A : ℝ)|) three_ne_zero).trans
+      (max_le_max (le_max_left _ _) le_rfl)
+  · have h := aux_le_lem_1349 (t := |(B : ℝ)|) two_ne_zero
+    rw [sq_abs] at h
+    exact h.trans (max_le_max (le_max_right _ _) le_rfl)
+
+private theorem aux_le_lem_3827 {c : ℕ} (hc : auxDef_2528 c) {A B : ℤ}
+    (hd : aux_sym_2112 A B ≠ 0) (P : auxDef_2138 A B) (hP : auxDef_12862 P) :
+    P.naiveHeight ≤ c * logDef_64 A B := by
+  cases P with
+  | zero => exact (hP : False).elim
+  | some x y h =>
+    obtain ⟨n, rfl⟩ := hP
+    have heq := aux_eq_lem_10793 h
+    obtain ⟨k, rfl⟩ : ∃ k : ℤ, y = k :=
+      aux_eq_lem_8422 (k := n ^ 3 + A * n + B) (by rw [heq]; push_cast; ring)
+    have hk : k ^ 2 = n ^ 3 + A * n + B := by exact_mod_cast heq
+    have hb := hc A B n k hd hk (max |(A : ℝ)| |(B : ℝ)|) (le_max_left _ _) (le_max_right _ _)
+    have h_step_3617 := log_le_lem_514 A B
+    have h_step_38231 : (Affine.Point.some (n : ℚ) (k : ℚ) h).naiveHeight =
+        Real.log (max |(n : ℝ)| 1) := by
+      rw [Affine.Point.naiveHeight_eq_logHeight₁, Affine.Point.xRep_some,
+        Rat.logHeight₁_eq_log_max]
+      simp [Nat.cast_natAbs]
+    rw [h_step_38231]
+    exact hb.trans (mul_le_mul_of_nonneg_left h_step_3617 (Nat.cast_nonneg c))
+
+private theorem finrank_card_le_of_finset_lem_5 {M : Type*} [AddCommGroup M] {τ : ℕ}
+    (hτ : ∀ s : Finset M, (∀ P ∈ s, IsOfFinAddOrder P) → s.card ≤ τ)
+    (G : AddSubgroup M) (hG : G.FG) {m : ℕ} (hm : m ≠ 0) (s : Finset M)
+    (hsG : ∀ P ∈ s, P ∈ G)
+    (hs : ∀ P ∈ s, ∀ Q ∈ s, ∀ R ∈ G, P - Q = m • R → IsOfFinAddOrder (P - Q)) :
+    s.card ≤ m ^ Module.finrank ℤ G * τ ^ 2 := by
+  classical
+  have : AddGroup.FG G := (AddGroup.fg_iff_addSubgroup_fg G).mpr hG
+  obtain ⟨n, ι, _, p, hp, e, ⟨f⟩⟩ := AddCommGroup.equiv_free_prod_directSum_zmod (G := G)
+  have : ∀ i, NeZero (p i ^ e i) := fun i => ⟨pow_ne_zero _ (hp i).ne_zero⟩
+  have : Finite (⨁ i : ι, ZMod (p i ^ e i)) := Finite.of_equiv _ DFinsupp.equivFunOnFintype.symm
+  let : Fintype (⨁ i : ι, ZMod (p i ^ e i)) := Fintype.ofFinite _
+  have : NeZero m := ⟨hm⟩
+  have hn : n ≤ Module.finrank ℤ G := by
+    have : Module.Finite ℤ G := Module.Finite.iff_addGroup_fg.mpr inferInstance
+    let g : (Fin n →₀ ℤ) →+ G := f.symm.toAddMonoidHom.comp (AddMonoidHom.inl _ _)
+    have hg : Function.Injective g.toIntLinearMap := fun a b hab =>
+      (Prod.mk.inj (f.symm.injective hab)).1
+    have := LinearMap.finrank_le_finrank_of_injective hg
+    simpa [Module.finrank_finsupp_self] using this
+  have hT : Fintype.card (⨁ i : ι, ZMod (p i ^ e i)) ≤ τ := by
+    let g : (⨁ i : ι, ZMod (p i ^ e i)) →+ M :=
+      G.subtype.comp (f.symm.toAddMonoidHom.comp (AddMonoidHom.inr _ _))
+    have hg : Function.Injective g := fun a b hab =>
+      (Prod.mk.inj (f.symm.injective (Subtype.ext hab))).2
+    rw [← Finset.card_univ, ← Finset.card_image_of_injective _ hg]
+    refine hτ _ fun P hP => ?_
+    obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hP
+    exact g.isOfFinAddOrder (isOfFinAddOrder_of_finite t)
+  let key : M → (Fin n → ZMod m) × (⨁ i : ι, ZMod (p i ^ e i)) := fun P =>
+    if h : P ∈ G then (fun i => (((f ⟨P, h⟩).1 i : ℤ) : ZMod m), (f ⟨P, h⟩).2) else 0
+  have h_step_2030 : ∀ P ∈ s, ∀ Q ∈ s, key P = key Q → IsOfFinAddOrder (P - Q) := by
+    intro P hP Q hQ hPQ
+    have hPG := hsG P hP
+    have h_step_10104 := hsG Q hQ
+    simp only [key, hPG, h_step_10104, ↓reduceDIte, Prod.mk.injEq] at hPQ
+    obtain ⟨h1, h2⟩ := hPQ
+    set x := f ⟨P, hPG⟩ - f ⟨Q, h_step_10104⟩ with hx
+    have hdvd : ∀ i, (m : ℤ) ∣ x.1 i := fun i => by
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, hx, Prod.fst_sub, Finsupp.sub_apply,
+        Int.cast_sub, congrFun h1 i, sub_self]
+    let v : Fin n →₀ ℤ := x.1.mapRange (fun z => z / (m : ℤ)) (by simp)
+    have hxv : x = m • ((v, 0) : (Fin n →₀ ℤ) × (⨁ i : ι, ZMod (p i ^ e i))) := by
+      refine Prod.ext ?_ ?_
+      · ext i
+        simp [v, Int.mul_ediv_cancel' (hdvd i)]
+      · simp [hx, h2]
+    refine hs P hP Q hQ (f.symm (v, 0)) (f.symm (v, 0)).2 ?_
+    have h3 : (⟨P, hPG⟩ : G) - ⟨Q, h_step_10104⟩ = m • f.symm (v, 0) := by
+      apply f.injective
+      rw [map_sub, map_nsmul, AddEquiv.apply_symm_apply, ← hx, hxv]
+    exact congrArg Subtype.val h3
+  have h_step_23817 : ∀ a ∈ s.image key, (s.filter fun P => key P = a).card ≤ τ := by
+    intro a ha
+    obtain ⟨P₀, hP₀, rfl⟩ := Finset.mem_image.mp ha
+    rw [← Finset.card_image_of_injective _ (sub_left_injective (b := P₀))]
+    refine hτ _ fun D hD => ?_
+    obtain ⟨P, hP, rfl⟩ := Finset.mem_image.mp hD
+    obtain ⟨hPs, h_step_13890⟩ := Finset.mem_filter.mp hP
+    exact h_step_2030 P hPs P₀ hP₀ h_step_13890
+  have hcard := Finset.card_le_mul_card_image s τ h_step_23817
+  have h_step_5657 : (s.image key).card ≤ m ^ n * τ := by
+    refine (Finset.card_le_univ _).trans ?_
+    rw [Fintype.card_prod, Fintype.card_fun, ZMod.card, Fintype.card_fin]
+    exact Nat.mul_le_mul_left _ hT
+  calc s.card ≤ τ * (m ^ n * τ) := hcard.trans (Nat.mul_le_mul_left _ h_step_5657)
+    _ ≤ τ * (m ^ Module.finrank ℤ G * τ) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _
+        (Nat.pow_le_pow_right (Nat.pos_of_ne_zero hm) hn))
+    _ = m ^ Module.finrank ℤ G * τ ^ 2 := by ring
+
+theorem aux_lem_14584 : auxDef_8524 := by
+  intro c D τ hHL h_step_35765 h_step_38974 h_step_20385 hQ h_step_54099
+  obtain ⟨hc, hL⟩ := h_step_35765
+  have hD : (0 : ℝ) < D := one_div_pos.mp hc
+  set m : ℕ := 4 * (c + auxDef_349) * D + 1 with h_step_20199
+  have hm1 : 1 ≤ m := Nat.le_add_left 1 _
+  have hm : 4 * ((c : ℝ) + auxDef_349) < (m : ℝ) ^ 2 * (1 / D) := by
+    have h_step_53201 : (m : ℝ) = 4 * ((c : ℝ) + auxDef_349) * D + 1 := by
+      rw [h_step_20199]; push_cast; ring
+    have h1 : (1 : ℝ) ≤ m := by exact_mod_cast hm1
+    have h2 : (m : ℝ) ≤ (m : ℝ) ^ 2 := le_self_pow₀ h1 two_ne_zero
+    rw [mul_one_div, lt_div_iff₀ hD]
+    linarith
+  intro A B hd hr G hG s hs
+  have aux_sym_5952 := aux_lt_lem_1138 A B
+  have aux_sym_10764 : ∀ P ∈ s, filterDef_7 P ≤ ((c : ℝ) + auxDef_349) * logDef_64 A B := by
+    intro P hP
+    have h1 := (abs_le.mp (h_step_38974 A B hd P)).2
+    have h2 := aux_le_lem_3827 hHL hd P (hs P hP).2
+    linarith
+  have h_step_30331 :
+      ∀ P ∈ s, ∀ Q ∈ s, ∀ R ∈ G, P - Q = m • R → IsOfFinAddOrder (P - Q) := by
+    intro P hP Q hQs R _ hPQ
+    by_contra hnt
+    have hR : ¬ IsOfFinAddOrder R := fun h => hnt (hPQ ▸ h.nsmul)
+    have aux_sym_8976 := hL A B hd hr R hR
+    have h_step_30468 := hQ A B hd R m
+    rw [natCast_zsmul, ← hPQ] at h_step_30468
+    push_cast at h_step_30468
+    have aux_sym_5649 := h_step_20385 A B hd P Q
+    have hnn := aux_le_lem_9498 hQ hc hL hd hr (P + Q)
+    have hP' := aux_sym_10764 P hP
+    have hQ' := aux_sym_10764 Q hQs
+    have h4 : (m : ℝ) ^ 2 * (1 / D * logDef_64 A B) ≤ (m : ℝ) ^ 2 * filterDef_7 R :=
+      mul_le_mul_of_nonneg_left aux_sym_8976 (by positivity)
+    have h5 : 4 * ((c : ℝ) + auxDef_349) * logDef_64 A B <
+        (m : ℝ) ^ 2 * (1 / D) * logDef_64 A B :=
+      mul_lt_mul_of_pos_right hm aux_sym_5952
+    linarith
+  calc s.card ≤ m ^ Module.finrank ℤ G * τ ^ 2 :=
+        finrank_card_le_of_finset_lem_5 (h_step_54099 A B hd) G hG (by omega) s (fun P hP => (hs P hP).1) h_step_30331
+    _ ≤ max m (τ ^ 2) ^ Module.finrank ℤ G * max m (τ ^ 2) :=
+        Nat.mul_le_mul (Nat.pow_le_pow_left (le_max_left _ _) _) (le_max_right _ _)
+    _ = max m (τ ^ 2) ^ (1 + Module.finrank ℤ G) := by ring
+
+end AuxNs3019

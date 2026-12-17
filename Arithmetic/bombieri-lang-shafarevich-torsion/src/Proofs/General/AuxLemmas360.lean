@@ -1,0 +1,7 @@
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpoly59
+import Proofs.Topology.EventuallyFilterComputableEqZero
+
+set_option autoImplicit false
+namespace AuxNs2186.AuxNs2027
+theorem aux_sym_3076 : AuxNs2186.computableDef_140 := eventually_filter_eq_zero_lem_2
+end AuxNs2186.AuxNs2027

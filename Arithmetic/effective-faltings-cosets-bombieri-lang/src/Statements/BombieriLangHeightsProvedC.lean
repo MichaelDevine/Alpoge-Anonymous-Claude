@@ -1,37 +1,37 @@
 import Statements.BombieriLangHeights
-import Proofs.CoreArithmetic.DivisorialModelsCoreArithmetic2590
+import Proofs.General.AuxLemmas706
 
-namespace SchemesCurvesNs260
+namespace BombieriLangHeightsProofC
 
-theorem definitions_rfl_bridge :
-    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.Arithmetic2.V.EffectiveForm.Bounded2 ∧
-    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.Arithmetic2.V.EffectiveForm.Exceptional ∧
-    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.Arithmetic2.V.EffectiveForm.AlgOfSize ∧
-    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.QuotOfSize = @_root_.Arithmetic2.V.EffectiveForm.QuotOfSize ∧
-    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Specialises = @_root_.Arithmetic2.V.EffectiveForm.Specialises ∧
-    @BombieriLangHeights.Arithmetic.VojtaInequality.SchemeSetting.IsDivisorial = @_root_.Arithmetic2.V.SchemeSetting.IsDivisorial :=
+theorem aux_eq_lem_11606 :
+    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_388 ∧
+    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_6190 ∧
+    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_9536 ∧
+    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.QuotOfSize = @_root_.aux_sym_5167.V.aux_sym_7037.AuxNs6360 ∧
+    @BombieriLangHeights.Arithmetic.VojtaInequality.EffectiveForm.Specialises = @_root_.aux_sym_5167.V.aux_sym_7037.AuxNs3351 ∧
+    @BombieriLangHeights.Arithmetic.VojtaInequality.SchemeSetting.IsDivisorial = @_root_.aux_sym_5167.V.aux_sym_956.mvpolyAlgHomAevalDef_18 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-def toPair (P : BombieriLangHeights.AbcStatement.Pair) : _root_.AbcStatement.Pair :=
-  @_root_.AbcStatement.Pair.mk P.K P.field P.charZero P.M P.x P.x_zero P.x_ne P.adjoin_x P.n P.der P.r P.g P.deg P.homogeneous P.proper
+def toPair (P : BombieriLangHeights.AbcStatement.Pair) : _root_.aux_sym_4157.Pair :=
+  @_root_.aux_sym_4157.Pair.mk P.K P.field P.charZero P.M P.x P.x_zero P.x_ne P.adjoin_x P.n P.der P.r P.g P.deg P.homogeneous P.proper
 
-def wittDef_16 (P : _root_.AbcStatement.Pair) : BombieriLangHeights.AbcStatement.Pair :=
-  @BombieriLangHeights.AbcStatement.Pair.mk P.K P.field P.charZero P.M P.x P.x_zero P.x_ne P.adjoin_x P.n P.deriv_sum_eq_of_coeff_lem P.r P.g P.deg P.homogeneous P.proper
+def aux_sym_2525 (P : _root_.aux_sym_4157.Pair) : BombieriLangHeights.AbcStatement.Pair :=
+  @BombieriLangHeights.AbcStatement.Pair.mk P.K P.field P.charZero P.M P.x P.x_zero P.x_ne P.intermediate_field_fld_3 P.n P.aux_sym_1508 P.r P.g P.deg P.homogeneous P.proper
 
-theorem inverse : (∀ P, wittDef_16 (toPair P) = P) ∧ ∀ P, toPair (wittDef_16 P) = P :=
+theorem inverse : (∀ P, aux_sym_2525 (toPair P) = P) ∧ ∀ P, toPair (aux_sym_2525 P) = P :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem scheme_iff_lem_8 (G : ℕ → ℕ) : BombieriLangHeights.Arithmetic.DivisorialModels.LangVojtaWith G ↔ _root_.Arithmetic2.DivisorialModels.LangVojtaWith G :=
-  ⟨fun h g P => h g (wittDef_16 P), fun h g P => h g (toPair P)⟩
+theorem aux_iff_lem_532 (G : ℕ → ℕ) : BombieriLangHeights.Arithmetic.DivisorialModels.LangVojtaWith G ↔ _root_.aux_sym_5167.aux_sym_6159.auxDef_13057 G :=
+  ⟨fun h g P => h g (aux_sym_2525 P), fun h g P => h g (toPair P)⟩
 
-theorem schemes_curves_iff_lem_102 : BombieriLangHeights.LogFormsAreDivisorial ↔ (type_of% @Arithmetic2.DivisorialModels.core_arithmetic_prop_lem_2724) :=
-  ⟨fun h {P m k f} => h (wittDef_16 P) m k f, fun h P m k f => @h (toPair P) m k f⟩
+theorem logFormsAreDivisorial_iff : BombieriLangHeights.LogFormsAreDivisorial ↔ (type_of% @aux_sym_5167.aux_sym_6159.aux_lem_23257) :=
+  ⟨fun h {P m k f} => h (aux_sym_2525 P) m k f, fun h P m k f => @h (toPair P) m k f⟩
 
-theorem iff : BombieriLangHeights.WithForms ↔ ((type_of% @Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_5686) ∧
-    (type_of% @Arithmetic2.DivisorialModels.core_arithmetic_prop_lem_2724)) :=
-  and_congr (scheme_iff_lem_8 _) schemes_curves_iff_lem_102
+theorem iff : BombieriLangHeights.WithForms ↔ ((type_of% @aux_sym_5167.aux_sym_6159.langVojtaWith) ∧
+    (type_of% @aux_sym_5167.aux_sym_6159.aux_lem_23257)) :=
+  and_congr (aux_iff_lem_532 _) logFormsAreDivisorial_iff
 
-theorem conjecture_proved_entry : BombieriLangHeights.WithForms :=
-  iff.2 ⟨Arithmetic2.DivisorialModels.core_arithmetic_eq_lem_5686, @Arithmetic2.DivisorialModels.core_arithmetic_prop_lem_2724⟩
+theorem aux_sym_8590 : BombieriLangHeights.WithForms :=
+  iff.2 ⟨aux_sym_5167.aux_sym_6159.langVojtaWith, @aux_sym_5167.aux_sym_6159.aux_lem_23257⟩
 
-end SchemesCurvesNs260
+end BombieriLangHeightsProofC

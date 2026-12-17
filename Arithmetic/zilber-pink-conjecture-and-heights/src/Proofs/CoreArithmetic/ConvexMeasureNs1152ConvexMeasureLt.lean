@@ -1,7 +1,0 @@
-import Proofs.ConvexMeasure.AllDegreesFormLiftMeasurableLe54
-
-namespace Arithmetic2.AllDegreesForm.CMFieldProperties.ConvexMeasureNs1152
-
-theorem convex_measure_lt_lem_132 : ConvexMeasureLiftNs := Arithmetic2.AllDegreesForm.convex_measure_lt_lem_132
-
-end Arithmetic2.AllDegreesForm.CMFieldProperties.ConvexMeasureNs1152

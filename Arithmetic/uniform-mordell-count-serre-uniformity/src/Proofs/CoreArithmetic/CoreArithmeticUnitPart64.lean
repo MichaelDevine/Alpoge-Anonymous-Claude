@@ -1,2 +1,0 @@
-module
-public import Proofs.CoreArithmetic.EffectiveFormCoreArithmetic3714Part2

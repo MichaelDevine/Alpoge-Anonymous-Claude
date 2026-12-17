@@ -1,4 +1,0 @@
-module
-public import Proofs.WittSubspace.CoreArithmeticNs3310MvpolyPolyLe
-public import Proofs.PolynomialRings.PolynomialRingsNs70CutOutIn
-public import Proofs.WittSubspace.PolynomialRingsNs52CoversWittTeichmullerDeriv

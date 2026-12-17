@@ -1,2 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart40
-import Proofs.AbelianHeights.LogHeightDiscr

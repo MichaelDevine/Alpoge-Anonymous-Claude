@@ -1,8 +1,0 @@
-module
-public import Proofs.MatrixLinear.CorollariesMatrixDetZmodPart2
-public import Proofs.CoreArithmetic.CorollariesZmodNeZeroPart2
-public import Proofs.CoreArithmetic.CorollariesZmodMatrixDet
-public import Proofs.MatrixLinear.CorollariesMatrixEq2340
-public import Proofs.CoreArithmetic.CorollariesCoreArithmeticMatrix
-
-@[expose] public section

@@ -1,0 +1,26 @@
+import Proofs.General.Det6
+import Proofs.IntermediateField.IntermediateFieldMvpolyMatrixLe3
+import Proofs.Submodule.SubmoduleFinset2
+import Proofs.Derivation.DerivationMvpolyLocalizationEq3
+import Proofs.IntermediateField.IntermediateFieldMod5
+import Proofs.MvPolynomial.MvpolyLocalRingPrime
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleMem3
+import Proofs.Prime.AlgHomPrimeProd
+import Proofs.IntermediateField.IntermediateFieldMvpolySubmodule
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMap2
+import Proofs.IntermediateField.IntermediateFieldTraceSubmoduleEq2
+import Proofs.Submodule.TraceSubmoduleAlgHom2
+import Proofs.Matrix.MatrixDetTraceEq6
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyEq9
+import Proofs.Submodule.SubmoduleLinearMapAlgHom2
+import Proofs.General.AuxModule10
+import Proofs.IntermediateField.IntermediateFieldMatrixDet
+set_option autoImplicit false
+
+namespace AuxNs5267
+open aux_sym_2504 in
+theorem aux_sym_3640 : matrixDetAlgHomDef_5 := aux_lem_22444 fin
+  (aux_lem_27418 aux_sym_646 (aux_sym_2504.aux_sym_138 aux_sym_646 aux_sym_7737 aux_sym_2728) aux_decl_349 aux_lem_87 aux_sym_6199 aux_sym_6815 (aux_sym_1704 aux_sym_6199) (aux_sym_281 aux_sym_6199 aux_sym_6815) (val aux_sym_6199 aux_sym_6815 aux_sym_646 aux_sym_7737 aux_sym_2728) aux_sym_23 aux_sym_6384)
+theorem aux_sym_250 : auxDef_122 := aux_lem_4364 aux_sym_3640
+
+end AuxNs5267

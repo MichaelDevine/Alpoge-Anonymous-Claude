@@ -1,0 +1,9 @@
+import Proofs.MvPolynomial.MvpolySubmoduleRingHom8
+
+namespace aux_sym_4781.AuxNs2032.AuxNs5978
+export aux_sym_5167.aux_sym_6479 (
+  auxDef_13443 aux_sym_9762 aux_sym_198 aux_sym_282 aux_sym_195 aux_sym_203 auxDef_13068 auxDef_5837 submoduleIInfDef auxDef_5853
+  aevalDef_23 aux_sym_2280 AuxNs5881 auxDef_12009 mvpolyPrimeDef_29 ringHomAlgHomPrimeDef_3 primeDef_23
+  auxDef_12889 primeDef_193 primeDef_143 logSumProdDef auxDef_12640 AuxNs4035 coprimeLogEvalDef coprimeLogDef_4 auxDef_6854
+  AuxNs2236 auxDef_9407 AuxNs1623 auxDef_3984 auxDef_3617 auxDef_300)
+end aux_sym_4781.AuxNs2032.AuxNs5978

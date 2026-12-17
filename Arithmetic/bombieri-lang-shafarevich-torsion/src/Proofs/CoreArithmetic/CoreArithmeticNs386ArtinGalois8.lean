@@ -1,6 +1,0 @@
-import Proofs.CoreArithmetic.SmoothHypersurfacesPolynomialRingsEq
-
-namespace CoreArithmeticNs386
-theorem artinGaloisDef_8 : SmoothHypersurfaces.MatrixLinearNs206 := SmoothHypersurfaces.artinGaloisDef_8
-theorem core_arithmetic_eq_lem_24464 : SmoothHypersurfaces.Hyperbolic := SmoothHypersurfaces.core_arithmetic_eq_lem_24464
-end CoreArithmeticNs386

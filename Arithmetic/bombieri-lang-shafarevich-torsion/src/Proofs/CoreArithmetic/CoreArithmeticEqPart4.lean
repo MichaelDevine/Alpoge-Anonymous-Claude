@@ -1,5 +1,0 @@
-import Proofs.AbelianHeights.ConvexMeasureCalculusNs2DegNe
-set_option autoImplicit false
-
-theorem CanonicalHeights.P.core_arithmetic_eq_lem_16124 (lb : Arithmetic2.AbelianHeights.Neron.IsFinrankLePred60) (matrixLinearDef_1370 : Arithmetic2.AbelianHeights.CoreArithmeticNs2408.IsArtinGaloisIffPred58) (complexAnalyticDef_134 : Arithmetic2.AbelianHeights.Neron.SchemesCurvesNs198) : CanonicalHeights.IsPrimeSpectrumIdealNormIdealLePred8 :=
-  ConvexMeasureCalculusNs2.prime_spectrum_ideal_norm_ideal_le_lem_36 lb matrixLinearDef_1370 complexAnalyticDef_134

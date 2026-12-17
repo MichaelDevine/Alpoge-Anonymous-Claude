@@ -1,0 +1,33 @@
+import Proofs.General.AuxLemmas670
+import Proofs.IntermediateField.IntermediateFieldEventuallyFilterEq
+import Proofs.Matrix.MatrixDetRingHom21
+import Proofs.IntermediateField.IntermediateFieldValuationPoly32
+import Proofs.Polynomial.PolyAlgHomEventually
+import Proofs.IntermediateField.IntermediateFieldPolyFinrankMem3
+import Proofs.Valuation.ValuationEventuallyFilter
+import Proofs.Matrix.MatrixDetLinIndepLe
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyLe14
+import Proofs.Valuation.ValuationIdealPrime
+import Proofs.IntermediateField.IntermediateFieldValuationPolyDefs4
+import Proofs.NumberField.NumberFieldPlaceFinrankEq22
+import Proofs.Valuation.ValuationMvpolyPolyLe9
+import Proofs.Matrix.MatrixDetSubfield
+import Proofs.IntermediateField.IntermediateFieldValuationRingHomEq2
+import Proofs.Topology.SubfieldEventuallyFilterLe
+import Proofs.Matrix.MatrixDetFinset15
+import Proofs.Matrix.MatrixDetSubmoduleNeZero12
+import Proofs.IntermediateField.IntermediateFieldValuationRingHomEq
+import Proofs.Matrix.MatrixDetFinsetLe7
+import Proofs.Topology.EventuallyFilterFinsetLe
+import Proofs.Topology.FilterLogFinset4
+import Proofs.IntermediateField.IntermediateFieldFinrankRingHomLe3
+import Proofs.Topology.SubfieldEventuallyFilter
+
+namespace aux_sym_5167.AuxNs6225.aux_sym_170
+
+theorem aux_sym_8186 : AuxNs6291.ValuationNormNnrealStruct → AuxNs6291.AuxNs6813.valuationAlgHomNnrealDef_20 → Val.AuxNs263 → AuxNs9.AuxNs1230 → AuxNs727.Dual → AuxNs263 :=
+  aux_lem_324 aux_decl_1017 aux_lem_2009 aux_lem_16040 aux_lem_31277 aux_sym_4095 aux_lem_9934 aux_sym_8580 aux_sym_9027 aux_sym_2614 aux_lem_9991 aux_lem_30970
+    aux_lem_6178 aux_lem_3369 aux_lem_19904 aux_lem_12958 aux_lem_25969 aux_sym_9356 aux_lem_29951 aux_lem_14791 aux_lem_17859 aux_sym_6893 aux_lem_16411
+    aux_sym_8727
+
+end aux_sym_5167.AuxNs6225.aux_sym_170

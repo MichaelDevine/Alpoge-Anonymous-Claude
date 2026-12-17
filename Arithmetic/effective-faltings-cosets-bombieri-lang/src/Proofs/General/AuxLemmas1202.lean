@@ -1,0 +1,29 @@
+import Proofs.MvPolynomial.Mvpoly39
+import Proofs.MvPolynomial.MvpolyPolyLinearMapLe
+import Proofs.WittVector.WittMvpolySubmodule73
+import Proofs.WittVector.WittMvpolySubmoduleEq38
+import Proofs.MvPolynomial.MvpolyRingHomAlgHomLe3
+import Proofs.MvPolynomial.MvpolySubmodulePrime8
+import Proofs.MvPolynomial.MvpolySubmoduleAlgHomMem7
+import Proofs.MvPolynomial.MvpolyFinsetSumMem2
+import Proofs.WittVector.WittMvpolySubmodule52
+import Proofs.WittVector.WittMvpolyMatrixEq16
+import Proofs.WittVector.WittMvpolyMatrix52
+import Proofs.MvPolynomial.MvpolyPrimeFinset6
+import Proofs.WittVector.WittMvpolySubmoduleMem3
+import Proofs.WittVector.WittMvpolyMatrixMem5
+import Proofs.WittVector.WittMvpolyFinset2
+import Proofs.MvPolynomial.MvpolySubmodulePrimeMem
+import Proofs.MvPolynomial.MvpolyPrimeFinset9
+import Proofs.WittVector.WittMvpolyIdealIff2
+import Proofs.WittVector.WittMvpolySubmoduleMem7
+import Proofs.WittVector.WittMvpolySubmoduleMem2
+
+namespace aux_sym_5167.AuxNs477.aux_sym_9507
+
+theorem aux_lem_28115 : primeProdDef_3 :=
+  aux_lem_28868 aux_lem_3763 aux_lem_19575 aux_lem_7237 aux_lem_8370 aux_lem_3087 aux_lem_20671 aux_lem_22338 aux_lem_17702
+    aux_lem_5694 aux_lem_674 aux_lem_12556 aux_sym_6760 aux_lem_18271 aux_lem_22027 aux_lem_16363 aux_lem_23292 aux_lem_19649
+    aux_lem_24340 aux_lem_15182
+
+end aux_sym_5167.AuxNs477.aux_sym_9507

@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.ProjectiveVarietiesCoreArithmeticStruct194
-import Proofs.MatrixLinear.PolynomialRingsNs2206MatrixMatrix4
-
-namespace ProjectiveVarieties
-
-theorem core_arithmetic_eq_lem_4884 : CoreArithmeticStruct302 → SmoothHypersurfaces.IsLinIndepMatrixDetLePred → IsAnalyticDerivSumExistsPred → IsAnalyticDerivSumEqPred → IsCoeffNormSumExistsPred := fun k => PolynomialRingsNs2206.ideal_exists_of_prime_lem k.matrixSumMatrixDef_20 k.mvpoly_poly_log_height_le_lem_8
-
-end ProjectiveVarieties

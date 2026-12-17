@@ -1,0 +1,31 @@
+import Proofs.General.AuxLemmas714
+import Proofs.Valuation.ValuationAlgHomEventuallyEq2
+import Proofs.Valuation.ValuationAlgHomNnreal8
+import Proofs.Valuation.ValuationAlgHomNnreal
+import Proofs.Finset.AlgHomNnrealFinset6
+import Proofs.Finset.NnrealFinsetFinsupp6
+import Proofs.Submodule.SubmoduleNormNnreal2
+import Proofs.Finset.AlgHomNnrealFinset7
+import Proofs.Finset.NnrealFinsetSum3
+import Proofs.Polynomial.PolyNnrealFinset
+import Proofs.Valuation.ValuationDerivationNnreal
+import Proofs.Valuation.ValuationAlgHomNnreal13
+import Proofs.Valuation.ValuationPolyAlgHomEq2
+import Proofs.Finset.AlgHomNnrealFinset9
+import Proofs.Valuation.ValuationAlgHomEventuallyEq
+import Proofs.Valuation.ValuationNnrealComap2
+import Proofs.Derivation.DerivationAlgHomNnreal4
+import Proofs.Submodule.SubmoduleNnrealFinset4
+import Proofs.Finset.NnrealFinsetIff2
+import Proofs.Valuation.ValuationAlgHomNnreal6
+import Proofs.Valuation.ValuationAlgHomNnreal14
+import Proofs.Valuation.ValuationAlgHomNnreal10
+import Proofs.Valuation.ValuationAlgHomSubringMem
+
+namespace aux_sym_5167.AuxNs6291.aux_sym_141
+
+theorem done : aux_decl_563 → AuxNs3464 :=
+  aux_lem_324 aux_lem_24388 aux_lem_3462 aux_lem_19957 aux_lem_806 aux_lem_27264 aux_lem_4427 aux_decl_522 aux_sym_8727 aux_sym_5723 aux_lem_7233 aux_lem_3929 aux_decl_15 aux_sym_2086
+    AuxNs3475 aux_sym_10439 aux_lem_19949 aux_lem_24270 aux_lem_14895 aux_lem_28654 aux_lem_257 aux_lem_16332 aux_lem_5476
+
+end aux_sym_5167.AuxNs6291.aux_sym_141

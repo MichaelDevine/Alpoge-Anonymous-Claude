@@ -1,0 +1,228 @@
+import Proofs.Matrix.MatrixSubmoduleIdealEq
+
+set_option autoImplicit false
+
+noncomputable section
+namespace aux_sym_9078.aux_sym_6397
+open Matrix aux_sym_9078.aux_sym_6091
+variable {g : ℕ}
+
+lemma aux_lem_24424 {l : ℤ} {d : AuxStruct24 g} (H : ∀ n, l ∣ aux_sym_251 n d) (i : aux_sym_6975 g) : l ∣ d i := by
+  rcases i with j | j
+  · have := H (Pi.single (.inr j) 1)
+    simpa [aux_sym_251, J, fromBlocks_mulVec] using this
+  · have := H (Pi.single (.inl j) 1)
+    simpa [aux_sym_251, J, fromBlocks_mulVec, neg_mulVec] using this
+lemma aux_sym_4059 {N : ℕ} {A B : AuxNs196 g ℤ} : AuxNs1940 N A B ↔ ∃ C : AuxNs196 g ℤ, A = B + (N : ℤ) • C := by
+  constructor
+  · intro H
+    choose C hC using H
+    refine ⟨Matrix.of C, ?_⟩
+    ext i j
+    have := hC i j
+    simp only [Matrix.sub_apply] at this
+    simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.of_apply, smul_eq_mul]
+    omega
+  · rintro ⟨C, rfl⟩ i j
+    exact ⟨C i j, by rw [add_sub_cancel_left, Matrix.smul_apply, smul_eq_mul]⟩
+
+section inj
+variable {F : Type} [Field F] {l : ℤ} {ζ : ℤ → F} {u : AuxStruct24 g → F}
+
+def W (ζ : ℤ → F) (u : AuxStruct24 g → F) (x c : AuxStruct24 g) : F := ζ (aux_sym_251 x c) * u (c + x)
+def aux_sym_7730 (l : ℤ) (ζ : ℤ → F) (u : AuxStruct24 g → F) (x x' : AuxStruct24 g) (κ : F) : Prop :=
+  ∀ c, W ζ u x (l • c) = κ * W ζ u x' (l • c)
+
+lemma aux_ne_zero_lem_1056 (S : aux_sym_10109 (2 * l) ζ u) (H : aux_sym_1148 (2 * l) u) (x : AuxStruct24 g) : ∃ c, W ζ u x (l • c) ≠ 0 := by
+  obtain ⟨m, hm⟩ := H x
+  refine ⟨(2 : ℤ) • m, mul_ne_zero (aux_lem_5595 S _).ne_zero ?_⟩
+  have : l • (2 : ℤ) • m + x = x + (2 * l) • m := by module
+  rwa [this]
+lemma aux_sym_7730.aux_sym_169 (x : AuxStruct24 g) : aux_sym_7730 l ζ u x x 1 := fun _ => (one_mul _).symm
+lemma aux_sym_7730.trans {x y z : AuxStruct24 g} {α β : F} (h1 : aux_sym_7730 l ζ u x y α) (h2 : aux_sym_7730 l ζ u y z β) :
+    aux_sym_7730 l ζ u x z (α * β) := fun c => by rw [h1, h2, mul_assoc]
+lemma aux_sym_7730.aux_lem_361 (S : aux_sym_10109 (2 * l) ζ u) (H : aux_sym_1148 (2 * l) u) {x y : AuxStruct24 g} {α β : F} (h1 : aux_sym_7730 l ζ u x y α)
+    (h2 : aux_sym_7730 l ζ u x y β) : α = β := by
+  obtain ⟨c, hc⟩ := aux_ne_zero_lem_1056 S H y
+  exact mul_right_cancel₀ hc ((h1 c).symm.trans (h2 c))
+lemma aux_sym_7730.aux_sym_82 (S : aux_sym_10109 (2 * l) ζ u) (H : aux_sym_1148 (2 * l) u) {x y : AuxStruct24 g} {α : F} (h1 : aux_sym_7730 l ζ u x y α) : α ≠ 0 := by
+  obtain ⟨c, hc⟩ := aux_ne_zero_lem_1056 S H x
+  rintro rfl
+  exact hc (by rw [h1, zero_mul])
+
+lemma sum_lem_111 (S : aux_sym_10109 (2 * l) ζ u) (x y a b c s : AuxStruct24 g) :
+    2 ^ g * (W ζ u (x + y) (l • a) * W ζ u (x - y) (l • b) * u (l • c) * u (l • ((2 : ℤ) • s - a - b - c))) =
+      ∑ m : aux_sym_6975 g → Fin 2, ζ (16 * l ^ 2 * S.aux_sym_4782.choose m - 4 * l ^ 2 * aux_sym_251 s (aux_sym_106 m)) *
+        (W ζ u y (l • (a - s + (2 : ℤ) • aux_sym_106 m)) * W ζ u y (l • (s - b - (2 : ℤ) • aux_sym_106 m)) *
+          W ζ u x (l • (s - c - (2 : ℤ) • aux_sym_106 m)) * W ζ u x (l • (a + b + c - s - (2 : ℤ) • aux_sym_106 m))) := by
+  have R := S.aux_sym_4782.choose_spec (l • a + (x + y)) (l • b + (x - y)) (l • c) (l • ((2 : ℤ) • s - a - b - c))
+    (-(l • s) - x) (by module)
+  have R' := congrArg (fun t => ζ (aux_sym_251 (x + y) (l • a)) * ζ (aux_sym_251 (x - y) (l • b)) * t) R
+  simp only [Finset.mul_sum] at R'
+  refine Eq.trans (by simp only [W]; ring) (R'.trans (Finset.sum_congr rfl fun m _ => ?_))
+  have e1 : l • a + (x + y) + (-(l • s) - x) + (2 * l) • aux_sym_106 m = l • (a - s + (2 : ℤ) • aux_sym_106 m) + y := by module
+  have e2 : l • b + (x - y) + (-(l • s) - x) + (2 * l) • aux_sym_106 m = -(l • (s - b - (2 : ℤ) • aux_sym_106 m) + y) := by module
+  have aux_sym_7858 : l • c + (-(l • s) - x) + (2 * l) • aux_sym_106 m = -(l • (s - c - (2 : ℤ) • aux_sym_106 m) + x) := by module
+  have aux_sym_755 : l • ((2 : ℤ) • s - a - b - c) + (-(l • s) - x) + (2 * l) • aux_sym_106 m =
+    -(l • (a + b + c - s - (2 : ℤ) • aux_sym_106 m) + x) := by module
+  rw [e1, e2, aux_sym_7858, aux_sym_755, S.even, S.even, S.even]
+  have z : ζ (aux_sym_251 (x + y) (l • a)) * ζ (aux_sym_251 (x - y) (l • b)) * 
+      ζ (4 * (2 * l) ^ 2 * S.aux_sym_4782.choose m + 2 * (2 * l) * aux_sym_251 (-(l • s) - x) (aux_sym_106 m)) =
+      ζ (16 * l ^ 2 * S.aux_sym_4782.choose m - 4 * l ^ 2 * aux_sym_251 s (aux_sym_106 m)) * ζ (aux_sym_251 y (l • (a - s + (2 : ℤ) • aux_sym_106 m))) *
+        ζ (aux_sym_251 y (l • (s - b - (2 : ℤ) • aux_sym_106 m))) * ζ (aux_sym_251 x (l • (s - c - (2 : ℤ) • aux_sym_106 m))) *
+          ζ (aux_sym_251 x (l • (a + b + c - s - (2 : ℤ) • aux_sym_106 m))) := by
+    simp only [← S.aux_sym_7340]; congr 1
+    simp only [aux_eq_lem_9358, aux_eq_lem_2747, aux_eq_lem_3595, aux_eq_lem_13305, aux_eq_lem_9258, aux_eq_lem_6916, aux_eq_lem_12349]; ring
+  simp only [W]
+  linear_combination (u (l • (a - s + (2 : ℤ) • aux_sym_106 m) + y) * u (l • (s - b - (2 : ℤ) • aux_sym_106 m) + y) *
+    u (l • (s - c - (2 : ℤ) • aux_sym_106 m) + x) * u (l • (a + b + c - s - (2 : ℤ) • aux_sym_106 m) + x)) * z
+
+lemma aux_sym_7730.add (S : aux_sym_10109 (2 * l) ζ u) (H : aux_sym_1148 (2 * l) u) (h2 : (2 : F) ≠ 0) {x x' y y' : AuxStruct24 g} {α β : F}
+    (hx : aux_sym_7730 l ζ u x x' α) (hy : aux_sym_7730 l ζ u y y' β) (a b : AuxStruct24 g) :
+    W ζ u (x + y) (l • a) * W ζ u (x - y) (l • b) =
+      α ^ 2 * β ^ 2 * (W ζ u (x' + y') (l • a) * W ζ u (x' - y') (l • b)) := by
+  obtain ⟨m, hm⟩ := H (l • (a + b))
+  obtain ⟨m', hm'⟩ := H 0
+  have e1 : l • (a + b) + (2 * l) • m = l • (a + b + (2 : ℤ) • m) := by module
+  have e2 : (0 : AuxStruct24 g) + (2 * l) • m' = l • ((2 : ℤ) • (a + b + m + m') - a - b - (a + b + (2 : ℤ) • m)) := by
+    module
+  rw [e1] at hm; rw [e2] at hm'
+  have R := sum_lem_111 S x y a b (a + b + (2 : ℤ) • m) (a + b + m + m')
+  have R' := congrArg (fun t => α ^ 2 * β ^ 2 * t)
+    (sum_lem_111 S x' y' a b (a + b + (2 : ℤ) • m) (a + b + m + m'))
+  simp only [Finset.mul_sum] at R'
+  have E := R.trans ((Finset.sum_congr rfl fun m _ => by rw [hx, hx, hy, hy]; ring).trans R'.symm)
+  refine mul_left_cancel₀ (mul_ne_zero (pow_ne_zero g h2) (mul_ne_zero hm hm')) ?_
+  linear_combination E
+
+lemma aux_lem_1641 (S : aux_sym_10109 (2 * l) ζ u) (x n : AuxStruct24 g) : aux_sym_7730 l ζ u (x + (16 * l) • n) x (ζ (16 * l * aux_sym_251 n x)) := fun c => by
+  have : l • c + (x + (16 * l) • n) = l • c + x + (4 * (2 * l)) • ((2 : ℤ) • n) := by module
+  rw [W, W, this, aux_eq_lem_15237 S, ← mul_assoc (ζ _) (ζ _) (u _), ← mul_assoc (ζ _) (ζ _) (u _), ← S.aux_sym_7340, ← S.aux_sym_7340]
+  congr 1
+  refine aux_eq_lem_14873 S (aux_sym_251 n c) ?_
+  simp only [aux_eq_lem_9358, aux_eq_lem_2747, aux_eq_lem_6916, aux_eq_lem_12349]; ring
+
+lemma inj (L : ℕ) (hL : Odd L) (S : aux_sym_10109 (2 * L) ζ u) (H : aux_sym_1148 (2 * L) u) (h2 : (2 : F) ≠ 0) (hP : AuxNs369 L ζ)
+    {x x' : AuxStruct24 g} {κ : F} (hx : aux_sym_7730 L ζ u x x' κ) (i : aux_sym_6975 g) : (L : ℤ) ∣ (x - x') i := by
+  obtain ⟨d, hd⟩ : ∃ d, d = x - x' := ⟨_, rfl⟩
+  rw [← hd]
+  obtain ⟨h_step_29649, h1⟩ : ∃ h_step_29649, aux_sym_7730 L ζ u d 0 h_step_29649 := by
+    obtain ⟨a, ha⟩ := aux_ne_zero_lem_1056 S H (x + x')
+    refine ⟨κ ^ 2 * W ζ u (x' + x') ((L : ℤ) • a) / W ζ u (x + x') ((L : ℤ) • a), fun b => ?_⟩
+    have := hx.add S H h2 (aux_sym_7730.aux_sym_169 x') a b
+    rw [← hd, sub_self] at this
+    field_simp
+    linear_combination this
+  have : ∀ y, ∃ μ, aux_sym_7730 L ζ u (y + d) y μ := fun y => by
+    obtain ⟨b, hb⟩ := aux_ne_zero_lem_1056 S H (y - d)
+    refine ⟨h_step_29649 ^ 2 * W ζ u y ((L : ℤ) • b) / W ζ u (y - d) ((L : ℤ) • b), fun a => ?_⟩
+    have := (aux_sym_7730.aux_sym_169 y).add S H h2 h1 a b
+    rw [add_zero, sub_zero] at this
+    field_simp
+    linear_combination this
+  choose μ hμ using this
+  have aux_sym_3731 : μ 0 ≠ 0 := (hμ 0).aux_sym_82 S H
+  have q : ∀ y z, μ (y + z) * μ (y - z) = μ y ^ 2 := fun y z => by
+    obtain ⟨a, ha⟩ := aux_ne_zero_lem_1056 S H (y + z)
+    obtain ⟨b, hb⟩ := aux_ne_zero_lem_1056 S H (y - z)
+    have := (hμ y).add S H h2 (aux_sym_7730.aux_sym_169 z) a b
+    have e1 : y + d + z = y + z + d := by module
+    have e2 : y + d - z = y - z + d := by module
+    rw [e1, e2, hμ, hμ] at this
+    refine mul_right_cancel₀ (mul_ne_zero ha hb) ?_
+    linear_combination this
+  obtain ⟨χ, hχ⟩ : ∃ χ : AuxStruct24 g → F, ∀ a, μ a ^ 2 = μ 0 ^ 2 * χ a :=
+    ⟨fun a => μ a ^ 2 / μ 0 ^ 2, fun a => by field_simp⟩
+  have aux_sym_1112 := pow_ne_zero 2 aux_sym_3731
+  have h_step_1880 : ∀ a b, χ (a + b) = χ a * χ b := fun a b => by
+    have aux_sym_1323 := q a a
+    have aux_sym_1492 := q b b
+    have aux_sym_4257 := q (a + b) (a - b)
+    have e1 : a + b + (a - b) = a + a := by module
+    have e2 : a + b - (a - b) = b + b := by module
+    rw [sub_self, hχ] at aux_sym_1323 aux_sym_1492
+    rw [e1, e2, hχ] at aux_sym_4257
+    refine mul_left_cancel₀ (mul_ne_zero aux_sym_1112 aux_sym_1112) ?_
+    linear_combination (-(μ 0 ^ 2)) * aux_sym_4257 + (μ (b + b) * μ 0) * aux_sym_1323 + (μ 0 ^ 2 * χ a) * aux_sym_1492
+  have aux_sym_551 : χ 0 = 1 := mul_left_cancel₀ aux_sym_1112 (by rw [mul_one]; exact (hχ 0).symm)
+  have h_step_39573 : ∀ (j : ℕ) a, χ ((j : ℤ) • a) = χ a ^ j := fun j a => by
+    induction j with
+    | zero => simp [aux_sym_551]
+    | succ j ih => rw [pow_succ, ← ih, ← h_step_1880]; congr 1; push_cast; module
+  have st : ∀ j : ℕ, ∃ ν : AuxStruct24 g → F, ∀ y, aux_sym_7730 L ζ u (y + (j : ℤ) • d) y (ν y) ∧ ν y ^ 2 = ν 0 ^ 2 * χ y ^ j := by
+    intro j
+    induction j with
+    | zero => exact ⟨fun _ => 1, fun y => ⟨by simpa using aux_sym_7730.aux_sym_169 y, by simp⟩⟩
+    | succ j ih =>
+      obtain ⟨ν, hν⟩ := ih
+      refine ⟨fun y => μ (y + (j : ℤ) • d) * ν y, fun y => ⟨?_, ?_⟩⟩
+      · have e : y + ((j + 1 : ℕ) : ℤ) • d = y + (j : ℤ) • d + d := by push_cast; module
+        rw [e]; exact (hμ _).trans (hν y).1
+      · rw [mul_pow, mul_pow, hχ, hχ (0 + _), (hν y).2, h_step_1880, h_step_1880, aux_sym_551]; ring
+  obtain ⟨ν, hν⟩ := st (16 * L)
+  have cast : ((16 * L : ℕ) : ℤ) = 16 * L := by push_cast; rfl
+  have h_step_47696 : ∀ y, ν y = ζ (16 * L * aux_sym_251 d y) := fun y => by
+    have := (hν y).1
+    rw [cast] at this
+    exact this.aux_lem_361 S H (aux_lem_1641 S y d)
+  refine aux_lem_24424 (fun n => ?_) i
+  have a1 := (hν n).2
+  rw [h_step_47696, h_step_47696, ← h_step_39573, cast, aux_eq_zero_lem_278, mul_zero, S.z0, one_pow, one_mul] at a1
+  have a2 : μ ((16 * L : ℤ) • n) * 1 = ζ (16 * L * aux_sym_251 n d) * μ 0 := by
+    have p1 := aux_lem_1641 S 0 n
+    rw [zero_add, aux_eq_zero_lem_278, mul_zero, S.z0] at p1
+    have p2 := aux_lem_1641 S d n
+    have aux_sym_838 := hμ 0
+    rw [zero_add] at aux_sym_838
+    rw [add_comm] at p2
+    exact ((hμ _).trans p1).aux_lem_361 S H (p2.trans aux_sym_838)
+  have a3 : ζ (16 * L * aux_sym_251 n d) ^ 2 = ζ (16 * L * aux_sym_251 d n) ^ 2 := by
+    refine mul_left_cancel₀ aux_sym_1112 ?_
+    rw [a1, ← hχ, ← mul_one (μ (_ • n)), a2]; ring
+  have aux_sym_6438 : ζ (32 * L * (2 * aux_sym_251 n d)) = 1 := by
+    have e : (32 * L * (2 * aux_sym_251 n d) : ℤ) = (4 : ℕ) * (16 * L * aux_sym_251 n d) := by push_cast; ring
+    have z := aux_eq_lem_7851 S (16 * L * aux_sym_251 n d)
+    rw [← mul_neg, ← aux_eq_lem_10861] at z
+    rw [e, aux_eq_lem_6015 S]
+    calc _ = ζ (16 * L * aux_sym_251 n d) ^ 2 * ζ (16 * L * aux_sym_251 n d) ^ 2 := by ring
+      _ = (ζ (16 * L * aux_sym_251 n d) * ζ (16 * L * aux_sym_251 d n)) ^ 2 := by rw [mul_pow, ← a3]
+      _ = 1 := by rw [z, one_pow]
+  obtain ⟨k, hk⟩ := hL
+  exact IsCoprime.dvd_of_dvd_mul_left (x := (L : ℤ)) (y := 2) ⟨1, -k, by rw [hk]; push_cast; ring⟩ (hP _ aux_sym_6438)
+
+lemma aux_lem_25535 (L : ℕ) (hL : Odd L) (S : aux_sym_10109 (2 * L) ζ u) (H : aux_sym_1148 (2 * L) u) (h2 : (2 : F) ≠ 0) (hP : AuxNs369 L ζ)
+    {A B : AuxNs196 g ℤ} (hA : AuxNs1940 32 A 1) (hB : AuxNs1940 32 B 1) {κ : F} (e : ∀ a, u (A *ᵥ a) = κ * u (B *ᵥ a)) :
+    AuxNs1940 L A B := by
+  obtain ⟨t, ht⟩ : ∃ t : ℤ, (L : ℤ) ^ 2 = 1 + 8 * t := by
+    obtain ⟨k, hk⟩ := hL
+    obtain ⟨r, hr⟩ := Int.even_mul_succ_self k
+    exact ⟨r, by rw [hk]; push_cast; linear_combination 4 * hr⟩
+  have key : ∀ {A : AuxNs196 g ℤ}, AuxNs1940 32 A 1 → ∀ b c, W ζ u ((32 : ℤ) • A *ᵥ b) ((L : ℤ) • c) =
+      u (A *ᵥ (((L : ℤ) ^ 3) • c + (32 : ℤ) • b)) := by
+    intro A hA b c
+    obtain ⟨C, hC⟩ := aux_sym_4059.1 hA
+    obtain ⟨x, hx⟩ : ∃ x, x = A *ᵥ b := ⟨_, rfl⟩
+    have e1 : A *ᵥ (((L : ℤ) ^ 3) • c + (32 : ℤ) • b) =
+        (L : ℤ) • c + (32 : ℤ) • x + (4 * (2 * L) : ℤ) • (t • c + (4 * L ^ 2 : ℤ) • C *ᵥ c) := by
+      have : (L : ℤ) ^ 3 = L + 8 * L * t := by linear_combination L * ht
+      rw [mulVec_add, mulVec_smul, mulVec_smul, ← hx, hC, add_mulVec, one_mulVec, smul_mulVec]
+      ext i
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      push_cast
+      linear_combination (c i) * this
+    rw [e1, ← hx, aux_eq_lem_15237 S, W]
+    congr 1
+    refine aux_eq_lem_14873 S (L * aux_sym_251 x c - L * aux_sym_251 (C *ᵥ c) ((L : ℤ) • c + (32 : ℤ) • x)) ?_
+    simp only [aux_eq_lem_9358, aux_eq_lem_2747, aux_eq_lem_6916, aux_eq_lem_12349, aux_eq_zero_lem_2045, aux_eq_lem_10861 x c]
+    linear_combination (-(32 * L * aux_sym_251 x c)) * ht
+  intro i j
+  have := inj L hL S H h2 hP (x := (32 : ℤ) • A *ᵥ Pi.single j 1) (x' := (32 : ℤ) • B *ᵥ Pi.single j 1) (κ := κ)
+    (fun c => by rw [key hA, key hB, e]) i
+  simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, mulVec_single_one, col_apply, ← mul_sub] at this
+  obtain ⟨k, hk⟩ := hL
+  have c2 : IsCoprime (L : ℤ) 2 := ⟨1, -k, by rw [hk]; push_cast; ring⟩
+  have h_step_13375 : IsCoprime (L : ℤ) 32 := by simpa using c2.pow_right (n := 5)
+  exact h_step_13375.dvd_of_dvd_mul_left this
+end inj
+
+end aux_sym_9078.aux_sym_6397

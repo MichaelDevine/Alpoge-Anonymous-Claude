@@ -1,12 +1,12 @@
 import Statements.ExtendedRiemannHypothesis
-import Proofs.ArtinGalois.ArtinGaloisNs1970ZetaLseriesEq
+import Proofs.DedekindZerosAndArtinQuotients
 
 set_option autoImplicit false
 
-namespace CoreArithmeticNs2158
+namespace ExtendedRiemannHypothesisProofB
 
-theorem statement_type_bridge : ExtendedRiemannHypothesis.Statement = ArtinDedekindLSeries.Statement2 := rfl
+theorem aux_sym_1626 : ExtendedRiemannHypothesis.Statement = aux_sym_10207.numberFieldComplexDerivDef_5 := rfl
 
-theorem conjecture_proved_entry : ExtendedRiemannHypothesis.Statement := ArtinDedekindLSeries.ArtinGaloisNs1970.zeta_lseries_eq_lem_2
+theorem aux_sym_8590 : ExtendedRiemannHypothesis.Statement := aux_sym_10207.DedekindZeroResults.aux_lem_1027
 
-end CoreArithmeticNs2158
+end ExtendedRiemannHypothesisProofB

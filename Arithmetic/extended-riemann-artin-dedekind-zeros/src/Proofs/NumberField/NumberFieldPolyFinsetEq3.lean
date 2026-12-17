@@ -1,0 +1,68 @@
+module
+
+public import Proofs.Measure.MeasureGaloisNumberField141
+
+@[expose] public section
+
+noncomputable section
+open Polynomial
+open scoped BigOperators NumberField
+
+namespace aux_sym_10207.AuxNs214.aux_sym_7961.NumberFieldPolyNs6
+
+open aux_sym_4249 aux_sym_9833 aux_sym_9833.Field aux_sym_10020 aux_sym_10207.AuxNs214.aux_sym_7961
+variable {L : Type} [Field L] [NumberField L]
+
+theorem eq_of_poly_lem_314 (a c : 𝓞 L) (Q : (𝓞 L)[X]) (N : ℕ) (hQ : Q.natDegree ≤ N) (p : L × L) :
+    auxDef_426 ((C a * X + C c) * Q) (N + 1) p = ((a : L) * p.1 + (c : L) * p.2) * auxDef_426 Q N p := by
+  unfold auxDef_426
+  have e1 : ∀ i, ((((C a * X + C c) * Q).coeff i : 𝓞 L) : L) =
+      (a : L) * (((X * Q).coeff i : 𝓞 L) : L) + (c : L) * ((Q.coeff i : 𝓞 L) : L) := by
+    intro i
+    rw [add_mul, coeff_add, mul_assoc, coeff_C_mul, coeff_C_mul]
+    push_cast; ring
+  simp_rw [e1, add_mul, Finset.sum_add_distrib]
+  rw [Finset.mul_sum, Finset.mul_sum]
+  congr 1
+  · rw [Finset.sum_range_succ', coeff_X_mul_zero]
+    simp only [coeff_X_mul]
+    push_cast
+    rw [mul_zero, zero_mul, zero_mul, add_zero]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [pow_succ]
+    ring
+  · rw [Finset.sum_range_succ, coeff_eq_zero_of_natDegree_lt (by omega : Q.natDegree < N + 1)]
+    push_cast
+    rw [mul_zero, zero_mul, zero_mul, add_zero]
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hi' : i ≤ N := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+    rw [show N + 1 - i = N - i + 1 by omega, pow_succ]
+    ring
+
+theorem card_prod_mem_of_poly_lem {ι : Type} [DecidableEq ι] (a c : ι → 𝓞 L) (s : Finset ι) (R : (𝓞 L)[X]) (n : ℕ)
+    (hR : R.natDegree ≤ n) (p : L × L) :
+    auxDef_426 ((∏ w ∈ s, (C (a w) * X + C (c w))) * R) (s.card + n) p =
+      (∏ w ∈ s, ((a w : L) * p.1 + (c w : L) * p.2)) * auxDef_426 R n p := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert w s hw ih =>
+    have aux_sym_8921 : ((∏ w ∈ s, (C (a w) * X + C (c w))) * R).natDegree ≤ s.card + n := by
+      refine natDegree_mul_le.trans (add_le_add ?_ hR)
+      have h0 := Polynomial.natDegree_prod_le (s := s) (f := fun w => C (a w) * X + C (c w))
+      refine h0.trans ?_
+      have h1 : ∀ w ∈ s, (C (a w) * X + C (c w)).natDegree ≤ 1 := fun w _ => natDegree_linear_le
+      simpa using Finset.sum_le_sum h1
+    rw [Finset.prod_insert hw, Finset.prod_insert hw, Finset.card_insert_of_notMem hw, mul_assoc,
+      show s.card + 1 + n = (s.card + n) + 1 by omega, eq_of_poly_lem_314 _ _ _ _ aux_sym_8921, ih, mul_assoc]
+
+theorem aux_eq_lem_1247 (m N : ℕ) (hm : m ≤ N) (p : L × L) :
+    auxDef_426 (X ^ m : (𝓞 L)[X]) N p = p.1 ^ m * p.2 ^ (N - m) := by
+  unfold auxDef_426
+  rw [Finset.sum_eq_single m]
+  · rw [coeff_X_pow_self]; push_cast; ring
+  · intro i _ hi
+    rw [coeff_X_pow, if_neg hi]; push_cast; ring
+  · intro hm'
+    exact absurd (Finset.mem_range.2 (Nat.lt_succ_of_le hm)) hm'
+
+end aux_sym_10207.AuxNs214.aux_sym_7961.NumberFieldPolyNs6

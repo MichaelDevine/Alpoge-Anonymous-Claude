@@ -1,12 +1,12 @@
 import Statements.FueterPolyaExplicit
-import Proofs.CombinatoricsGraph.RationalValuesInjectiveFrom
+import Proofs.Finset.FinsetProd3
 
-theorem CoreArithmeticNs1080.definitions_rfl_bridge :
-    @FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom = @_root_.Arithmetic2.Deduction.RationalValues.InjectiveFrom :=
+theorem AuxNs1975.aux_eq_lem_11606 :
+    @FueterPolyaExplicit.Arithmetic.Deduction.RationalValues.InjectiveFrom = @_root_.aux_sym_5167.AuxNs288.AuxNs2543.InjectiveFromInternal :=
   rfl
 
-theorem CoreArithmeticNs1080.statement_type_bridge : FueterPolyaExplicit.Statement = (type_of% @Arithmetic2.Deduction.RationalValues.combinatorics_graph_eq_lem_5638) :=
-  congrFun CoreArithmeticNs1080.definitions_rfl_bridge 421
+theorem AuxNs1975.aux_sym_1626 : FueterPolyaExplicit.Statement = (type_of% @aux_sym_5167.AuxNs288.AuxNs2543.injectiveFrom_421) :=
+  congrFun AuxNs1975.aux_eq_lem_11606 421
 
-theorem CoreArithmeticNs1080.conjecture_proved_entry : FueterPolyaExplicit.Statement :=
-  CoreArithmeticNs1080.statement_type_bridge.mpr Arithmetic2.Deduction.RationalValues.combinatorics_graph_eq_lem_5638
+theorem AuxNs1975.aux_sym_8590 : FueterPolyaExplicit.Statement :=
+  AuxNs1975.aux_sym_1626.mpr aux_sym_5167.AuxNs288.AuxNs2543.injectiveFrom_421

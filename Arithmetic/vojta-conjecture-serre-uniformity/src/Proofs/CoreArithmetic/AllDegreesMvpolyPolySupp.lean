@@ -1,9 +1,0 @@
-import Proofs.WittSubspace.AllDegreesFinrankLe250
-import Proofs.WittSubspace.AllDegreesExpLeFinrank
-import Proofs.CoreArithmetic.IntegralPointsCoreArithmeticEqPart2
-
-namespace Arithmetic2.IntegralPoints.AllDegrees
-
-theorem mvpolyPolySuppDef_28 : ZetaLSeriesNs := log_exists_lem_2 core_arithmetic_eq_lem_21622 core_arithmetic_eq_lem_774
-
-end Arithmetic2.IntegralPoints.AllDegrees

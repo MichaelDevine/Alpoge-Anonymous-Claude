@@ -1,19 +1,19 @@
 import Statements.BogomolovMiyaokaYauDefinitions
-import Proofs.CoreArithmetic.SchemeSettingCoreArithmeticEq
-import Proofs.CoreArithmetic.SchemeSettingCoreArithmeticEqPart2
+import Proofs.General.AuxLemmas669
+import Proofs.General.AuxLemmas679
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
-namespace CoreArithmeticNs3842
+namespace BogomolovMiyaokaYauProof
 
-theorem conjecture_proved_entry : BogomolovMiyaokaYau.Statement :=
-  SchemesCurvesNs224.iff.mpr ⟨Arithmetic2.Parshin.SchemeSetting.core_arithmetic_eq_lem_4654,
-    Arithmetic2.Parshin.SchemeSetting.IsCombinatoricsGraphIffPred16.1,
-    Arithmetic2.Parshin.SchemeSetting.IsCombinatoricsGraphIffPred16.2.1,
-    Arithmetic2.Parshin.SchemeSetting.IsCombinatoricsGraphIffPred16.2.2.1,
-    Arithmetic2.Parshin.SchemeSetting.IsCombinatoricsGraphIffPred16.2.2.2,
-    Arithmetic2.Parshin.SchemeSetting.core_arithmetic_eq_lem_7100,
-    Arithmetic2.Parshin.SchemeSetting.core_arithmetic_eq_lem_14212⟩
+theorem aux_sym_8590 : BogomolovMiyaokaYau.Statement :=
+  NumberFieldNs.iff.mpr ⟨aux_sym_5167.AuxNs6225.aux_sym_956.aux_lem_6039,
+    aux_sym_5167.AuxNs6225.aux_sym_956.aux_sym_4681.1,
+    aux_sym_5167.AuxNs6225.aux_sym_956.aux_sym_4681.2.1,
+    aux_sym_5167.AuxNs6225.aux_sym_956.aux_sym_4681.2.2.1,
+    aux_sym_5167.AuxNs6225.aux_sym_956.aux_sym_4681.2.2.2,
+    aux_sym_5167.AuxNs6225.aux_sym_956.fibreIdentities,
+    aux_sym_5167.AuxNs6225.aux_sym_956.globalModel⟩
 
-end CoreArithmeticNs3842
+end BogomolovMiyaokaYauProof

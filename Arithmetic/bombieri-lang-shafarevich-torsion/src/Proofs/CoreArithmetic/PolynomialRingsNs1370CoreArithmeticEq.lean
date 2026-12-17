@@ -1,7 +1,0 @@
-import Proofs.PolynomialRings.PolynomialRingsNs1370PrimeExists8
-import Proofs.MatrixLinear.PolynomialRingsNs1370PrimeEqPred112
-
-namespace ArtinGaloisNs2890.PolynomialRingsNs1370
-theorem core_arithmetic_eq_lem_4982 : IsArtinGaloisEqPred334 := fun core_arithmetic_eq_of_prime_lem_4 polyDef_8 => polynomial_rings_prop_of_prime_lem_8 core_arithmetic_eq_of_prime_lem_4 (matrix_det_deriv_exists_lem core_arithmetic_eq_of_prime_lem_4 polyDef_8)
-
-end ArtinGaloisNs2890.PolynomialRingsNs1370

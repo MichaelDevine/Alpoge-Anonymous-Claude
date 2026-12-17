@@ -1,9 +1,0 @@
-import Proofs.WittSubspace.WittSubspaceNs702WittTeichmullerPrime
-import Proofs.WittSubspace.CoreArithmeticNs12WittSubspaceStruct130
-
-noncomputable section
-namespace Arithmetic2.AllDegreesForm.WittSubspaceNs702.CoreArithmeticNs12
-
-def WittSubspaceNs710 : Prop := IsWittTeichmullerPrimeExistsPred2 → IsPrimeExistsPred42
-
-end Arithmetic2.AllDegreesForm.WittSubspaceNs702.CoreArithmeticNs12

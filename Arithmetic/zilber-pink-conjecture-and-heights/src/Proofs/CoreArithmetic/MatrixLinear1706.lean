@@ -1,6 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs432LinearRecurrence4
-import Proofs.CoreArithmetic.MatrixLinearEqPart3
-import Proofs.CoreArithmetic.CoreArithmeticExistsPart3
-
-theorem CoreArithmeticNs2088.matrix_linear_prop_lem_1706 : ZetaLSeriesNs26.CoreArithmeticNs2660 → PureShimura.IsDiscrEqPred ∧ PureShimura.IsPolynomialRingsExistsPred12 := fun h =>
-  ⟨CoreArithmeticNs432.coreArithmeticDef_42 (CoreArithmeticNs2088.core_arithmetic_exists_lem_502 h), CoreArithmeticNs432.IsCoreArithmeticLePred4 (CoreArithmeticNs2088.core_arithmetic_exists_lem_502 h)⟩

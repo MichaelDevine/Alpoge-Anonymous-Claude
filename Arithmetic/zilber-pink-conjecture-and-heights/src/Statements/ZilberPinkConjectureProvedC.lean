@@ -1,6 +1,6 @@
 import Statements.ZilberPinkConjectureDefinitions
-import Proofs.CoreArithmetic.CoreArithmeticEqPart51
-import Proofs.CoreArithmetic.CoreArithmeticEqPart53
+import Proofs.General.AuxLemmas1468
+import Proofs.General.AuxLemmas1475
 
-theorem CoreArithmeticNs542.conjecture_proved_entry : ZilberPinkConjecture.Statement :=
-  CoreArithmeticPureNs.iff.mpr ⟨Closed2.PureShimura.core_arithmetic_eq_lem_11114, Closed2.MixedShimura.core_arithmetic_eq_lem_11114, Closed2.CoreArithmeticNs3346.core_arithmetic_eq_lem_9202, Closed2.MixedShimuraBounds.J.core_arithmetic_eq_lem_226⟩
+theorem AuxNs1040.aux_sym_8590 : ZilberPinkConjecture.Statement :=
+  FinrankSubgroupNs.iff.mpr ⟨aux_sym_223.aux_sym_6671.aux_lem_14395, aux_sym_223.AuxNs1671.aux_lem_14395, aux_sym_223.AuxNs5694.aux_lem_11902, aux_sym_223.AuxNs5875.J.aux_lem_483⟩

@@ -1,0 +1,116 @@
+import Proofs.Scheme.SchemeLocalRingRingHom3
+
+noncomputable section
+namespace aux_sym_5167.AuxNs99.AuxNs6202
+open CategoryTheory AlgebraicGeometry AuxNs2369
+
+variable {F : Type} [Field F] (M : AuxNs4790 F)
+
+theorem aux_decl_450 {U : M.X.Opens} {A : Subring F} (hU : M.AuxStruct170 U A) {h : F} (hA : h ∈ A) (h0 : h ≠ 0) :
+    ∃ O ≤ U, M.AuxStruct170 O (Subring.closure (insert h⁻¹ A)) := by
+  obtain ⟨χ, hχ, hr, hp⟩ := scheme_eq_of_subring_lem M hU
+  let h' : A := ⟨h, hA⟩
+  let φ : Localization.Away h' →+* F := Localization.awayLift A.subtype h' (Ne.isUnit h0)
+  let a := Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away h'))) ≫ χ
+  have e : ∀ x : A, φ (algebraMap A _ x) = x := fun x => IsLocalization.lift_eq _ x
+  have key := of_scheme_lem_242 M (𝟙 _) a (CommRingCat.ofHom φ) (by
+    rw [Category.comp_id, ← hp, ← Category.assoc, ← Spec.map_comp]
+    congr 2
+    ext x
+    exact e x)
+  refine ⟨_, ?_, (show φ.range = _ from ?_) ▸ key⟩
+  · rintro _ ⟨y, rfl⟩
+    change _ ∈ (U : Set M.X)
+    rw [← hr]
+    exact ⟨_, rfl⟩
+  have hi : φ (IsLocalization.Away.invSelf h') = h⁻¹ := by
+    refine eq_inv_of_mul_eq_one_right ?_
+    change (h' : F) * _ = 1
+    rw [← e h', ← map_mul, IsLocalization.Away.mul_invSelf, map_one]
+  apply le_antisymm
+  · rintro _ ⟨x, rfl⟩
+    obtain ⟨n, y, hy⟩ := IsLocalization.Away.surj h' x
+    have := congrArg φ hy
+    rw [map_mul, map_pow, e, e, ← eq_div_iff (pow_ne_zero _ h0), div_eq_mul_inv, ← inv_pow] at this
+    rw [this]
+    exact mul_mem (Subring.subset_closure (.inr y.2)) (pow_mem (Subring.subset_closure (.inl rfl)) _)
+  · rw [Subring.closure_le]
+    rintro x (rfl | hx)
+    · exact ⟨_, hi⟩
+    · exact ⟨_, e ⟨x, hx⟩⟩
+
+theorem eq_of_scheme_lem_377 {R : CommRingCat.{0}} (f g : Spec R ⟶ Spec (.of ℚ)) : f = g := by
+  obtain ⟨f, rfl⟩ := Spec.map_surjective f
+  obtain ⟨g, rfl⟩ := Spec.map_surjective g
+  congr 1
+  ext1
+  exact RingHom.ext_rat _ _
+
+theorem aux_sym_383 {X Y S : Scheme.{0}} [IsIntegral X] [Y.IsSeparated] (s : X ⟶ S) (t : Y ⟶ S) [LocallyOfFiniteType t]
+    (p : Spec X.functionField ⟶ Y) (hg : p ≫ t = X.fromSpecStalk (genericPoint X) ≫ s)
+    (lift : ∀ x : X, ∃ l : Spec (X.presheaf.stalk x) ⟶ Y,
+      Spec.map (X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes trivial)) ≫ l = p ∧
+        l ≫ t = X.fromSpecStalk x ≫ s) : ∃ π : X ⟶ Y, X.fromSpecStalk (genericPoint X) ≫ π = p := by
+  let φ := Scheme.RationalMap.ofFunctionField s t p hg
+  have hφ : φ.fromFunctionField = p := Scheme.RationalMap.fromFunctionField_ofFunctionField _ _ _ _
+  have hdom : φ.domain = ⊤ := by
+    refine top_unique fun x _ => ?_
+    obtain ⟨l, aux_sym_2961, aux_sym_7560⟩ := lift x
+    let P := Scheme.PartialMap.ofFromSpecStalk s t l aux_sym_7560
+    have hx : x ∈ P.domain := Scheme.PartialMap.mem_domain_ofFromSpecStalk _ _ _ _
+    refine Scheme.RationalMap.mem_domain.mpr ⟨P, hx, ?_⟩
+    refine Scheme.RationalMap.eq_of_fromFunctionField_eq _ _ ?_
+    rw [hφ, Scheme.RationalMap.fromFunctionField_toRationalMap]
+    have hl := Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk s t l aux_sym_7560
+    dsimp only [Scheme.PartialMap.fromFunctionField, Scheme.PartialMap.fromSpecStalkOfMem] at hl ⊢
+    rw [AuxNs4629.scheme_lem_48 _ hx, Category.assoc, hl]
+    exact aux_sym_2961
+  let Q := φ.toPartialMap
+  have hQ : Q.domain = ⊤ := hdom
+  have : IsIso Q.domain.ι := by
+    rw [← X.isoOfEq_hom_ι hQ]
+    have : IsIso (⊤ : X.Opens).ι := show IsIso X.topIso.hom from inferInstance
+    infer_instance
+  refine ⟨inv Q.domain.ι ≫ Q.hom, ?_⟩
+  have hη : genericPoint X ∈ Q.domain := hQ ▸ trivial
+  rw [← Q.domain.fromSpecStalkOfMem_ι _ hη, Category.assoc, IsIso.hom_inv_id_assoc, ← hφ,
+    ← φ.toRationalMap_toPartialMap, Scheme.RationalMap.fromFunctionField_toRationalMap]
+  rfl
+
+theorem scheme_lem_78 {R : CommRingCat.{0}} (f : R ⟶ .of F) (h : Function.Injective f) :
+    IsDominant (Spec.map f) := by
+  refine ⟨?_⟩
+  change DenseRange (PrimeSpectrum.comap f.hom)
+  rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical, (RingHom.injective_iff_ker_eq_bot _).1 h]
+  exact bot_le
+
+theorem aux_lem_12589 {F' : Type} [Field F'] (i : F →+* F') (M' : AuxNs4790 F')
+    (h : ∀ y, ∃ U A, M.AuxStruct170 U A ∧ A.map i ≤ M'.AuxStruct4 y) :
+    ∃ π : M'.X ⟶ M.X, IsProper π ∧ aux_sym_283 M' ≫ π = Spec.map (CommRingCat.ofHom i) ≫ aux_sym_283 M := by
+  have lift (y : M'.X) : ∃ l : Spec (M'.X.presheaf.stalk y) ⟶ M.X,
+      Spec.map (aux_decl_367 M' y) ≫ l = Spec.map (CommRingCat.ofHom i) ≫ aux_sym_283 M := by
+    obtain ⟨U, A, hU, hA⟩ := h y
+    obtain ⟨χ, -, -, hp⟩ := scheme_eq_of_subring_lem M hU
+    let e := RingEquiv.ofBijective (aux_decl_367 M' y).hom.rangeRestrict
+      ⟨fun a b h => aux_injective_lem_337 M' y (congrArg Subtype.val h), (aux_decl_367 M' y).hom.rangeRestrict_surjective⟩
+    let ψ : A →+* (aux_decl_367 M' y).hom.range := (i.comp A.subtype).codRestrict _ fun a => (aux_lem_8092 M').1 (hA ⟨a, a.2, rfl⟩)
+    let ψ' : CommRingCat.of A ⟶ M'.X.presheaf.stalk y := CommRingCat.ofHom (e.symm.toRingHom.comp ψ)
+    refine ⟨Spec.map ψ' ≫ χ, ?_⟩
+    rw [← hp, ← Category.assoc, ← Category.assoc, ← Spec.map_comp, ← Spec.map_comp]
+    congr 2
+    ext a
+    exact congrArg Subtype.val (e.apply_symm_apply (ψ a))
+  obtain ⟨p, hp⟩ := lift (genericPoint M'.X)
+  have hl : aux_decl_367 M' (genericPoint M'.X) = aux_sym_240 M' := by
+    rw [aux_decl_367, TopCat.Presheaf.stalkSpecializes_refl, Category.id_comp]
+  rw [hl] at hp
+  have := scheme_lem_78 (aux_sym_240 M') M'.ι.injective
+  obtain ⟨π, hπ⟩ := aux_sym_383 M'.b M.b p (eq_of_scheme_lem_377 _ _) fun y => by
+    obtain ⟨l, hl⟩ := lift y
+    refine ⟨l, ext_of_isDominant (Spec.map (aux_sym_240 M')) ?_, eq_of_scheme_lem_377 _ _⟩
+    rw [hp, ← hl, aux_decl_367, Spec.map_comp, Category.assoc]
+  have e : π ≫ M.b = M'.b := ext_of_isDominant (aux_sym_283 M') (eq_of_scheme_lem_377 _ _)
+  have : IsProper (π ≫ M.b) := e ▸ inferInstance
+  exact ⟨π, .of_comp π M.b, by rw [aux_sym_283, Category.assoc, hπ, hp]⟩
+
+end aux_sym_5167.AuxNs99.AuxNs6202

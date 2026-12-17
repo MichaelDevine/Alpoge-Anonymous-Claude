@@ -1,0 +1,8 @@
+import Proofs.IntermediateField.IntermediateFieldKaehlerSubmoduleNonempty
+import Proofs.NumberField.NumberFieldPlaceAlgHom2
+
+namespace aux_sym_5167.AuxNs3358
+
+theorem aux_lem_33039 : intermediateFieldLinIndepAlgHomDef := IntermediateFieldKaehlerNs3.aux_lem_13860 AuxNs4944.aux_sym_1983
+
+end aux_sym_5167.AuxNs3358

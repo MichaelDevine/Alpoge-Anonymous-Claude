@@ -1,0 +1,14 @@
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyEqZero4
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly18
+import Proofs.IntermediateField.IntermediateFieldMvpolyPolyLe11
+import Proofs.General.AuxLemmas242
+import Proofs.IntermediateField.IntermediateFieldDerivationMvpolyEq15
+
+set_option autoImplicit false
+namespace aux_sym_3620.Q
+open aux_sym_9078
+
+theorem aux_lem_25393 : mvpolyComplexFinsetDef_13 :=
+  aux_lem_13829 (aux_sym_3096.aux_sym_787.aux_lem_30515 aux_sym_3096.aux_sym_2249.aux_decl_233 aux_sym_3096.AuxNs366.aux_sym_4519 aux_sym_3096.AuxNs4558.aux_sym_284 aux_sym_3096.AuxNs366.aux_lem_294) (aux_sym_6091.I.aux_lem_18923 aux_sym_3096.aux_sym_2249.aux_decl_233 aux_sym_3096.AuxNs366.star) aux_sym_3096.AuxNs4558.aux_sym_284 aux_sym_3096.AuxNs366.aux_lem_226
+
+end aux_sym_3620.Q

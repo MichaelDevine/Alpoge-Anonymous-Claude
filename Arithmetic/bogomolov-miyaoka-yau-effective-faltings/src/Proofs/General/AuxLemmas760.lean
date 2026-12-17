@@ -1,0 +1,46 @@
+import Proofs.General.AuxLemmas894
+import Proofs.Valuation.ValuationTendstoNhdsLe
+import Proofs.Valuation.ValuationPolyNnreal
+import Proofs.IntermediateField.IntermediateFieldValuationPolyLe24
+import Proofs.Valuation.ValuationAlgHomNnreal2
+import Proofs.MvPolynomial.MvpolyPolyTraceLt2
+import Proofs.Valuation.ValuationTraceFinrankLe
+import Proofs.IntermediateField.IntermediateFieldDerivationPolyEq8
+import Proofs.General.AlgHom14
+import Proofs.IntermediateField.IntermediateFieldPolyMatrixEq4
+import Proofs.Finset.AlgHomFinsetCardMem
+import Proofs.Finset.AlgHomFinsetIUnion
+import Proofs.IntermediateField.IntermediateFieldPolyTraceEq5
+import Proofs.Derivation.DerivationAlgHomFinset2
+import Proofs.Polynomial.PolyLinearMapRingHom
+import Proofs.IntermediateField.IntermediateFieldPolyLinearMapEq
+import Proofs.IntermediateField.IntermediateFieldPolyTraceEq3
+import Proofs.IntermediateField.IntermediateFieldValuationPolyLe11
+import Proofs.Valuation.ValuationPolyAlgHomLe
+import Proofs.IntermediateField.IntermediateFieldValuationPolyEq3
+import Proofs.Valuation.ValuationPolyNnrealLe
+import Proofs.Valuation.ValuationDerivationPolyEq2
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationLe6
+import Proofs.IntermediateField.IntermediateFieldValuationDerivationLe10
+import Proofs.Valuation.ValuationPolyNnrealLe2
+import Proofs.IntermediateField.IntermediateFieldValuationPolyEq16
+import Proofs.Valuation.ValuationNnrealFinsetLe
+import Proofs.Valuation.ValuationNnrealFinsetLt
+import Proofs.IntermediateField.IntermediateFieldValuationPoly23
+import Proofs.Finset.NnrealFinsetSumIff
+import Proofs.Matrix.MatrixDetLogLe2
+import Proofs.Valuation.ValuationMatrixDetLe
+
+namespace aux_sym_5167.AuxNs6225.Val
+
+open AuxNs6291
+
+theorem aux_sym_8186 : AuxNs2638 → auxDef_126 → AuxNs6813.valuationAlgHomNnrealDef_20 → AuxNs6813.algHomDef_105 → AuxNs263 :=
+  aux_lem_324 aux_lem_20583 aux_lem_23522 aux_lem_8615 aux_lem_6752 aux_lem_28356 aux_lem_21240
+    aux_lem_5358 aux_lem_24089 aux_lem_29257 aux_lem_30116 aux_lem_27247 aux_lem_6346
+    aux_lem_32859 aux_lem_16941 aux_lem_7571 aux_lem_22513 aux_lem_23494 aux_lem_11161
+    aux_lem_26146 aux_lem_30328 aux_lem_12588 aux_lem_7244 aux_sym_792 aux_lem_9476
+    aux_lem_15839 aux_lem_2869 aux_lem_30987 aux_lem_33004 aux_lem_10498 aux_lem_5445
+    aux_lem_13330
+
+end aux_sym_5167.AuxNs6225.Val

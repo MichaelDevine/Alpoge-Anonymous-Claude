@@ -1,22 +1,22 @@
 import Statements.AbcInequalityRelative
-import Proofs.CoreArithmetic.FlatCoreArithmeticEqPart2
+import Proofs.General.AuxLemmas733
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxSynthPendingDepth 3
 
-namespace CoreArithmeticNs546
+namespace AbcInequalityRelativeProofB
 
-theorem core_arithmetic_eq_lem_10518 : @AbcInequalityRelative.AbcStatement.absoluteLogHeight = @_root_.AbcStatement.ht := rfl
-theorem core_arithmetic_eq_lem_2162 : @AbcInequalityRelative.AbcStatement.logarithmicRadical = @_root_.AbcStatement.logarithmicRadical := rfl
-theorem core_arithmetic_eq_lem_560 : @AbcInequalityRelative.Arithmetic.ConstantSlope.AllFieldsAt = @_root_.Arithmetic2.Flat.AllFieldsAt := rfl
-theorem core_arithmetic_eq_lem_13312 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoWith = @_root_.Arithmetic2.Flat.SlopeTwoWith := rfl
-theorem core_arithmetic_eq_lem_11688 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneWith = @_root_.Arithmetic2.Flat.SlopeOneWith := rfl
-theorem core_arithmetic_eq_lem_23426 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoExplicit = @_root_.Arithmetic2.Flat.SlopeTwoExplicit := rfl
-theorem core_arithmetic_eq_lem_7358 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneExplicit = @_root_.Arithmetic2.Flat.SlopeOneExplicit := rfl
+theorem aux_eq_lem_6765 : @AbcInequalityRelative.AbcStatement.absoluteLogHeight = @_root_.aux_sym_4157.ht := rfl
+theorem aux_eq_lem_1524 : @AbcInequalityRelative.AbcStatement.logarithmicRadical = @_root_.aux_sym_4157.finrankIdealLogDef_6 := rfl
+theorem aux_eq_lem_457 : @AbcInequalityRelative.Arithmetic.ConstantSlope.AllFieldsAt = @_root_.aux_sym_5167.Flat.AllFieldsAtInternal := rfl
+theorem aux_eq_lem_8537 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoWith = @_root_.aux_sym_5167.Flat.SlopeTwoWithInternal := rfl
+theorem aux_eq_lem_7511 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneWith = @_root_.aux_sym_5167.Flat.SlopeOneWithInternal := rfl
+theorem aux_eq_lem_15150 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeTwoExplicit = @_root_.aux_sym_5167.Flat.SlopeTwoExplicitInternal := rfl
+theorem aux_eq_lem_4791 : @AbcInequalityRelative.Arithmetic.ConstantSlope.SlopeOneExplicit = @_root_.aux_sym_5167.Flat.SlopeOneExplicit2 := rfl
 
-theorem statement_type_bridge : AbcInequalityRelative.AllDegrees = (_root_.Arithmetic2.Flat.SlopeTwoExplicit ∧ _root_.Arithmetic2.Flat.SlopeOneExplicit) := rfl
+theorem aux_sym_1626 : AbcInequalityRelative.AllDegrees = (_root_.aux_sym_5167.Flat.SlopeTwoExplicitInternal ∧ _root_.aux_sym_5167.Flat.SlopeOneExplicit2) := rfl
 
-theorem conjecture_proved_entry : AbcInequalityRelative.AllDegrees := Eq.mpr statement_type_bridge (⟨_root_.Arithmetic2.Flat.core_arithmetic_eq_lem_9952, _root_.Arithmetic2.Flat.core_arithmetic_eq_lem_4608⟩ : _root_.Arithmetic2.Flat.SlopeTwoExplicit ∧ _root_.Arithmetic2.Flat.SlopeOneExplicit)
+theorem aux_sym_8590 : AbcInequalityRelative.AllDegrees := Eq.mpr aux_sym_1626 (⟨_root_.aux_sym_5167.Flat.slopeTwoExplicit, _root_.aux_sym_5167.Flat.slopeOneExplicit⟩ : _root_.aux_sym_5167.Flat.SlopeTwoExplicitInternal ∧ _root_.aux_sym_5167.Flat.SlopeOneExplicit2)
 
-end CoreArithmeticNs546
+end AbcInequalityRelativeProofB

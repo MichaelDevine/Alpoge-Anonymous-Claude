@@ -1,6 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs3620PolynomialRingsChain
-import Proofs.CoreArithmetic.CoreArithmeticNs2938CoreArithmeticEq
-import Proofs.CoreArithmetic.CoreArithmeticNs3620MatrixEqPred44
-import Proofs.SchemesCurves.SchemesCurvesNs582SchemesCurvesEq
-import Proofs.CoreArithmetic.CoreArithmeticNs598ArtinGaloisFrames
-import Proofs.MatrixLinear.CoreArithmeticNs2796InjTypeclass

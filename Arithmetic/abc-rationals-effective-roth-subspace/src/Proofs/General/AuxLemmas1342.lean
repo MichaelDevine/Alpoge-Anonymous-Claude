@@ -1,0 +1,16 @@
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly140
+import Proofs.MvPolynomial.MvpolyMatrixDet181
+import Proofs.MvPolynomial.MvpolyMatrixIdeal24
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdealEq8
+import Proofs.MvPolynomial.MvpolyRingHomFinsetEq5
+
+section
+
+noncomputable section
+namespace aux_sym_4781.AuxNs3157.AuxNs47
+open AuxNs3157.AuxNs107
+
+theorem aux_lem_6583 : intermediateFieldMvpolyAlgHomDef :=
+  aux_lem_23686 aux_lem_16739 aux_lem_5840 aux_lem_25291
+
+end aux_sym_4781.AuxNs3157.AuxNs47

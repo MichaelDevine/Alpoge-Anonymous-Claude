@@ -1,0 +1,29 @@
+import Proofs.General.AuxLemmas855
+import Proofs.Submodule.FinrankSubmoduleFinsetLe2
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmodule8
+import Proofs.IntermediateField.IntermediateFieldFinrankRingHom5
+import Proofs.Galois.GaloisIntermediateFieldLinIndep
+import Proofs.IntermediateField.IntermediateFieldValuationFinrankLe
+import Proofs.General.AuxLemmas826
+import Proofs.IntermediateField.IntermediateFieldValuationSubmodule9
+import Proofs.IntermediateField.IntermediateFieldDerivationFinrank4
+import Proofs.Derivation.DerivationSubmoduleAlgHom3
+import Proofs.Submodule.FinrankSubmoduleLinearMapEqZero2
+import Proofs.Valuation.ValuationSubmoduleLinearMapLe2
+import Proofs.Submodule.FinrankSubmoduleFinsuppLe
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmodule9
+import Proofs.IntermediateField.IntermediateFieldValuationSubmoduleLe2
+import Proofs.IntermediateField.IntermediateFieldPolyFinrankEqZero
+import Proofs.Submodule.FinrankSubmoduleLinearMap16
+import Proofs.Submodule.FinrankSubmoduleLinearMap12
+import Proofs.IntermediateField.IntermediateFieldSubmoduleLinIndep4
+import Proofs.Derivation.DerivationRingHomAlgHom5
+import Proofs.Submodule.FinrankSubmoduleLinearMap14
+
+namespace aux_sym_5167.AuxNs6291.Pair
+
+theorem done : AuxNs2638 → ValuationNormNnrealStruct → submoduleLinIndepDef_2 → auxDef_126 → AuxNs80 → AuxNs20 → Core :=
+  aux_lem_324 aux_lem_27379 aux_lem_24244 aux_decl_945 aux_lem_10880 aux_lem_7362 aux_lem_23414 aux_lem_25950 aux_sym_3687 aux_lem_21114 aux_lem_25773 AuxNs1680
+    aux_lem_28412 aux_lem_23683 aux_lem_10009 aux_lem_32847 aux_lem_3054 aux_lem_29581 aux_decl_1000 aux_lem_20055 aux_sym_9221
+
+end aux_sym_5167.AuxNs6291.Pair

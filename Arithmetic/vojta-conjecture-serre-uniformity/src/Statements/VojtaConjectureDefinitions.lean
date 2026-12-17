@@ -1,196 +1,196 @@
 import Statements.VojtaConjecture
-import Proofs.WittSubspace.TowerBoundsPolynomialRingsMvpoly
+import Proofs.NumberField.NumberFieldPlaceMvpoly112
 
 noncomputable section
 
 set_option smartUnfolding false in
-theorem SchemesCurvesNs864.core_arithmetic_eq_lem_7644 : @VojtaConjecture.AbcStatement.tower = @AbcStatement.tower := rfl
+theorem NumberFieldNormNs4.aux_eq_lem_4942 : @VojtaConjecture.AbcStatement.tower = @aux_sym_4157.aux_sym_8097 := rfl
 
-theorem SchemesCurvesNs864.schemes_curves_eq_lem_3682 : @VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.fiveExponentials = @Arithmetic2.V.SharpForm.fiveExponentials := by
+theorem NumberFieldNormNs4.aux_eq_lem_14958 : @VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.fiveExponentials = @aux_sym_5167.V.AuxNs1303.auxDef_5271 := by
   funext b
-  unfold VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.fiveExponentials Arithmetic2.V.SharpForm.fiveExponentials
-  rw [SchemesCurvesNs864.core_arithmetic_eq_lem_7644]
+  unfold VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.fiveExponentials aux_sym_5167.V.AuxNs1303.auxDef_5271
+  rw [NumberFieldNormNs4.aux_eq_lem_4942]
 
-theorem SchemesCurvesNs864.prime_eq_lem_186 : @VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.threeFold = @Arithmetic2.V.SharpForm.threeFold := by
+theorem NumberFieldNormNs4.aux_sym_7628 : @VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.threeFold = @aux_sym_5167.V.AuxNs1303.auxDef_7953 := by
   funext b j
-  unfold VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.threeFold Arithmetic2.V.SharpForm.threeFold
-  rw [SchemesCurvesNs864.core_arithmetic_eq_lem_7644]
+  unfold VojtaConjecture.Arithmetic.VojtaInequality.SharpForm.threeFold aux_sym_5167.V.AuxNs1303.auxDef_7953
+  rw [NumberFieldNormNs4.aux_eq_lem_4942]
 
 set_option smartUnfolding false in
-theorem SchemesCurvesNs864.definitions_rfl_bridge :
-    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.Arithmetic2.V.EffectiveForm.Bounded2 ∧
-    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.Arithmetic2.V.EffectiveForm.Exceptional ∧
-    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.Arithmetic2.V.EffectiveForm.AlgOfSize ∧
-    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.generatedField = @_root_.Arithmetic2.V.EffectiveForm.gen ∧
-    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsRegularAt.{0} = @_root_.Arithmetic2.V.SchemeSetting.PolynomialRingsNs314.{0} ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place = @_root_.Arithmetic2.CompleteVarieties.Place ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.norm = @_root_.Arithmetic2.CompleteVarieties.Place.norm ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.logNorm = @_root_.Arithmetic2.CompleteVarieties.Place.logNorm ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.bound = @_root_.Arithmetic2.CompleteVarieties.Place.bound ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.LiesOver = @_root_.Arithmetic2.CompleteVarieties.Place.LiesOver2 ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.IsPartOfParameters = @_root_.Arithmetic2.CompleteVarieties.IsPartOfParameters ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.HasNormalCrossings = @_root_.Arithmetic2.CompleteVarieties.HasNormalCrossings ∧
-    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.factorial = @_root_.Arithmetic2.CompleteVarieties.factorial_2 ∧
-    @_root_.VojtaConjecture.Arithmetic.TowerBounds.weilTerm = @_root_.Arithmetic2.TowerBounds.weilTerm ∧
-    @_root_.VojtaConjecture.Arithmetic.TowerBounds.logRoot = @_root_.Arithmetic2.TowerBounds.logRoot :=
+theorem NumberFieldNormNs4.aux_eq_lem_11606 :
+    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.Bounded = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_388 ∧
+    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.Exceptional = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_6190 ∧
+    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.AlgOfSize = @_root_.aux_sym_5167.V.aux_sym_7037.aux_sym_9536 ∧
+    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.EffectiveForm.generatedField = @_root_.aux_sym_5167.V.aux_sym_7037.gen ∧
+    @_root_.VojtaConjecture.Arithmetic.VojtaInequality.SchemeSetting.IsRegularAt.{0} = @_root_.aux_sym_5167.V.aux_sym_956.AuxNs1037.{0} ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place = @_root_.aux_sym_5167.AuxNs416.aux_sym_9762 ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.norm = @_root_.aux_sym_5167.AuxNs416.aux_sym_9762.norm ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.logNorm = @_root_.aux_sym_5167.AuxNs416.aux_sym_9762.aux_sym_4393 ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.bound = @_root_.aux_sym_5167.AuxNs416.aux_sym_9762.bound ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Place.LiesOver = @_root_.aux_sym_5167.AuxNs416.aux_sym_9762.auxDef_100 ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.IsPartOfParameters = @_root_.aux_sym_5167.AuxNs416.IsPartOfParameters2 ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.HasNormalCrossings = @_root_.aux_sym_5167.AuxNs416.HasNormalCrossings2 ∧
+    @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.factorial = @_root_.aux_sym_5167.AuxNs416.aux_decl_18 ∧
+    @_root_.VojtaConjecture.Arithmetic.TowerBounds.weilTerm = @_root_.aux_sym_5167.AuxNs1827.weilTerm_2 ∧
+    @_root_.VojtaConjecture.Arithmetic.TowerBounds.logRoot = @_root_.aux_sym_5167.AuxNs1827.logRoot_2 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-namespace SchemesCurvesNs864.SchemesCurvesNs796
+namespace NumberFieldNormNs4.NumberFieldNormNs3
 
 variable {k : Type} [Field k]
 
-@[reducible] def var (V : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k) : _root_.Arithmetic2.CompleteVarieties.SchemesCurvesPointsNs k :=
-  @_root_.Arithmetic2.CompleteVarieties.SchemesCurvesPointsNs.mk k _ V.X V.toBase V.isIntegral V.isProper V.dim V.smooth V.algebra V.algebraMap_eq
+@[reducible] def var (V : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k) : _root_.aux_sym_5167.AuxNs416.AuxNs4790 k :=
+  @_root_.aux_sym_5167.AuxNs416.AuxNs4790.mk k _ V.X V.toBase V.isIntegral V.isProper V.dim V.smooth V.algebra V.algebraMap_eq
 
 variable {V : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k}
 
-def pt {F : Type} [Field F] [Algebra k F] (P : V.Point F) : (var V).CoreArithmeticNs62 F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
+def pt {F : Type} [Field F] [Algebra k F] (P : V.Point F) : (var V).AuxStruct13 F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
 
-def submoduleDef_184 {F : Type} [Field F] [Algebra k F] (P : (var V).CoreArithmeticNs62 F) : V.Point F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
+def aux_sym_5862 {F : Type} [Field F] [Algebra k F] (P : (var V).AuxStruct13 F) : V.Point F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
 
-def val_iff_lem_160 (D : V.Divisor) : (var V).SchemesCurvesNs8 := ⟨D.eqn, D.locally⟩
+def aux_sym_3308 (D : V.Divisor) : (var V).AuxNs84 := ⟨D.eqn, D.locally⟩
 
-def logHeightFinrankDef_2 (l : V.LocalHeight) : (var V).SchemesCurvesNs790 := fun F _ _ _ P w => l F (submoduleDef_184 P) w
+def aux_sym_2211 (l : V.LocalHeight) : (var V).AuxNs5602 := fun F _ _ _ P w => l F (aux_sym_5862 P) w
 
-def core_arithmetic_eq_lem_4136 [NumberField k] {q s : ℕ} (𝒜 : V.Atlas q s) : (var V).MatrixLinearNs52 q s :=
+def aux_sym_1979 [NumberField k] {q s : ℕ} (𝒜 : V.Atlas q s) : (var V).AuxStruct20 q s :=
   ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.coordinates, 𝒜.ne_zero, 𝒜.generates, 𝒜.independent⟩
 
-def lta [NumberField k] {q s : ℕ} (𝒜 : (var V).MatrixLinearNs52 q s) : V.Atlas q s :=
-  ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.mvpolyPolyDef_1202, 𝒜.ne_zero, 𝒜.schemes_curves_ne_zero_lem_170, 𝒜.independent⟩
+def lta [NumberField k] {q s : ℕ} (𝒜 : (var V).AuxStruct20 q s) : V.Atlas q s :=
+  ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.aux_sym_9165, 𝒜.ne_zero, 𝒜.aux_sym_9916, 𝒜.independent⟩
 
-def matrix_linear_eq_lem_14106 [NumberField k] {K D A : V.Divisor} {g : ℕ} (Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g) :
-    _root_.Arithmetic2.TowerBounds.Data2 (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) g :=
-  ⟨Δ.q, Δ.s, core_arithmetic_eq_lem_4136 Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
+def aux_sym_10990 [NumberField k] {K D A : V.Divisor} {g : ℕ} (Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g) :
+    _root_.aux_sym_5167.AuxNs1827.AuxStruct29 (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) g :=
+  ⟨Δ.q, Δ.s, aux_sym_1979 Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
 
-def artin_galois_le_lem_3348 [NumberField k] {K D A : V.Divisor} {g : ℕ} (Δ : _root_.Arithmetic2.TowerBounds.Data2 (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) g) :
+def aux_decl_956 [NumberField k] {K D A : V.Divisor} {g : ℕ} (Δ : _root_.aux_sym_5167.AuxNs1827.AuxStruct29 (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) g) :
     _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g :=
   ⟨Δ.q, Δ.s, lta Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
 
-theorem abelian_heights_prop_of_ideal_prime_lem_4 {D : V.Divisor} {l : V.LocalHeight} (h : D.IsWeilFunction l) : (val_iff_lem_160 D).IsLogAbsExistsPred14 (logHeightFinrankDef_2 l) := by
+theorem aux_sym_6331 {D : V.Divisor} {l : V.LocalHeight} (h : D.IsWeilFunction l) : (aux_sym_3308 D).numberFieldNormLogDef_8 (aux_sym_2211 l) := by
   intro x
   obtain ⟨U, f, s, t, h1, h2, h3, h4⟩ := h x
   refine ⟨U, f, s, t, h1, h2, h3, fun N => ?_⟩
   obtain ⟨N', h5⟩ := h4 N
-  exact ⟨N', fun F _ _ _ P w => h5 F (submoduleDef_184 P) w⟩
+  exact ⟨N', fun F _ _ _ P w => h5 F (aux_sym_5862 P) w⟩
 
-theorem schemes_curves_prop_lem_1106 [NumberField k] {K D A : V.Divisor} {g : ℕ} {Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g} {e : ℕ} {ε : ℝ}
+theorem of_number_field_lem_59 [NumberField k] {K D A : V.Divisor} {g : ℕ} {Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g} {e : ℕ} {ε : ℝ}
     {lK lD lA : V.LocalHeight} {N : ℕ+}
-    (h : Δ.IsModulus e ε lK lD lA N) : (matrix_linear_eq_lem_14106 Δ).IsAbelianHeightsNeZeroPred52 e ε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) N :=
-  ⟨fun F _ _ _ P w i => h.1 F (submoduleDef_184 P) w i, fun F _ _ _ P w i => h.2.1 F (submoduleDef_184 P) w i,
-    fun F _ _ _ P w i => h.2.2.1 F (submoduleDef_184 P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (submoduleDef_184 P) hP⟩
+    (h : Δ.IsModulus e ε lK lD lA N) : (aux_sym_10990 Δ).auxDef_8123 e ε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) N :=
+  ⟨fun F _ _ _ P w i => h.1 F (aux_sym_5862 P) w i, fun F _ _ _ P w i => h.2.1 F (aux_sym_5862 P) w i,
+    fun F _ _ _ P w i => h.2.2.1 F (aux_sym_5862 P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (aux_sym_5862 P) hP⟩
 
 theorem modOf [NumberField k] {K D A : V.Divisor} {g : ℕ} {Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data K D A g} {e : ℕ} {ε : ℝ}
     {lK lD lA : V.LocalHeight} {N : ℕ+}
-    (h : (matrix_linear_eq_lem_14106 Δ).IsAbelianHeightsNeZeroPred52 e ε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) N) : Δ.IsModulus e ε lK lD lA N :=
+    (h : (aux_sym_10990 Δ).auxDef_8123 e ε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) N) : Δ.IsModulus e ε lK lD lA N :=
   ⟨fun F _ _ _ P w i => h.1 F (pt P) w i, fun F _ _ _ P w i => h.2.1 F (pt P) w i,
     fun F _ _ _ P w i => h.2.2.1 F (pt P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (pt P) hP⟩
 
-theorem core_arithmetic_iff_lem_764 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.Arithmetic2.TowerBounds.ClosedStruct4 G T) :
+theorem aux_sym_7950 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.aux_sym_5167.AuxNs1827.numberFieldFinrankLogDef_48 G T) :
     _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T := by
   intro k _ _ V K D A hK hD hA
-  obtain ⟨⟨g₀, ⟨h_step_hyp_61374⟩⟩, h⟩ := H k (var V) (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) hK hD hA
-  refine ⟨⟨g₀, ⟨artin_galois_le_lem_3348 h_step_hyp_61374⟩⟩, fun g Δ => ⟨(h g (matrix_linear_eq_lem_14106 Δ)).1, fun ε hε lK lD lA => ?_⟩⟩
-  obtain ⟨h1, h2⟩ := (h g (matrix_linear_eq_lem_14106 Δ)).2 ε hε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA)
-  refine ⟨fun a b c => ?_, fun N hN S F _ _ _ P B hP => h2 N (schemes_curves_prop_lem_1106 hN) S F (pt P) B hP⟩
-  obtain ⟨N, hN⟩ := h1 (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  obtain ⟨⟨g₀, ⟨h_step_54303⟩⟩, h⟩ := H k (var V) (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) hK hD hA
+  refine ⟨⟨g₀, ⟨aux_decl_956 h_step_54303⟩⟩, fun g Δ => ⟨(h g (aux_sym_10990 Δ)).1, fun ε hε lK lD lA => ?_⟩⟩
+  obtain ⟨h1, h2⟩ := (h g (aux_sym_10990 Δ)).2 ε hε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA)
+  refine ⟨fun a b c => ?_, fun N hN S F _ _ _ P B hP => h2 N (of_number_field_lem_59 hN) S F (pt P) B hP⟩
+  obtain ⟨N, hN⟩ := h1 (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
   exact ⟨N, modOf hN⟩
 
-theorem both (H : _root_.Arithmetic2.TowerBounds.PolynomialRingsStruct450) : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaBothDegrees := by
+theorem both (H : _root_.aux_sym_5167.AuxNs1827.numberFieldFinrankLogDef_118) : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaBothDegrees := by
   intro k _ _ V K D A hK hD hA ε hε
-  obtain ⟨h1, Z, B, matrix_linear_mem_lem_1776, matrix_linear_ne_zero_lem_38, h2⟩ := H k (var V) (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) hK hD hA ε hε
-  refine ⟨fun r => ?_, Z, B, matrix_linear_mem_lem_1776, matrix_linear_ne_zero_lem_38, fun S lK lD lA a b c => ?_⟩
-  · obtain ⟨Y, core_arithmetic_le_lem_1694, y2, h3⟩ := h1 r
-    refine ⟨Y, core_arithmetic_le_lem_1694, y2, fun S lK lD lA a b c => ?_⟩
-    obtain ⟨C, h4⟩ := h3 S (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  obtain ⟨h1, Z, B, aux_sym_7014, aux_sym_619, h2⟩ := H k (var V) (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) hK hD hA ε hε
+  refine ⟨fun r => ?_, Z, B, aux_sym_7014, aux_sym_619, fun S lK lD lA a b c => ?_⟩
+  · obtain ⟨Y, aux_sym_2778, y2, h3⟩ := h1 r
+    refine ⟨Y, aux_sym_2778, y2, fun S lK lD lA a b c => ?_⟩
+    obtain ⟨C, h4⟩ := h3 S (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
     exact ⟨C, fun F _ _ _ hr P hP => h4 F hr (pt P) hP⟩
-  · obtain ⟨C, h4⟩ := h2 S (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  · obtain ⟨C, h4⟩ := h2 S (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
     exact ⟨C, fun F _ _ _ P hP => h4 F (pt P) hP⟩
 
-end SchemesCurvesNs864.SchemesCurvesNs796
+end NumberFieldNormNs4.NumberFieldNormNs3
 
-namespace SchemesCurvesNs864.SchemesCurvesNs46
+namespace NumberFieldNormNs4.NumberFieldNormNs
 
 variable {k : Type} [Field k]
 
-@[reducible] def var (V : _root_.Arithmetic2.CompleteVarieties.SchemesCurvesPointsNs k) : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k :=
+@[reducible] def var (V : _root_.aux_sym_5167.AuxNs416.AuxNs4790 k) : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k :=
   @_root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety.mk k _ V.X V.toBase V.isIntegral V.isProper V.dim V.smooth V.algebra V.algebraMap_eq
 
-variable {V : _root_.Arithmetic2.CompleteVarieties.SchemesCurvesPointsNs k}
+variable {V : _root_.aux_sym_5167.AuxNs416.AuxNs4790 k}
 
-def pt {F : Type} [Field F] [Algebra k F] (P : V.CoreArithmeticNs62 F) : (var V).Point F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
+def pt {F : Type} [Field F] [Algebra k F] (P : V.AuxStruct13 F) : (var V).Point F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
 
-def submoduleDef_184 {F : Type} [Field F] [Algebra k F] (P : (var V).Point F) : V.CoreArithmeticNs62 F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
+def aux_sym_5862 {F : Type} [Field F] [Algebra k F] (P : (var V).Point F) : V.AuxStruct13 F := ⟨P.pt, P.eval, P.isLocalHom, P.eval_const⟩
 
-def val_iff_lem_160 (D : V.SchemesCurvesNs8) : (var V).Divisor := ⟨D.eqn, D.locally⟩
+def aux_sym_3308 (D : V.AuxNs84) : (var V).Divisor := ⟨D.eqn, D.locally⟩
 
-def logHeightFinrankDef_2 (l : V.SchemesCurvesNs790) : (var V).LocalHeight := fun F _ _ _ P w => l F (submoduleDef_184 P) w
+def aux_sym_2211 (l : V.AuxNs5602) : (var V).LocalHeight := fun F _ _ _ P w => l F (aux_sym_5862 P) w
 
-def core_arithmetic_eq_lem_4136 [NumberField k] {q s : ℕ} (𝒜 : V.MatrixLinearNs52 q s) : (var V).Atlas q s :=
-  ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.mvpolyPolyDef_1202, 𝒜.ne_zero, 𝒜.schemes_curves_ne_zero_lem_170, 𝒜.independent⟩
+def aux_sym_1979 [NumberField k] {q s : ℕ} (𝒜 : V.AuxStruct20 q s) : (var V).Atlas q s :=
+  ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.aux_sym_9165, 𝒜.ne_zero, 𝒜.aux_sym_9916, 𝒜.independent⟩
 
-def lta [NumberField k] {q s : ℕ} (𝒜 : (var V).Atlas q s) : V.MatrixLinearNs52 q s :=
+def lta [NumberField k] {q s : ℕ} (𝒜 : (var V).Atlas q s) : V.AuxStruct20 q s :=
   ⟨𝒜.U, 𝒜.t, 𝒜.base, 𝒜.covers, 𝒜.coordinates, 𝒜.ne_zero, 𝒜.generates, 𝒜.independent⟩
 
-def matrix_linear_eq_lem_14106 [NumberField k] {K D A : V.SchemesCurvesNs8} {g : ℕ} (Δ : _root_.Arithmetic2.TowerBounds.Data2 K D A g) :
-    _root_.VojtaConjecture.Arithmetic.TowerBounds.Data (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) g :=
-  ⟨Δ.q, Δ.s, core_arithmetic_eq_lem_4136 Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
+def aux_sym_10990 [NumberField k] {K D A : V.AuxNs84} {g : ℕ} (Δ : _root_.aux_sym_5167.AuxNs1827.AuxStruct29 K D A g) :
+    _root_.VojtaConjecture.Arithmetic.TowerBounds.Data (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) g :=
+  ⟨Δ.q, Δ.s, aux_sym_1979 Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
 
-def artin_galois_le_lem_3348 [NumberField k] {K D A : V.SchemesCurvesNs8} {g : ℕ} (Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) g) :
-    _root_.Arithmetic2.TowerBounds.Data2 K D A g :=
+def aux_decl_956 [NumberField k] {K D A : V.AuxNs84} {g : ℕ} (Δ : _root_.VojtaConjecture.Arithmetic.TowerBounds.Data (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) g) :
+    _root_.aux_sym_5167.AuxNs1827.AuxStruct29 K D A g :=
   ⟨Δ.q, Δ.s, lta Δ.atlas, Δ.φ, Δ.κ, Δ.h, Δ.a, Δ.m, Δ.σ, Δ.nonempty, Δ.size, Δ.form, Δ.equations, Δ.sections⟩
 
-theorem abelian_heights_prop_of_ideal_prime_lem_4 {D : V.SchemesCurvesNs8} {l : V.SchemesCurvesNs790} (h : D.IsLogAbsExistsPred14 l) : (val_iff_lem_160 D).IsWeilFunction (logHeightFinrankDef_2 l) := by
+theorem aux_sym_6331 {D : V.AuxNs84} {l : V.AuxNs5602} (h : D.numberFieldNormLogDef_8 l) : (aux_sym_3308 D).IsWeilFunction (aux_sym_2211 l) := by
   intro x
   obtain ⟨U, f, s, t, h1, h2, h3, h4⟩ := h x
   refine ⟨U, f, s, t, h1, h2, h3, fun N => ?_⟩
   obtain ⟨N', h5⟩ := h4 N
-  exact ⟨N', fun F _ _ _ P w => h5 F (submoduleDef_184 P) w⟩
+  exact ⟨N', fun F _ _ _ P w => h5 F (aux_sym_5862 P) w⟩
 
-theorem schemes_curves_prop_lem_1106 [NumberField k] {K D A : V.SchemesCurvesNs8} {g : ℕ} {Δ : _root_.Arithmetic2.TowerBounds.Data2 K D A g} {e : ℕ} {ε : ℝ}
-    {lK lD lA : V.SchemesCurvesNs790} {N : ℕ+}
-    (h : Δ.IsAbelianHeightsNeZeroPred52 e ε lK lD lA N) : (matrix_linear_eq_lem_14106 Δ).IsModulus e ε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) N :=
-  ⟨fun F _ _ _ P w i => h.1 F (submoduleDef_184 P) w i, fun F _ _ _ P w i => h.2.1 F (submoduleDef_184 P) w i,
-    fun F _ _ _ P w i => h.2.2.1 F (submoduleDef_184 P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (submoduleDef_184 P) hP⟩
+theorem of_number_field_lem_59 [NumberField k] {K D A : V.AuxNs84} {g : ℕ} {Δ : _root_.aux_sym_5167.AuxNs1827.AuxStruct29 K D A g} {e : ℕ} {ε : ℝ}
+    {lK lD lA : V.AuxNs5602} {N : ℕ+}
+    (h : Δ.auxDef_8123 e ε lK lD lA N) : (aux_sym_10990 Δ).IsModulus e ε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) N :=
+  ⟨fun F _ _ _ P w i => h.1 F (aux_sym_5862 P) w i, fun F _ _ _ P w i => h.2.1 F (aux_sym_5862 P) w i,
+    fun F _ _ _ P w i => h.2.2.1 F (aux_sym_5862 P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (aux_sym_5862 P) hP⟩
 
-theorem modOf [NumberField k] {K D A : V.SchemesCurvesNs8} {g : ℕ} {Δ : _root_.Arithmetic2.TowerBounds.Data2 K D A g} {e : ℕ} {ε : ℝ}
-    {lK lD lA : V.SchemesCurvesNs790} {N : ℕ+}
-    (h : (matrix_linear_eq_lem_14106 Δ).IsModulus e ε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) N) : Δ.IsAbelianHeightsNeZeroPred52 e ε lK lD lA N :=
+theorem modOf [NumberField k] {K D A : V.AuxNs84} {g : ℕ} {Δ : _root_.aux_sym_5167.AuxNs1827.AuxStruct29 K D A g} {e : ℕ} {ε : ℝ}
+    {lK lD lA : V.AuxNs5602} {N : ℕ+}
+    (h : (aux_sym_10990 Δ).IsModulus e ε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) N) : Δ.auxDef_8123 e ε lK lD lA N :=
   ⟨fun F _ _ _ P w i => h.1 F (pt P) w i, fun F _ _ _ P w i => h.2.1 F (pt P) w i,
     fun F _ _ _ P w i => h.2.2.1 F (pt P) w i, fun he F _ _ _ P hP => h.2.2.2 he F (pt P) hP⟩
 
-theorem core_arithmetic_iff_lem_764 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
-    _root_.Arithmetic2.TowerBounds.ClosedStruct4 G T := by
+theorem aux_sym_7950 {G : ℕ → ℕ} {T : ℕ → ℕ → ℕ} (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaExplicitWith G T) :
+    _root_.aux_sym_5167.AuxNs1827.numberFieldFinrankLogDef_48 G T := by
   intro k _ _ V K D A hK hD hA
-  obtain ⟨⟨g₀, ⟨h_step_hyp_61374⟩⟩, h⟩ := H k (var V) (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) hK hD hA
-  refine ⟨⟨g₀, ⟨artin_galois_le_lem_3348 h_step_hyp_61374⟩⟩, fun g Δ => ⟨(h g (matrix_linear_eq_lem_14106 Δ)).1, fun ε hε lK lD lA => ?_⟩⟩
-  obtain ⟨h1, h2⟩ := (h g (matrix_linear_eq_lem_14106 Δ)).2 ε hε (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA)
-  refine ⟨fun a b c => ?_, fun N hN S F _ _ _ P B hP => h2 N (schemes_curves_prop_lem_1106 hN) S F (pt P) B hP⟩
-  obtain ⟨N, hN⟩ := h1 (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  obtain ⟨⟨g₀, ⟨h_step_54303⟩⟩, h⟩ := H k (var V) (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) hK hD hA
+  refine ⟨⟨g₀, ⟨aux_decl_956 h_step_54303⟩⟩, fun g Δ => ⟨(h g (aux_sym_10990 Δ)).1, fun ε hε lK lD lA => ?_⟩⟩
+  obtain ⟨h1, h2⟩ := (h g (aux_sym_10990 Δ)).2 ε hε (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA)
+  refine ⟨fun a b c => ?_, fun N hN S F _ _ _ P B hP => h2 N (of_number_field_lem_59 hN) S F (pt P) B hP⟩
+  obtain ⟨N, hN⟩ := h1 (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
   exact ⟨N, modOf hN⟩
 
-theorem both (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaBothDegrees) : _root_.Arithmetic2.TowerBounds.PolynomialRingsStruct450 := by
+theorem both (H : _root_.VojtaConjecture.Arithmetic.TowerBounds.VojtaBothDegrees) : _root_.aux_sym_5167.AuxNs1827.numberFieldFinrankLogDef_118 := by
   intro k _ _ V K D A hK hD hA ε hε
-  obtain ⟨h1, Z, B, matrix_linear_mem_lem_1776, matrix_linear_ne_zero_lem_38, h2⟩ := H k (var V) (val_iff_lem_160 K) (val_iff_lem_160 D) (val_iff_lem_160 A) hK hD hA ε hε
-  refine ⟨fun r => ?_, Z, B, matrix_linear_mem_lem_1776, matrix_linear_ne_zero_lem_38, fun S lK lD lA a b c => ?_⟩
-  · obtain ⟨Y, core_arithmetic_le_lem_1694, y2, h3⟩ := h1 r
-    refine ⟨Y, core_arithmetic_le_lem_1694, y2, fun S lK lD lA a b c => ?_⟩
-    obtain ⟨C, h4⟩ := h3 S (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  obtain ⟨h1, Z, B, aux_sym_7014, aux_sym_619, h2⟩ := H k (var V) (aux_sym_3308 K) (aux_sym_3308 D) (aux_sym_3308 A) hK hD hA ε hε
+  refine ⟨fun r => ?_, Z, B, aux_sym_7014, aux_sym_619, fun S lK lD lA a b c => ?_⟩
+  · obtain ⟨Y, aux_sym_2778, y2, h3⟩ := h1 r
+    refine ⟨Y, aux_sym_2778, y2, fun S lK lD lA a b c => ?_⟩
+    obtain ⟨C, h4⟩ := h3 S (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
     exact ⟨C, fun F _ _ _ hr P hP => h4 F hr (pt P) hP⟩
-  · obtain ⟨C, h4⟩ := h2 S (logHeightFinrankDef_2 lK) (logHeightFinrankDef_2 lD) (logHeightFinrankDef_2 lA) (abelian_heights_prop_of_ideal_prime_lem_4 a) (abelian_heights_prop_of_ideal_prime_lem_4 b) (abelian_heights_prop_of_ideal_prime_lem_4 c)
+  · obtain ⟨C, h4⟩ := h2 S (aux_sym_2211 lK) (aux_sym_2211 lD) (aux_sym_2211 lA) (aux_sym_6331 a) (aux_sym_6331 b) (aux_sym_6331 c)
     exact ⟨C, fun F _ _ _ P hP => h4 F (pt P) hP⟩
 
-end SchemesCurvesNs864.SchemesCurvesNs46
+end NumberFieldNormNs4.NumberFieldNormNs
 
-theorem SchemesCurvesNs864.inverse {k : Type} [Field k] :
-    (∀ V : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k, SchemesCurvesNs864.SchemesCurvesNs46.var (SchemesCurvesNs864.SchemesCurvesNs796.var V) = V) ∧
-    (∀ V : _root_.Arithmetic2.CompleteVarieties.SchemesCurvesPointsNs k, SchemesCurvesNs864.SchemesCurvesNs796.var (SchemesCurvesNs864.SchemesCurvesNs46.var V) = V) :=
+theorem NumberFieldNormNs4.inverse {k : Type} [Field k] :
+    (∀ V : _root_.VojtaConjecture.Arithmetic.CompleteVarieties.Variety k, NumberFieldNormNs4.NumberFieldNormNs.var (NumberFieldNormNs4.NumberFieldNormNs3.var V) = V) ∧
+    (∀ V : _root_.aux_sym_5167.AuxNs416.AuxNs4790 k, NumberFieldNormNs4.NumberFieldNormNs3.var (NumberFieldNormNs4.NumberFieldNormNs.var V) = V) :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem SchemesCurvesNs864.iff : VojtaConjecture.Statement ↔
-    (type_of% @Arithmetic2.TowerBounds.witt_subspace_eq_lem_2492) ∧ (type_of% @Arithmetic2.TowerBounds.witt_subspace_eq_lem_1210) := by
+theorem NumberFieldNormNs4.iff : VojtaConjecture.Statement ↔
+    (type_of% @aux_sym_5167.AuxNs1827.vojtaExplicitInternal) ∧ (type_of% @aux_sym_5167.AuxNs1827.vojtaBothDegreesInternal) := by
   unfold VojtaConjecture.Statement VojtaConjecture.Arithmetic.TowerBounds.vojtaExplicit VojtaConjecture.Arithmetic.TowerBounds.vojtaBothDegrees
-  rw [SchemesCurvesNs864.schemes_curves_eq_lem_3682, SchemesCurvesNs864.prime_eq_lem_186]
-  exact ⟨fun h => ⟨SchemesCurvesNs864.SchemesCurvesNs46.core_arithmetic_iff_lem_764 h.1, SchemesCurvesNs864.SchemesCurvesNs46.both h.2⟩,
-    fun h => ⟨SchemesCurvesNs864.SchemesCurvesNs796.core_arithmetic_iff_lem_764 h.1, SchemesCurvesNs864.SchemesCurvesNs796.both h.2⟩⟩
+  rw [NumberFieldNormNs4.aux_eq_lem_14958, NumberFieldNormNs4.aux_sym_7628]
+  exact ⟨fun h => ⟨NumberFieldNormNs4.NumberFieldNormNs.aux_sym_7950 h.1, NumberFieldNormNs4.NumberFieldNormNs.both h.2⟩,
+    fun h => ⟨NumberFieldNormNs4.NumberFieldNormNs3.aux_sym_7950 h.1, NumberFieldNormNs4.NumberFieldNormNs3.both h.2⟩⟩
 
 end

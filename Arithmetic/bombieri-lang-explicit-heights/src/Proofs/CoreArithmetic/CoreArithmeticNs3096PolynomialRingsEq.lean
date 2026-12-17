@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs216CoreArithmeticEqPart2
-import Proofs.CombinatoricsGraph.CombinatoricsGraphNs572CoreArithmeticEq
-
-namespace Arithmetic2.E.CoreArithmeticNs216.CombinatoricsGraphNs812.CoreArithmeticNs3096
-open Arithmetic2.E.CoreArithmeticNs216
-
-theorem polynomial_rings_eq_lem_874 : IsCoreArithmeticEqPred716 := fun _ _ _ => CombinatoricsGraphNs812.CombinatoricsGraphNs572.zmod_ne_zero_lem_50
-
-end Arithmetic2.E.CoreArithmeticNs216.CombinatoricsGraphNs812.CoreArithmeticNs3096

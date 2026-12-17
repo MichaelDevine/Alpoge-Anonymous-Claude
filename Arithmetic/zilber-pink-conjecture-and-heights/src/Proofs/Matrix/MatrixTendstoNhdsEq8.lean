@@ -1,0 +1,130 @@
+module
+public import Proofs.Measure.MeasureMatrixTendstoDefs3
+public import Proofs.Topology.TendstoEventuallyNhdsLe11
+public import Proofs.Matrix.MatrixEnnrealCardLe2
+
+@[expose] public section
+
+open Filter Topology
+open scoped ENNReal
+noncomputable section
+namespace aux_sym_4249.AuxNs1472
+open AuxStruct26 AuxStruct26.Sub
+universe u
+variable {R : Type} [CommRing R] {ι κ κ' : Type} [Fintype ι] [Fintype κ] [Fintype κ']
+
+section PP
+variable {M : AuxStruct26.{u} R}
+
+theorem matrix_finset_eq_lem_2 (U : M.Sub Unit) :
+    U.pow ι = Finset.univ.sup fun j : ι => U.map (matrixDef_26 R fun _ : Unit => j).transpose := by
+  classical
+  refine le_antisymm ?_ (Finset.sup_le fun j _ => by
+    simpa only [aux_eq_lem_16223] using le_of_matrix_lem_94 (matrixDef_26 R fun _ : Unit => j).transpose U)
+  have h : U.pow ι ≤ Finset.univ.inf fun j : ι => U.aux_sym_254 (matrixDef_26 R fun _ : Unit => j) :=
+    fun x hx => iff_of_finset_lem_65.2 fun j _ => aux_iff_lem_77.2 (aux_lem_614.1 hx j)
+  exact h.trans (finset_le_of_matrix_sum_lem _ _ (matrix_sum_eq_lem R ι) fun j =>
+    Finset.le_sup (f := fun j : ι => U.map (matrixDef_26 R fun _ : Unit => j).transpose) (Finset.mem_univ j))
+
+theorem matrix_eq_lem_157 [DecidableEq ι] [DecidableEq κ] (A : M.Sub ι) (B : M.Sub κ) :
+    A.aux_sym_6126 B = A.map (Matrix.fromRows 1 0) ⊔ B.map (Matrix.fromRows 0 1) := by
+  rw [← matrix_eq_lem_72, Matrix.fromCols_fromRows_eq_fromBlocks, Matrix.fromBlocks_one, Sub.aux_lem_78]
+
+theorem eq_of_matrix_lem_54 (v : Matrix ι κ R) (v' : Matrix ι κ' R) (U : κ ⊕ κ' → M.Sub Unit) :
+    aux_decl_369 (Matrix.fromCols v v') U = aux_decl_369 v (fun i => U (.inl i)) ⊔ aux_decl_369 v' fun i => U (.inr i) := by
+  delta Sub.aux_decl_369
+  rw [← Finset.univ_disjSum_univ, Finset.sup_disjSum]
+  rfl
+
+theorem of_matrix_lem_353 (v : Matrix ι κ R) (U V : κ → M.Sub Unit) :
+    (aux_decl_369 v fun i => U i ⊔ V i) = aux_decl_369 v U ⊔ aux_decl_369 v V := by
+  delta Sub.aux_decl_369
+  simp only [aux_sym_139, Sub.of_matrix_lem_4]
+  exact Finset.sup_sup (f := fun i => (U i).map (Matrix.of fun j (_ : Unit) => v j i))
+    (g := fun i => (V i).map (Matrix.of fun j (_ : Unit) => v j i))
+
+theorem aux_le_lem_1026 (v : ι → R) (U : M.Sub Unit) : U.aux_sym_139 v ≤ U.pow ι := by
+  have h := le_of_matrix_lem_94 (Matrix.of fun i (_ : Unit) => v i) U
+  rwa [aux_eq_lem_16223] at h
+
+omit [Fintype ι] in
+theorem aux_sym_6073 [DecidableEq ι] {v : Matrix ι κ R} : AuxNs3403 v ↔ ∃ s : Matrix κ ι R, v * s = 1 :=
+  exists_congr fun s => ⟨fun h => Matrix.ext fun j j' => by rw [h, Matrix.one_apply]; congr,
+    fun h j j' => by rw [h, Matrix.one_apply]; congr⟩
+
+theorem matrix_lem_91 [DecidableEq ι] (t : Matrix ι κ R) : AuxNs3403 (Matrix.fromCols t (1 : Matrix ι ι R)) :=
+  aux_sym_6073.2 ⟨Matrix.fromRows 0 1, by simp [Matrix.fromCols_mul_fromRows]⟩
+end PP
+
+variable {N : AuxStruct262.{u} R}
+
+theorem aux_ne_lem_71 (A B : N.L ι) : N.rel A.1 B.1 ≠ ∞ := AuxStruct262.aux_ne_lem_71 A B
+
+private theorem aux_le_lem_8364 (A B : N.L ι) : 0 ≤ AuxStruct315.rel A B :=
+  sub_nonneg.2 (AuxStruct315.strict.monotone inf_le_left)
+
+theorem aux_eq_lem_6490 (A B : N.L ι) : (N.rel A.1 B.1).toReal = AuxStruct315.rel A B := by
+  rw [AuxStruct262.ennreal_eq_lem_27, ENNReal.toReal_ofReal (aux_le_lem_8364 A B)]
+
+theorem ennreal_eq_lem_30 (A B : N.L ι) : ENNReal.ofReal (AuxStruct315.aux_decl_247 A B) = N.rel A.1 B.1 + N.rel B.1 A.1 := by
+  rw [AuxStruct262.ennreal_eq_lem_27, AuxStruct262.ennreal_eq_lem_27, ← ENNReal.ofReal_add (aux_le_lem_8364 A B) (aux_le_lem_8364 B A)]
+  congr 1
+  have := AuxStruct315.aux_sym_4634 A B
+  simp only [AuxStruct315.aux_decl_247, AuxStruct315.rel, inf_comm B A]
+  linarith
+
+theorem aux_lem_21994 (a : ℕ → N.L ι)
+    (h : ∀ ε > (0 : ℝ≥0∞), ∃ k, ∀ m ≥ k, ∀ n ≥ k, N.rel (a m).1 (a n).1 + N.rel (a n).1 (a m).1 < ε) :
+    ∃ b : N.L ι, Tendsto (fun n => N.rel (a n).1 b.1 + N.rel b.1 (a n).1) atTop (𝓝 0) := by
+  obtain ⟨B, hB⟩ := N.complete.aux_lem_21994 (fun n => (a n).1) fun ε hε => (h ε hε).imp
+    fun _ hk m hm n hn => (le_self_add).trans (hk m hm n hn).le
+  exact ⟨⟨B, N.closed _ B (fun n => (a n).2) hB⟩, hB⟩
+
+theorem aux_sym_1234 {a : ℕ → N.toAuxStruct26.Sub ι} (ha : ∀ n, a n ∈ N.L ι) (anti : Antitone a) (c : N.L ι)
+    (hc : ∀ n, c.1 ≤ a n) : ∃ b ∈ N.L ι, (∀ n, b ≤ a n) ∧ Tendsto (fun n => N.rel (a n) b) atTop (𝓝 0) := by
+  obtain ⟨B, h0, hB⟩ := N.complete.down a anti (ne_top_of_le_ne_top (AuxStruct262.aux_ne_lem_71 ⟨a 0, ha 0⟩ c)
+    (iSup_le fun n => N.aux_le_lem_9646 _ (hc n)))
+  exact ⟨B, N.closed a B ha (by simpa only [h0, add_zero] using hB), fun n => N.strict (h0 n), hB⟩
+
+theorem aux_lem_18303 (A : N.L ι) : N.shift 0 ι A = A :=
+  (N.shift 0 ι).injective (by rw [← N.shift_add, zero_add])
+
+def auxDef_9026 (N : AuxStruct262.{u} R) (φ : ℝ) (ι : Type) [Fintype ι] : N.L ι := N.shift (-φ) ι ⟨_, N.aux_sym_2712 ι⟩
+
+@[simp] theorem aux_eq_lem_9778 (φ : ℝ) : (auxDef_9026 N φ ι).1 = N.auxDef_3261 φ ι := rfl
+
+theorem aux_mem_lem_1920 (φ : ℝ) : N.auxDef_3261 φ ι ∈ N.L ι := (auxDef_9026 N φ ι).2
+
+theorem aux_eq_lem_7191 : N.auxDef_3261 0 ι = N.o.pow ι := by
+  delta AuxStruct262.auxDef_3261
+  rw [neg_zero, aux_lem_18303]
+
+theorem aux_eq_lem_7514 (s φ : ℝ) : N.shift s ι (auxDef_9026 N φ ι) = auxDef_9026 N (φ - s) ι := by
+  rw [auxDef_9026, auxDef_9026, ← N.shift_add, show s + -φ = -(φ - s) by ring]
+
+theorem aux_lem_5018 : Antitone fun φ => N.auxDef_3261 φ ι := fun φ φ' h => by
+  have e : N.shift (-φ) ι ⟨_, N.aux_sym_2712 ι⟩ = N.shift (-φ') ι (N.shift (φ' - φ) ι ⟨_, N.aux_sym_2712 ι⟩) := by
+    rw [← N.shift_add, show -φ' + (φ' - φ) = -φ by ring]
+  show (N.shift (-φ') ι ⟨_, N.aux_sym_2712 ι⟩).1 ≤ (N.shift (-φ) ι ⟨_, N.aux_sym_2712 ι⟩).1
+  rw [e]
+  exact (N.shift (-φ') ι).monotone (N.fld_1308 _ ι (sub_nonneg.2 h)).1
+
+theorem le_of_matrix_lem_124 (t : Matrix κ ι R) (φ : ℝ) : (N.auxDef_3261 φ ι).map t ≤ N.auxDef_3261 φ κ := by
+  have h := N.aux_sym_10422 (-φ) t ⟨_, N.aux_sym_2712 ι⟩ ⟨_, N.aux_sym_2712 κ⟩
+  simp only [sup_eq_right.2 (le_of_matrix_lem_94 t N.o)] at h
+  delta AuxStruct262.auxDef_3261
+  rw [h]
+  exact le_sup_left
+
+theorem aux_eq_lem_1585 (φ : ℝ) : (N.auxDef_3261 φ Unit).pow ι = N.auxDef_3261 φ ι := by
+  refine le_antisymm ?_ fun x hx => aux_lem_614.2 fun j => ?_
+  · rw [matrix_finset_eq_lem_2]
+    exact Finset.sup_le fun j _ => le_of_matrix_lem_124 _ φ
+  · have := le_of_matrix_lem_124 (matrixDef_26 R fun _ : Unit => j) φ ⟨x, hx, rfl⟩
+    rwa [aux_eq_lem_2384] at this
+
+theorem aux_eq_lem_4706 (s φ : ℝ) (A : N.L ι) :
+    (N.shift s ι (A ⊔ auxDef_9026 N φ ι)).1 = (N.shift s ι A).1 ⊔ N.auxDef_3261 (φ - s) ι := by
+  rw [(N.shift s ι).map_sup, Sublattice.coe_sup, aux_eq_lem_7514, aux_eq_lem_9778]
+
+end aux_sym_4249.AuxNs1472

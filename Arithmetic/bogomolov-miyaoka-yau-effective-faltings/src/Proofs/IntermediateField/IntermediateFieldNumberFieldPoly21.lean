@@ -1,0 +1,23 @@
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly41
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly17
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEq14
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationLe6
+import Proofs.IntermediateField.IntermediateFieldNumberFieldValuationLe11
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEq6
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivation55
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly58
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyLe31
+import Proofs.IntermediateField.IntermediateFieldNumberFieldDerivationEq9
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly54
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyEqZero2
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyLe11
+
+noncomputable section
+namespace aux_sym_5167.AuxNs5932
+open NumberField Polynomial IntermediateField Module WithZero D
+
+theorem aux_lem_24307 (h : AuxNs403.auxDef_8284) : AuxNs2861 :=
+  aux_lem_23299 (aux_lem_18776 aux_sym_1987 (aux_sym_5772) (aux_lem_19531 aux_lem_22259 aux_sym_4612 (aux_lem_18545 aux_sym_4612)
+    aux_sym_5772 aux_sym_4433) aux_lem_5368 aux_decl_360 aux_decl_884) h
+
+end aux_sym_5167.AuxNs5932

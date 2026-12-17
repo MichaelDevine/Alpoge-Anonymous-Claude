@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.Closed2CoreArithmeticEqPart2
-import Proofs.ArtinGalois.ArtinGaloisNs2714ArtinGaloisEqPart3
-
-namespace ArtinDedekindLSeries.CoreArithmeticNs3144
-
-theorem core_arithmetic_eq_lem_17878 : ArtinZeroOrderRepresentationExists :=
-  ArtinGaloisNs2714.artin_galois_eq_lem_4518 ArtinDedekindLSeries.Closed2.core_arithmetic_eq_lem_19552
-
-end ArtinDedekindLSeries.CoreArithmeticNs3144

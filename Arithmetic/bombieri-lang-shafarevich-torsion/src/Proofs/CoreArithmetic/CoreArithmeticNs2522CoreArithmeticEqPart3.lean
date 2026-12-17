@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs2522CoreArithmeticEqPart25
-import Proofs.CoreArithmetic.CoreArithmeticNs2522CoreArithmeticEqPart15
-
-namespace CoreArithmeticNs2522
-
-theorem core_arithmetic_eq_lem_6516 : IsCoreArithmeticLePred62 := core_arithmetic_eq_lem_20468 core_arithmetic_eq_lem_14858
-
-end CoreArithmeticNs2522

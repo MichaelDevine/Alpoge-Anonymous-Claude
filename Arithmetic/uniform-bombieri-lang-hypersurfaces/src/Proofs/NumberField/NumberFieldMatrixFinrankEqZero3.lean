@@ -1,0 +1,49 @@
+module
+public import Proofs.NumberField.NumberFieldMatrixFinrankLe17
+public import Proofs.NumberField.NumberFieldMatrixLogLe3
+
+@[expose] public section
+
+namespace AuxNs3019
+
+open aux_sym_4157 IsDedekindDomain NumberField Real Module UpperHalfPlane Matrix
+open scoped MatrixGroups
+
+
+
+theorem aux_sym_3357 (h_step_15831 : numberFieldFinrankIdealDef_8) {K : Type} [Field K] [NumberField K] (x : Fin 4 → K)
+    (hx : ∀ k, x k ≠ 0) (h : ℝ) (hh : 0 ≤ h) (hsum : ∑ k, ht (x k) ≤ 4 * h + 4 * Real.log 3456)
+    (p : ℕ) (hp : p.Prime) :
+    (p : ℝ) ^ (1 / 4 : ℝ) ≤ 10 ^ 40 * finrank ℚ K * auxDef_7125 (finrank ℚ K) |(discr K : ℝ)| h *
+      (h + log p ^ 3) ∨
+    (1000 ≤ p ∧ ∃ (l : ℕ) (q : HeightOneSpectrum (𝓞 K)), l.Prime ∧ 5 ≤ l ∧ l ≠ p ∧
+      (l : ℝ) ≤ auxDef_7125 (finrank ℚ K) |(discr K : ℝ)| h ∧ (3 * l : ℝ) < (p : ℝ) ^ (1 / 4 : ℝ) ∧
+      Ideal.absNorm q.asIdeal = l ∧ ∀ k, aux_sym_7900 q (x k) = 0) := by
+  have hd : 1 ≤ finrank ℚ K := Module.finrank_pos
+  have hD : 1 ≤ (discr K).natAbs := Int.natAbs_pos.2 (discr_ne_zero K)
+  have hcast : (((discr K).natAbs : ℕ) : ℝ) = |(discr K : ℝ)| := by
+    rw [Nat.cast_natAbs, Int.cast_abs]
+  rw [← hcast]
+  have hp2 := hp.two_le
+  by_cases h_step_54108 : p < 1000
+  · exact Or.inl (log_le_lem_7 _ _ h p hd hD hh hp2 h_step_54108)
+  replace h_step_54108 := not_lt.mp h_step_54108
+  have hp1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.one_lt.le
+  have hpp : (p : ℝ) ^ (1 / 4 : ℝ) ≤ p := by
+    calc (p : ℝ) ^ (1 / 4 : ℝ) ≤ (p : ℝ) ^ (1 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_le hp1 (by norm_num)
+      _ = p := Real.rpow_one _
+  rcases aux_sym_639 h_step_15831 x hx h hh hsum p with h_step_21788 | ⟨l, q, hl, h_step_20083, aux_sym_2101, h_step_50404, aux_sym_5980, hunit⟩
+  · rw [← hcast] at h_step_21788
+    left
+    apply log_le_lem_846 _ _ h p hd hD hh hp2
+    linarith
+  · rw [← hcast] at h_step_50404
+    by_cases h3 : (p : ℝ) ^ (1 / 4 : ℝ) ≤ 3 * l
+    · left
+      apply log_le_lem_846 _ _ h p hd hD hh hp2
+      linarith
+    · replace h3 := not_le.mp h3
+      exact Or.inr ⟨h_step_54108, l, q, hl, h_step_20083, aux_sym_2101, h_step_50404, h3, aux_sym_5980, hunit⟩
+
+end AuxNs3019

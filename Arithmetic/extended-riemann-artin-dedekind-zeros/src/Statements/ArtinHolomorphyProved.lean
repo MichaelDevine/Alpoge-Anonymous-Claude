@@ -1,4 +1,4 @@
 import Statements.ArtinHolomorphy
-import Proofs.CoreArithmetic.Closed2CoreArithmeticEqPart2
+import Proofs.ArtinContinuationAndZeros
 
-theorem core_arithmetic_eq_lem_23228 : ArtinHolomorphy.Statement := ArtinDedekindLSeries.Closed2.core_arithmetic_eq_lem_14848
+theorem artinHolomorphy_proved : ArtinHolomorphy.Statement := aux_sym_10207.aux_sym_223.aux_lem_19226

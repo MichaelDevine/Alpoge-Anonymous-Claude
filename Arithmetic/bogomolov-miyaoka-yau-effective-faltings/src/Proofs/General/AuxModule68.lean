@@ -1,0 +1,17 @@
+import Proofs.General.AuxLemmas892
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleEq2
+import Proofs.IntermediateField.IntermediateFieldSubmoduleLinIndepIff
+import Proofs.IntermediateField.IntermediateFieldDerivationPolyMem
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleEq8
+import Proofs.IntermediateField.IntermediateFieldPolyRingHom8
+import Proofs.IntermediateField.IntermediateFieldFinrankRingHom4
+import Proofs.Submodule.SubmoduleLinIndepLinearMap6
+import Proofs.IntermediateField.IntermediateFieldSubmoduleRingHom5
+import Proofs.IntermediateField.IntermediateFieldDerivationRingHomEqZero
+
+namespace aux_sym_5167.AuxNs6291.AuxNs395
+
+theorem done : AuxStruct41 → AuxNs203 → finrankDef_39 ∧ finrankAlgHomComplexDef ∧ intermediateFieldFinrankComplexDef ∧ auxDef_4237 :=
+  aux_lem_324 aux_lem_15573 aux_lem_5977 aux_lem_16330 aux_decl_791 aux_lem_15734 aux_lem_30690 aux_lem_9149 aux_lem_13636 aux_lem_14451
+
+end aux_sym_5167.AuxNs6291.AuxNs395

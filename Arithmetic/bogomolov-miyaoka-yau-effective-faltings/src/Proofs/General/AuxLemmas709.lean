@@ -1,0 +1,92 @@
+import Proofs.Scheme.SchemeDefs3
+import Proofs.MvPolynomial.MvpolySubmoduleIdeal29
+import Proofs.General.AuxLemmas940
+import Proofs.MvPolynomial.MvpolyComplexComputableEq4
+import Proofs.MvPolynomial.MvpolyComplexFinsetEq4
+import Proofs.Computability.Computable54
+import Proofs.Complex.ComplexComputableList
+import Proofs.MvPolynomial.MvpolyComputableFinsetEq2
+import Proofs.Computability.ComputableList6
+import Proofs.MvPolynomial.MvpolyComputableList
+import Proofs.MvPolynomial.Mvpoly36
+import Proofs.MvPolynomial.MvpolyDetAeval
+import Proofs.Complex.ComplexComputableOption
+import Proofs.MvPolynomial.MvpolyComplexComputable16
+import Proofs.MvPolynomial.MvpolyPolyRingHomEqZero2
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmodule11
+import Proofs.IntermediateField.IntermediateFieldValuationFinrank10
+import Proofs.IntermediateField.IntermediateFieldPolyRingHom7
+import Proofs.General.AuxLemmas877
+import Proofs.MvPolynomial.MvpolyPolyAlgHom27
+import Proofs.MvPolynomial.MvpolyAlgHomSubfieldLe
+import Proofs.Computability.DetRingHomComputable
+import Proofs.Finset.FinsetIInfISup
+import Proofs.General.LogIInf
+import Proofs.IntermediateField.IntermediateFieldValuationMvpoly46
+import Proofs.Complex.RingHomComplexLogEq
+import Proofs.MvPolynomial.MvpolyFinrankComplex
+import Proofs.MvPolynomial.MvpolyPolyRingHom39
+import Proofs.MvPolynomial.MvpolyPolyComplex20
+import Proofs.Finrank.FinrankLogFinsetLe
+import Proofs.Finrank.FinrankAlgHomComplexNeZero
+import Proofs.General.AuxLemmas911
+import Proofs.General.AuxLemmas739
+import Proofs.IntermediateField.IntermediateFieldMvpolyAlgHom28
+import Proofs.MvPolynomial.MvpolyRingHomAlgHom34
+import Proofs.IntermediateField.IntermediateFieldMvpolyFinrank25
+import Proofs.Derivation.DerivationMvpolyMatrix58
+import Proofs.General.AuxLemmas840
+import Proofs.General.SumProd
+import Proofs.Complex.ComplexMod6
+import Proofs.General.AuxLemmas729
+import Proofs.MvPolynomial.MvpolyComplexMultiset
+import Proofs.IntermediateField.IntermediateFieldComplexFinset
+import Proofs.IntermediateField.IntermediateFieldMatrixFinsupp
+import Proofs.IntermediateField.IntermediateFieldMatrixDetLe3
+import Proofs.IntermediateField.IntermediateFieldFinsetCard
+import Proofs.IntermediateField.IntermediateFieldMvpolyRingHom17
+import Proofs.Matrix.MatrixDetFinset12
+import Proofs.Matrix.MatrixDetLogLt
+import Proofs.Matrix.MatrixDetLog2
+import Proofs.IntermediateField.IntermediateFieldMatrixComplexDefs
+import Proofs.IntermediateField.IntermediateFieldMvpolyFinrankDefs
+import Proofs.IntermediateField.IntermediateFieldRingHomSubfield
+import Proofs.NumberField.NumberFieldPlaceFinrank29
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpoly92
+import Proofs.NumberField.NumberFieldMvpolyFinsetNeZero
+import Proofs.NumberField.NumberFieldPlaceMvpoly57
+import Proofs.NumberField.NumberFieldPlaceMvpoly74
+import Proofs.NumberField.NumberFieldMvpolyFinrank75
+import Proofs.NumberField.NumberFieldMvpolyExp
+import Proofs.NumberField.NumberFieldPlaceMvpoly97
+import Proofs.NumberField.NumberFieldMvpolyFinrankEqZero4
+import Proofs.Measure.MeasureIntegralNumberFieldLe3
+import Proofs.NumberField.NumberFieldPlaceMatrix20
+import Proofs.NumberField.NumberFieldPolyMatrix9
+import Proofs.NumberField.NumberFieldPlacePoly14
+import Proofs.NumberField.NumberFieldMatrixFinrankLe12
+import Proofs.NumberField.NumberFieldFinrankFinsetLe6
+import Proofs.Measure.MeasurableMeasureIntegral39
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlace74
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly34
+import Proofs.Scheme.SchemeNumberFieldFinrankLe3
+import Proofs.NumberField.NumberFieldDerivationMatrix2
+import Proofs.NumberField.NumberFieldPlaceMatrixLe23
+import Proofs.NumberField.NumberFieldFinrankIdeal12
+import Proofs.IntermediateField.IntermediateFieldFilterNnreal2
+import Proofs.IntermediateField.IntermediateFieldFilterNnreal9
+import Proofs.NumberField.NumberFieldFinrankIdeal13
+
+namespace aux_sym_5167.aux_sym_7037
+
+theorem aux_sym_7389 : AuxNs5867 :=
+  ⟨aux_sym_4657, aux_sym_1446, aux_sym_8453, aux_sym_10439, aux_sym_5840, aux_sym_6293, aux_sym_3154, aux_sym_5978, aux_sym_4743, aux_sym_1996,
+    aux_sym_7612, aux_sym_9154, aux_sym_3916, aux_sym_1017, aux_sym_9576, aux_sym_10617, aux_sym_1809, aux_sym_2972, aux_sym_732, aux_sym_7214,
+    aux_sym_4095, aux_sym_8580, aux_sym_9027, aux_sym_2677, aux_sym_562, aux_sym_10483, aux_sym_7185, aux_sym_9356, aux_sym_8727,
+    aux_sym_6893, aux_sym_6582, aux_sym_8550, aux_sym_7751, aux_sym_7959, aux_sym_6113, aux_sym_10010, aux_sym_9496, aux_sym_10085, aux_sym_3523,
+    aux_sym_8169, aux_sym_5383, aux_sym_8645, aux_sym_3694, aux_sym_6654, aux_sym_10602, aux_sym_2086, aux_sym_2614, aux_sym_9986, aux_sym_2095, aux_sym_5347,
+    aux_sym_8504, aux_sym_5604, aux_sym_6533, aux_sym_10298, aux_sym_9396, aux_sym_10640, aux_sym_1313, aux_sym_2790, aux_sym_4846,
+    aux_sym_4907, aux_sym_1939, aux_sym_7384, aux_sym_8778, aux_sym_4808, aux_sym_7656, aux_sym_8173, aux_sym_3951, aux_sym_4927,
+    aux_sym_9089, aux_sym_5886, aux_sym_2036, aux_sym_5358, aux_sym_4675, aux_sym_7927, aux_sym_2266, aux_sym_4885, aux_sym_10042⟩
+
+end aux_sym_5167.aux_sym_7037

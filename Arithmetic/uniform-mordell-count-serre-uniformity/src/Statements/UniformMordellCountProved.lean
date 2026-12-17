@@ -1,5 +1,5 @@
 import Statements.UniformMordellCountDefinitions
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEqPart19
+import Proofs.General.AuxLemmas1265
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -7,17 +7,17 @@ set_option maxSynthPendingDepth 3
 
 noncomputable section
 
-namespace CoreArithmeticNs3864
+namespace UniformMordellCountProof
 
-theorem bound : @UniformMordellCount.Arithmetic.CurveBounds.degreeBound = @_root_.Arithmetic2.CurveBounds.degreeBound := rfl
+theorem bound : @UniformMordellCount.Arithmetic.CurveBounds.degreeBound = @_root_.aux_sym_5167.CurveBoundsInternal.auxDef_8252 := rfl
 
-theorem statement_type_bridge : UniformMordellCount.Statement ↔ (type_of% @_root_.Arithmetic2.SmoothCurve.core_arithmetic_eq_lem_3902) := by
+theorem aux_sym_1626 : UniformMordellCount.Statement ↔ (type_of% @_root_.aux_sym_5167.AuxNs2369.uniformMordellCount) := by
   unfold UniformMordellCount.Statement
   rw [bound]
-  exact CoreArithmeticNs1332.points _
+  exact AuxNs2345.points _
 
-theorem conjecture_proved_entry : UniformMordellCount.Statement := statement_type_bridge.mpr _root_.Arithmetic2.SmoothCurve.core_arithmetic_eq_lem_3902
+theorem aux_sym_8590 : UniformMordellCount.Statement := aux_sym_1626.mpr _root_.aux_sym_5167.AuxNs2369.uniformMordellCount
 
-end CoreArithmeticNs3864
+end UniformMordellCountProof
 
 end

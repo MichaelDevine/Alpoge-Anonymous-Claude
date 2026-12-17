@@ -1,4 +1,4 @@
 import Statements.EffectiveShafarevichDefinitions
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEq
+import Proofs.General.AuxLemmas663
 
-theorem CoreArithmeticNs3046.conjecture_proved_entry : EffectiveShafarevich.Statement := CoreArithmeticNs3260.iff.2 _root_.Arithmetic2.SmoothCurve.core_arithmetic_eq_lem_7546
+theorem AuxNs5189.aux_sym_8590 : EffectiveShafarevich.Statement := AuxNs5560.iff.2 _root_.aux_sym_5167.AuxNs2369.effectiveShafarevich

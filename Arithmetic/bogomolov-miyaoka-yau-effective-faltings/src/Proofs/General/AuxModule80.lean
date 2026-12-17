@@ -1,0 +1,30 @@
+import Proofs.General.AuxLemmas673
+import Proofs.Matrix.MatrixSubmoduleAlgHom2
+import Proofs.IntermediateField.IntermediateFieldPolyAlgHom11
+import Proofs.Submodule.SubmoduleAlgHomNnreal4
+import Proofs.Submodule.SubmoduleNnrealFinsetLe3
+import Proofs.Submodule.SubmoduleNnrealFinset18
+import Proofs.Galois.GaloisIntermediateFieldSubmodule
+import Proofs.Submodule.SubmoduleLinearMapNnreal6
+import Proofs.Valuation.ValuationDerivationNnreal2
+import Proofs.Finset.NnrealFinset5
+import Proofs.Finset.NnrealFinsetSum8
+import Proofs.General.Nnreal12
+import Proofs.Submodule.FinrankSubmoduleLinearMap6
+import Proofs.Submodule.SubmoduleLinIndepAlgHom
+import Proofs.Valuation.ValuationSubmoduleNnrealLe
+import Proofs.Submodule.SubmoduleNnrealFinset7
+import Proofs.Submodule.SubmoduleNnrealFinset2
+import Proofs.Finset.NnrealFinsetFinsupp8
+import Proofs.Submodule.FinrankSubmoduleLinIndep5
+import Proofs.Submodule.SubmoduleNnrealFinset10
+import Proofs.Submodule.SubmoduleAlgHomNnreal5
+import Proofs.Derivation.DerivationMatrixAlgHom4
+
+namespace aux_sym_5167.AuxNs6291.AuxNs6143
+
+theorem done : aux_decl_563 → AuxNs3464 → aux_decl_748 ∧ (auxDef_4424 → submoduleLinIndepDef_2) :=
+  aux_lem_324 aux_lem_23426 aux_lem_14519 aux_lem_9228 aux_decl_656 aux_lem_26540 aux_lem_25773 aux_lem_4422 aux_lem_8870 aux_lem_3102 aux_lem_7074 aux_lem_11223 aux_lem_13404
+    aux_lem_4351 aux_lem_15821 aux_lem_17891 aux_lem_33135 aux_lem_8779 AuxNs1680 aux_lem_4938 aux_lem_17751 aux_lem_16314
+
+end aux_sym_5167.AuxNs6291.AuxNs6143

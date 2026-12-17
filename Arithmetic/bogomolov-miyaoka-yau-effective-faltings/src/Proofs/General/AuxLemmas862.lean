@@ -1,0 +1,30 @@
+import Proofs.General.AuxLemmas682
+import Proofs.NumberField.NumberFieldPolyNnrealLe2
+import Proofs.NumberField.NumberFieldPolyMatrix11
+import Proofs.NumberField.NumberFieldValuationPoly
+import Proofs.NumberField.NumberFieldPlacePolyEq6
+import Proofs.NumberField.NumberFieldValuationPolyLt
+import Proofs.NumberField.NumberFieldDerivationPolyEq
+import Proofs.NumberField.NumberFieldValuationPolyEq
+import Proofs.NumberField.NumberFieldPolyMatrix13
+import Proofs.NumberField.NumberFieldValuationPoly2
+import Proofs.NumberField.NumberFieldPolySubmodule
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPoly19
+import Proofs.NumberField.NumberFieldPolyNnreal2
+import Proofs.Measure.MeasureIntegralNumberFieldLe5
+import Proofs.Measure.MeasurableMeasureIntegralLe15
+import Proofs.NumberField.NumberFieldValuationPolyLe3
+import Proofs.Galois.GaloisIntermediateFieldNumberField22
+import Proofs.NumberField.NumberFieldPolyRingHomEq
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPolyEq24
+import Proofs.NumberField.NumberFieldPolyNnreal
+import Proofs.NumberField.NumberFieldPolyNnrealLe
+import Proofs.NumberField.NumberFieldPolyAlgHom5
+
+namespace aux_sym_5167.AuxNs6225.AuxNs9
+
+theorem aux_lem_24908 : AuxNs6291.AuxNs2638 → AuxNs1230 → Val.AuxNs263 → Val.sumDef_3 → AuxNs3860 → AuxStruct260 :=
+  aux_lem_18027 AuxNs3882 aux_lem_20709 aux_lem_25734 AuxNs6185 aux_lem_24344 aux_lem_30630 aux_lem_30354 aux_lem_21331 aux_lem_5501 aux_lem_27883
+    aux_lem_20297 aux_lem_3682 aux_lem_15821 aux_lem_15709 aux_lem_15519 aux_lem_12375 aux_lem_26836 AuxNs1522 aux_lem_4205 aux_lem_26135 aux_lem_2598
+
+end aux_sym_5167.AuxNs6225.AuxNs9

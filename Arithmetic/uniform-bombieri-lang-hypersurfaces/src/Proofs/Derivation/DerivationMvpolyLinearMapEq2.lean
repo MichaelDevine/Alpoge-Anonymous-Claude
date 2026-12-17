@@ -1,0 +1,104 @@
+import Proofs.MvPolynomial.MvpolyFinrankSubmoduleEqZero
+import Proofs.Derivation.DerivationMvpolySubmoduleIff2
+import Proofs.MvPolynomial.MvpolyMatrixAlgHomIff
+import Proofs.Derivation.DerivationMvpolyMatrixNeZero2
+import Proofs.MvPolynomial.MvpolySubmoduleAlgHom7
+
+noncomputable section
+
+open MvPolynomial aux_sym_5167.V.aux_sym_956
+
+namespace aux_sym_5167.AuxNs5459.AuxNs376.AuxNs2712
+
+variable {k : Type} [Field k] [Algebra k ℂ] {N : ℕ}
+
+omit [Algebra k ℂ] in
+theorem sum_eq_of_finset_lem_87 {K : Type} [Field K] [Algebra k K] {ι : Type} (t : Finset ι) (c : ι → K)
+    (w : ι → derivationDef_118 k K) (y : K) :
+    auxDef_1229 (∑ i ∈ t, c i • w i) y = ∑ i ∈ t, c i * auxDef_1229 (w i) y := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => simp [auxDef_1229]
+  | insert a t ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih]
+    simp only [auxDef_1229, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
+      Derivation.add_apply, Derivation.smul_apply, smul_eq_mul]
+    ring
+
+theorem alg_hom_complex_eq_of_mvpoly_lem_10 (y : Fin N → ℂ) (F : MvPolynomial (Fin N) k) :
+    MvPolynomial.eval y (map (algebraMap k ℂ) F) = aeval y F := by
+  rw [MvPolynomial.eval_map, aeval_def]
+
+end aux_sym_5167.AuxNs5459.AuxNs376.AuxNs2712
+
+namespace aux_sym_5167.AuxNs5459.AuxNs376
+
+open AuxNs2712
+
+theorem aux_lem_25133 : auxDef_12807 := by
+  intro aux_sym_7773 _ h_step_33833 h_step_49295 k K _ _ _ _ Y₀ Y n s d g hK hg aux_sym_5417
+  have : CharZero k := (algebraMap k ℂ).charZero
+  choose aux_sym_4595 b₀ hb₀ hloc using fun b => AuxNs1154.local aux_sym_5417 b
+  have hS : AuxNs1802 Y₀ Y g d n b₀ := ⟨hK, hg, aux_sym_4595, hb₀, hloc⟩
+  obtain ⟨D⟩ := aux_lem_28477 hS h_step_33833 h_step_49295
+  obtain ⟨C₀, G, hG, h_step_48548, hC₀⟩ := mvpoly_alg_hom_eq_zero_lem Y hK aux_sym_4595
+  have h_step_31441 : ∀ y ∈ C₀.aux_sym_8060, y ≠ 0 ∧ ∀ (F : MvPolynomial (Fin (Y.M + 1)) k) (e : ℕ),
+      F.IsHomogeneous e → aeval Y.x F = 0 → aeval y F = 0 := fun y hy => (hC₀ y).1 hy
+  have h_step_27634 : ∀ i l, ∃ A : Fin D.S → MvPolynomial (Fin (Y.M + 1)) ℂ, ∀ y ∈ C₀.aux_sym_8060,
+      MvPolynomial.eval y (∑ j, map (algebraMap k ℂ) (D.σ i j) *
+        pderiv j (map (algebraMap k ℂ) (D.B l))) =
+      MvPolynomial.eval y (∑ l', A l' * map (algebraMap k ℂ) (D.B l')) := by
+    intro i l
+    obtain ⟨A, hA, hAx⟩ := D.aux_sym_10934 i l
+    refine ⟨fun l' => map (algebraMap k ℂ) (A l'), fun y hy => ?_⟩
+    have hH : (∑ j, D.σ i j * pderiv j (D.B l) - ∑ l', A l' * D.B l').IsHomogeneous
+        (D.e + D.eB - 1) := by
+      have h1 := D.aux_sym_5529
+      have h2 := D.fld_250
+      refine IsHomogeneous.sub ?_ ?_
+      · refine IsHomogeneous.sum _ _ _ fun j _ => ?_
+        have := (D.fld_163 i j).mul ((D.fld_2616 l).pderiv (i := j))
+        convert this using 1
+        omega
+      · refine IsHomogeneous.sum _ _ _ fun l' _ => ?_
+        have := (hA l').mul (D.fld_2616 l')
+        convert this using 1
+        omega
+    have := (h_step_31441 y hy).2 _ _ hH (by rw [map_sub, hAx, sub_self])
+    rw [map_sub, sub_eq_zero] at this
+    have e1 : (∑ j, map (algebraMap k ℂ) (D.σ i j) * pderiv j (map (algebraMap k ℂ) (D.B l))) =
+        map (algebraMap k ℂ) (∑ j, D.σ i j * pderiv j (D.B l)) := by
+      simp only [map_sum, map_mul, pderiv_map]
+    have e2 : (∑ l', map (algebraMap k ℂ) (A l') * map (algebraMap k ℂ) (D.B l')) =
+        map (algebraMap k ℂ) (∑ l', A l' * D.B l') := by
+      simp only [map_sum, map_mul]
+    rw [e1, e2, alg_hom_complex_eq_of_mvpoly_lem_10, alg_hom_complex_eq_of_mvpoly_lem_10]
+    exact this
+  let C : Pair (Y.M + 1) n :=
+    { toCone := C₀, R := D.R, P := D.P, s := D.S, e := D.e, k := D.kf
+      field := fun i l => map (algebraMap k ℂ) (D.σ i l)
+      value := fun i a => map (algebraMap k ℂ) (D.θ i a)
+      euler := fun a => map (algebraMap k ℂ) (D.u a)
+      aux_sym_5934 := fun l => map (algebraMap k ℂ) (D.B l)
+      degrees := ⟨fun i l => (D.fld_163 i l).map _, fun i a => (D.fld_2613 i a).map _,
+        fun a => (D.fld_96 a).map _⟩
+      aux_sym_10934 := h_step_27634
+      fibre := mvpoly_matrix_iff_of_aeval_lem aux_sym_7773 hS D C₀ G hG h_step_48548 hC₀ }
+  refine ⟨C, fun a => (D.ω a).comp (LinearMap.inl K _ _), fun a => D.ω a (0, 1),
+    ⟨hC₀, D.σ, D.θ, D.u, fun i l => rfl, fun i a => rfl, fun a => ⟨rfl, (D.aux_sym_2509 a).symm⟩, ?_⟩,
+    linear_map_lem_2 hS D, ?_⟩
+  · intro E
+    obtain ⟨c, hc⟩ := sum_eq_of_derivation_lem_16 hS D E
+    refine ⟨c, fun l => ?_, fun a => ?_⟩
+    · have := congrArg (fun w : derivationDef_118 k K => auxDef_1229 w (Y.x l)) hc
+      simp only [sum_eq_of_finset_lem_87] at this
+      simp only [D.aeval_fld_3]
+      rw [this]
+      simp [auxDef_1229]
+    · rw [show ((D.ω a).comp (LinearMap.inl K _ _)) E = D.ω a (E, 0) from rfl, ← hc, map_sum]
+      simp only [D.aeval_fld_2, map_smul, smul_eq_mul]
+      rfl
+  · rintro y ⟨hy, hB⟩
+    exact AuxNs731 hS D y (h_step_31441 y hy).2 (h_step_31441 y hy).1 hB
+
+end aux_sym_5167.AuxNs5459.AuxNs376

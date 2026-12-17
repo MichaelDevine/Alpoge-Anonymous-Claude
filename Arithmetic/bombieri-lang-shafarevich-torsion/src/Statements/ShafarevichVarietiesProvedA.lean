@@ -1,17 +1,17 @@
 import Statements.ShafarevichVarieties
-import Proofs.CoreArithmetic.CoreArithmeticNs614CoreArithmeticEq
+import Proofs.General.AuxLemmas165
 
-theorem CoreArithmeticNs972.definitions_rfl_bridge :
-    @ShafarevichVarieties.SmoothHypersurfaces.IsSmoothForm = @_root_.SmoothHypersurfaces.IsSmoothForm ∧
-    @ShafarevichVarieties.SmoothHypersurfaces.subst = @_root_.SmoothHypersurfaces.subst ∧
-    @ShafarevichVarieties.SmoothHypersurfaces.Quantitative.GoodReduction = @_root_.SmoothHypersurfaces.Quantitative.GoodReduction ∧
-    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.cond = @_root_.SmoothHypersurfaces.EffectiveCase.cond_2 ∧
-    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.Szpiro = @_root_.SmoothHypersurfaces.EffectiveCase.Szpiro ∧
-    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.Count = @_root_.SmoothHypersurfaces.EffectiveCase.Count2 :=
+theorem AuxNs1792.aux_eq_lem_11606 :
+    @ShafarevichVarieties.SmoothHypersurfaces.IsSmoothForm = @_root_.aux_sym_4033.mvpolyDef_82 ∧
+    @ShafarevichVarieties.SmoothHypersurfaces.subst = @_root_.aux_sym_4033.subst ∧
+    @ShafarevichVarieties.SmoothHypersurfaces.Quantitative.GoodReduction = @_root_.aux_sym_4033.AuxNs305.AuxNs919 ∧
+    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.cond = @_root_.aux_sym_4033.AuxNs954.aux_decl_449 ∧
+    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.Szpiro = @_root_.aux_sym_4033.AuxNs954.auxDef_4835 ∧
+    @ShafarevichVarieties.SmoothHypersurfaces.EffectiveCase.Count = @_root_.aux_sym_4033.AuxNs954.AuxNs20 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem CoreArithmeticNs972.statement_type_bridge : ShafarevichVarieties.Hypersurfaces = ((type_of% @CoreArithmeticNs614.count_2) ∧ (type_of% @CoreArithmeticNs614.core_arithmetic_eq_lem_10868)) :=
+theorem AuxNs1792.aux_sym_1626 : ShafarevichVarieties.Hypersurfaces = ((type_of% @HypersurfaceBounds.aux_decl_297) ∧ (type_of% @HypersurfaceBounds.aux_sym_4823)) :=
   rfl
 
-theorem CoreArithmeticNs972.conjecture_proved_entry : ShafarevichVarieties.Hypersurfaces :=
-  CoreArithmeticNs972.statement_type_bridge.mpr ⟨CoreArithmeticNs614.count_2, CoreArithmeticNs614.core_arithmetic_eq_lem_10868⟩
+theorem AuxNs1792.aux_sym_8590 : ShafarevichVarieties.Hypersurfaces :=
+  AuxNs1792.aux_sym_1626.mpr ⟨HypersurfaceBounds.aux_decl_297, HypersurfaceBounds.aux_sym_4823⟩

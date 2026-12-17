@@ -1,0 +1,52 @@
+import Proofs.General.Sum5
+import Proofs.Valuation.ValuationSubmoduleNnreal3
+import Proofs.Valuation.ValuationMatrixDetLe6
+import Proofs.Valuation.ValuationMatrixDetEq10
+import Proofs.Valuation.ValuationSubmoduleNnreal2
+import Proofs.Valuation.ValuationSubmoduleLinearMap4
+import Proofs.Valuation.ValuationMatrixDetEq8
+import Proofs.Valuation.ValuationMatrixDetEq5
+import Proofs.Galois.GaloisIntermediateFieldAlgHom2
+import Proofs.IntermediateField.IntermediateFieldValuationAlgHom8
+import Proofs.IntermediateField.IntermediateFieldValuationPolyIff2
+import Proofs.IntermediateField.IntermediateFieldValuationSubmoduleLe4
+import Proofs.IntermediateField.IntermediateFieldAlgHom11
+import Proofs.IntermediateField.IntermediateFieldAlgHom9
+import Proofs.Galois.GaloisIntermediateFieldValuationIff2
+import Proofs.IntermediateField.IntermediateFieldValuationLogNeZero
+import Proofs.General.AuxLemmas872
+import Proofs.Valuation.ValuationMod
+import Proofs.Valuation.ValuationLogNnreal
+import Proofs.IntermediateField.IntermediateFieldValuationFinrank5
+import Proofs.IntermediateField.IntermediateFieldFinrankFinsetEq
+import Proofs.IntermediateField.IntermediateFieldDerivationSubmoduleEqZero5
+import Proofs.IntermediateField.IntermediateFieldFinsetFinsupp
+import Proofs.IntermediateField.IntermediateFieldFinrankLinearMapEq
+import Proofs.IntermediateField.IntermediateFieldValuationPolyEq15
+import Proofs.IntermediateField.IntermediateFieldValuationSubmodule8
+import Proofs.IntermediateField.IntermediateFieldValuationMatrixEq3
+import Proofs.Matrix.MatrixSubmoduleLinIndepEq4
+import Proofs.Submodule.FinrankSubmodule3
+import Proofs.IntermediateField.IntermediateFieldValuationMatrix18
+import Proofs.Valuation.ValuationMatrixDetEq3
+import Proofs.Valuation.ValuationFinrankSubmoduleEq3
+import Proofs.Submodule.FinrankSubmoduleLinearMapEqZero
+import Proofs.Valuation.ValuationMatrixDetLe3
+import Proofs.IntermediateField.IntermediateFieldValuationSubmodule2
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleLe2
+import Proofs.Galois.GaloisIntermediateFieldMatrix2
+import Proofs.IntermediateField.IntermediateFieldValuationMatrixLe3
+import Proofs.IntermediateField.IntermediateFieldValuationPoly6
+import Proofs.IntermediateField.IntermediateFieldFinrankSubmoduleMem4
+import Proofs.Valuation.ValuationFinrankSubmoduleEq2
+
+namespace aux_sym_5167.AuxNs6291
+
+theorem aux_lem_9708 (c : AuxNs2638) : ValuationNormNnrealStruct :=
+  aux_lem_6053 ⟨AuxNs2251, aux_lem_30710, aux_lem_13357, aux_lem_7155, aux_lem_12030, aux_lem_21715, aux_lem_13522, aux_decl_928, aux_lem_16634,
+    aux_lem_8767, aux_lem_24278, aux_lem_33115, aux_decl_974, aux_lem_10009, aux_lem_24684, aux_lem_32276, aux_decl_643, aux_lem_27018, aux_lem_9871, aux_lem_2725,
+    aux_sym_5633, aux_decl_832, aux_lem_109, aux_sym_792, aux_lem_822, aux_lem_3975, aux_lem_25527, aux_lem_2708, aux_lem_9480, aux_lem_15120,
+    aux_lem_32821, aux_lem_31399, aux_lem_6337, aux_lem_10285, aux_lem_21541, aux_lem_1677, aux_lem_30826, aux_lem_19712,
+    aux_lem_31431, aux_lem_28944⟩ c
+
+end aux_sym_5167.AuxNs6291

@@ -1,7 +1,0 @@
-module
-
-public import Proofs.MatrixLinear.LeMatrixLinearEq
-
-namespace PlacedTensorLiouville.CombinatoricsGraphNs618
-end PlacedTensorLiouville.CombinatoricsGraphNs618
-open PlacedTensorLiouville.CombinatoricsGraphNs618

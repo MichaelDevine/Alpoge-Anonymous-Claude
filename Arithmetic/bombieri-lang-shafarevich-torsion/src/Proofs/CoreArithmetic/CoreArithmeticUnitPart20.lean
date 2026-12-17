@@ -1,2 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart24
-import Proofs.SchemesCurves.AbelianHeightsNumberFieldAbelianVariety

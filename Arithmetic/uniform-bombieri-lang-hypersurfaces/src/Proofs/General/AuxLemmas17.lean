@@ -1,0 +1,33 @@
+import Proofs.Measure.MeasurableMeasurePolyLe
+import Proofs.Finset.ExpLogSqrt
+import Proofs.Measure.MeasurableMeasureIntegralLe5
+import Proofs.Measure.MeasurableMeasureMvpoly4
+import Proofs.Measure.MeasureSubmoduleZmodLe
+import Proofs.Measure.MeasurableMeasurePrimeLe3
+import Proofs.Measure.MeasurableMeasureZmodEq2
+import Proofs.Measure.MeasurableMeasureTraceLe
+import Proofs.Measure.MeasurableMeasurePrimeLe2
+import Proofs.Measure.MeasureNormEnnreal
+import Proofs.General.AuxLemmas304
+import Proofs.Finset.FinsetCardEvalLe
+import Proofs.Submodule.SubmoduleComap2
+import Proofs.Measure.MeasurableMeasurePrimeLe
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMapEqZero
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMapEq12
+import Proofs.General.AuxLeLemmas26
+import Proofs.MvPolynomial.MvpolyPrimeFinsetEq3
+import Proofs.Measure.MeasurableMeasurePrime2
+import Proofs.MvPolynomial.MvpolySubmoduleAlgHomLe
+import Proofs.MvPolynomial.MvpolySubmodulePrimeLe10
+import Proofs.Prime.PrimeEnnrealNnrealLe2
+import Proofs.General.NnrealCardEvalLe
+import Proofs.MvPolynomial.MvpolyPrimeFinsetEq4
+
+namespace aux_sym_5167.AuxNs6095
+
+theorem aux_sym_5357 : AuxNs5507 logDef_136 :=
+  @of_trace_lem_7 aux_lem_17599 aux_lem_10427 aux_lem_5468 aux_lem_27796 aux_lem_22549 aux_lem_8053
+    aux_lem_10344 aux_lem_30935 aux_lem_28333 aux_lem_28151 aux_lem_9859 aux_lem_782 aux_lem_31891 aux_lem_7242 aux_lem_8819
+    aux_lem_27764 aux_lem_4946 aux_lem_7878 aux_lem_16101 aux_lem_10859 aux_lem_32364 aux_sym_1639 aux_lem_5276 aux_lem_3298
+
+end aux_sym_5167.AuxNs6095

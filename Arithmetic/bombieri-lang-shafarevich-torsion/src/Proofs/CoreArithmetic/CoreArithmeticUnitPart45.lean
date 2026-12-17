@@ -1,3 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart27
-import Proofs.AbelianHeights.LogHeightDiscrPart2
-import Proofs.WittSubspace.AbelianHeightsAbelianHeightsNs38

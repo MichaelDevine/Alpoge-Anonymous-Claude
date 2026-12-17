@@ -1,8 +1,8 @@
 import Statements.HeightConjectureDefinitions
-import Proofs.CoreArithmetic.SemiabelianWittSubspaceEq
-import Proofs.CoreArithmetic.CoreArithmeticNs1780CoreArithmeticEq
+import Proofs.General.AuxLemmas991
+import Proofs.General.AuxLemmas229
 
-theorem CoreArithmeticNs1760.conjecture_proved_entry : HeightConjecture.Statement := AbelianHeightsNs46.iff.2
-  ⟨_root_.Arithmetic2.AbelianHeights.Semiabelian.artin_galois_eq_lem_2558, _root_.Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs1780.core_arithmetic_eq_lem_15100,
-    _root_.Arithmetic2.AbelianHeights.Semiabelian.core_arithmetic_eq_lem_20312, _root_.Arithmetic2.AbelianHeights.Semiabelian.SchemesCurvesNs290,
-    _root_.Arithmetic2.CoreArithmeticNs1306.CoreArithmeticNs1780.core_arithmetic_eq_lem_16520⟩
+theorem AuxNs3030.aux_sym_8590 : HeightConjecture.Statement := EventuallyCoeffNs.iff.2
+  ⟨_root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.stableHeightWith_ack, _root_.aux_sym_5167.AuxNs2305.AuxNs3063.stableNeronHeightWith_ack,
+    _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.degreeIsStable, _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.AuxNs2102,
+    _root_.aux_sym_5167.AuxNs2305.AuxNs3063.aux_lem_21381⟩

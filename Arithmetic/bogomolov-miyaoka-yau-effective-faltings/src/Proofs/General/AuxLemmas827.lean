@@ -1,0 +1,37 @@
+import Proofs.General.AuxLemmas782
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldLt
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq11
+import Proofs.Measure.MeasureIntermediateFieldNumberField11
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldMem3
+import Proofs.Measure.MeasurableMeasureIntegralEq25
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq10
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEqZero3
+import Proofs.Measure.MeasureIntermediateFieldNumberField17
+import Proofs.Measure.MeasureIntermediateFieldNumberField16
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq15
+import Proofs.IntermediateField.IntermediateFieldLaurentFinrank
+import Proofs.Measure.MeasureIntermediateFieldNumberField18
+import Proofs.Measure.MeasureIntermediateFieldNumberField21
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldIff2
+import Proofs.Measure.MeasureIntermediateFieldNumberField20
+import Proofs.Measure.MeasurableMeasureIntegrable46
+import Proofs.Measure.MeasurableMeasureIntegral45
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldIff
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq3
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldLe7
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq16
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq4
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEqZero2
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq13
+import Proofs.Measure.MeasureIntermediateFieldNumberFieldEq6
+
+namespace aux_sym_5167.aux_sym_7962.AuxNs1254
+
+theorem aux_lem_26032 : AuxNs5686 ∧ AuxNs6905 :=
+  of_log_lem_27 before aux_lem_11490 AuxNs5373 aux_lem_24235 AuxNs4857 AuxNs5421 aux_lem_6515
+    AuxNs4724 AuxNs761 aux_lem_13583 aux_lem_6881 AuxNs5127 AuxNs5011
+    aux_lem_15414 AuxNs1592 aux_lem_8367 aux_lem_21768 aux_lem_26184 aux_lem_26966
+    aux_lem_33391 aux_lem_11106 aux_lem_2324 AuxNs3381 aux_lem_16654
+    aux_lem_8232 AuxNs5391
+
+end aux_sym_5167.aux_sym_7962.AuxNs1254

@@ -1,0 +1,29 @@
+module
+public import Proofs.General.AuxLemmas1154
+
+@[expose] public section
+
+namespace AuxNs3019
+
+def AuxNs2490 (M₀ : ℕ) : Prop :=
+  ∀ M : ℕ, M₀ ≤ M → ∀ x : ℕ → ℤ,
+    (∀ i : ℕ, i + 2 < M → x (i + 2) ^ 2 - 2 * x (i + 1) ^ 2 + x i ^ 2 = 2) →
+      ∃ c : ℤ, ∀ i : ℕ, i < M → x i ^ 2 = ((i : ℤ) + c) ^ 2
+
+def auxDef_1789 (M₀ : ℕ) : Prop :=
+  ∀ M : ℕ, M₀ ≤ M → ∀ x y : ℤ, y = x ^ 2 ↔ ∃ u : ℕ → ℤ, auxDef_12662 M x u ∧ u 0 = y
+
+def auxDef_6546 (M : ℕ) : Prop :=
+  ∀ x y z : ℤ, x * y = z ↔ ∃ u v w : ℕ → ℤ, auxDef_12662 M (x + y) u ∧
+    auxDef_12662 M x v ∧ auxDef_12662 M y w ∧ u 0 = v 0 + w 0 + 2 * z
+
+def auxDef_7989 : Prop :=
+  ∀ M₁ : ℕ, AuxNs2490 M₁ → auxDef_1789 (max M₁ 2)
+
+def auxDef_365 : Prop :=
+  ∀ M₁ : ℕ, AuxNs2490 M₁ → auxDef_6546 (max M₁ 2)
+
+def auxDef_938 : Prop :=
+  ∀ M₀ : ℕ, auxDef_1789 M₀ → auxDef_6546 M₀
+
+end AuxNs3019

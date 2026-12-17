@@ -1,0 +1,74 @@
+module
+
+public import Proofs.Finset.LogFinsetCardDefs
+
+@[expose] public section
+
+namespace aux_sym_4249.AuxNs385.AuxNs429
+open Finset aux_sym_10366 Classical
+open aux_sym_6343 (zmodDef)
+open W (F)
+open Comp (aux_sym_9419 aux_sym_8261 aux_sym_7789 aux_sym_845 aux_lt_lem_699 aux_injective_lem_145 aux_sym_4844)
+open Fintype (card)
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+noncomputable section
+attribute [local instance] Val.aux_sym_209
+variable {R N ι B : Type} [Fintype ι] [Fintype B] {M S c c' : ℕ} {ν : (R → F) → N}
+
+lemma AuxStruct4.card_sum_lem_13 (h : AuxStruct4 M S ν) (r : ι → B → R) (f : ι → N → (B → F) → ℕ) (w : ℕ)
+    (hw : ∀ n (b : ι → B → F), ∑ j, f j n (b j) < 2 ^ (w + 1)) :
+    AuxStruct4 (2 ^ (w + 1)) (S + 400 * (card ι + 1) * (2 ^ card B * M) * 2 ^ (w + 1)) fun ω =>
+            ∑ j, f j (ν ω) fun b => ω (r j b) := by
+  obtain ⟨I, _, μ, d, hI, hν, hμ⟩ := h
+  have hf : ∀ j n t, f j n t < 2 ^ (w + 1) := fun j n t =>
+    (single_le_sum (f := fun j => f j n t) (fun _ _ => zero_le) (mem_univ j)).trans_lt (hw n fun _ => t)
+  refine ⟨Fin (w + 1), inferInstance, fun ω => aux_sym_7789 _ (∑ j, f j (ν ω) fun b => ω (r j b)), aux_sym_8261, by simp,
+    fun ω => (aux_sym_845 (hw _ _)).symm, ?_⟩
+  have aux_sym_10824 := card_lem_107 fun j : ι => card_lem_110 (K := B ⊕ I ⊕ Fin (w + 1))
+    (g := fun (x : ((R ⊕ Fin (w + 1)) ⊕ I) ⊕ ι × Fin (w + 1) → F) k =>
+      x (k.elim (fun b => .inl (.inl (.inl (r j b)))) fun k => k.map Sum.inr (j, ·)))
+    (fun _ => aux_sym_9419.aux_sym_353 _)
+    fun u => aux_sym_294 (aux_sym_8261 (fun i => u (.inr (.inr i))) = f j (d fun i => u (.inr (.inl i))) fun b => u (.inl b))
+  have k := aux_sym_6047.use (g := fun (x : R ⊕ Fin (w + 1) → F) => μ fun i => x (.inl i)) (aux_lem_20789 hμ (Sum.map Sum.inl id))
+    (card_lem_81 (G := ι) (v := fun x j => f j (d fun i => x (.inr i)) fun b => x (.inl (.inl (r j b))))
+      (p := fun x v => aux_sym_8261 (fun i => x (.inl (.inr i))) = ∑ j, v j) (fun _ _ => hf _ _ _) aux_sym_10824
+      (card_sum_eq_lem_3 (fun _ _ => aux_sym_9419.aux_sym_353 _) fun _ => aux_sym_9419.aux_sym_353 _))
+  refine aux_lem_33111 (aux_lem_18852 k ?_) fun x => aux_eq_lem_4920 ?_
+  · have h1 : card I < 2 ^ card I := Nat.lt_two_pow_self
+    have h2 : w + 1 < 2 ^ (w + 1) := Nat.lt_two_pow_self
+    have h0 : 0 < 2 ^ card B := by positivity
+    simp only [Fintype.card_sum, Fintype.card_fin, pow_add 2 (card B), pow_add 2 (card I)]
+    generalize 2 ^ (w + 1) = t at *
+    have hM : M ≤ 2 ^ card B * M := Nat.le_mul_of_pos_left _ h0
+    have h5 : 2 ^ card B * (2 ^ card I * t) ≤ 2 ^ card B * M * t := by rw [mul_assoc]; gcongr
+    generalize 2 ^ card B * (2 ^ card I * t) = u at *
+    generalize 2 ^ card B * M = M' at *
+    have h3 : t ≤ M' * t := Nat.le_mul_of_pos_left _ (by omega)
+    have h4 : M' ≤ M' * t := Nat.le_mul_of_pos_right _ (by omega)
+    rw [mul_assoc (400 * _)]
+    generalize M' * t = q at *
+    nlinarith [Nat.mul_le_mul_left (card ι) h5, Nat.mul_le_mul_left (card ι) (h2.trans_le h3)]
+  · simp only [Sum.elim_inl, Sum.elim_inr, ← hν]
+    exact ⟨fun h => h ▸ aux_sym_845 (hw _ _), aux_sym_4108⟩
+
+variable {z : ℕ} [hz : Fact (2 ≤ z)] {Γ : aux_sym_190 (Fin z) z}
+
+lemma aux_sym_3631.card_lem_75 (h : aux_sym_3631 Γ c ν) (r : ι → B → R) (p : ι → N → (B → F) → Prop) (hι : aux_sym_10453 z c' ι) :
+    aux_sym_3631 Γ (2 * c + 2 * c' + card B + 410) fun ω => #{j | p j (ν ω) fun b => ω (r j b)} := by
+  simp only [card_filter]
+  have h0 : 0 < z ^ c' := aux_sym_2007 (c := 0) zero_le
+  have k : 2 ^ (Nat.log 2 (z ^ c') + 1) ≤ 2 * z ^ c' := by have := Nat.pow_log_le_self 2 h0.ne'; omega
+  have k' : 2 ^ (Nat.log 2 (z ^ c') + 1) ≤ z ^ (2 + c') := k.trans (aux_lem_1546 (aux_le_lem_1591 2) le_rfl)
+  have hB : 2 ^ card B ≤ z ^ card B := Nat.pow_le_pow_left hz.out _
+  refine (AuxStruct4.card_sum_lem_13 h r (fun j n t => if p j n t then 1 else 0) (Nat.log 2 (z ^ c')) fun n b => ?_).mono
+    (k'.trans (aux_sym_2007 (by omega))) ?_
+  · rw [← card_filter]
+    exact ((card_le_univ _).trans hι).trans_lt (Nat.lt_pow_succ_log_self one_lt_two _)
+  · exact (aux_lem_7644 le_rfl ((aux_lem_1546 (aux_lem_1546 (aux_lem_1546 (aux_le_lem_1591 400) (aux_sym_7340 hι (aux_sym_2007 (c := 0) le_rfl))) (aux_lem_1546 hB le_rfl)) k').trans
+      aux_le_lem_325)).trans (aux_le_lem_9505 (by omega))
+
+lemma aux_sym_3631.aux_decl_658 (r : B → R) : aux_sym_3631 Γ (card B * 414 + 412) fun ω b => ω (r b) := aux_sym_3631.aux_decl_151 fun b => aux_sym_3631.aux_decl_158 (r b)
+
+end
+end aux_sym_4249.AuxNs385.AuxNs429

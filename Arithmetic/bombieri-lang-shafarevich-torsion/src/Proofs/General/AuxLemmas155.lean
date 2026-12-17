@@ -1,0 +1,31 @@
+import Proofs.MvPolynomial.Mvpoly18
+import Proofs.General.Card6
+import Proofs.MvPolynomial.MvpolyFinsetCard8
+import Proofs.MvPolynomial.MvpolyMatrixDet126
+import Proofs.MvPolynomial.MvpolyCardLe
+import Proofs.MvPolynomial.Mvpoly17
+import Proofs.MvPolynomial.MvpolyMatrixDet58
+import Proofs.MvPolynomial.MvpolyFinsetCard2
+import Proofs.MvPolynomial.MvpolyFinsetCard9
+import Proofs.General.AuxLemmas368
+import Proofs.Finset.FinsetProdEq
+import Proofs.MvPolynomial.MvpolyRingHomEq
+import Proofs.MvPolynomial.MvpolyRingHomAlgHom26
+import Proofs.Derivation.DerivationMvpolyRingHomEq3
+import Proofs.MvPolynomial.MvpolyFinsetProdLe
+import Proofs.MvPolynomial.MvpolyMatrixDetEq9
+import Proofs.MvPolynomial.MvpolyFinsetOptionEq
+import Proofs.MvPolynomial.MvpolyMatrixFinset3
+import Proofs.MvPolynomial.MvpolyFinsetProd
+import Proofs.MvPolynomial.MvpolyFinsetOptionEq2
+import Proofs.General.AuxLemmas284
+import Proofs.MvPolynomial.MvpolyFinsetEq
+import Proofs.MvPolynomial.MvpolyFinsetSumEq2
+import Proofs.MvPolynomial.MvpolyMatrixDetLe
+
+namespace aux_sym_5167.AuxNs1036
+
+theorem aux_lem_6976 : auxDef_4100 :=
+  aux_lem_5984 aux_lem_16690 aux_lem_5923 aux_lem_2481 aux_lem_21479 aux_lem_18063 aux_lem_14082 aux_lem_25403 aux_lem_27713 aux_lem_22802 aux_lem_26404 aux_lem_5940 aux_lem_17756 aux_lem_5807 aux_lem_26114 aux_lem_24172 aux_lem_20694 aux_lem_16542 aux_lem_9187 aux_lem_8633 aux_lem_5340 aux_lem_22463 aux_lem_29373 aux_lem_3524
+
+end aux_sym_5167.AuxNs1036

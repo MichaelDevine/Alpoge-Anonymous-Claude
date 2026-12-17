@@ -1,0 +1,103 @@
+module
+
+public import Proofs.Weierstrass.WeierstrassGaloisIntermediateField9
+import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
+
+namespace AuxNs3019.AuxNs4284
+
+open aux_sym_4157
+
+private noncomputable def aux_sym_10911 (ρ : ℝ) (z : ℂ) : Fin 2 → ℤ :=
+  ![⌊2 * z.re / ρ⌋, ⌊2 * z.im / ρ⌋]
+
+private lemma norm_lt_of_complex_lem_11 {ρ : ℝ} (hρ : 0 < ρ) {z w : ℂ}
+    (h : aux_sym_10911 ρ z = aux_sym_10911 ρ w) : ‖z - w‖ < ρ := by
+  have aux_sym_8919 := Int.abs_sub_lt_one_of_floor_eq_floor (congrFun h 0)
+  have aux_sym_6739 := Int.abs_sub_lt_one_of_floor_eq_floor (congrFun h 1)
+  rw [← sub_div, ← mul_sub, abs_div, abs_mul, abs_of_pos hρ, div_lt_one hρ] at aux_sym_8919 aux_sym_6739
+  calc ‖z - w‖ ≤ |(z - w).re| + |(z - w).im| := Complex.norm_le_abs_re_add_abs_im _
+    _ < ρ := by simp only [Complex.sub_re, Complex.sub_im]; norm_num at aux_sym_8919 aux_sym_6739; linarith
+
+private lemma aux_le_lem_7356 (x : ℝ) : |(⌊x⌋ : ℝ)| ≤ |x| + 1 := by
+  rw [abs_le]
+  constructor <;> linarith [Int.floor_le x, Int.lt_floor_add_one x, le_abs_self x, neg_abs_le x]
+
+private lemma norm_le_of_complex_lem_165 {ρ : ℝ} (hρ : 0 < ρ) (z : ℂ) :
+    ρ * ‖aux_sym_10911 ρ z‖ ≤ 2 * ‖z‖ + ρ := by
+  rw [← le_div_iff₀' hρ, pi_norm_le_iff_of_nonneg (by positivity)]
+  have key (x : ℝ) (hx : |x| ≤ ‖z‖) : ‖⌊2 * x / ρ⌋‖ ≤ (2 * ‖z‖ + ρ) / ρ := by
+    rw [Int.norm_eq_abs, add_div, div_self hρ.ne']
+    refine (aux_le_lem_7356 _).trans ?_
+    rw [abs_div, abs_mul, abs_two, abs_of_pos hρ]
+    gcongr
+  intro i
+  fin_cases i
+  · exact key _ (Complex.abs_re_le_norm z)
+  · exact key _ (Complex.abs_im_le_norm z)
+
+private lemma norm_lem_3 {k : ℕ} (hk : 3 ≤ k) :
+    Summable fun n : Fin 2 → ℤ ↦ (‖n‖ ^ k)⁻¹ := by
+  have hk' : (2 : ℝ) < k := by exact_mod_cast hk
+  refine (EisensteinSeries.summable_one_div_norm_rpow hk').congr fun n ↦ ?_
+  rw [Real.rpow_neg (norm_nonneg n), Real.rpow_natCast]
+
+private lemma norm_sum_le_lem_22 (L : PeriodPair) {ρ : ℝ} (hρ : 0 < ρ)
+    (hL : ∀ ω ∈ L.lattice, ω ≠ 0 → ρ ≤ ‖ω‖) {k : ℕ} (hk : 3 ≤ k) :
+    ‖L.G k‖ ≤ (3 / ρ) ^ k * ∑' n : Fin 2 → ℤ, (‖n‖ ^ k)⁻¹ := by
+  set e : L.lattice → Fin 2 → ℤ := fun l ↦ aux_sym_10911 ρ l
+  have he : Function.Injective e := by
+    intro l l' h
+    by_contra aux_sym_8036
+    have hmem : (l : ℂ) - l' ∈ L.lattice := sub_mem l.2 l'.2
+    have hne' : (l : ℂ) - l' ≠ 0 := sub_ne_zero.mpr (Subtype.coe_injective.ne aux_sym_8036)
+    exact (hL _ hmem hne').not_gt (norm_lt_of_complex_lem_11 hρ h)
+  have he0 : e 0 = 0 := by ext i; fin_cases i <;> simp [e, aux_sym_10911]
+  have hg := norm_lem_3 hk
+  have h_step_12338 (l : L.lattice) : (‖(l : ℂ)‖ ^ k)⁻¹ ≤ (3 / ρ) ^ k * (‖e l‖ ^ k)⁻¹ := by
+    rcases eq_or_ne l 0 with rfl | hl
+    · rw [ZeroMemClass.coe_zero, norm_zero, zero_pow (by omega), inv_zero]
+      positivity
+    have hl' : (l : ℂ) ≠ 0 := by simpa using hl
+    have h_step_32145 := hL _ l.2 hl'
+    have hn : 0 < ‖e l‖ := norm_pos_iff.mpr fun h ↦ hl (he (h.trans he0.symm))
+    have hle : ρ * ‖e l‖ / 3 ≤ ‖(l : ℂ)‖ := by
+      linarith [norm_le_of_complex_lem_165 hρ (l : ℂ)]
+    calc (‖(l : ℂ)‖ ^ k)⁻¹ ≤ ((ρ * ‖e l‖ / 3) ^ k)⁻¹ := by gcongr
+      _ = (3 / ρ) ^ k * (‖e l‖ ^ k)⁻¹ := by
+        rw [← inv_pow, ← inv_pow, ← mul_pow]
+        congr 1
+        field_simp
+  have hf : Summable fun l : L.lattice ↦ (‖(l : ℂ)‖ ^ k)⁻¹ :=
+    .of_nonneg_of_le (fun _ ↦ by positivity) h_step_12338 ((hg.comp_injective he).mul_left _)
+  calc ‖L.G k‖ ≤ ∑' l : L.lattice, ‖((l : ℂ) ^ k)⁻¹‖ :=
+        norm_tsum_le_tsum_norm (by simpa using hf)
+    _ = ∑' l : L.lattice, (‖(l : ℂ)‖ ^ k)⁻¹ := by simp
+    _ ≤ ∑' n, (3 / ρ) ^ k * (‖n‖ ^ k)⁻¹ :=
+        hf.tsum_le_tsum_of_inj e he (fun _ _ ↦ by positivity) h_step_12338 (hg.mul_left _)
+    _ = (3 / ρ) ^ k * ∑' n : Fin 2 → ℤ, (‖n‖ ^ k)⁻¹ := tsum_mul_left
+
+public theorem aux_lem_21861 : auxDef_6852 := by
+  intro hS L ρ hρ hL
+  set S : ℕ → ℝ := fun k ↦ ∑' n : Fin 2 → ℤ, (‖n‖ ^ k)⁻¹
+  have h4 := norm_sum_le_lem_22 L hρ hL (k := 4) (by norm_num)
+  have aux_sym_10106 := norm_sum_le_lem_22 L hρ hL (k := 6) (by norm_num)
+  have aux_sym_2784 : S 4 ≤ 25 := hS 4 (by norm_num)
+  have h_step_12023 : S 6 ≤ 25 := hS 6 (by norm_num)
+  have h_step_21005 : 0 ≤ S 4 := tsum_nonneg fun _ ↦ by positivity
+  have h_step_15041 : 0 ≤ S 6 := tsum_nonneg fun _ ↦ by positivity
+  calc ‖L.g₂ ^ 3 - 27 * L.g₃ ^ 2‖ ≤ ‖L.g₂‖ ^ 3 + 27 * ‖L.g₃‖ ^ 2 := by
+        refine (norm_sub_le _ _).trans_eq ?_
+        simp [norm_pow]
+    _ = (60 * ‖L.G 4‖) ^ 3 + 27 * (140 * ‖L.G 6‖) ^ 2 := by
+        simp [PeriodPair.g₂, PeriodPair.g₃]
+    _ ≤ (60 * ((3 / ρ) ^ 4 * S 4)) ^ 3 + 27 * (140 * ((3 / ρ) ^ 6 * S 6)) ^ 2 := by
+        gcongr
+    _ = 3 ^ 12 * (60 ^ 3 * S 4 ^ 3 + 27 * 140 ^ 2 * S 6 ^ 2) / ρ ^ 12 := by
+        field_simp
+    _ ≤ 3 ^ 12 * (60 ^ 3 * 25 ^ 3 + 27 * 140 ^ 2 * 25 ^ 2) / ρ ^ 12 := by
+        gcongr
+    _ ≤ auxDef_4915 / ρ ^ 12 := by
+        gcongr
+        norm_num [auxDef_4915]
+
+end AuxNs3019.AuxNs4284

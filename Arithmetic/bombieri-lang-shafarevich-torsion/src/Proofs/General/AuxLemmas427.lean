@@ -1,0 +1,27 @@
+import Proofs.General.AuxLemmas628
+import Proofs.Submodule.SubmoduleIUnion
+import Proofs.MvPolynomial.MvpolySubmodulePrimeLe
+import Proofs.WittVector.WittMvpolyMatrix13
+import Proofs.MvPolynomial.MvpolySubmoduleFinsetEq3
+import Proofs.MvPolynomial.MvpolyPrimeFinsetEq
+import Proofs.Finset.FinsetFinsuppSumEq
+import Proofs.General.AuxLemmas658
+import Proofs.WittVector.WittMvpolySubmoduleLe3
+import Proofs.MvPolynomial.MvpolySubmodulePrime2
+import Proofs.WittVector.WittMvpolyAlgHom3
+import Proofs.WittVector.WittMvpolyPrime10
+import Proofs.WittVector.WittMvpolyMatrix29
+import Proofs.WittVector.WittMvpolyMatrixMem3
+import Proofs.WittVector.WittMatrixDet
+import Proofs.WittVector.WittMvpolyMatrix28
+import Proofs.MvPolynomial.MvpolySubmoduleFinsetEq
+import Proofs.WittVector.WittMvpolySubmoduleLe11
+import Proofs.WittVector.WittMvpolySubmoduleLe2
+import Proofs.WittVector.WittMvpolySubmoduleLe
+
+namespace aux_sym_5167.AuxNs1036
+
+theorem aux_lem_12562 : auxDef_1996 :=
+  aux_lem_22367 aux_lem_18477 aux_lem_9367 aux_sym_9186 aux_decl_500 aux_lem_1136 aux_lem_29130 aux_lem_797 aux_sym_3914 aux_lem_19230 aux_lem_12195 aux_lem_6994 aux_lem_30368 aux_lem_5813 aux_lem_5402 aux_lem_14013 aux_lem_26514 aux_lem_31449 aux_lem_5420 aux_lem_31176
+
+end aux_sym_5167.AuxNs1036

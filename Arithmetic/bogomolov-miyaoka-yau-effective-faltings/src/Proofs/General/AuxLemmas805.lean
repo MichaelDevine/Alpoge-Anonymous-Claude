@@ -1,0 +1,15 @@
+import Proofs.General.AuxLemmas946
+import Proofs.NumberField.NumberFieldPlaceValuationLe6
+import Proofs.NumberField.NumberFieldMvpolyMatrixExists3
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe33
+import Proofs.NumberField.NumberFieldMvpolyMatrixLe29
+import Proofs.IntermediateField.IntermediateFieldNumberFieldMvpolyEq30
+import Proofs.NumberField.NumberFieldMvpolyPolyLe25
+import Proofs.NumberField.NumberFieldMvpolyFinsetEq6
+
+namespace aux_sym_5167.AuxNs6225.AuxNs9
+
+theorem aux_lem_11025 : AuxNs1230 → AuxStruct317 :=
+  aux_lem_6167 AuxNs3475 AuxNs4918 AuxNs5998 aux_lem_32231 AuxNs3657 aux_lem_25069 aux_lem_24987
+
+end aux_sym_5167.AuxNs6225.AuxNs9

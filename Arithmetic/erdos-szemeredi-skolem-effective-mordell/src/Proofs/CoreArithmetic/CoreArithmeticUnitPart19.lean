@@ -1,2 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart39
-import Proofs.ArtinGalois.AbelianHeightsPrimeSpectrumIff

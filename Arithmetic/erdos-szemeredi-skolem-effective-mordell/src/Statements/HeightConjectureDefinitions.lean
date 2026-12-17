@@ -1,5 +1,5 @@
 import Statements.HeightConjecture
-import Proofs.ArtinGalois.SemiabelianArtinGaloisStruct584
+import Proofs.Scheme.SchemeIntermediateFieldNumberField37
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -7,136 +7,136 @@ set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 1600000
 
 noncomputable section
-namespace AbelianHeightsNs46
+namespace EventuallyCoeffNs
 open CategoryTheory AlgebraicGeometry
 
-abbrev toA {F : Type} [Field F] (A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F) : _root_.Arithmetic2.AbelianHeights.AbelianVariety F :=
+abbrev toA {F : Type} [Field F] (A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F) : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 F :=
   ⟨A.toOver, A.grp, A.proper, A.integral⟩
 
-abbrev abelianHeightsDef_120 {F : Type} [Field F] (A : _root_.Arithmetic2.AbelianHeights.AbelianVariety F) : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F :=
+abbrev aux_sym_1392 {F : Type} [Field F] (A : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 F) : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F :=
   ⟨A.toOver, A.grp, A.proper, A.integral⟩
 
 abbrev toM {L K : Type} [Field L] [Field K] [Algebra L K] {g : ℕ} (m : HeightConjecture.Arithmetic.AbelianHeights.TopFormModel L K g) :
-    _root_.Arithmetic2.AbelianHeights.AbelianHeightsNs168 L K g :=
+    _root_.aux_sym_5167.aux_sym_6953.AuxNs1953 L K g :=
   ⟨m.ring, m.ring_fg, m.isFractionRing, m.coord, m.isTranscendenceBasis, m.coeff, m.coeff_ne_zero⟩
 
-abbrev ofM {L K : Type} [Field L] [Field K] [Algebra L K] {g : ℕ} (m : _root_.Arithmetic2.AbelianHeights.AbelianHeightsNs168 L K g) :
+abbrev ofM {L K : Type} [Field L] [Field K] [Algebra L K] {g : ℕ} (m : _root_.aux_sym_5167.aux_sym_6953.AuxNs1953 L K g) :
     HeightConjecture.Arithmetic.AbelianHeights.TopFormModel L K g :=
-  ⟨m.ring, m.ring_fg, m.isFractionRing, m.coord, m.isTranscendenceBasis, m.coeff, m.coeff_ne_zero⟩
+  ⟨m.ring, m.fld_143, m.isFractionRing, m.coord, m.isTranscendenceBasis, m.coeff, m.coeff_ne_zero⟩
 
 abbrev toN {L : Type} [Field L] {A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety L} {R : Type} [CommRing R] [Algebra R L]
-    (N : HeightConjecture.Arithmetic.AbelianHeights.Neron.SmoothModel A R) : _root_.Arithmetic2.AbelianHeights.Neron.SchemesCurvesNs618 (toA A) R :=
+    (N : HeightConjecture.Arithmetic.AbelianHeights.Neron.SmoothModel A R) : _root_.aux_sym_5167.aux_sym_6953.AuxNs4886.AuxNs4412 (toA A) R :=
   ⟨N.left, N.hom, N.smooth, N.separated, N.quasiCompact, N.generic, N.isPullback⟩
 
-abbrev abelianHeightsDef_148 {L : Type} [Field L] {A : _root_.Arithmetic2.AbelianHeights.AbelianVariety L} {R : Type} [CommRing R] [Algebra R L]
-    (N : _root_.Arithmetic2.AbelianHeights.Neron.SchemesCurvesNs618 A R) : HeightConjecture.Arithmetic.AbelianHeights.Neron.SmoothModel (abelianHeightsDef_120 A) R :=
-  ⟨N.left, N.hom, N.smooth, N.separated, N.quasiCompact, N.generic, N.isPullback⟩
+abbrev auxDef_2092 {L : Type} [Field L] {A : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 L} {R : Type} [CommRing R] [Algebra R L]
+    (N : _root_.aux_sym_5167.aux_sym_6953.AuxNs4886.AuxNs4412 A R) : HeightConjecture.Arithmetic.AbelianHeights.Neron.SmoothModel (aux_sym_1392 A) R :=
+  ⟨N.left, N.hom, N.smooth, N.separated, N.fld_16, N.aux_sym_7162, N.isPullback⟩
 
 abbrev toF {K : Type} [Field K] {A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety K}
     (m : HeightConjecture.Arithmetic.AbelianHeights.TopFormModel K A.functionField A.dim) :
-    _root_.Arithmetic2.AbelianHeights.AbelianHeightsNs168 K (toA A).SchemesCurvesStruct8 (toA A).dim := (toM m :)
+    _root_.aux_sym_5167.aux_sym_6953.AuxNs1953 K (toA A).auxDef_212 (toA A).dim := (toM m :)
 
-abbrev primeSumZmodDef_2 {K : Type} [Field K] {A : _root_.Arithmetic2.AbelianHeights.AbelianVariety K}
-    (m : _root_.Arithmetic2.AbelianHeights.AbelianHeightsNs168 K A.SchemesCurvesStruct8 A.dim) :
-    HeightConjecture.Arithmetic.AbelianHeights.TopFormModel K (abelianHeightsDef_120 A).functionField (abelianHeightsDef_120 A).dim := (ofM m :)
+abbrev auxDef_7734 {K : Type} [Field K] {A : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 K}
+    (m : _root_.aux_sym_5167.aux_sym_6953.AuxNs1953 K A.auxDef_212 A.dim) :
+    HeightConjecture.Arithmetic.AbelianHeights.TopFormModel K (aux_sym_1392 A).functionField (aux_sym_1392 A).dim := (ofM m :)
 
-theorem inverse {F : Type} [Field F] : (∀ A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F, abelianHeightsDef_120 (toA A) = A) ∧
-    ∀ A : _root_.Arithmetic2.AbelianHeights.AbelianVariety F, toA (abelianHeightsDef_120 A) = A := ⟨fun _ => rfl, fun _ => rfl⟩
+theorem inverse {F : Type} [Field F] : (∀ A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety F, aux_sym_1392 (toA A) = A) ∧
+    ∀ A : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 F, toA (aux_sym_1392 A) = A := ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem definitions_rfl_bridge :
-    @HeightConjecture.Arithmetic.AbelianHeights.IsCompositum = @_root_.Arithmetic2.AbelianHeights.IsCompositum ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety.IsInertiaAt = @_root_.Arithmetic2.AbelianHeights.AbelianVariety.IsInertiaAt ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Neron.RegularOn = @_root_.Arithmetic2.AbelianHeights.Neron.RegularOn ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Neron.IsSmoothPlace = @_root_.Arithmetic2.AbelianHeights.Neron.IsSmoothPlace ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Neron.smoothMultipliers = @_root_.Arithmetic2.AbelianHeights.Neron.smoothMultipliers ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Neron.Eventually = @_root_.Arithmetic2.AbelianHeights.Neron.Eventually2 ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.splitTorus = @_root_.Arithmetic2.AbelianHeights.Semiabelian.splitTorus ∧
-    @HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.IsTorus = @_root_.Arithmetic2.AbelianHeights.Semiabelian.IsTorus :=
+theorem aux_eq_lem_11606 :
+    @HeightConjecture.Arithmetic.AbelianHeights.IsCompositum = @_root_.aux_sym_5167.aux_sym_6953.IsCompositumInternal ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety.IsInertiaAt = @_root_.aux_sym_5167.aux_sym_6953.AuxNs6036.AuxNs3302 ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Neron.RegularOn = @_root_.aux_sym_5167.aux_sym_6953.AuxNs4886.RegularOnInternal ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Neron.IsSmoothPlace = @_root_.aux_sym_5167.aux_sym_6953.AuxNs4886.IsSmoothPlaceInternal ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Neron.smoothMultipliers = @_root_.aux_sym_5167.aux_sym_6953.AuxNs4886.smoothMultipliers_2 ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Neron.Eventually = @_root_.aux_sym_5167.aux_sym_6953.AuxNs4886.AuxNs50 ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.splitTorus = @_root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.schemeDef_175 ∧
+    @HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.IsTorus = @_root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.IsTorus2 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-theorem mvpoly_poly_eq_lem_416 {k : Type} [Field k] (G : _root_.Arithmetic2.AbelianHeights.Semiabelian.ArtinGaloisStruct584 k) :
-    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.IsSemiabelian G ↔ _root_.Arithmetic2.AbelianHeights.Semiabelian.IsSemiabelian G := by
+theorem aux_sym_1933 {k : Type} [Field k] (G : _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.schemeDef_252 k) :
+    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.IsSemiabelian G ↔ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.auxDef_9210 G := by
   constructor
   · rintro ⟨T, B, i, p, h⟩
     exact ⟨T, toA B, i, p, h⟩
   · rintro ⟨T, B, i, p, h⟩
-    exact ⟨T, abelianHeightsDef_120 B, i, p, h⟩
+    exact ⟨T, aux_sym_1392 B, i, p, h⟩
 
-theorem comp {k : Type} [Field k] (G : _root_.Arithmetic2.AbelianHeights.Semiabelian.ArtinGaloisStruct584 k) :
-    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.HasSemiabelianComponent G ↔ _root_.Arithmetic2.AbelianHeights.Semiabelian.HasSemiabelianComponent G := by
+theorem comp {k : Type} [Field k] (G : _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.schemeDef_252 k) :
+    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.HasSemiabelianComponent G ↔ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.schemeDef_65 G := by
   constructor
   · rintro ⟨G₀, j, h₁, h₂⟩
-    exact ⟨G₀, j, h₁, (mvpoly_poly_eq_lem_416 G₀).1 h₂⟩
+    exact ⟨G₀, j, h₁, (aux_sym_1933 G₀).1 h₂⟩
   · rintro ⟨G₀, j, h₁, h₂⟩
-    exact ⟨G₀, j, h₁, (mvpoly_poly_eq_lem_416 G₀).2 h₂⟩
+    exact ⟨G₀, j, h₁, (aux_sym_1933 G₀).2 h₂⟩
 
-theorem abelian_heights_prop_lem_58 {k : Type} [Field k] {R : Type} [CommRing R] [Algebra R k] {A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety k}
+theorem aux_lem_2703 {k : Type} [Field k] {R : Type} [CommRing R] [Algebra R k] {A : HeightConjecture.Arithmetic.AbelianHeights.AbelianVariety k}
     (N : HeightConjecture.Arithmetic.AbelianHeights.Neron.SmoothModel A R) (h : HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.HasSemiabelianReduction N) :
-    _root_.Arithmetic2.AbelianHeights.Semiabelian.IsSurjExistsPred8 (toN N) := by
+    _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.ringHomDef_76 (toN N) := by
   obtain ⟨law, h₁, h₂⟩ := h
   exact ⟨law, h₁, fun κ _ e he => (comp _).1 (h₂ κ e he)⟩
 
-theorem abelian_heights_prop_lem_420 {k : Type} [Field k] {R : Type} [CommRing R] [Algebra R k] {A : _root_.Arithmetic2.AbelianHeights.AbelianVariety k}
-    (N : _root_.Arithmetic2.AbelianHeights.Neron.SchemesCurvesNs618 A R) (h : _root_.Arithmetic2.AbelianHeights.Semiabelian.IsSurjExistsPred8 N) :
-    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.HasSemiabelianReduction (abelianHeightsDef_148 N) := by
+theorem aux_lem_18860 {k : Type} [Field k] {R : Type} [CommRing R] [Algebra R k] {A : _root_.aux_sym_5167.aux_sym_6953.AuxNs6036 k}
+    (N : _root_.aux_sym_5167.aux_sym_6953.AuxNs4886.AuxNs4412 A R) (h : _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.ringHomDef_76 N) :
+    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.HasSemiabelianReduction (auxDef_2092 N) := by
   obtain ⟨law, h₁, h₂⟩ := h
   exact ⟨law, h₁, fun κ _ e he => (comp _).2 (h₂ κ e he)⟩
 
 theorem height (C : ℕ → ℕ → ℕ → ℕ) :
-    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.StableHeightWith C ↔ _root_.Arithmetic2.AbelianHeights.Semiabelian.StableHeightWith C := by
+    HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.StableHeightWith C ↔ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.auxDef_7964 C := by
   constructor
   · intro h n K _ A S hS m hm
-    exact h n K (abelianHeightsDef_120 A) S hS (primeSumZmodDef_2 m) hm
+    exact h n K (aux_sym_1392 A) S hS (auxDef_7734 m) hm
   · intro h n K _ A S hS m hm
     exact h n K (toA A) S hS (toF m) hm
 
-theorem schemes_curves_eq_of_scheme_lem_168 (C : ℕ → ℕ → ℕ → ℕ) :
-    HeightConjecture.Arithmetic.AbelianHeights.Dual.StableNeronHeightWith C ↔ _root_.Arithmetic2.AbelianHeights.Dual.StableNeronHeightWith C := by
+theorem aux_sym_1827 (C : ℕ → ℕ → ℕ → ℕ) :
+    HeightConjecture.Arithmetic.AbelianHeights.Dual.StableNeronHeightWith C ↔ _root_.aux_sym_5167.aux_sym_6953.Dual.numberFieldRingHomAlgHomDef_22 C := by
   constructor
   · intro h n K _ A S hS m hm
-    obtain ⟨L₁, f₁, f₂, a, H⟩ := h n K (abelianHeightsDef_120 A) S hS (primeSumZmodDef_2 m) hm
+    obtain ⟨L₁, f₁, f₂, a, H⟩ := h n K (aux_sym_1392 A) S hS (auxDef_7734 m) hm
     refine ⟨L₁, f₁, f₂, a, ?_⟩
     intro L' g₁ g₂ b A' alg hc N hN
-    exact @H L' g₁ g₂ b (abelianHeightsDef_120 A') alg hc (abelianHeightsDef_148 N) hN
+    exact @H L' g₁ g₂ b (aux_sym_1392 A') alg hc (auxDef_2092 N) hN
   · intro h n K _ A S hS m hm
     obtain ⟨L₁, f₁, f₂, a, H⟩ := h n K (toA A) S hS (toF m) hm
     refine ⟨L₁, f₁, f₂, a, ?_⟩
     intro L' g₁ g₂ b A' alg hc N hN
     exact @H L' g₁ g₂ b (toA A') alg hc (toN N) hN
 
-theorem degree : HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.DegreeIsStable ↔ _root_.Arithmetic2.AbelianHeights.Semiabelian.DegreeIsStable := by
+theorem degree : HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.DegreeIsStable ↔ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.intermediateFieldNumberFieldRingHomDef_2 := by
   constructor
   · intro h K L f₁ f₂ A m b A' alg hm hc G N hG hN H
-    exact @h K L f₁ f₂ (abelianHeightsDef_120 A) (primeSumZmodDef_2 m) b (abelianHeightsDef_120 A') alg hm hc (abelianHeightsDef_148 G) (abelianHeightsDef_148 N) (abelian_heights_prop_lem_420 G hG)
-      (hN.elim (fun x => Or.inl x) fun x => Or.inr (congrArg abelianHeightsDef_148 x)) H
+    exact @h K L f₁ f₂ (aux_sym_1392 A) (auxDef_7734 m) b (aux_sym_1392 A') alg hm hc (auxDef_2092 G) (auxDef_2092 N) (aux_lem_18860 G hG)
+      (hN.elim (fun x => Or.inl x) fun x => Or.inr (congrArg auxDef_2092 x)) H
   · intro h K L f₁ f₂ A m b A' alg hm hc G N hG hN H
-    exact @h K L f₁ f₂ (toA A) (toF m) b (toA A') alg hm hc (toN G) (toN N) (abelian_heights_prop_lem_58 G hG)
+    exact @h K L f₁ f₂ (toA A) (toF m) b (toA A') alg hm hc (toN G) (toN N) (aux_lem_2703 G hG)
       (hN.elim (fun x => Or.inl x) fun x => Or.inr (congrArg toN x)) H
 
-theorem slope : HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.SlopeSharp ↔ _root_.Arithmetic2.AbelianHeights.Semiabelian.SlopeSharp := by
+theorem slope : HeightConjecture.Arithmetic.AbelianHeights.Semiabelian.SlopeSharp ↔ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.intermediateFieldNumberFieldFinrankDef_10 := by
   constructor
   · intro h K _ g a C hg ha
     obtain ⟨A, S, m, H⟩ := h K g a C hg ha
     exact ⟨toA A, S, toF m, H⟩
   · intro h K _ g a C hg ha
     obtain ⟨A, S, m, H⟩ := h K g a C hg ha
-    exact ⟨abelianHeightsDef_120 A, S, primeSumZmodDef_2 m, H⟩
+    exact ⟨aux_sym_1392 A, S, auxDef_7734 m, H⟩
 
-theorem core_arithmetic_eq_lem_17024 : HeightConjecture.Arithmetic.AbelianHeights.Dual.AllVarietiesOccurInFamilies ↔ _root_.Arithmetic2.AbelianHeights.Dual.AllVarietiesOccurInFamilies := by
+theorem aux_sym_7348 : HeightConjecture.Arithmetic.AbelianHeights.Dual.AllVarietiesOccurInFamilies ↔ _root_.aux_sym_5167.aux_sym_6953.Dual.intermediateFieldNumberFieldAlgHomDef := by
   constructor
   · intro h K _ A
-    obtain ⟨hS, m, hm, H⟩ := h K (abelianHeightsDef_120 A)
-    exact ⟨hS, toF m, hm, fun m' => H (primeSumZmodDef_2 m')⟩
+    obtain ⟨hS, m, hm, H⟩ := h K (aux_sym_1392 A)
+    exact ⟨hS, toF m, hm, fun m' => H (auxDef_7734 m')⟩
   · intro h K _ A
     obtain ⟨hS, m, hm, H⟩ := h K (toA A)
-    exact ⟨hS, primeSumZmodDef_2 m, hm, fun m' => H (toF m')⟩
+    exact ⟨hS, auxDef_7734 m, hm, fun m' => H (toF m')⟩
 
 theorem iff : HeightConjecture.Statement ↔
-    (_root_.Arithmetic2.AbelianHeights.Semiabelian.StableHeightWith (fun g n d => ack 28 (g + n + d + 5)) ∧
-    _root_.Arithmetic2.AbelianHeights.Dual.StableNeronHeightWith (fun g n d => ack 28 (g + n + d + 5)) ∧
-    _root_.Arithmetic2.AbelianHeights.Semiabelian.DegreeIsStable ∧ _root_.Arithmetic2.AbelianHeights.Semiabelian.SlopeSharp ∧
-    _root_.Arithmetic2.AbelianHeights.Dual.AllVarietiesOccurInFamilies) :=
-  and_congr (height _) (and_congr (schemes_curves_eq_of_scheme_lem_168 _) (and_congr degree (and_congr slope core_arithmetic_eq_lem_17024)))
+    (_root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.auxDef_7964 (fun g n d => ack 28 (g + n + d + 5)) ∧
+    _root_.aux_sym_5167.aux_sym_6953.Dual.numberFieldRingHomAlgHomDef_22 (fun g n d => ack 28 (g + n + d + 5)) ∧
+    _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.intermediateFieldNumberFieldRingHomDef_2 ∧ _root_.aux_sym_5167.aux_sym_6953.aux_sym_8254.intermediateFieldNumberFieldFinrankDef_10 ∧
+    _root_.aux_sym_5167.aux_sym_6953.Dual.intermediateFieldNumberFieldAlgHomDef) :=
+  and_congr (height _) (and_congr (aux_sym_1827 _) (and_congr degree (and_congr slope aux_sym_7348)))
 
-end AbelianHeightsNs46
+end EventuallyCoeffNs
 end

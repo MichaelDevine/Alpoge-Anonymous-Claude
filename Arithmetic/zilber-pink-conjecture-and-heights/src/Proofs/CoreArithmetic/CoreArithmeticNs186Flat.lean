@@ -1,7 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs186CoreArithmeticLe
-import Proofs.PolynomialRings.CoreArithmeticNs2402DetEq136
-
-set_option autoImplicit false
-namespace PureShimuraBounds.K.CoreArithmeticNs186
-theorem flat : MvpolyPolyMatrixStruct24 := CoreArithmeticNs2402.flat core_arithmetic_eq_lem_19180 norm_le_lem_130
-end PureShimuraBounds.K.CoreArithmeticNs186

@@ -1,0 +1,41 @@
+import Proofs.General.AuxLemmas754
+import Proofs.General.AuxLemmas861
+import Proofs.IntermediateField.IntermediateFieldDerivationKaehlerEq14
+import Proofs.IntermediateField.IntermediateFieldMvpolyIdealMem3
+import Proofs.Derivation.DerivationKaehlerLocalizationLe
+import Proofs.Derivation.DerivationKaehlerSubmoduleMem2
+import Proofs.IntermediateField.IntermediateFieldValuationSubmodule3
+import Proofs.IntermediateField.IntermediateFieldValuationSubmodule6
+import Proofs.Derivation.DerivationKaehlerMatrixEq4
+import Proofs.IntermediateField.IntermediateFieldValuationLocalization
+import Proofs.Derivation.DerivationKaehlerMvpolyMem2
+import Proofs.IntermediateField.IntermediateFieldValuationPolyLe21
+import Proofs.Valuation.ValuationMatrixFinsetEq
+import Proofs.MvPolynomial.MvpolyPolyRingHom48
+import Proofs.MvPolynomial.MvpolyPolyAlgHomEqZero
+import Proofs.Derivation.DerivationMvpolyPolyEq17
+import Proofs.MvPolynomial.MvpolyPolyAlgHomEq15
+import Proofs.Valuation.ValuationMvpolyPolyLe7
+import Proofs.MvPolynomial.MvpolySubalgebraComplex3
+import Proofs.MvPolynomial.MvpolyIdealRingHomEq11
+import Proofs.Derivation.DerivationMvpolyLinearMapEq3
+import Proofs.Metric.DistCardIUnion
+import Proofs.MvPolynomial.MvpolyPolyLocalizationNeZero
+import Proofs.Derivation.DerivationMvpolyMatrixNeZero6
+import Proofs.MvPolynomial.MvpolyAlgHomSubalgebra2
+import Proofs.Topology.AlgHomSubalgebraComplexMem
+import Proofs.Valuation.ValuationMvpolyAlgHomEq3
+import Proofs.IntermediateField.IntermediateFieldMatrixFinrankNonempty
+
+namespace aux_sym_5167.aux_sym_7962.aux_sym_279
+
+theorem aux_decl_939 (aux_sym_8186 : AuxNs263) (point : auxDef_8153) (positive : AuxNs80) : AuxNs3590 :=
+  aux_lem_9010 aux_sym_4310
+    aux_lem_1674 aux_lem_16400 aux_lem_14925 AuxNs2499 aux_lem_22780 aux_lem_17625
+    aux_lem_1858 AuxNs3309 aux_lem_29119 AuxNs646 aux_lem_17501 aux_lem_1690 aux_lem_31369
+    aux_lem_25889 aux_lem_21787 aux_lem_1630 aux_lem_16223 aux_lem_1172 aux_lem_9207
+    aux_lem_1072 aux_lem_14516 aux_lem_29434 aux_lem_17163 aux_lem_33109 aux_lem_2252
+    aux_lem_24391 aux_lem_12213 (aux_lem_12407 aux_sym_8186) (aux_lem_1455 aux_sym_8186) (aux_lem_16 aux_sym_8186 point) aux_sym_8186
+    positive
+
+end aux_sym_5167.aux_sym_7962.aux_sym_279

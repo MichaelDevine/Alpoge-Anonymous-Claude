@@ -1,8 +1,0 @@
-import Proofs.MatrixLinear.MatrixLinearNs2750ArtinGaloisNonempty
-import Proofs.WittSubspace.PolynomialRingsNs1682CoreArithmeticEq
-
-namespace Arithmetic2.MatrixLinearNs1334
-
-theorem core_arithmetic_eq_lem_25480 : LinIndepProdStruct := MatrixLinearNs2750.matrix_linear_eq_lem_5844 PolynomialRingsNs1682.witt_subspace_eq_lem_552
-
-end Arithmetic2.MatrixLinearNs1334

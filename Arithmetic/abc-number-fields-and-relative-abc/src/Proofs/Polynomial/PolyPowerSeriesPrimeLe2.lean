@@ -1,0 +1,207 @@
+import Proofs.Polynomial.PolyPowerSeriesPrime4
+import Proofs.Polynomial.PolyPowerSeriesMatrixEq7
+
+section
+
+noncomputable section
+namespace aux_sym_5167.AuxNs108
+open Polynomial aux_sym_5167.One aux_sym_5167.AuxNs105.AuxNs6835.AuxNs276
+
+namespace AuxNs6827
+
+section Values
+variable {L : Type} [Field L] (w : AbsoluteValue L ℝ) {q : ℕ}
+
+theorem aux_le_lem_3261 [CharZero L] (hC : primeDef_59) (hw : IsNonarchimedean w) (hq : q.Prime)
+    (hwq : w (q : L) < 1) {r : ℚ} (hr : ¬ q ∣ r.den) : w (r : L) ≤ 1 := by
+  rw [Rat.cast_def, map_div₀, hC L w q r.den hq hw hwq hr, div_one]
+  exact hw.apply_intCast_le_one (by simp) (by simp) (fun a => w.map_neg a)
+
+theorem eq_of_prime_lem (hC : primeDef_59) (hw : IsNonarchimedean w) (hq : q.Prime)
+    (hwq : w (q : L) < 1)
+    {m : ℕ} (hm : m < q) : w (m.factorial : L) = 1 :=
+  hC L w q _ hq hw hwq fun h => absurd (hq.dvd_factorial.mp h) (by omega)
+
+theorem lt_of_prime_lem_25 [CharZero L] (hC : primeDef_59) (hw : IsNonarchimedean w)
+    (hq : q.Prime)
+    (hwq : w (q : L) < 1) {N : ℝ} (hN : 1 < N) {ρ : L} (hρ : w ρ ≤ 1) {a₀ y₀ a₁ y₁ : L} {aux_sym_10896 f : ℚ}
+    (h_step_15935 : ¬ q ∣ aux_sym_10896.den) (hf : ¬ q ∣ f.den) (hyx : w y₀ ≤ w (a₀ + y₀)) (ha : w a₀ = N ^ (-(aux_sym_10896 : ℝ)))
+    (hy : w y₀ = N ^ (-(f : ℝ))) (h_step_6138 : w (a₁ / a₀ - ρ * aux_sym_10896) < 1) (h_step_22707 : w (y₁ / y₀ - ρ * f) < 1) :
+    ∃ e : ℚ, ¬ q ∣ e.den ∧ w (a₀ + y₀) = N ^ (-(e : ℝ)) ∧
+        w ((a₁ + y₁) / (a₀ + y₀) - ρ * e) < 1 := by
+  have aux_sym_6804 : (0 : ℝ) < N := one_pos.trans hN
+  have ha0 : a₀ ≠ 0 := fun h => by
+    rw [h, map_zero] at ha; exact (Real.rpow_pos_of_pos aux_sym_6804 _).ne' ha.symm
+  have hy0 : y₀ ≠ 0 := fun h => by
+    rw [h, map_zero] at hy; exact (Real.rpow_pos_of_pos aux_sym_6804 _).ne' hy.symm
+  have hx0 : a₀ + y₀ ≠ 0 := fun h => by
+    rw [h, map_zero] at hyx; exact (w.pos hy0).not_ge hyx
+  have hax : w a₀ ≤ w (a₀ + y₀) := by
+    have h := hw (a₀ + y₀) (-y₀)
+    rw [add_neg_cancel_right, w.map_neg] at h
+    exact h.trans (max_le le_rfl hyx)
+  have key : ∀ e : L, (a₁ + y₁) / (a₀ + y₀) - ρ * e =
+      a₀ / (a₀ + y₀) * (a₁ / a₀ - ρ * aux_sym_10896) + y₀ / (a₀ + y₀) * (y₁ / y₀ - ρ * f) +
+        ρ * (a₀ / (a₀ + y₀) * (aux_sym_10896 - e) + y₀ / (a₀ + y₀) * (f - e)) := by
+    intro e
+    field_simp
+    ring
+  have hu : w (a₀ / (a₀ + y₀)) ≤ 1 := by rw [map_div₀]; exact div_le_one_of_le₀ hax (w.nonneg _)
+  have aux_sym_6589 : w (y₀ / (a₀ + y₀)) ≤ 1 := by rw [map_div₀]; exact div_le_one_of_le₀ hyx (w.nonneg _)
+  have hdiff : ∀ r s : ℚ, ¬ q ∣ r.den → ¬ q ∣ s.den → w ((r : L) - s) ≤ 1 := fun r s hr hs => by
+    rw [sub_eq_add_neg]
+    exact (hw _ _).trans (max_le (aux_le_lem_3261 w hC hw hq hwq hr)
+      (by rw [w.map_neg]; exact aux_le_lem_3261 w hC hw hq hwq hs))
+  have three : ∀ s t u : L, w s < 1 → w t < 1 → w u < 1 → w (s + t + u) < 1 := fun s t u hs ht hu =>
+    (hw _ _).trans_lt (max_lt ((hw _ _).trans_lt (max_lt hs ht)) hu)
+  rcases hax.lt_or_eq with hlt | heq
+  · have h_step_42552 : w y₀ = w (a₀ + y₀) := le_antisymm hyx (by
+      rcases le_max_iff.mp (hw a₀ y₀) with h | h
+      exacts [absurd h hlt.not_ge, h])
+    have hu' : w (a₀ / (a₀ + y₀)) < 1 := by rw [map_div₀]; exact (div_lt_one (w.pos hx0)).mpr hlt
+    refine ⟨f, hf, by rw [← h_step_42552]; exact hy, ?_⟩
+    rw [key, sub_self, mul_zero, add_zero]
+    refine three _ _ _ (AuxNs1501.aux_lt_lem_24 w hu h_step_6138) (AuxNs1501.aux_lt_lem_24 w aux_sym_6589 h_step_22707)
+      (AuxNs1501.aux_lt_lem_24 w hρ ?_)
+    rw [mul_comm]
+    exact AuxNs1501.aux_lt_lem_24 w (hdiff aux_sym_10896 f h_step_15935 hf) hu'
+  · refine ⟨aux_sym_10896, h_step_15935, by rw [← heq]; exact ha, ?_⟩
+    rw [key, sub_self, mul_zero, zero_add]
+    refine three _ _ _ (AuxNs1501.aux_lt_lem_24 w hu h_step_6138) (AuxNs1501.aux_lt_lem_24 w aux_sym_6589 h_step_22707)
+      (AuxNs1501.aux_lt_lem_24 w hρ ?_)
+    rcases hyx.lt_or_eq with hylt | h_step_42552
+    · have hv' : w (y₀ / (a₀ + y₀)) < 1 := by rw [map_div₀]; exact (div_lt_one (w.pos hx0)).mpr hylt
+      rw [mul_comm]
+      exact AuxNs1501.aux_lt_lem_24 w (hdiff f aux_sym_10896 hf h_step_15935) hv'
+    · have hfe : N ^ (-(f : ℝ)) = N ^ (-(aux_sym_10896 : ℝ)) := by rw [← hy, ← ha, h_step_42552, heq]
+      have h := congrArg (Real.logb N) hfe
+      rw [Real.logb_rpow aux_sym_6804 hN.ne', Real.logb_rpow aux_sym_6804 hN.ne', neg_inj] at h
+      have h' : f = aux_sym_10896 := by exact_mod_cast h
+      rw [h', sub_self, mul_zero, map_zero]
+      exact one_pos
+
+end Values
+
+end AuxNs6827
+
+open AuxNs6827 AuxNs1501 in
+theorem aux_lem_31226 : AuxNs6827 := by
+  intro hC hB hU hT h_step_23429 hP h2 aux_sym_5952 L _ _ _ w q n N ρ hq hnq hw hwq hN hρ ih g hg hd aux_sym_8090 aux_sym_9897 x hx hx0
+  have aux_sym_6804 : (0 : ℝ) < N := one_pos.trans hN
+  have aux_sym_2965 : ∀ s ∈ aux_decl_197 (n + 1) g, PowerSeries.coeff 0 s = 0 → s = 0 := fun s hs => (aux_sym_8090 s hs).1
+  obtain ⟨a, ha, hy, hyx, hyb, hcz, h_step_8070⟩ := hP L w n g x hg hd aux_sym_2965 hx
+  have aux_sym_10627 := poly_eq_lem_153 hg hd
+  have hA : a ≠ 0 → ∃ e : ℚ, ¬ q ∣ e.den ∧ w (PowerSeries.coeff 0 a) = N ^ (-(e : ℝ)) ∧
+      w (coeffDef_21 a - ρ * e) < 1 := fun ha0 =>
+    ih _ aux_sym_10627.1 aux_sym_10627.2 (fun s hs => aux_sym_8090 s (mem_of_poly_lem_31 hs))
+      (fun s hs => aux_sym_9897 s (mem_of_poly_lem_31 hs)) a (ha.resolve_left ha0) ha0
+  have h_step_4308 : ∀ k ≤ n + 1, (hasseDeriv k g).eval a ≠ 0 → ∃ e : ℚ, ¬ q ∣ e.den ∧
+      w (PowerSeries.coeff 0 ((hasseDeriv k g).eval a)) = N ^ (-(e : ℝ)) ∧
+      w (coeffDef_21 ((hasseDeriv k g).eval a) - ρ * e) < 1 := by
+    intro k hk hc0
+    rcases hk.lt_or_eq with hk | rfl
+    · by_cases ha0 : a = 0
+      · rw [ha0, coeff_eval_lem_3] at hc0 ⊢
+        obtain ⟨e, he1, aux_sym_5187⟩ := aux_sym_9897 _ (coeff_mem_of_poly_lem_10 g (by omega)) hc0
+        refine ⟨e, by simpa using hq.ne_one, ?_, by simpa using aux_sym_5187⟩
+        rw [he1, ← Real.rpow_intCast]
+        push_cast
+        rfl
+      · have aux_sym_2239 := poly_eq_lem_203 n k g
+        exact ih _ aux_sym_2239.1 aux_sym_2239.2 (fun s hs => aux_sym_8090 s (mem_of_poly_lem_18 (by omega) hs))
+          (fun s hs => aux_sym_9897 s (mem_of_poly_lem_18 (by omega) hs)) _
+              (h_step_8070 ha0 k (by omega)) hc0
+    · refine ⟨0, by simpa using hq.ne_one, ?_, ?_⟩ <;> simp [eq_of_poly_lem_37 hg hd, coeffDef_21]
+  rcases hy with hy0 | hy1
+  · rw [sub_eq_zero.mp hy0] at hx0 ⊢
+    exact hA hx0
+  set y := x - a with h_step_11123
+  have h_step_54815 : x = a + y := by rw [h_step_11123]; ring
+  obtain ⟨hsum, h_step_31635⟩ := hT L g a y (by rw [← h_step_54815]; exact hx) hy1 hcz
+  rw [hd] at hsum h_step_31635
+  have aux_sym_398 : ∀ (p : (PowerSeries L)[X]) (b : PowerSeries L),
+      (p.map PowerSeries.constantCoeff).eval (PowerSeries.coeff 0 b) =
+          PowerSeries.coeff 0 (p.eval b) := by
+    intro p b
+    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply,
+        PowerSeries.coeff_zero_eq_constantCoeff_apply, eval_map,
+      eval₂_at_apply]
+  have hy₀ : PowerSeries.coeff 0 y = PowerSeries.coeff 0 x - PowerSeries.coeff 0 a := map_sub _ _ _
+  obtain ⟨aux_sym_4939, h_step_43943, hgx, h_step_54295, h_step_32086⟩ := h_step_23429 L w (g.map PowerSeries.constantCoeff)
+      (PowerSeries.coeff 0 x)
+    (PowerSeries.coeff 0 a) (by rw [aux_sym_398, hx, map_zero]) (fun h => hy1 (by rw [hy₀, h, sub_self]))
+    (fun b hb => by rw [← hy₀]; exact hyb b hb)
+  set G := (g.map PowerSeries.constantCoeff).comp
+    (C (PowerSeries.coeff 0 a) + C (PowerSeries.coeff 0 x - PowerSeries.coeff 0 a) * X) with hG
+  have h_step_53182 : G.natDegree ≤ n + 1 := by
+    refine natDegree_comp_le.trans ?_
+    have h1 : (g.map PowerSeries.constantCoeff).natDegree ≤ n + 1 := natDegree_map_le.trans hd.le
+    have h2 : (C (PowerSeries.coeff 0 a) + C
+        (PowerSeries.coeff 0 x - PowerSeries.coeff 0 a) * X).natDegree ≤ 1 := by
+      compute_degree
+    simpa using Nat.mul_le_mul h1 h2
+  have h_step_23590 : ∀ k, G.coeff k = PowerSeries.coeff 0
+      ((hasseDeriv k g).eval a) * PowerSeries.coeff 0 y ^ k := by
+    intro k
+    rw [h_step_32086 k, hasseDeriv_map, aux_sym_398, hy₀]
+  have hG' : (derivative G).eval 1 = ∑ i ∈ Finset.range (n + 1 + 1),
+      (i : L) * (PowerSeries.coeff 0 ((hasseDeriv i g).eval a) * PowerSeries.coeff 0 y ^ i) := by
+    rw [finset_coeff_eq_of_poly_lem_7 h_step_53182]
+    simp_rw [h_step_23590]
+  have h_step_36690 : ∑ i ∈ Finset.range (n + 1 + 1),
+      (i : L) * (PowerSeries.coeff 0 ((hasseDeriv i g).eval a) * PowerSeries.coeff 0
+          y ^ i) ≠ 0 := by
+    rw [← hG', h_step_43943]
+    exact mul_ne_zero (fun h => hy1 (by rw [hy₀, h])) hgx
+  have h_step_39864 : ∀ k ≤ n + 1, w (PowerSeries.coeff 0
+      ((hasseDeriv k g).eval a) * PowerSeries.coeff 0 y ^ k) ≤
+      w (∑ i ∈ Finset.range (n + 1 + 1),
+        (i : L) * (PowerSeries.coeff 0 ((hasseDeriv i g).eval a) * PowerSeries.coeff 0 y ^ i)) := by
+    intro k _
+    have h := (hB L w G (n + 1) k h_step_53182 aux_sym_4939 h_step_54295).2 hw
+    rwa [eq_of_prime_lem w hC hw hq hwq hnq, inv_one, one_mul, h_step_23590, hG'] at h
+  have hE : ∀ k, ∃ e : ℚ, k ≤ n + 1 → PowerSeries.coeff 0 ((hasseDeriv k g).eval a) ≠ 0 →
+      ¬ q ∣ e.den ∧
+      w (PowerSeries.coeff 0 ((hasseDeriv k g).eval a)) = N ^ (-(e : ℝ)) ∧
+      w (coeffDef_21 ((hasseDeriv k g).eval a) - ρ * e) < 1 := by
+    intro k
+    by_cases h : k ≤ n + 1 ∧ PowerSeries.coeff 0 ((hasseDeriv k g).eval a) ≠ 0
+    · obtain ⟨e, he⟩ := h_step_4308 k h.1 (fun h0 => h.2 (by rw [h0, map_zero]))
+      exact ⟨e, fun _ _ => he⟩
+    · exact ⟨0, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose e he using hE
+  have htop : PowerSeries.coeff 0 ((hasseDeriv (n + 1) g).eval a) = 1 := by
+    simp [eq_of_poly_lem_37 hg hd]
+  obtain ⟨f, hf1, hf2⟩ := h2 L w q (n + 1) N
+      (fun k => PowerSeries.coeff 0 ((hasseDeriv k g).eval a)) e
+    (PowerSeries.coeff 0 y) hq hnq hw hN hy1 (by rw [htop]; exact one_ne_zero) hsum
+    (fun k hk aux_sym_6142 => ⟨(he k hk aux_sym_6142).1, (he k hk aux_sym_6142).2.1⟩)
+  have h_step_8817 : ∀ k ≤ n + 1, PowerSeries.coeff 0
+      ((hasseDeriv k g).eval a) * PowerSeries.coeff 0 y ^ k ≠ 0 →
+      ¬ q ∣ (e k).den ∧ w (PowerSeries.coeff 0
+          ((hasseDeriv k g).eval a) * PowerSeries.coeff 0 y ^ k) =
+        N ^ (-((e k + k * f : ℚ) : ℝ)) ∧
+            w (coeffDef_21 ((hasseDeriv k g).eval a) - ρ * (e k : L)) < 1 := by
+    intro k hk h_step_18726
+    obtain ⟨h1, h2, h3⟩ := he k hk (left_ne_zero_of_mul h_step_18726)
+    refine ⟨h1, ?_, h3⟩
+    rw [map_mul, map_pow, h2, hf2, ← Real.rpow_natCast, ← Real.rpow_mul aux_sym_6804.le, ← Real.rpow_add aux_sym_6804]
+    congr 1
+    push_cast
+    ring
+  have h_step_22707 := aux_sym_5952 L w q (n + 1) N ρ (coeffDef_21 y)
+    (fun k => PowerSeries.coeff 0 ((hasseDeriv k g).eval a) * PowerSeries.coeff 0 y ^ k)
+    (fun k => coeffDef_21 ((hasseDeriv k g).eval a)) e f hq hw hwq hN hρ hf1 hsum h_step_36690 h_step_39864 h_step_8817 h_step_31635
+  by_cases ha0 : a = 0
+  · rw [h_step_54815, ha0, zero_add]
+    exact ⟨f, hf1, hf2, h_step_22707⟩
+  obtain ⟨aux_sym_10896, h_step_6496, h_step_48000, h_step_41042⟩ := hA ha0
+  have hyx' : w (PowerSeries.coeff 0 y) ≤ w (PowerSeries.coeff 0 a + PowerSeries.coeff 0 y) := by
+    rw [← map_add, ← h_step_54815]; exact hyx
+  obtain ⟨ex, h1, h2, h3⟩ := lt_of_prime_lem_25 w hC hw hq hwq hN hρ (a₁ := PowerSeries.coeff 1 a)
+    (y₁ := PowerSeries.coeff 1 y) h_step_6496 hf1 hyx' h_step_48000 hf2 h_step_41042 h_step_22707
+  refine ⟨ex, h1, by rw [h_step_54815, map_add]; exact h2, ?_⟩
+  rw [coeffDef_21, h_step_54815, map_add, map_add]
+  exact h3
+
+end aux_sym_5167.AuxNs108

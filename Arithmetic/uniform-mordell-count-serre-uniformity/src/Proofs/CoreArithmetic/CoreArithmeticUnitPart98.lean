@@ -1,2 +1,0 @@
-module
-public import Proofs.AbelianHeights.CoreArithmeticNs3310BoundsWittSubspaceMvpoly

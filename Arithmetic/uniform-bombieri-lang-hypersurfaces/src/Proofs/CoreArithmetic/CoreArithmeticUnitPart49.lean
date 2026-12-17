@@ -1,3 +1,0 @@
-import Proofs.CoreArithmetic.Grp
-import Proofs.CoreArithmetic.CoreArithmeticUnitPart51
-import Proofs.WittSubspace.ArtinGaloisNs3042WittSubspaceNs766

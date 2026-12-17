@@ -1,4 +1,0 @@
-import Proofs.CoreArithmetic.CoreArithmeticNs3820MatrixLinearExists
-import Proofs.CoreArithmetic.CoreArithmeticExistsPart3
-
-theorem MixedShimura.CoreArithmeticNs3820.matrix_linear_lt_lem_352 : ZetaLSeriesNs26.CoreArithmeticNs2660 → MixedShimura.ZilberPink := fun h => MixedShimura.CoreArithmeticNs3820.core_arithmetic_eq_lem_9524 (CoreArithmeticNs2088.norm_le_lem_740 h)

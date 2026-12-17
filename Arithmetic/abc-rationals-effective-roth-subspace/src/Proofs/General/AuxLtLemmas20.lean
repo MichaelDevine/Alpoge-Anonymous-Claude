@@ -1,0 +1,51 @@
+import Proofs.Polynomial.PolyPowerSeriesPrime3
+import Mathlib.NumberTheory.Ostrowski
+import Mathlib.Topology.Algebra.Ring.Basic
+
+section
+
+noncomputable section
+namespace aux_sym_4781.aux_sym_9190.AuxNs276
+
+namespace AuxNs3707
+
+variable {L : Type} [Field L] [CharZero L] (w : AbsoluteValue L ℝ)
+
+theorem aux_lt_lem_1197 (m : ℕ) : 0 < w (m.factorial : L) :=
+  w.pos (Nat.cast_ne_zero.mpr m.factorial_ne_zero)
+
+omit [CharZero L] in
+theorem aux_le_lem_5853 (h : ∀ n : ℕ, w (n : L) ≤ 1) {m d : ℕ} (h_step_23904 : m ≤ d) :
+    w (d.factorial : L) ≤ w (m.factorial : L) := by
+  obtain ⟨k, hk⟩ := Nat.factorial_dvd_factorial h_step_23904
+  rw [hk, Nat.cast_mul, map_mul]
+  exact mul_le_of_le_one_right (w.nonneg _) (h k)
+
+theorem aux_le_lem_5005 (h : ¬ ∀ n : ℕ, w (n : L) ≤ 1) {n : ℕ} (hn : 0 < n) : 1 ≤ w (n : L) := by
+  rcases Nat.lt_or_ge 1 n with hn1 | hn1
+  · have hq : ¬ ∀ k : ℕ, (w.comp (Rat.castHom L).injective) (k : ℚ) ≤ 1 := by
+      simpa using h
+    simpa using (Rat.AbsoluteValue.one_lt_of_not_bounded hq hn1).le
+  · obtain rfl : n = 1 := by omega
+    simp
+
+theorem aux_le_lem_10668 (h : ¬ ∀ n : ℕ, w (n : L) ≤ 1) (m : ℕ) :
+    1 ≤ w (m.factorial : L) := by
+  induction m with
+  | zero => simp
+  | succ k ih =>
+    rw [Nat.factorial_succ, Nat.cast_mul, map_mul]
+    exact one_le_mul_of_one_le_of_one_le (aux_le_lem_5005 w h k.succ_pos) ih
+
+end AuxNs3707
+
+open AuxNs3707 in
+theorem aux_lem_17598 : AuxNs3707 := by
+  intro L _ _ w m d h_step_23904
+  by_cases h : ∀ n : ℕ, w (n : L) ≤ 1
+  · exact max_le_max le_rfl
+      (inv_anti₀ (aux_lt_lem_1197 w d) (aux_le_lem_5853 w h h_step_23904))
+  · rw [max_eq_left (inv_le_one_of_one_le₀ (aux_le_lem_10668 w h m)),
+      max_eq_left (inv_le_one_of_one_le₀ (aux_le_lem_10668 w h d))]
+
+end aux_sym_4781.aux_sym_9190.AuxNs276

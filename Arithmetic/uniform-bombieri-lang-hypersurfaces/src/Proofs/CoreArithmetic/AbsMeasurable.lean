@@ -1,5 +1,0 @@
-import Proofs.PolynomialRings.CSubmoduleAbs18
-import Proofs.ArtinGalois.CMatrixDetIff
-
-set_option autoImplicit false
-theorem UniformPoints2.CoreArithmeticNs1960.C.absMeasurableDef (matrix_linear_mem_of_mvpoly_poly_lem_134 : UniformBounds.IsFinrankExistsPred134) : UniformPoints2.C.IsPolynomialRingsEqPred1002 := UniformPoints2.CoreArithmeticNs1960.C.matrix_det_val_iff_lem matrix_linear_mem_of_mvpoly_poly_lem_134

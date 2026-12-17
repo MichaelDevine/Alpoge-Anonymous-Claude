@@ -1,0 +1,142 @@
+import Proofs.MvPolynomial.MvpolyMatrixDet121
+import Proofs.General.AuxLeLemmas21
+
+noncomputable section
+
+namespace aux_sym_5167.aux_sym_6953.AuxNs6656.AuxNs2944
+
+open MvPolynomial Matrix aux_sym_5167.aux_sym_6953 aux_sym_5167.aux_sym_6953.AuxNs6656 AuxNs4304 AuxNs2315 AuxNs2092.K aux_sym_5167.V.aux_sym_7037
+open scoped Nat
+
+variable {g M s D : ℕ}
+
+section AuxNs896
+variable {G : ℕ → ℕ} {b : ℕ}
+
+private theorem add_le' (h : aux_sym_8606 G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+    x + y ≤ G^[max i j + 1] b :=
+  h.aux_sym_266 (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+
+private theorem mul_le' (h : aux_sym_8606 G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+    x * y ≤ G^[max i j + 1] b :=
+  h.aux_sym_351 (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+
+private theorem aux_le_lem_7475 (h : aux_sym_8606 G) {i j x y : ℕ} (hx : x ≤ G^[i] b) (hy : y ≤ G^[j] b) :
+    x ^ y ≤ G^[max i j + 1] b :=
+  h.aux_sym_32 (h.up hx (le_max_left i j)) (h.up hy (le_max_right i j))
+
+theorem aux_le_lem_9383 (h : aux_sym_8606 G) (hg : g ≤ b) (hM : M ≤ b) :
+    (M ^ g * M ^ g) ^ g ≤ G^[99] b ∧ auxDef_6457 g ≤ G^[99] b ∧
+      g ! * (M * 12 ^ (4 * (g + 1)! * g)) ^ g ≤ G^[99] b := by
+  have hg0 : g ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hg
+  have aux_sym_7333 : M ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hM
+  have hc : ∀ c ≤ 1000, c ≤ G^[2] b := fun c hc => hc.trans (h.aux_le_lem_4309 b)
+  have hσ := (card_le_lem_252 g).trans (mul_le' h hg0 hg0)
+  have hMg := aux_le_lem_7475 h aux_sym_7333 hg0
+  have hK := mul_le' h (hc 4 (by norm_num)) (h.aux_le_lem_55 (add_le' h hg0 (hc 1 (by norm_num))))
+  have h12 := aux_le_lem_7475 h (hc 12 (by norm_num)) (mul_le' h hK hg0)
+  have ha := aux_le_lem_7475 h (mul_le' h hMg hMg) hg0
+  have hb : auxDef_6457 g ≤ _ := add_le' h (mul_le' h hg0 (add_le' h (add_le' h (hc 1 (by norm_num))
+    (mul_le' h (hc 2 (by norm_num)) hg0)) hσ)) (h.aux_le_lem_55 hg0)
+  have hd := mul_le' h (h.aux_le_lem_55 hg0) (aux_le_lem_7475 h (mul_le' h aux_sym_7333 h12) hg0)
+  exact ⟨h.up ha (by norm_num), h.up hb (by norm_num), h.up hd (by norm_num)⟩
+
+theorem card_le_lem_373 (h : aux_sym_8606 G) (hg : g ≤ b) (hM : M ≤ b) (hs : s ≤ b) (hD : D ≤ b) :
+    ((M ^ g * M ^ g) * (M ^ g * M ^ g)) ^ s * (s * (M ^ g * M ^ g) ^ g * g) ^ D ≤ G^[99] b ∧
+      s * (auxDef_398 g D + Fintype.card (Sym2 (Fin g))) ≤ G^[99] b ∧
+      ((g + 1) ^ D * ((g ! * (M * 12 ^ (4 * (g + 1)! * g)) ^ g) ^ D *
+        (2 ^ D * ((M * D + 1) ^ D * 12 ^ (4 * (g + 1)! * g)) ^ 2))) ^ s ≤ G^[99] b := by
+  have hg0 : g ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hg
+  have aux_sym_7333 : M ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hM
+  have hs0 : s ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hs
+  have hD0 : D ≤ G^[0] b := by rw [Function.iterate_zero_apply]; exact hD
+  have hc : ∀ c ≤ 1000, c ≤ G^[2] b := fun c hc => hc.trans (h.aux_le_lem_4309 b)
+  have hσ := (card_le_lem_252 g).trans (mul_le' h hg0 hg0)
+  have hMg := aux_le_lem_7475 h aux_sym_7333 hg0
+  have h_step_24407 := mul_le' h hMg hMg
+  have hK := mul_le' h (hc 4 (by norm_num)) (h.aux_le_lem_55 (add_le' h hg0 (hc 1 (by norm_num))))
+  have h12 := aux_le_lem_7475 h (hc 12 (by norm_num)) (mul_le' h hK hg0)
+  have h_step_50177 : auxDef_6457 g ≤ G^[7] b := by
+    exact add_le' h (mul_le' h hg0 (add_le' h (add_le' h (hc 1 (by norm_num)) (mul_le' h (hc 2 (by norm_num)) hg0))
+      hσ)) (h.aux_le_lem_55 hg0)
+  have hg1 := add_le' h hg0 (hc 1 (by norm_num))
+  have h_step_16341 := mul_le' h (h.aux_le_lem_55 hg0) (aux_le_lem_7475 h (mul_le' h aux_sym_7333 h12) hg0)
+  have ha := mul_le' h (aux_le_lem_7475 h (mul_le' h h_step_24407 h_step_24407) hs0) (aux_le_lem_7475 h (mul_le' h (mul_le' h hs0
+    (aux_le_lem_7475 h h_step_24407 hg0)) hg0) hD0)
+  have hf : auxDef_398 g D ≤ _ := add_le' h (add_le' h (add_le' h (mul_le' h hD0 (add_le' h h_step_50177 hσ))
+      (add_le' h (add_le' h (mul_le' h (hc 2 (by norm_num)) (add_le' h hD0 (mul_le' h (hc 2 (by norm_num)) hg0))) hσ)
+        (h.aux_sym_1341 hD0))) hσ) (aux_le_lem_7475 h hg1 hD0)
+  have hb := mul_le' h hs0 (add_le' h hf hσ)
+  have hd := aux_le_lem_7475 h (mul_le' h (aux_le_lem_7475 h hg1 hD0) (mul_le' h (aux_le_lem_7475 h h_step_16341 hD0)
+      (mul_le' h (h.aux_sym_1341 hD0) (aux_le_lem_7475 h (mul_le' h (aux_le_lem_7475 h (add_le' h (mul_le' h aux_sym_7333 hD0)
+        (hc 1 (by norm_num))) hD0) h12) (hc 2 (by norm_num)))))) hs0
+  exact ⟨h.up ha (by norm_num), h.up hb (by norm_num), h.up hd (by norm_num)⟩
+
+end AuxNs896
+
+theorem card_le_lem_312 : Fintype.card (Fin g → auxDef_3815 g M) ≤ (M ^ g * M ^ g) ^ g := by
+  rw [Fintype.card_fun, Fintype.card_fin]
+  exact Nat.pow_le_pow_left ((Fintype.card_subtype_le _).trans_eq (by simp [Fintype.card_prod, Fintype.card_fun])) g
+
+theorem card_le_lem_43 : Fintype.card ((Fin s → aux_sym_10374 g M × aux_sym_10374 g M) ×
+    (Fin D → Fin s × (Fin g → auxDef_3815 g M) × Fin g)) ≤
+    ((M ^ g * M ^ g) * (M ^ g * M ^ g)) ^ s * (s * (M ^ g * M ^ g) ^ g * g) ^ D := by
+  have hE : Nat.card (auxDef_3815 g M) ≤ M ^ g * M ^ g := by
+    rw [Nat.card_eq_fintype_card]
+    exact (Fintype.card_subtype_le _).trans_eq (by simp [Fintype.card_prod, Fintype.card_fun])
+  rw [← Nat.card_eq_fintype_card]
+  simp only [Nat.card_prod, Nat.card_fun, Nat.card_fin]
+  rw [show s * (M ^ g * M ^ g) ^ g * g = s * ((M ^ g * M ^ g) ^ g * g) by ring]
+  gcongr
+
+theorem det_complex_eq_of_matrix_lem (τ : Matrix (Fin g) (Fin g) ℂ) (E : Fin g → auxDef_3815 g M) :
+    (M : ℂ) ^ g * matrixComplexDef_119 M τ E = (of fun i k => (M : ℂ) * matrixComplexDef τ (E i) k).det := by
+  have e : (of fun i k => (M : ℂ) * matrixComplexDef τ (E i) k) = (M : ℂ) • of fun i k => matrixComplexDef τ (E i) k := by
+    ext i k
+    rfl
+  rw [e, det_smul, Fintype.card_fin]
+  rfl
+
+theorem aux_lem_10178 {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
+    aux_decl_627 M (matrixComplexDef_119 (g := g) M) (M ^ g) (G' (g + M)) := by
+  obtain ⟨h1, h2, h3⟩ := aux_le_lem_9383 hG.1 (b := g + M) (Nat.le_add_right g M) (Nat.le_add_left M g)
+  refine ⟨pow_pos hM g, ?_, fun E => ?_, fun Ω _ h_step_54887 E => ?_⟩
+  · exact (Fintype.card_congr' rfl).trans_le (card_le_lem_312.trans (h1.trans (hG.2 _)))
+  · have h := AuxNs5558.det (H := {ξ | aux_sym_4990 (aux_decl_145 M ξ)}) (A := 1 + 2 * g)
+      (F := fun ξ => of fun i k => (M : ℂ) * matrixComplexDef (aux_decl_145 M ξ) (E i) k) fun i k => complex_lem_386 (E i) k
+    rw [Fintype.card_fin] at h
+    refine (h.mono (h2.trans (hG.2 _))).congr fun ξ _ => ?_
+    rw [Nat.cast_pow, det_complex_eq_of_matrix_lem]
+  · rw [Nat.cast_pow, det_complex_eq_of_matrix_lem]
+    refine (det_norm_le_lem _ fun i k => complex_norm_le_lem_87 (K := 4 * (g + 1)!) (by positivity) h_step_54887 _ _).trans ?_
+    exact_mod_cast h3.trans (hG.2 _)
+
+theorem aux_lem_2466 (hH : AuxNs6372) {G G' : ℕ → ℕ} (hG : Lift G G') (hM : 0 < M) :
+    aux_decl_627 M (fun τ => matrixComplexProdDef (g := g) (M := M) (s := s) (D := D) τ) (M ^ (g * D))
+      (G' (g + M + s + D)) := by
+  obtain ⟨h1, h2, h3⟩ := card_le_lem_373 hG.1 (g := g) (M := M) (s := s) (D := D) (b := g + M + s + D) (by omega) (by omega) (by omega) (by omega)
+  refine ⟨pow_pos hM _, ?_, fun q => ?_, fun Ω h_step_40108 h_step_54887 q => ?_⟩
+  · exact (Fintype.card_congr' rfl).trans_le (card_le_lem_43.trans (h1.trans (hG.2 _)))
+  · have h := AuxNs5558.aux_decl_100 (H := {ξ | aux_sym_4990 (aux_decl_145 M ξ)}) (s := Finset.univ) fun j _ => aux_lem_8655 q j
+    rw [Finset.card_univ, Fintype.card_fin] at h
+    refine (h.mono (h2.trans (hG.2 _))).congr fun ξ hξ => ?_
+    rw [Nat.cast_pow, complex_prod_eq_of_matrix_lem hH hξ]
+  · rw [Nat.cast_pow, complex_prod_eq_of_matrix_lem hH h_step_40108, norm_prod]
+    calc ∏ j, ‖matrixComplexFinsetDef_4 q j Ω‖ ≤ ∏ _j : Fin s, ((g : ℝ) + 1) ^ D * ((g ! * ((M : ℝ) * 12 ^ (4 * (g + 1)! * g)) ^ g) ^ D *
+          (2 ^ D * (((M : ℝ) * D + 1) ^ D * 12 ^ (4 * (g + 1)! * g)) ^ 2)) := by
+          gcongr with j
+          exact norm_le_lem_237 hM (by positivity) (by exact_mod_cast h_step_54887) q j
+      _ ≤ _ := by
+          rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+          exact_mod_cast h3.trans (hG.2 _)
+
+end aux_sym_5167.aux_sym_6953.AuxNs6656.AuxNs2944
+
+namespace aux_sym_5167.aux_sym_6953.AuxNs6656
+
+open aux_sym_5167.aux_sym_6953.AuxNs6656.AuxNs2944
+
+theorem aux_lem_16814 : AuxNs2944 := fun hH _ _ hG _ _ hM =>
+  ⟨aux_lem_10178 hG hM, fun _ _ => aux_lem_2466 hH hG hM⟩
+
+end aux_sym_5167.aux_sym_6953.AuxNs6656

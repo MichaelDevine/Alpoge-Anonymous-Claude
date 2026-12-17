@@ -1,2 +1,0 @@
-import Proofs.CoreArithmetic.Closed2CoreArithmeticEq
-import Proofs.CoreArithmetic.VojtaEffectiveCoreArithmetic2072

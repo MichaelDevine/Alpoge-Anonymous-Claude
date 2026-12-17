@@ -1,21 +1,21 @@
 import Statements.ErdosSzemeredi
-import Proofs.CoreArithmetic.ExplicitConstantsFormMatrixLinearLe
+import Proofs.General.AuxLemmas969
 
 set_option smartUnfolding false in
-theorem CoreArithmeticNs2446.definitions_rfl_bridge :
-    @ErdosSzemeredi.Corollaries.SumProduct.sums = @_root_.Corollaries.SumProduct.sums ∧
-    @ErdosSzemeredi.Corollaries.SumProduct.prods = @_root_.Corollaries.SumProduct.prods_2 ∧
-    @ErdosSzemeredi.AbcStatement.tower = @_root_.AbcStatement.tower ∧
-    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.SumProductWith = @_root_.Corollaries.SumProduct.ExplicitConstantsForm.SumProductWith ∧
-    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ThreeSets = @_root_.Corollaries.SumProduct.ExplicitConstantsForm.ThreeSets ∧
-    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyFoldWith = @_root_.Corollaries.SumProduct.ExplicitConstantsForm.ManyFoldWith ∧
-    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms = @_root_.Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms :=
+theorem AuxNs4189.aux_eq_lem_11606 :
+    @ErdosSzemeredi.Corollaries.SumProduct.sums = @_root_.AuxNs3019.AuxNs6261.aux_sym_10018 ∧
+    @ErdosSzemeredi.Corollaries.SumProduct.prods = @_root_.AuxNs3019.AuxNs6261.aux_decl_144 ∧
+    @ErdosSzemeredi.AbcStatement.tower = @_root_.aux_sym_4157.aux_sym_8097 ∧
+    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.SumProductWith = @_root_.AuxNs3019.AuxNs6261.AuxNs2861.SumProductWithInternal ∧
+    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ThreeSets = @_root_.AuxNs3019.AuxNs6261.AuxNs2861.ThreeSetsInternal ∧
+    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyFoldWith = @_root_.AuxNs3019.AuxNs6261.AuxNs2861.ManyFoldWithInternal ∧
+    @ErdosSzemeredi.Corollaries.SumProduct.ExplicitConstantsForm.ManyTerms = @_root_.AuxNs3019.AuxNs6261.AuxNs2861.ManyTermsInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 set_option smartUnfolding false in
-theorem CoreArithmeticNs2446.statement_type_bridge : ErdosSzemeredi.Statement = 
-    ((type_of% @Corollaries.SumProduct.ExplicitConstantsForm.core_arithmetic_eq_lem_2908) ∧ (type_of% @Corollaries.SumProduct.ExplicitConstantsForm.core_arithmetic_eq_lem_4604)) :=
+theorem AuxNs4189.aux_sym_1626 : ErdosSzemeredi.Statement = 
+    ((type_of% @AuxNs3019.AuxNs6261.AuxNs2861.sumProduct_threeSets) ∧ (type_of% @AuxNs3019.AuxNs6261.AuxNs2861.sumProduct_manyTerms)) :=
   rfl
 
-theorem CoreArithmeticNs2446.conjecture_proved_entry : ErdosSzemeredi.Statement :=
-  CoreArithmeticNs2446.statement_type_bridge.mpr ⟨Corollaries.SumProduct.ExplicitConstantsForm.core_arithmetic_eq_lem_2908, Corollaries.SumProduct.ExplicitConstantsForm.core_arithmetic_eq_lem_4604⟩
+theorem AuxNs4189.aux_sym_8590 : ErdosSzemeredi.Statement :=
+  AuxNs4189.aux_sym_1626.mpr ⟨AuxNs3019.AuxNs6261.AuxNs2861.sumProduct_threeSets, AuxNs3019.AuxNs6261.AuxNs2861.sumProduct_manyTerms⟩

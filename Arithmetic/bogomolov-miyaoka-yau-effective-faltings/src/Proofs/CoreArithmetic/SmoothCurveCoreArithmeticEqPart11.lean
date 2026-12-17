@@ -1,9 +1,0 @@
-import Proofs.CoreArithmetic.SmoothCurveMatrix584
-import Proofs.AbelianHeights.SmoothCurveAbelianHeightsExists
-import Proofs.CoreArithmetic.SmoothCurveCoreArithmeticEqPart6
-
-namespace Arithmetic2.SmoothCurve
-
-theorem core_arithmetic_eq_lem_25230 : DivisorForms := abelian_heights_eq_lem_2214 core_arithmetic_eq_lem_4318 core_arithmetic_eq_lem_22954 matrixDef_584
-
-end Arithmetic2.SmoothCurve

@@ -1,7 +1,0 @@
-import Proofs.ArtinGalois.MatrixLinearNs1282MatrixEq2654
-import Proofs.ArtinGalois.ArtinGaloisNs2498ArtinGaloisMem
-
-set_option autoImplicit false
-namespace PureShimura.CoreArithmeticNs2568.MatrixLinearNs1282
-theorem core_arithmetic_eq_lem_7648 : PolynomialRingsNs606.IsMatrixLinearEqPred1076 := artin_galois_eq_lem_5348 fun _ _ _ => ArtinGaloisNs2498.artin_galois_mem_lem_222
-end PureShimura.CoreArithmeticNs2568.MatrixLinearNs1282

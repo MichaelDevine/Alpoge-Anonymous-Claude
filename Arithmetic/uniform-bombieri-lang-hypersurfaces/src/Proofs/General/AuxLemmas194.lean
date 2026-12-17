@@ -1,0 +1,12 @@
+import Mathlib
+import Proofs.Weierstrass.WeierstrassIntermediateFieldNumberFieldLe3
+import Proofs.Weierstrass.WeierstrassPolyAlgHom4
+
+set_option autoImplicit false
+set_option maxSynthPendingDepth 3
+
+namespace aux_sym_8266.aux_sym_6392
+
+theorem aux_lem_20269 : aux_sym_8266.aux_sym_6392.WeierstrassIntermediateFieldNs7.numberFieldPolyFinrankDef_25 := aux_lem_1517 aux_lem_25525
+
+end aux_sym_8266.aux_sym_6392

@@ -1,17 +1,17 @@
 import Statements.EffectiveRidout
-import Proofs.CoreArithmetic.RothRidoutExplicit
+import Proofs.Polynomial.PolyLogFinset
 
-theorem CoreArithmeticNs3628.definitions_rfl_bridge :
-    @EffectiveRidout.Arithmetic.Roth.coefficientNorm = @_root_.Arithmetic2.Roth.coefficientNorm ∧
-    @EffectiveRidout.Arithmetic.Roth.logSum = @_root_.Arithmetic2.Roth.logSum ∧
-    @EffectiveRidout.Arithmetic.Roth.RidoutBound = @_root_.Arithmetic2.Roth.RidoutBound ∧
-    @EffectiveRidout.Arithmetic.Roth.RidoutWith = @_root_.Arithmetic2.Roth.RidoutWith ∧
-    @EffectiveRidout.Arithmetic.Roth.ridoutExplicit = @_root_.Arithmetic2.Roth.ridoutExplicit :=
+theorem AuxNs6224.aux_eq_lem_11606 :
+    @EffectiveRidout.Arithmetic.Roth.coefficientNorm = @_root_.aux_sym_5167.AuxNs191.AuxNs382 ∧
+    @EffectiveRidout.Arithmetic.Roth.logSum = @_root_.aux_sym_5167.AuxNs191.aux_decl_1018 ∧
+    @EffectiveRidout.Arithmetic.Roth.RidoutBound = @_root_.aux_sym_5167.AuxNs191.RidoutBoundInternal ∧
+    @EffectiveRidout.Arithmetic.Roth.RidoutWith = @_root_.aux_sym_5167.AuxNs191.RidoutWithInternal ∧
+    @EffectiveRidout.Arithmetic.Roth.ridoutExplicit = @_root_.aux_sym_5167.AuxNs191.ridoutExplicitInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
 
-theorem CoreArithmeticNs3628.statement_type_bridge :
-    EffectiveRidout.Statement = (type_of% @Arithmetic2.Roth.core_arithmetic_eq_lem_2372) :=
+theorem AuxNs6224.aux_sym_1626 :
+    EffectiveRidout.Statement = (type_of% @aux_sym_5167.AuxNs191.effectiveRidout) :=
   rfl
 
-theorem CoreArithmeticNs3628.conjecture_proved_entry : EffectiveRidout.Statement :=
-  @Arithmetic2.Roth.core_arithmetic_eq_lem_2372
+theorem AuxNs6224.aux_sym_8590 : EffectiveRidout.Statement :=
+  @aux_sym_5167.AuxNs191.effectiveRidout

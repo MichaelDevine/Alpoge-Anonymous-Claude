@@ -1,0 +1,28 @@
+import Proofs.IntermediateField.IntermediateFieldMatrixFinrank2
+import Proofs.General.AuxLemmas909
+import Proofs.IntermediateField.IntermediateFieldMatrixDetNeZero
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmodule11
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmoduleEq4
+import Proofs.IntermediateField.IntermediateFieldValuationMatrixMem3
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmodule10
+import Proofs.IntermediateField.IntermediateFieldMatrixAlgHomEq3
+import Proofs.IntermediateField.IntermediateFieldValuationMatrixEq12
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmoduleEq
+import Proofs.IntermediateField.IntermediateFieldValuationDerivation47
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmodule3
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmodule5
+import Proofs.IntermediateField.IntermediateFieldValuationMatrixMem4
+import Proofs.IntermediateField.IntermediateFieldMatrixSubmodule14
+import Proofs.IntermediateField.IntermediateFieldMatrixAlgHomEq4
+import Proofs.IntermediateField.IntermediateFieldMatrixAlgHom4
+
+namespace aux_sym_5167.AuxNs6225.AuxNs18.aux_sym_4585
+
+theorem aux_lem_23374 : AuxStruct3 → linearMapDef_73 → submoduleFinsetDef_5 → finsetSumDef_145 → derivationLinearMapAlgHomDef :=
+  aux_lem_324 aux_sym_5790 aux_sym_9781 aux_sym_6380 aux_sym_1822 aux_sym_3277 aux_sym_2655 aux_sym_8587 aux_sym_1174 aux_sym_2196 aux_sym_3162 aux_sym_6689 aux_sym_4835
+    aux_sym_2355 aux_sym_9708 aux_sym_5964 aux_sym_1336 aux_sym_8487 aux_sym_2983 aux_sym_10860 aux_sym_3222 aux_sym_9109 aux_sym_6344 aux_sym_8867 aux_sym_3126 aux_sym_9306 aux_sym_10187
+
+theorem done : AuxStruct41 → AuxStruct222 → AuxNs3358.intermediateFieldLinIndepAlgHomDef → linearMapDef_73 → submoduleFinsetDef_5 → finsetSumDef_145 → derivationLinearMapAlgHomDef :=
+  fun k aux_sym_3262 aux_sym_8367 => aux_lem_23374 (aux_sym_6542 k aux_sym_3262 aux_sym_8367)
+
+end aux_sym_5167.AuxNs6225.AuxNs18.aux_sym_4585

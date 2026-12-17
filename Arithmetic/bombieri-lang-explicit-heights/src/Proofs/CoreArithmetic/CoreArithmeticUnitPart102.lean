@@ -1,1 +1,0 @@
-import Proofs.CoreArithmetic.SearchHeightsSchemesCurves520

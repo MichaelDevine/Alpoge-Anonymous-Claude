@@ -1,0 +1,22 @@
+import Proofs.NumberField.NumberFieldPlaceFinrankLe34
+import Proofs.NumberField.NumberFieldPlaceMvpolyLe22
+import Proofs.NumberField.NumberFieldPlacePoly11
+import Proofs.NumberField.NumberFieldMvpolyNorm
+import Proofs.MvPolynomial.MvpolySubmodulePrimeMem4
+import Proofs.WittVector.WittMvpolySubmoduleMem10
+import Proofs.General.AuxLemmas127
+import Proofs.General.AuxLemmas340
+import Proofs.WittVector.WittNumberFieldMvpolyLe3
+import Proofs.General.AuxLemmas210
+import Proofs.MvPolynomial.MvpolyPolyFinsetEq2
+import Proofs.WittVector.WittMvpolySubmodule24
+import Proofs.WittVector.WittNumberFieldMvpoly3
+import Proofs.Prime.PrimeMod4
+
+namespace aux_sym_5167.V.aux_sym_309
+
+theorem aux_lem_28764 : auxDef_13418 :=
+  aux_lem_6599 aux_lem_22519 aux_lem_10585 aux_lem_22415 aux_lem_23513 aux_lem_29169 aux_lem_5849 aux_lem_6829 aux_lem_16393
+    aux_decl_733 aux_lem_20327 aux_lem_4762 aux_lem_21822 aux_lem_23091 aux_lem_21969 aux_lem_30290 aux_lem_9081
+
+end aux_sym_5167.V.aux_sym_309

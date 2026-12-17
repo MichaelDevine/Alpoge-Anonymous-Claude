@@ -1,3 +1,0 @@
-import Proofs.WittSubspace.WittSubspaceNs86MvpolyPolyLe
-import Proofs.PolynomialRings.PolynomialRingsNs70MvpolyPolyFinrank
-import Proofs.WittSubspace.WittSubspaceNs86CoversWittTeichmullerDeriv

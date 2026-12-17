@@ -1,0 +1,216 @@
+module
+public import Proofs.Polynomial.PolyPrimeComputable4
+
+@[expose] public section
+
+noncomputable section
+
+namespace AuxNs3019.AuxNs5030
+
+open Polynomial Finset aux_sym_4157
+
+private theorem aux_lt_lem_226 (n : ℕ) : 0 < aux_sym_9553 n :=
+  prod_pos fun _ hp => (Nat.prime_of_mem_primeFactors hp).pos
+
+private theorem of_prime_lem_55 {n p : ℕ} (hn : n ≠ 0) (hp : p.Prime) (h : p ^ 2 ∣ n) :
+    p * aux_sym_9553 n ∣ n := by
+  have hmem : p ∈ n.primeFactors :=
+    Nat.mem_primeFactors.2 ⟨hp, (dvd_pow_self p two_ne_zero).trans h, hn⟩
+  unfold aux_sym_9553
+  rw [← mul_prod_erase _ _ hmem, ← mul_assoc, ← pow_two]
+  apply Nat.Coprime.mul_dvd_of_dvd_of_dvd
+  · apply Nat.Coprime.pow_left
+    apply Nat.Coprime.prod_right
+    intro q hq
+    have hq' := mem_erase.1 hq
+    exact (Nat.coprime_primes hp (Nat.prime_of_mem_primeFactors hq'.2)).2 (Ne.symm hq'.1)
+  · exact h
+  · exact (prod_dvd_prod_of_subset _ _ _ (erase_subset _ _)).trans (Nat.prod_primeFactors_dvd n)
+
+private theorem aux_le_lem_9680 {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    aux_sym_9553 (a * b) ≤ aux_sym_9553 a * aux_sym_9553 b := by
+  have hpos := Nat.mul_pos (aux_lt_lem_226 a) (aux_lt_lem_226 b)
+  unfold aux_sym_9553 at hpos ⊢
+  rw [Nat.primeFactors_mul ha hb]
+  apply Nat.le_of_dvd hpos
+  rw [← prod_union_inter]
+  exact dvd_mul_right _ _
+
+private theorem aux_lem_10045 (N : ℕ → ℕ) (J : ℕ) (h : ∀ i < J, N i ≠ 0) :
+    aux_sym_9553 (∏ i ∈ range J, N i) ≤ ∏ i ∈ range J, aux_sym_9553 (N i) := by
+  induction J with
+  | zero => simp [aux_sym_9553]
+  | succ J ih =>
+    rw [prod_range_succ, prod_range_succ]
+    have h1 : ∏ i ∈ range J, N i ≠ 0 :=
+      prod_ne_zero_iff.2 fun i hi => h i (by rw [mem_range] at hi; omega)
+    calc _ ≤ aux_sym_9553 (∏ i ∈ range J, N i) * aux_sym_9553 (N J) := aux_le_lem_9680 h1 (h J (by omega))
+      _ ≤ _ := Nat.mul_le_mul_right _ (ih fun i hi => h i (by omega))
+
+open scoped Classical in
+private theorem prime_prod_le_lem_4 (N : ℕ → ℕ) (J : ℕ) (hN : ∀ i < J, N i ≠ 0) (P : ℝ)
+    (hP : 1 ≤ P) :
+    P ^ #{i ∈ range J | ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i} *
+        (aux_sym_9553 (∏ i ∈ range J, N i) : ℝ) ≤ ∏ i ∈ range J, (N i : ℝ) := by
+  set B := {i ∈ range J | ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i}
+  have aux_sym_1386 : ∀ i ∈ range J, 1 ≤ (N i : ℝ) / aux_sym_9553 (N i) := by
+    intro i hi
+    have hpos := aux_lt_lem_226 (N i)
+    rw [le_div_iff₀ (by exact_mod_cast hpos), one_mul]
+    exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero (hN i (mem_range.1 hi)))
+      (Nat.prod_primeFactors_dvd _)
+  have h_step_40234 : ∀ i ∈ B, P ≤ (N i : ℝ) / aux_sym_9553 (N i) := by
+    intro i hi
+    obtain ⟨hi, p, hp, hPp, hdvd⟩ := mem_filter.1 hi
+    have h_step_25440 := hN i (mem_range.1 hi)
+    have hpos := aux_lt_lem_226 (N i)
+    rw [le_div_iff₀ (by exact_mod_cast hpos)]
+    have hle : p * aux_sym_9553 (N i) ≤ N i :=
+      Nat.le_of_dvd (Nat.pos_of_ne_zero h_step_25440) (of_prime_lem_55 h_step_25440 hp hdvd)
+    calc P * aux_sym_9553 (N i) ≤ p * aux_sym_9553 (N i) :=
+          mul_le_mul_of_nonneg_right hPp.le (Nat.cast_nonneg _)
+      _ ≤ N i := by exact_mod_cast hle
+  have hsplit := prod_filter_mul_prod_filter_not (range J)
+    (fun i => ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i) (fun i => (N i : ℝ) / aux_sym_9553 (N i))
+  have h_step_12352 : 1 ≤ ∏ i ∈ range J with ¬ ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i,
+      (N i : ℝ) / aux_sym_9553 (N i) :=
+    one_le_prod₀ fun i hi => aux_sym_1386 i (mem_filter.1 hi).1
+  have h1 : P ^ #B ≤ ∏ i ∈ range J, (N i : ℝ) / aux_sym_9553 (N i) := by
+    rw [← hsplit]
+    calc P ^ #B = ∏ i ∈ B, P := (prod_const P).symm
+      _ ≤ ∏ i ∈ B, (N i : ℝ) / aux_sym_9553 (N i) := prod_le_prod₀ (fun _ _ => by linarith) h_step_40234
+      _ ≤ _ := le_mul_of_one_le_right
+          (prod_nonneg fun i hi => le_trans zero_le_one (aux_sym_1386 i (mem_filter.1 hi).1)) h_step_12352
+  have hR : (0 : ℝ) < ∏ i ∈ range J, (aux_sym_9553 (N i) : ℝ) :=
+    prod_pos fun i _ => by exact_mod_cast aux_lt_lem_226 _
+  have h2 : (∏ i ∈ range J, (N i : ℝ) / aux_sym_9553 (N i)) * (aux_sym_9553 (∏ i ∈ range J, N i) : ℝ) ≤
+      ∏ i ∈ range J, (N i : ℝ) := by
+    rw [prod_div_distrib, div_mul_eq_mul_div, div_le_iff₀ hR]
+    apply mul_le_mul_of_nonneg_left _ (prod_nonneg fun i _ => Nat.cast_nonneg _)
+    exact_mod_cast aux_lem_10045 N J hN
+  exact (mul_le_mul_of_nonneg_right h1 (Nat.cast_nonneg _)).trans h2
+
+private theorem eval_le_lem_15 (g : ℤ[X]) (x : ℤ) :
+    |((g.eval x : ℤ) : ℝ)| ≤
+      (∑ i ∈ range (g.natDegree + 1), |(g.coeff i : ℝ)|) * (|(x : ℝ)| + 1) ^ g.natDegree := by
+  rw [eval_eq_sum_range, sum_mul]
+  push_cast
+  refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun i hi => ?_)
+  rw [abs_mul, abs_pow]
+  apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
+  have h0 := abs_nonneg (x : ℝ)
+  calc |(x : ℝ)| ^ i ≤ (|(x : ℝ)| + 1) ^ i := pow_le_pow_left₀ h0 (by linarith) i
+    _ ≤ (|(x : ℝ)| + 1) ^ g.natDegree :=
+      pow_le_pow_right₀ (by linarith) (by rw [mem_range] at hi; omega)
+
+private theorem coeff_le_of_poly_sum_lem (g : ℤ[X]) (S : ℕ)
+    (hS : ∑ i ∈ range (g.natDegree + 1), |(g.coeff i : ℝ)| ≤ S) (i : ℕ) :
+    |g.coeff i| ≤ (S : ℤ) := by
+  by_cases hi : i ≤ g.natDegree
+  · have h1 : |(g.coeff i : ℝ)| ≤ ∑ i ∈ range (g.natDegree + 1), |(g.coeff i : ℝ)| :=
+      single_le_sum (f := fun i => |(g.coeff i : ℝ)|) (fun _ _ => abs_nonneg _)
+        (mem_range.2 (Nat.lt_succ_of_le hi))
+    have h2 : ((|g.coeff i| : ℤ) : ℝ) ≤ ((S : ℤ) : ℝ) := by
+      push_cast; exact h1.trans hS
+    exact_mod_cast h2
+  · rw [coeff_eq_zero_of_natDegree_lt (by omega), abs_zero]
+    exact Int.natCast_nonneg S
+
+theorem aux_lem_20836 : auxDef_7268 := by
+  intro hbounds h_step_50745 K h_step_3470 f hf H hH J m P hP hnz
+  classical
+  have aux_sym_706 : f ≠ 0 := by
+    rintro rfl
+    exact hf.ne_zero (Polynomial.map_zero _)
+  set l := auxDef_5464 H with h_step_6068
+  set g : ℤ[X] := polyProdDef_5 f J l with h_step_39327
+  have hg : (g.map (Int.castRingHom ℚ)).Separable := h_step_50745 f H J hf hH
+  obtain ⟨aux_sym_8921, hsum⟩ := hbounds f H J l aux_sym_706 hH
+  set aux_sym_4990 : ℕ := auxDef_1113 f.natDegree H J l with h_step_11162
+  set D := g.natDegree with h_step_29743
+  set S := ∑ i ∈ range (D + 1), |(g.coeff i : ℝ)| with h_step_25761
+  have h_step_49971 : S ≤ aux_sym_4990 := by
+    have e : g.natDegree = J * f.natDegree := aux_sym_8921
+    change ∑ i ∈ range (g.natDegree + 1), |(g.coeff i : ℝ)| ≤ aux_sym_4990
+    rw [e]
+    exact hsum
+  have hcoeff : ∀ i, |g.coeff i| ≤ (aux_sym_4990 : ℤ) := coeff_le_of_poly_sum_lem g aux_sym_4990 h_step_49971
+  set c : ℕ := K (J * f.natDegree) aux_sym_4990 0 with h_step_12036
+  have hconst :
+      (auxDef_7391 K f.natDegree H J : ℝ) = aux_sym_4990 * 2 ^ (J * f.natDegree) * c + aux_sym_4990 := by
+    simp only [auxDef_7391, h_step_12036, h_step_11162, h_step_6068]; push_cast; ring
+  rw [hconst, ← aux_sym_8921]
+  set N : ℕ → ℕ := fun i => (f.eval (m + ((i * l : ℕ) : ℤ))).natAbs with h_step_11421
+  have hN : ∀ i < J, N i ≠ 0 := fun i hi => Int.natAbs_ne_zero.2 (hnz i hi)
+  have hgm : g.eval m = ∏ i ∈ range J, f.eval (m + ((i * l : ℕ) : ℤ)) := by
+    simp [g, polyProdDef_5, eval_prod, eval_comp]
+  have h_step_26496 : (g.eval m).natAbs = ∏ i ∈ range J, N i := by
+    rw [hgm]; exact map_prod Int.natAbsHom _ _
+  have h_step_39012 : |((g.eval m : ℤ) : ℝ)| = ∏ i ∈ range J, (N i : ℝ) := by
+    rw [← Int.cast_abs, ← Nat.cast_natAbs, h_step_26496]; push_cast; rfl
+  have h_step_40890 : {i ∈ range J | ∃ p : ℕ, p.Prime ∧ P < p ∧
+      (p : ℤ) ^ 2 ∣ f.eval (m + (i * l : ℕ))} =
+      {i ∈ range J | ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i} := by
+    apply filter_congr
+    intro i _
+    simp only [N, ← Int.natCast_dvd, Nat.cast_pow]
+  have h_step_2030 := prime_prod_le_lem_4 N J hN P hP
+  rw [← h_step_39012, ← h_step_26496] at h_step_2030
+  rw [h_step_40890]
+  set j := #{i ∈ range J | ∃ p : ℕ, p.Prime ∧ P < p ∧ p ^ 2 ∣ N i}
+  set R := (aux_sym_9553 (g.eval m).natAbs : ℝ) with h_step_42806
+  have hR1 : 1 ≤ R := Nat.one_le_cast.2 (aux_lt_lem_226 _)
+  have h_step_48230 : 0 ≤ P ^ j := pow_nonneg (by linarith) _
+  have aux_sym_10764 : |((g.eval m : ℤ) : ℝ)| ≤ S * (|(m : ℝ)| + 1) ^ D := eval_le_lem_15 g m
+  have hS0 : (0 : ℝ) ≤ aux_sym_4990 := Nat.cast_nonneg _
+  have hc0 : (0 : ℝ) ≤ c := Nat.cast_nonneg _
+  by_cases hm : m = 0
+  · subst hm
+    have h0 : P ^ j ≤ aux_sym_4990 :=
+      calc P ^ j ≤ P ^ j * R := le_mul_of_one_le_right h_step_48230 hR1
+        _ ≤ |((g.eval 0 : ℤ) : ℝ)| := h_step_2030
+        _ ≤ S * (|((0 : ℤ) : ℝ)| + 1) ^ D := aux_sym_10764
+        _ = S := by simp
+        _ ≤ aux_sym_4990 := h_step_49971
+    have h1 : (0 : ℝ) ≤ aux_sym_4990 * 2 ^ D * c := by positivity
+    simp only [Int.cast_zero, abs_zero, zero_add, one_pow, mul_one]
+    linarith
+  · set t := |(m : ℝ)| with h_step_26333
+    have ht : 1 ≤ t := by
+      rw [h_step_26333, ← Int.cast_abs]; exact_mod_cast Int.one_le_abs hm
+    have hgne : g.eval m ≠ 0 := by
+      rw [hgm]; exact prod_ne_zero_iff.2 fun i hi => hnz i (mem_range.1 hi)
+    have hc' : t ^ ((D : ℝ) - 1 - 1 / ((0 : ℕ) + 1 : ℝ)) ≤ (c : ℝ) * R := by
+      have := h_step_3470 g hg aux_sym_4990 0 hcoeff m hm hgne
+      have e : g.natDegree = J * f.natDegree := aux_sym_8921
+      rw [e] at this
+      rw [aux_sym_8921]
+      exact this
+    set u := t ^ ((D : ℝ) - 1 - 1) with h_step_24134
+    have hu' : t ^ ((D : ℝ) - 1 - 1 / ((0 : ℕ) + 1 : ℝ)) = u := by
+      rw [h_step_24134]; norm_num
+    rw [hu'] at hc'
+    have hu : 0 < u := Real.rpow_pos_of_pos (by linarith) _
+    have h_step_13995 : t ^ D = u * t ^ 2 := by
+      rw [h_step_24134, ← Real.rpow_natCast, ← Real.rpow_natCast t 2, ← Real.rpow_add (by linarith)]
+      congr 1; ring
+    have h2t : (t + 1) ^ D ≤ 2 ^ D * t ^ D := by
+      rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) (by linarith) D
+    have hA : 0 ≤ (aux_sym_4990 : ℝ) * 2 ^ D * t ^ 2 := by positivity
+    have main : P ^ j * R ≤ aux_sym_4990 * 2 ^ D * c * t ^ 2 * R :=
+      calc P ^ j * R ≤ |((g.eval m : ℤ) : ℝ)| := h_step_2030
+        _ ≤ S * (t + 1) ^ D := aux_sym_10764
+        _ ≤ aux_sym_4990 * (t + 1) ^ D := mul_le_mul_of_nonneg_right h_step_49971 (by positivity)
+        _ ≤ aux_sym_4990 * (2 ^ D * t ^ D) := mul_le_mul_of_nonneg_left h2t hS0
+        _ = aux_sym_4990 * 2 ^ D * t ^ 2 * u := by rw [h_step_13995]; ring
+        _ ≤ aux_sym_4990 * 2 ^ D * t ^ 2 * (c * R) := mul_le_mul_of_nonneg_left hc' hA
+        _ = aux_sym_4990 * 2 ^ D * c * t ^ 2 * R := by ring
+    have aux_sym_1678 : P ^ j ≤ aux_sym_4990 * 2 ^ D * c * t ^ 2 :=
+      le_of_mul_le_mul_right main (by linarith)
+    have aux_sym_4050 : t ^ 2 ≤ (t + 1) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
+    have hB : (0 : ℝ) ≤ aux_sym_4990 * 2 ^ D * c := by positivity
+    calc P ^ j ≤ aux_sym_4990 * 2 ^ D * c * t ^ 2 := aux_sym_1678
+      _ ≤ aux_sym_4990 * 2 ^ D * c * (t + 1) ^ 2 := mul_le_mul_of_nonneg_left aux_sym_4050 hB
+      _ ≤ (aux_sym_4990 * 2 ^ D * c + aux_sym_4990) * (t + 1) ^ 2 := by nlinarith
+
+end AuxNs3019.AuxNs5030

@@ -1,0 +1,27 @@
+import Proofs.NumberField.NumberFieldFinrank2
+import Proofs.NumberField.NumberFieldFinrankRingHomLe
+import Proofs.Measure.MeasureNumberFieldPlace5
+import Proofs.NumberField.NumberFieldPlaceFinrankLe33
+import Proofs.NumberField.NumberFieldValuationFinrankLe
+import Proofs.NumberField.NumberFieldIdealLogEq
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLe3
+import Proofs.NumberField.NumberFieldFinrankLog2
+import Proofs.NumberField.NumberFieldPlaceValuationLt
+import Proofs.Norm.ComplexNormLe
+import Proofs.NumberField.NumberFieldMvpolyAevalEq
+import Proofs.NumberField.NumberFieldLogLe
+import Proofs.NumberField.NumberFieldPlaceFinrankEqZero
+import Proofs.NumberField.NumberFieldPlaceFinrankLe27
+import Proofs.NumberField.NumberFieldPlaceFinrankEq14
+import Proofs.NumberField.NumberFieldPlaceFinrankLe21
+import Proofs.NumberField.NumberFieldFinrank3
+import Proofs.NumberField.NumberFieldFinrankLogLe9
+import Proofs.NumberField.NumberFieldFinrankNormLe2
+
+namespace aux_sym_5167.F
+
+theorem aux_lem_26390 : aux_sym_5167.aux_sym_349.numberFieldFinrankDef_95 auxDef_4394 :=
+  aux_lem_19856 aux_lem_7820 aux_lem_23573 aux_lem_19110 aux_lem_27714 aux_lem_18237 aux_sym_1393 aux_sym_9712 aux_lem_21645 aux_lem_26215 aux_lem_6099 aux_lem_32865 aux_lem_7663
+    aux_lem_4970 AuxNs3475 aux_lem_32294 aux_lem_10269 aux_lem_27700 aux_lem_12016
+
+end aux_sym_5167.F

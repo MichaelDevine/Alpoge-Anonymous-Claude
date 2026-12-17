@@ -1,0 +1,24 @@
+module
+public import Proofs.Measure.MeasureGaloisNumberField103
+public import Proofs.Measure.MeasurableMeasureGalois11
+public import Proofs.Measure.MeasureGaloisNumberField135
+public import Proofs.Measure.MeasureLogNnrealLe
+
+@[expose] public section
+
+open MeasureTheory
+open scoped NNReal BigOperators NumberField
+noncomputable section
+namespace aux_sym_9833.Field.AuxNs305
+namespace AuxNs1269
+open aux_sym_4249 aux_sym_4249.aux_sym_1256 aux_sym_10020 aux_sym_9833.Field
+
+variable {L : Type} [Field L] [NumberField L] [IsGalois ℚ L]
+
+theorem of_nnreal_lem_490 {w : AuxNs1686 L} {ω : AuxNs26} {S : ℝ} {n : ℕ} {σ : Type} [Fintype σ]
+    [DecidableEq σ] {a : Nat.Primes → σ → ℕ → ℝ → ℝ≥0} {β : L ≃ₐ[ℚ] L} {q : σ → ℕ} [∀ α, NeZero (q α)]
+    {B B' e e' : ℝ} (h : w.AuxNs346 ω S n a β q B e) (hB : B ≤ B') (he : e ≤ e') : w.AuxNs346 ω S n a β q B' e' :=
+  fun X hX => (h X hX).mono hB he
+
+end AuxNs1269
+end aux_sym_9833.Field.AuxNs305

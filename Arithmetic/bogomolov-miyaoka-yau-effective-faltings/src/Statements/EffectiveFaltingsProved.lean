@@ -1,6 +1,6 @@
 import Statements.EffectiveFaltingsDefinitions
-import Proofs.CoreArithmetic.LogCotangentCoreArithmeticEqPart8
-import Proofs.CoreArithmetic.CoreArithmeticNs3600PolynomialRingsEq
+import Proofs.General.AuxLemmas881
+import Proofs.General.AuxLeLemmas80
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
@@ -8,24 +8,24 @@ set_option maxSynthPendingDepth 3
 
 noncomputable section
 
-namespace CoreArithmeticNs2140
+namespace FieldBoundsProof
 
-open Arithmetic2.V.EffectiveForm Arithmetic2.VojtaEffective Corollaries.LogCotangent Arithmetic2.CoreArithmeticNs1306.LogCotangent in
-theorem core_arithmetic_iff_lem_960 (a : ℕ → ℕ) : wittSubspaceDef_390 a = fun g d => a (g + d) := rfl
+open aux_sym_5167.V.aux_sym_7037 aux_sym_5167.AuxNs5844 AuxNs3019.AuxNs3294 aux_sym_5167.AuxNs2305.AuxNs3294 in
+theorem sumBound_eq (a : ℕ → ℕ) : auxDef_4561 a = fun g d => a (g + d) := rfl
 
-theorem statement_type_bridge : EffectiveFaltings.AbelianSetting.OffCosetsWith (Arithmetic2.V.EffectiveForm.jump^[5] Arithmetic2.VojtaEffective.vojtaConst)
-      (fun g d => Arithmetic2.V.EffectiveForm.jump^[5] Arithmetic2.VojtaEffective.vojtaConst (g + d)) ↔
-    (type_of% @_root_.AbelianSetting.core_arithmetic_eq_lem_326) := by
-  rw [core_arithmetic_iff_lem_960]
-  exact AbelianHeightsNs300.artin_galois_prop_lem_1718 _ _
+theorem aux_sym_1626 : EffectiveFaltings.AbelianSetting.OffCosetsWith (aux_sym_5167.V.aux_sym_7037.aux_sym_1727^[5] aux_sym_5167.AuxNs5844.vojtaConstInternal)
+      (fun g d => aux_sym_5167.V.aux_sym_7037.aux_sym_1727^[5] aux_sym_5167.AuxNs5844.vojtaConstInternal (g + d)) ↔
+    (type_of% @_root_.AuxNs4536.offCosets) := by
+  rw [sumBound_eq]
+  exact AuxNs3476.aux_sym_5990 _ _
 
-theorem core_arithmetic_eq_lem_7356 : EffectiveFaltings.StatementWith (Arithmetic2.V.EffectiveForm.jump^[5] Arithmetic2.VojtaEffective.vojtaConst) :=
-  ⟨(Arithmetic2.CoreArithmeticNs1306.LogCotangent.computable_abs_eq_lem_2 5).1, statement_type_bridge.mpr _root_.AbelianSetting.core_arithmetic_eq_lem_326,
-    fun b => Arithmetic2.CoreArithmeticNs3600.polynomial_rings_eq_lem_4394 5 b⟩
+theorem statementWith_five_jumps : EffectiveFaltings.StatementWith (aux_sym_5167.V.aux_sym_7037.aux_sym_1727^[5] aux_sym_5167.AuxNs5844.vojtaConstInternal) :=
+  ⟨(aux_sym_5167.AuxNs2305.AuxNs3294.computable_lem_286 5).1, aux_sym_1626.mpr _root_.AuxNs4536.offCosets,
+    fun b => aux_sym_5167.IteratedHeightBounds.aux_sym_6674 5 b⟩
 
-theorem conjecture_proved_entry : EffectiveFaltings.Statement :=
-  ⟨⟨_, core_arithmetic_eq_lem_7356⟩, AbelianHeightsNs300.witt_subspace_eq_of_mvpoly_poly_lem_350.mpr _root_.AbelianSetting.core_arithmetic_eq_lem_7724⟩
+theorem aux_sym_8590 : EffectiveFaltings.Statement :=
+  ⟨⟨_, statementWith_five_jumps⟩, AuxNs3476.aux_sym_8186.mpr _root_.AuxNs4536.additionLawsExist⟩
 
-end CoreArithmeticNs2140
+end FieldBoundsProof
 
 end

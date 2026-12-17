@@ -1,2 +1,0 @@
-import Proofs.SchemesCurves.SchemesCurvesNs34SchemesCurvesEqPart2
-import Proofs.SchemesCurves.SchemesCurvesNs36SchemesCurvesEqPart4

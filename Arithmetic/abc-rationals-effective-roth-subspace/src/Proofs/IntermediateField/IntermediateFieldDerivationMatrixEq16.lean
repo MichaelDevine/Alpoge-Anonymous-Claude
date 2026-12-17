@@ -1,0 +1,196 @@
+import Proofs.IntermediateField.IntermediateFieldAlgHom14
+
+section
+
+noncomputable section
+
+open aux_sym_6463.V IntermediateField
+open scoped WithZero
+
+namespace aux_sym_4781.AuxNs418
+
+section AuxNs4317
+
+variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
+
+private theorem sum_prod_eq_of_derivation_lem_10 {ι : Type*} [DecidableEq ι] (D : Derivation R A A)
+    (s : Finset ι) (f : ι → A) :
+    D (∏ i ∈ s, f i) = ∑ j ∈ s, ∏ i ∈ s, if i = j then D (f i) else f i := by
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.prod_insert ha, Finset.sum_insert ha, D.leibniz, ih, smul_eq_mul, smul_eq_mul,
+      Finset.prod_insert ha]
+    simp only [↓reduceIte]
+    have h1 : ∏ i ∈ s, (if i = a then D (f i) else f i) = ∏ i ∈ s, f i :=
+      Finset.prod_congr rfl fun i hi => by
+        simp [show i ≠ a by rintro rfl; exact ha hi]
+    have h2 : ∀ j ∈ s, ∏ i ∈ insert a s, (if i = j then D (f i) else f i) =
+        f a * ∏ i ∈ s, (if i = j then D (f i) else f i) := fun j hj => by
+      rw [Finset.prod_insert ha]
+      simp [show a ≠ j by rintro rfl; exact ha hj]
+    rw [h1, Finset.sum_congr rfl h2, ← Finset.mul_sum]
+    ring
+
+private theorem matrix_det_eq_of_derivation_lem_10 {n : Type*} [Fintype n] [DecidableEq n] (D : Derivation R A A)
+    (M : Matrix n n A) : D M.det = (M.adjugate * M.map D).trace := by
+  have hcol : ∀ σ : Equiv.Perm n, D (∏ i, M (σ i) i) =
+      ∑ j, ∏ i, (M.updateCol j fun r => D (M r j)) (σ i) i := fun σ => by
+    rw [sum_prod_eq_of_derivation_lem_10]
+    refine Finset.sum_congr rfl fun j _ => Finset.prod_congr rfl fun i _ => ?_
+    rw [Matrix.updateCol_apply]
+    split_ifs with h
+    · subst h
+      rfl
+    · rfl
+  calc D M.det = ∑ j, (M.updateCol j fun r => D (M r j)).det := by
+        rw [Matrix.det_apply, map_sum]
+        simp_rw [Matrix.det_apply]
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun σ _ => ?_
+        rw [Units.smul_def, map_zsmul, hcol, Finset.smul_sum]
+        simp_rw [Units.smul_def]
+    _ = (M.adjugate * M.map D).trace := by
+        simp only [← Matrix.cramer_apply, Matrix.cramer_eq_adjugate_mulVec]
+        simp [Matrix.trace, Matrix.mul_apply, Matrix.mulVec, dotProduct]
+
+private theorem eq_zero_of_derivation_lem_15 {K B M : Type*} [Field K] [Field B]
+    [Algebra K B] [AddCommGroup M] [Module B M] [Module K M] [IsScalarTower K B M] {t : B}
+    [Algebra.IsSeparable K⟮t⟯ B] (E : Derivation K B M) (hE : E t = 0) : E = 0 := by
+  have key : ∀ y ∈ K⟮t⟯, E y = 0 := fun y hy => by
+    induction hy using IntermediateField.adjoin_induction with
+    | mem y hy =>
+      rw [Set.mem_singleton_iff.1 hy]
+      exact hE
+    | algebraMap a => exact E.map_algebraMap a
+    | add y z _ _ a b => rw [map_add, a, b, add_zero]
+    | inv y _ a => rw [E.leibniz_inv, a, smul_zero]
+    | mul y z _ _ a b => rw [E.leibniz, a, b, smul_zero, smul_zero, add_zero]
+  let _ : Module K⟮t⟯ M := Module.compHom M (algebraMap K⟮t⟯ B)
+  have : IsScalarTower K⟮t⟯ B M := ⟨fun c a m => by
+    show (c • a) • m = algebraMap K⟮t⟯ B c • a • m
+    rw [Algebra.smul_def, mul_smul]⟩
+  let E' : Derivation K⟮t⟯ B M := Derivation.mk'
+    { toFun := E
+      map_add' := map_add E
+      map_smul' := fun c y => by
+        rw [Algebra.smul_def, E.leibniz, show E (algebraMap K⟮t⟯ B c) = 0 from key _ c.2,
+          smul_zero, add_zero]
+        rfl }
+    E.leibniz
+  ext y
+  have e := E'.map_aeval (minpoly K⟮t⟯ y) y
+  rw [minpoly.aeval, map_zero, eq_comm, smul_eq_zero] at e
+  rw [Derivation.zero_apply]
+  exact e.resolve_left
+    ((Algebra.IsSeparable.isSeparable K⟮t⟯ y).aeval_derivative_ne_zero (minpoly.aeval _ _))
+
+private theorem trace_eq_of_derivation_matrix_lem {n : Type*} [Fintype n] (D : Derivation R A A)
+    (M : Matrix n n A) : (M.map D).trace = D M.trace := by
+  simp [Matrix.trace, map_sum]
+
+end AuxNs4317
+
+variable {k F : Type} [Field k] [IsAlgClosed k] [Field F] [Algebra k F] [aux_sym_6047 k F]
+
+private theorem aux_lem_20714 {x : F} (w : k⟮x⟯) (h_step_35565 : auxDef_12956 k (w : F)) :
+    aux_sym_6047 k k⟮x⟯ := by
+  refine aux_sym_6047.aux_sym_60 _ fun e => h_step_35565.1 ?_
+  have hmem : (w : F) ∈ (⊥ : IntermediateField k F) := e ▸ w.2
+  obtain ⟨a, ha⟩ := IntermediateField.mem_bot.1 hmem
+  exact ha ▸ isAlgebraic_algebraMap a
+
+omit [aux_sym_6047 k F] in
+private theorem aux_lem_33538 {x : F} (w : k⟮x⟯)
+    (h_step_35565 : auxDef_12956 k (w : F)) : Transcendental k x := by
+  refine alg_hom_iff_lem_7.2 fun ⟨a, e⟩ => h_step_35565.1 ?_
+  have hbot : k⟮x⟯ = ⊥ :=
+    IntermediateField.adjoin_simple_eq_bot_iff.2 (IntermediateField.mem_bot.2 ⟨a, e⟩)
+  have hmem : (w : F) ∈ (⊥ : IntermediateField k F) := hbot ▸ w.2
+  obtain ⟨c, hc⟩ := IntermediateField.mem_bot.1 hmem
+  exact hc ▸ isAlgebraic_algebraMap c
+
+private theorem aux_lem_1943 {x : F} (w : k⟮x⟯)
+    (h_step_35565 : auxDef_12956 k (w : F)) : FiniteDimensional k⟮x⟯ F :=
+  aux_lem_9664 (aux_lem_33538 w h_step_35565)
+
+private theorem aux_eq_lem_16135 {x : F} (w : k⟮x⟯) (hwK : auxDef_12956 k w)
+    (h_step_35565 : auxDef_12956 k (w : F)) (c : k⟮x⟯) : aux_sym_1376 k (w : F) c = aux_sym_1376 k w c := by
+  have := aux_lem_20714 w h_step_35565
+  have := hwK.2
+  let E : Derivation k k⟮x⟯ F :=
+    (aux_sym_1376 k (w : F)).compAlgebraMap k⟮x⟯ - (Algebra.linearMap k⟮x⟯ F).compDer (aux_sym_1376 k w)
+  have hE : E w = 0 := by
+    simp [E, aux_eq_lem_14274 h_step_35565, aux_eq_lem_14274 hwK]
+  have h := congrArg (fun E : Derivation k k⟮x⟯ F => E c)
+    (eq_zero_of_derivation_lem_15 E hE)
+  simpa [E, sub_eq_zero] using h
+
+private theorem sum_eq_lem_560 {x : F} (w : k⟮x⟯) (hwK : auxDef_12956 k w)
+    (h_step_35565 : auxDef_12956 k (w : F)) {ι : Type} [Fintype ι] (b : Module.Basis ι k⟮x⟯ F) (v : F)
+    (i : ι) : b.repr (aux_sym_1376 k (w : F) v) i = aux_sym_1376 k w (b.repr v i) +
+      ∑ l, b.repr (aux_sym_1376 k (w : F) (b l)) i * b.repr v l := by
+  have aux_sym_2955 : ∀ (c : k⟮x⟯) (f : F), aux_sym_1376 k (w : F) (c • f) =
+      c • aux_sym_1376 k (w : F) f + aux_sym_1376 k w c • f := fun c f => by
+    simp only [Algebra.smul_def, Derivation.leibniz, IntermediateField.algebraMap_apply,
+      aux_eq_lem_16135 w hwK h_step_35565, Algebra.algebraMap_self, RingHom.id_apply]
+    ring
+  conv_lhs => rw [← b.sum_repr v]
+  simp only [map_sum, aux_sym_2955, map_add, map_smul, Finsupp.coe_finsetSum, Finset.sum_apply,
+    Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, Module.Basis.repr_self,
+    Finset.sum_add_distrib]
+  rw [add_comm]
+  congr 1
+  · classical
+    simp [Finsupp.single_apply]
+  · exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
+
+private theorem matrix_lem_97 {x : F} (w : k⟮x⟯) (hwK : auxDef_12956 k w)
+    (h_step_35565 : auxDef_12956 k (w : F)) {ι : Type} [Fintype ι] [DecidableEq ι]
+    (b : Module.Basis ι k⟮x⟯ F) (a : F) :
+    Algebra.leftMulMatrix b (aux_sym_1376 k (w : F) a) =
+      (Algebra.leftMulMatrix b a).map (aux_sym_1376 k w) +
+        (Matrix.of fun i j => b.repr (aux_sym_1376 k (w : F) (b j)) i) * Algebra.leftMulMatrix b a -
+        Algebra.leftMulMatrix b a * Matrix.of fun i j => b.repr (aux_sym_1376 k (w : F) (b j)) i := by
+  ext i j
+  have h : aux_sym_1376 k (w : F) a * b j =
+      aux_sym_1376 k (w : F) (a * b j) - a * aux_sym_1376 k (w : F) (b j) := by
+    rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]
+    ring
+  rw [Algebra.leftMulMatrix_eq_repr_mul, h, map_sub, Finsupp.sub_apply, sum_eq_lem_560 w hwK h_step_35565 b,
+    ← Algebra.leftMulMatrix_mulVec_repr b a (aux_sym_1376 k (w : F) (b j))]
+  simp only [Matrix.sub_apply, Matrix.add_apply, Matrix.map_apply, Matrix.mul_apply,
+    Matrix.of_apply, Matrix.mulVec, dotProduct, Algebra.leftMulMatrix_eq_repr_mul]
+
+theorem trace_eq_lem_63 {x : F} (w : k⟮x⟯) (hwK : auxDef_12956 k w) (h_step_35565 : auxDef_12956 k (w : F))
+    (g : F) :
+    Algebra.trace k⟮x⟯ F (aux_sym_1376 k (w : F) g) = aux_sym_1376 k w (Algebra.trace k⟮x⟯ F g) := by
+  have := aux_lem_1943 w h_step_35565
+  let b := Module.finBasis k⟮x⟯ F
+  rw [Algebra.trace_eq_matrix_trace b, Algebra.trace_eq_matrix_trace b,
+    matrix_lem_97 w hwK h_step_35565 b, Matrix.trace_sub, Matrix.trace_add,
+    Matrix.trace_mul_comm _ (Algebra.leftMulMatrix b g), add_sub_cancel_right,
+    trace_eq_of_derivation_matrix_lem]
+
+theorem trace_norm_lem {x : F} (w : k⟮x⟯) (hwK : auxDef_12956 k w) (h_step_35565 : auxDef_12956 k (w : F))
+    {f : F} (hf : f ≠ 0) :
+    Algebra.trace k⟮x⟯ F (aux_sym_1376 k (w : F) f / f) =
+      aux_sym_1376 k w (Algebra.norm k⟮x⟯ f) / Algebra.norm k⟮x⟯ f := by
+  have := aux_lem_1943 w h_step_35565
+  let b := Module.finBasis k⟮x⟯ F
+  set M := Algebra.leftMulMatrix b f with hM
+  have aux_sym_6395 : M.det ≠ 0 := by
+    rw [hM, ← Algebra.norm_eq_matrix_det]
+    exact Algebra.norm_ne_zero_iff.2 hf
+  have hu : IsUnit M.det := isUnit_iff_ne_zero.2 aux_sym_6395
+  have hinv : Algebra.leftMulMatrix b f⁻¹ = M⁻¹ :=
+    (Matrix.inv_eq_right_inv (by rw [hM, ← map_mul, mul_inv_cancel₀ hf, map_one])).symm
+  rw [div_eq_mul_inv, Algebra.trace_eq_matrix_trace b, map_mul, hinv,
+    matrix_lem_97 w hwK h_step_35565 b, Algebra.norm_eq_matrix_det b, matrix_det_eq_of_derivation_lem_10, ← hM]
+  rw [Matrix.sub_mul, Matrix.add_mul, Matrix.trace_sub, Matrix.trace_add, Matrix.mul_assoc _ M,
+    Matrix.mul_nonsing_inv _ hu, Matrix.mul_one, Matrix.trace_mul_comm (M * _),
+    ← Matrix.mul_assoc, Matrix.nonsing_inv_mul _ hu, Matrix.one_mul, add_sub_cancel_right,
+    Matrix.inv_def, Ring.inverse_eq_inv', Matrix.mul_smul, Matrix.trace_smul,
+    Matrix.trace_mul_comm, smul_eq_mul, div_eq_inv_mul]
+
+end aux_sym_4781.AuxNs418

@@ -1,0 +1,9 @@
+import Proofs.NumberField.NumberFieldMatrixLog4
+import Proofs.NumberField.NumberFieldMatrixLog3
+
+open scoped NNReal ENNReal BigOperators
+noncomputable section
+namespace aux_sym_5167.aux_sym_10058.AuxNs263.AuxNs2064
+open aux_sym_4249 aux_sym_4249.AuxNs1028 aux_sym_10020 NumberField aux_sym_349 aux_sym_5167.aux_sym_10058 aux_sym_5167.aux_sym_10058.AuxNs4887
+
+end aux_sym_5167.aux_sym_10058.AuxNs263.AuxNs2064

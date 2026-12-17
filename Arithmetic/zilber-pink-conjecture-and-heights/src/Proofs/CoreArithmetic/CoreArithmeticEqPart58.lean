@@ -1,4 +1,0 @@
-import Proofs.LinearRecurrence.CoreArithmeticNs2858DerivEq656
-import Proofs.CoreArithmetic.ArtinGaloisNs2270MvpolyPolyCard
-
-theorem PureShimuraBounds.CoreArithmeticNs2858.core_arithmetic_eq_lem_2216 : PureShimuraBounds.ArtinGaloisNs2270.IsCoreArithmeticEqPred1666 := fun _ => PureShimuraBounds.CoreArithmeticNs2858.linear_recurrence_ne_zero_of_mvpoly_poly_lem

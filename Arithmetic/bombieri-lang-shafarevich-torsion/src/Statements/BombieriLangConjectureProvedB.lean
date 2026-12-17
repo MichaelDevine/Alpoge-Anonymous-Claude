@@ -1,48 +1,48 @@
 import Statements.BombieriLangConjecture
-import Proofs.CoreArithmetic.Log2CoreArithmeticEqPart2
+import Proofs.General.AuxLemmas222
 
-namespace SchemesCurvesNs696
+namespace BombieriLangConjectureProofB
 
-theorem definitions_rfl_bridge :
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.wedgeD = @_root_.Arithmetic2.V.SchemeSetting.wedgeD ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.PluriForm = @_root_.Arithmetic2.V.SchemeSetting.PluriForm ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.HasTrdeg = @_root_.Arithmetic2.V.SchemeSetting.HasTrdeg ∧
-    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IndependentRatios = @_root_.Arithmetic2.V.SchemeSetting.IndependentRatios ∧
-    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.OffBoundary = @_root_.Arithmetic2.Hyperbolic.Log2.OffBoundary ∧
-    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.IsLogOn = @_root_.Arithmetic2.Hyperbolic.Log2.IsLogOn ∧
-    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.IsLogGeneralType = @_root_.Arithmetic2.Hyperbolic.Log2.IsLogGeneralType ∧
-    @BombieriLangConjecture.Arithmetic.Hyperbolic.HyperbolicFinite = @_root_.Arithmetic2.Hyperbolic.HyperbolicFinite :=
+theorem aux_eq_lem_11606 :
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.wedgeD = @_root_.aux_sym_5167.V.aux_sym_956.wedgeD_2 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.PluriForm = @_root_.aux_sym_5167.V.aux_sym_956.PluriFormInternal ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.HasTrdeg = @_root_.aux_sym_5167.V.aux_sym_956.HasTrdeg2 ∧
+    @BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.IndependentRatios = @_root_.aux_sym_5167.V.aux_sym_956.IndependentRatios2 ∧
+    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.OffBoundary = @_root_.aux_sym_5167.AuxNs5459.AuxNs376.OffBoundary2 ∧
+    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.IsLogOn = @_root_.aux_sym_5167.AuxNs5459.AuxNs376.IsLogOnInternal ∧
+    @BombieriLangConjecture.Arithmetic.Hyperbolic.Log.IsLogGeneralType = @_root_.aux_sym_5167.AuxNs5459.AuxNs376.IsLogGeneralTypeInternal ∧
+    @BombieriLangConjecture.Arithmetic.Hyperbolic.HyperbolicFinite = @_root_.aux_sym_5167.AuxNs5459.HyperbolicFiniteInternal :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-def schemeDef_26 {k K : Type} [Field k] [Field K] [Algebra k K] (Y : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.Model k K) :
-    _root_.Arithmetic2.V.SchemeSetting.ArtinGaloisNs80 k K where
+def auxDef_1636 {k K : Type} [Field k] [Field K] [Algebra k K] (Y : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.Model k K) :
+    _root_.aux_sym_5167.V.aux_sym_956.AuxNs400 k K where
   M := Y.M
   x := Y.x
   x_zero := Y.x_zero
   x_ne := Y.x_ne
-  adjoin_x := Y.adjoin_x
+  intermediate_field_fld_3 := Y.adjoin_x
 
-def schemeDef_256 {k K : Type} [Field k] [Field K] [Algebra k K] (Y : _root_.Arithmetic2.V.SchemeSetting.ArtinGaloisNs80 k K) :
+def auxDef_12715 {k K : Type} [Field k] [Field K] [Algebra k K] (Y : _root_.aux_sym_5167.V.aux_sym_956.AuxNs400 k K) :
     BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.Model k K where
   M := Y.M
   x := Y.x
   x_zero := Y.x_zero
   x_ne := Y.x_ne
-  adjoin_x := Y.adjoin_x
+  adjoin_x := Y.intermediate_field_fld_3
 
 theorem inverse {k K : Type} [Field k] [Field K] [Algebra k K] :
-    (∀ Y : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.Model k K, schemeDef_256 (schemeDef_26 Y) = Y) ∧
-      ∀ Y : _root_.Arithmetic2.V.SchemeSetting.ArtinGaloisNs80 k K, schemeDef_26 (schemeDef_256 Y) = Y :=
+    (∀ Y : BombieriLangConjecture.Arithmetic.VojtaInequality.SchemeSetting.Model k K, auxDef_12715 (auxDef_1636 Y) = Y) ∧
+      ∀ Y : _root_.aux_sym_5167.V.aux_sym_956.AuxNs400 k K, auxDef_1636 (auxDef_12715 Y) = Y :=
   ⟨fun _ => rfl, fun _ => rfl⟩
 
-theorem schemes_curves_iff_lem_158 : BombieriLangConjecture.Arithmetic.Hyperbolic.Log.LangVojtaGenerated ↔ _root_.Arithmetic2.Hyperbolic.Log2.LangVojtaGenerated :=
-  ⟨fun h k K _ _ _ _ Y => h k K (schemeDef_256 Y), fun h k K _ _ _ _ Y => h k K (schemeDef_26 Y)⟩
+theorem langVojtaGenerated_iff : BombieriLangConjecture.Arithmetic.Hyperbolic.Log.LangVojtaGenerated ↔ _root_.aux_sym_5167.AuxNs5459.AuxNs376.LangVojtaGeneratedInternal :=
+  ⟨fun h k K _ _ _ _ Y => h k K (auxDef_12715 Y), fun h k K _ _ _ _ Y => h k K (auxDef_1636 Y)⟩
 
 theorem iff : BombieriLangConjecture.LangVojtaFiniteness ↔
-    ((type_of% @Arithmetic2.Hyperbolic.Log2.core_arithmetic_eq_lem_2986) ∧ (type_of% @Arithmetic2.Hyperbolic.artin_galois_eq_lem_3464)) :=
-  and_congr schemes_curves_iff_lem_158 Iff.rfl
+    ((type_of% @aux_sym_5167.AuxNs5459.AuxNs376.aux_sym_1444) ∧ (type_of% @aux_sym_5167.AuxNs5459.hyperbolicFinite)) :=
+  and_congr langVojtaGenerated_iff Iff.rfl
 
-theorem conjecture_proved_entry : BombieriLangConjecture.LangVojtaFiniteness :=
-  iff.2 ⟨Arithmetic2.Hyperbolic.Log2.core_arithmetic_eq_lem_2986, Arithmetic2.Hyperbolic.artin_galois_eq_lem_3464⟩
+theorem aux_sym_8590 : BombieriLangConjecture.LangVojtaFiniteness :=
+  iff.2 ⟨aux_sym_5167.AuxNs5459.AuxNs376.aux_sym_1444, aux_sym_5167.AuxNs5459.hyperbolicFinite⟩
 
-end SchemesCurvesNs696
+end BombieriLangConjectureProofB

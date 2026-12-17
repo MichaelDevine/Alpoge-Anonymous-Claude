@@ -1,0 +1,16 @@
+import Proofs.NumberField.NumberFieldMvpolyMatrix45
+import Proofs.Polynomial.PolyRingHomComplexNeZero
+import Proofs.Matrix.MatrixFinrankLinearMapEq
+import Proofs.Topology.ComplexTendstoEventuallyNe
+import Proofs.Topology.ComplexEventuallyNhdsEq
+
+set_option autoImplicit false
+namespace aux_sym_3620.C
+open aux_sym_2662.B
+
+theorem aux_lem_31006 : aux_sym_3200 := MatrixFinrankNs2.aux_lem_3459 ComplexTendstoNs.aux_lem_29408 ComplexTendstoNs.aux_lem_6677 ComplexTendstoNs.aux_lem_6759
+  ComplexTendstoNs.aux_lem_9963 ComplexTendstoNs.aux_lem_25715 ComplexTendstoNs.aux_lem_18094 ComplexEventuallyNs3.aux_lem_29747
+
+theorem aux_lem_14058 : complexAnalyticEventuallyDef_11 := complex_analytic_eq_zero_of_frequently_lem aux_lem_31006
+
+end aux_sym_3620.C

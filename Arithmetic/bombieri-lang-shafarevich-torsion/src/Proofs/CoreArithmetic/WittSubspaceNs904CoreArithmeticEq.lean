@@ -1,8 +1,0 @@
-import Proofs.CoreArithmetic.Arithmetic2CoreArithmeticEqPart2
-import Proofs.ArtinGalois.WittSubspaceNs904Power2
-
-namespace Arithmetic2.WittSubspaceNs904
-
-theorem core_arithmetic_eq_lem_22934 : Frames2 := V.ArtinGaloisNs60.core_arithmetic_eq_lem_3342 V.MatrixLinearNs2526.core_arithmetic_eq_lem_3742 V.MatrixLinearNs2526.core_arithmetic_eq_lem_308 Set.univ V.core_arithmetic_prop_of_matrix_log_lem
-
-end Arithmetic2.WittSubspaceNs904

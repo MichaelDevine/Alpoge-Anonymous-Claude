@@ -1,0 +1,25 @@
+import Proofs.General.AuxLemmas816
+import Proofs.NumberField.NumberFieldPlaceFinrankIff3
+import Proofs.NumberField.NumberFieldFinrankRingHom9
+import Proofs.NumberField.NumberFieldPlaceIdealLt
+import Proofs.NumberField.NumberFieldPlaceSubmodule2
+import Proofs.NumberField.NumberFieldPlaceFinrank35
+import Proofs.NumberField.NumberFieldPlaceSubmodule3
+import Proofs.IntermediateField.IntermediateFieldNumberFieldFinrankLe12
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLt3
+import Proofs.NumberField.NumberFieldPlaceLogNeZero2
+import Proofs.NumberField.NumberFieldPlaceFinrank37
+import Proofs.NumberField.NumberFieldPlaceFinrankLe50
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceInjective
+import Proofs.NumberField.NumberFieldPlaceSubmoduleEq2
+import Proofs.NumberField.NumberFieldPlacePolyLe11
+import Proofs.NumberField.NumberFieldMod24
+import Proofs.IntermediateField.IntermediateFieldNumberFieldPlaceLt4
+
+namespace aux_sym_5167.AuxNs6225.AuxNs9
+
+theorem aux_sym_2113 : AuxNs1230 :=
+  aux_lem_19928 aux_lem_2239 AuxNs1057 AuxNs3140 AuxNs5131 AuxNs1644 aux_lem_8952 aux_lem_15160 AuxNs4673 AuxNs4582
+    aux_lem_953 AuxNs2931 AuxNs1652 AuxNs3883 AuxNs1687 AuxNs3071 AuxNs913
+
+end aux_sym_5167.AuxNs6225.AuxNs9

@@ -1,0 +1,30 @@
+module
+
+public import Proofs.Measure.MeasureMatrixTendsto9
+
+@[expose] public section
+
+open scoped BigOperators
+noncomputable section
+namespace aux_sym_4249
+universe u
+
+namespace aux_sym_3844
+variable {R : Type} [CommRing R] {M : aux_sym_3844.{u} R} {𝒰 : Set (M.Sub Unit)} {ι : Type} [Fintype ι]
+
+theorem aux_lem_2566 {s : Set (M.Sub ι)} (hs : s.Finite) (h : ∀ A ∈ s, AuxStruct26.AuxNs457 𝒰 ι A) : AuxStruct26.AuxNs457 𝒰 ι (sSup s) := by
+  induction s, hs using Set.Finite.induction_on with
+  | empty => rw [sSup_empty]; exact .bot ι
+  | insert _ _ ih =>
+    rw [sSup_insert]
+    exact (h _ (Set.mem_insert _ _)).sup (ih fun A hA => h A (Set.mem_insert_of_mem _ hA))
+
+theorem aux_lem_10398 {s : Set (M.Sub ι)} (hs : s.Finite) (h : ∀ A ∈ s, AuxStruct26.AuxNs457 𝒰 ι A) : AuxStruct26.AuxNs457 𝒰 ι (sInf s) := by
+  induction s, hs using Set.Finite.induction_on with
+  | empty => rw [sInf_empty]; exact .top ι
+  | insert _ _ ih =>
+    rw [sInf_insert]
+    exact (h _ (Set.mem_insert _ _)).inf (ih fun A hA => h A (Set.mem_insert_of_mem _ hA))
+end aux_sym_3844
+
+end aux_sym_4249

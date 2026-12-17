@@ -1,3 +1,0 @@
-module
-
-public import Proofs.ConvexMeasure.PlacedTensorLiouvilleIntegrableCardIntegralPart2

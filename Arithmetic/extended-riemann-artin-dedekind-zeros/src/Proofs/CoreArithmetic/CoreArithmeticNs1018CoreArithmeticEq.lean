@@ -1,9 +1,0 @@
-import Proofs.ArtinGalois.ArtinGaloisNs1970ZetaLseriesEq
-import Proofs.CoreArithmetic.TensorLiouvilleTellNsCoreArithmeticEqPart2
-
-namespace ArtinDedekindLSeries.CoreArithmeticNs1018
-
-theorem core_arithmetic_eq_lem_18166 : ArtinGaloisStruct504 :=
-  Deduction.TensorLiouvilleTellNs.core_arithmetic_eq_lem_4082 ArtinGaloisNs1970.zeta_lseries_eq_lem_2
-
-end ArtinDedekindLSeries.CoreArithmeticNs1018

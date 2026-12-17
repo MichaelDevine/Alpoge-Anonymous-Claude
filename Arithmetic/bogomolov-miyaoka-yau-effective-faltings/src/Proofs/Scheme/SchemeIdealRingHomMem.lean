@@ -1,0 +1,147 @@
+import Proofs.General.AuxDefs38
+
+noncomputable section
+
+namespace aux_sym_5167.AuxNs2369
+
+open aux_sym_7962
+
+namespace AuxNs927
+
+open CategoryTheory Limits AlgebraicGeometry Topology
+
+lemma aux_sym_8657 (R : Type) {K : Type} [CommRing R] [Field K] [Algebra R K] (t : K) :
+    t ∈ aux_sym_354 R t := by
+  show t ∈ integralClosure (Algebra.adjoin R {t}) K
+  rw [mem_integralClosure_iff]
+  have : algebraMap (Algebra.adjoin R {t}) K ⟨t, Algebra.subset_adjoin rfl⟩ = t := rfl
+  rw [← this]
+  exact isIntegral_algebraMap
+
+lemma of_scheme_lem_338 {P : MorphismProperty Scheme.{0}} [IsZariskiLocalAtSource P]
+    {X Y Z : Scheme.{0}} (f : X ⟶ Z) (g : Y ⟶ Z) (hf : P f) (hg : P g) :
+    P (coprod.desc f g) := by
+  rw [IsZariskiLocalAtSource.iff_of_openCover (P := P) (coprodOpenCover.{_, 0} X Y)]
+  rintro (⟨⟩ | ⟨⟩)
+  · simpa [coprodOpenCover] using hf
+  · simpa [coprodOpenCover] using hg
+
+lemma eq_of_scheme_lem_274 {X Y Z : Scheme.{0}} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    ⇑(coprod.desc f g) ∘ ⇑(coprodMk X Y) = Sum.elim ⇑f ⇑g := by
+  funext x
+  rcases x with x | x
+  · simp [← Scheme.Hom.comp_apply]
+  · simp [← Scheme.Hom.comp_apply]
+
+lemma eq_of_scheme_lem_31 {X Y Z : Scheme.{0}} (f : X ⟶ Z) (g : Y ⟶ Z) :
+    Set.range (coprod.desc f g) = Set.range f ∪ Set.range g := by
+  rw [← Set.Sum.elim_range, ← eq_of_scheme_lem_274, Set.range_comp,
+    (coprodMk X Y).surjective.range_eq, Set.image_univ]
+
+lemma of_scheme_lem_306 {X Y Z : Scheme.{0}} (f : X ⟶ Z) (g : Y ⟶ Z)
+    [IsClosedImmersion f] [IsClosedImmersion g] (h : ∀ x y, f x ≠ g y) :
+    IsClosedImmersion (coprod.desc f g) := by
+  have hs : SurjectiveOnStalks (coprod.desc f g) := of_scheme_lem_338 f g inferInstance inferInstance
+  rw [isClosedImmersion_iff]
+  refine ⟨hs, ?_⟩
+  have he : IsClosedEmbedding (Sum.elim ⇑f ⇑g) :=
+    f.isClosedEmbedding.sumElim g.isClosedEmbedding
+      (Sum.elim_injective.mpr ⟨f.isClosedEmbedding.injective, g.isClosedEmbedding.injective, h⟩)
+  rw [← eq_of_scheme_lem_274] at he
+  have := he.comp (coprodMk X Y).symm.isClosedEmbedding
+  simpa [Function.comp_assoc] using this
+
+lemma ring_hom_iff_of_scheme_lem {A B : Type} [CommRing A] [CommRing B] {X : Scheme.{0}} (f : A →+* B)
+    (hf : Function.Surjective f) (c : Spec (.of A) ⟶ X) (y : X) :
+    y ∈ Set.range (spec f ≫ c) ↔ ∃ p : PrimeSpectrum A, RingHom.ker f ≤ p.asIdeal ∧ y = c p := by
+  constructor
+  · rintro ⟨x, rfl⟩
+    refine ⟨PrimeSpectrum.comap f x, ?_, rfl⟩
+    intro a ha
+    show f a ∈ x.asIdeal
+    rw [RingHom.mem_ker.mp ha]
+    exact zero_mem _
+  · rintro ⟨p, hp, rfl⟩
+    have : p ∈ Set.range (PrimeSpectrum.comap f) := by
+      rw [range_comap_of_surjective _ _ hf]
+      exact hp
+    obtain ⟨x, hx⟩ := this
+    refine ⟨show Spec (.of B) from x, ?_⟩
+    rw [Scheme.Hom.comp_apply, ← hx]
+    rfl
+
+lemma ne_of_scheme_lem_2 {R K : Type} [CommRing R] [Field K] [Algebra R K] {φ : K} (G : AuxNs6868 R φ)
+    (hφ : φ ≠ 0) (p : PrimeSpectrum (aux_sym_354 R φ⁻¹)) (aux_sym_3389 : aux_sym_354 R φ⁻¹) (aux_sym_989 : aux_sym_3389.1 = φ⁻¹)
+    (hp : aux_sym_3389 ∈ p.asIdeal) (x : Spec (.of (aux_sym_354 R φ))) : G.a x ≠ G.b p := by
+  intro hx
+  obtain ⟨w, -, hw⟩ := Scheme.Pullback.exists_preimage_pullback (f := G.a) (g := G.b) x
+    (show Spec (.of (aux_sym_354 R φ⁻¹)) from p) hx
+  have h2 : (spec (Subalgebra.inclusion (le_sup_right (a := aux_sym_354 R φ))).toRingHom)
+      (G.meet.isoPullback.inv w) = p := by
+    rw [← hw, ← Scheme.Hom.comp_apply, G.meet.isoPullback_inv_snd]
+  rw [← h2] at hp
+  change Subalgebra.inclusion (le_sup_right (a := aux_sym_354 R φ)) aux_sym_3389 ∈
+    (G.meet.isoPullback.inv w : PrimeSpectrum _).asIdeal at hp
+  have hunit : IsUnit (Subalgebra.inclusion (le_sup_right (a := aux_sym_354 R φ)) aux_sym_3389) := by
+    refine isUnit_iff_exists_inv.mpr ⟨⟨φ, le_sup_left (b := aux_sym_354 R φ⁻¹) (aux_sym_8657 R φ)⟩, ?_⟩
+    apply Subtype.ext
+    simp [aux_sym_989, hφ]
+  exact (G.meet.isoPullback.inv w : PrimeSpectrum _).isPrime.ne_top
+    (Ideal.eq_top_of_isUnit_mem _ hp hunit)
+
+end AuxNs927
+
+open CategoryTheory Limits AlgebraicGeometry Topology in
+theorem AuxNs927 : auxDef_5389 := by
+  intro hb R K _ _ _ φ G J s hφ hfin het hs
+  have : IsSeparated G.t := hb.aux_sym_2210 R K φ G
+  have := G.scheme_fld_17
+  have := G.scheme_fld_15
+  let z₁ : Spec (.of (aux_sym_354 R φ ⧸ J)) ⟶ G.X := spec (Ideal.Quotient.mk J) ≫ G.a
+  let z₂ : Spec (.of R) ⟶ G.X := spec s.toRingHom ≫ G.b
+  have h₁ : z₁ ≫ G.t = spec (algebraMap R (aux_sym_354 R φ ⧸ J)) := by
+    simp only [z₁, Category.assoc, G.aux_sym_4442, spec, ← Spec.map_comp]
+    rfl
+  have h₂ : z₂ ≫ G.t = 𝟙 _ := by
+    simp only [z₂, Category.assoc, G.alg_hom_fld_32, spec, ← Spec.map_comp]
+    rw [← Spec.map_id]
+    congr 1
+    ext r
+    exact s.commutes r
+  have : IsFinite (z₁ ≫ G.t) := by
+    rw [h₁, IsFinite.SpecMap_iff]
+    exact RingHom.finite_algebraMap.mpr hfin
+  have : UniversallyClosed z₁ := UniversallyClosed.of_comp_of_isSeparated z₁ G.t
+  have : IsIso (z₂ ≫ G.t) := by rw [h₂]; infer_instance
+  have : UniversallyClosed z₂ := UniversallyClosed.of_comp_of_isSeparated z₂ G.t
+  have : IsClosedImmersion (spec s.toRingHom) :=
+    IsClosedImmersion.spec_of_surjective _ (fun r => ⟨algebraMap R _ r, s.commutes r⟩)
+  have : IsClosedImmersion (spec (Ideal.Quotient.mk J)) :=
+    IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
+  have : IsPreimmersion z₁ := by dsimp only [z₁]; infer_instance
+  have : IsClosedImmersion z₁ := .of_isPreimmersion z₁ z₁.isClosedMap.isClosed_range
+  have : IsClosedImmersion z₂ := .of_isPreimmersion z₂ z₂.isClosedMap.isClosed_range
+  let aux_sym_3389 : aux_sym_354 R φ⁻¹ := ⟨φ⁻¹, AuxNs927.aux_sym_8657 R φ⁻¹⟩
+  refine ⟨_, coprod.desc z₁ z₂, ?_, ?_, ?_⟩
+  · refine AuxNs927.of_scheme_lem_306 z₁ z₂ fun x y hxy => ?_
+    refine AuxNs927.ne_of_scheme_lem_2 G hφ (spec s.toRingHom y) aux_sym_3389 rfl ?_ _ hxy
+    show s aux_sym_3389 ∈ y.asIdeal
+    rw [hs aux_sym_3389 rfl]
+    exact zero_mem _
+  · rw [coprod.desc_comp]
+    have : IsZariskiLocalAtSource @Etale.{0} :=
+      HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
+    refine AuxNs927.of_scheme_lem_338 (P := @Etale) _ _ ?_ ?_
+    · show Etale (z₁ ≫ G.t)
+      rw [h₁]
+      exact (HasRingHomProperty.Spec_iff (P := @Etale)).mpr (RingHom.etale_algebraMap.mpr het)
+    · show Etale (z₂ ≫ G.t)
+      rw [h₂]
+      infer_instance
+  · intro y
+    rw [AuxNs927.eq_of_scheme_lem_31, Set.mem_union,
+      AuxNs927.ring_hom_iff_of_scheme_lem _ Ideal.Quotient.mk_surjective,
+      AuxNs927.ring_hom_iff_of_scheme_lem _ (fun r => ⟨algebraMap R _ r, s.commutes r⟩), Ideal.mk_ker]
+    rfl
+
+end aux_sym_5167.AuxNs2369

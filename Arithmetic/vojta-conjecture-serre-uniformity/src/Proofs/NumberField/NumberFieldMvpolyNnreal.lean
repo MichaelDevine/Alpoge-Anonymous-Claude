@@ -1,0 +1,33 @@
+import Proofs.NumberField.NumberFieldMvpolyRingHomLe
+import Proofs.General.AuxLemmas262
+import Proofs.NumberField.NumberFieldMvpolyFinrank33
+import Proofs.NumberField.NumberFieldMvpolySubmoduleLe
+import Proofs.MvPolynomial.MvpolyPrimeNnrealLe2
+import Proofs.WittVector.WittMvpolyPrime13
+import Proofs.WittVector.WittMvpolySubmodule62
+import Proofs.WittVector.WittMvpolySubmoduleEq20
+import Proofs.MvPolynomial.MvpolySubmoduleRingHomMem
+import Proofs.NumberField.NumberFieldMvpolySubmoduleMem
+import Proofs.NumberField.NumberFieldMvpolySubmoduleEq2
+import Proofs.NumberField.NumberFieldMvpolyFinrankEq2
+import Proofs.General.List
+import Proofs.NumberField.NumberFieldMvpolyExpLe
+import Proofs.NumberField.NumberFieldMvpolyLogEq
+import Proofs.WittVector.WittNumberFieldMvpolyEq
+import Proofs.Finset.LogFinsetSumLt
+import Proofs.MvPolynomial.MvpolySubmodulePrimeLe8
+import Proofs.Finset.NnrealFinsetCardLt
+import Proofs.MvPolynomial.MvpolyNnrealFinsetEq2
+import Proofs.General.Nnreal2
+
+open scoped NNReal BigOperators
+noncomputable section
+namespace aux_sym_5167.aux_sym_10058.AuxStruct12
+open aux_sym_4249 aux_sym_4249.AuxNs4096.aux_sym_9450 MvPolynomial NumberField aux_sym_10514
+
+theorem aux_lem_11529 (hT : numberFieldFinrankLogDef_28) : auxDef_8451 :=
+  aux_lem_21142 hT aux_lem_13471 aux_lem_9314 aux_lem_24982 aux_lem_20733 (aux_lem_1944 aux_sym_7589) aux_lem_10575
+    (aux_lem_21328 aux_lem_24982 aux_sym_7589 aux_lem_32573 aux_lem_6761 aux_lem_24574 aux_lem_14409 aux_lem_9002) aux_lem_19029 aux_lem_27376 aux_sym_7589
+    E.AuxNs5223.aux_lem_2356 aux_lem_10423 aux_lem_12904 aux_lem_1481 aux_lem_27907
+
+end aux_sym_5167.aux_sym_10058.AuxStruct12

@@ -1,0 +1,27 @@
+import Proofs.MvPolynomial.MvpolyNnrealList
+import Proofs.MvPolynomial.MvpolyFinrankSubmodule6
+import Proofs.MvPolynomial.MvpolyFinrankSubmoduleLe5
+import Proofs.MvPolynomial.MvpolyPrimeNnrealLe4
+import Proofs.MvPolynomial.MvpolyPolyAlgHomNeZero
+import Proofs.Finset.LogFinsetSumLt
+import Proofs.MvPolynomial.MvpolyNnrealFinsetEq2
+import Proofs.Finset.NnrealFinsetCardLt
+import Proofs.MvPolynomial.MvpolyLogNnrealEqZero
+import Proofs.MvPolynomial.MvpolyExpLogLe
+import Proofs.MvPolynomial.MvpolySubmoduleLinearMapMem2
+import Proofs.MvPolynomial.MvpolySubmodulePrimeLe8
+import Proofs.MvPolynomial.MvpolySubmodulePrime3
+import Proofs.WittVector.WittMvpolySubmodule48
+import Proofs.WittVector.WittMvpolySubmodule9
+import Proofs.MvPolynomial.MvpolySubmodulePrimeEq
+import Proofs.MvPolynomial.MvpolyFinrankSubmoduleEq4
+import Proofs.WittVector.WittMvpolySubmoduleEq22
+
+namespace aux_sym_5167.aux_sym_10514
+
+theorem aux_lem_17438 (h : mvpolyPrimeCardDef_3) : cardListDef aux_sym_5464 :=
+  aux_lem_4883 aux_sym_173 aux_lem_8818 aux_lem_2402 aux_decl_363 (aux_lem_1944 aux_sym_7589) aux_lem_10575 aux_lem_2891 aux_lem_5042 aux_lem_31437 aux_lem_32573 aux_lem_1880 h aux_lem_26961 aux_lem_18418 aux_sym_6475 aux_lem_2712 aux_sym_7589
+
+theorem aux_lem_5447 : cardListDef aux_sym_5464 := aux_lem_17438 aux_lem_16457
+
+end aux_sym_5167.aux_sym_10514
